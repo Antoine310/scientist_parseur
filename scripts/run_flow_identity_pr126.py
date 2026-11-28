@@ -64,6 +64,9 @@ def fixture_oracle(graph):
     for n in ("bit_q","range_q"):
         assert f[TOP+"."+n]["coverage"]==t[TOP+"."+n]["coverage"]=="partial"
         assert f[TOP+"."+n]["paths"]==t[TOP+"."+n]["paths"]==[]
+    for src,dst in (("data_i","bit_q"),("inner_src","range_q"),("outer_src","range_q")):
+        assert (TOP+"."+src,TOP+"."+dst,"data") in edges
+        assert (TOP+".clk",TOP+"."+dst,"event") in edges
     assert result["flow"]["nonwhole_target_assignments"]==2
     assert result["flow"]["unresolved_target_assignments"]==0
     return result
@@ -81,7 +84,7 @@ def execute(out,reference=None):
         summary["simulation"]={"status":"passed","vectors":128,"word_checks":640,
                                "source_sha256":hashlib.sha256(FIXTURE.read_bytes()).hexdigest()}
         if reference is None:
-            d=diagnostics(run/"reference")
+            d=read(diagnostics(run/"reference"))
         else:
             d=read(reference)
         assert d["status"]=="passed"

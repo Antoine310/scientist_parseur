@@ -1,5 +1,4 @@
 """Independent synthetic scope/omission regressions, no EDA claim."""
-import copy
 import pytest
 from rtlprep import flow
 from rtlprep.flow import build_register_flow
@@ -185,3 +184,33 @@ def test_old_snapshot_has_no_invented_zero_counts():
     t=build_intercycle_dependencies(q)
     assert q["identity_policy"]==t["identity_policy"]=="legacy_unverified"
     assert "unresolved_target_assignments" not in t["counts"]
+
+
+def test_mcp_publishes_unresolved_count_and_identity_policy(tmp_path):
+    import json
+    from rtlprep.dependencies import build_dependency_graph
+    from rtlprep.mcp_data import ReadOnlyRtl
+    a=ast(ff(n("List",list=[assign(ref("q",12),ref("src",9)),
+                                 assign(ref("q",999),ref("src",1))])))
+    g=build_dependency_graph(a,expected_top="top")
+    p=tmp_path/"rtl_dependencies.json"
+    p.write_text(json.dumps(g))
+    api=ReadOnlyRtl(graph_file=p)
+    for method in (api.register_flow,api.sequential_candidates):
+        r=method("top.g.q")
+        assert r["identity_policy"]=="exact_semantic_address"
+        assert r["counts"]["unresolved_target_assignments"]==1
+        assert r["items"][0]["coverage"]=="partial"
+        assert r["items"][0]["paths"]==[]
+    del g["register_flow"]["identity_policy"]
+    p.write_text(json.dumps(g))
+    assert ReadOnlyRtl(graph_file=p).register_flow("top.g.q")["identity_policy"]=="legacy_unverified"
+
+
+def test_unresolved_target_with_known_writer_stays_partial():
+    body=n("List",list=[assign(ref("q",12),ref("src",9)),
+                       assign(ref("q",999),ref("src",1))])
+    f,q,t=run(ast(ff(body)))
+    assert f["counts"]["unresolved_target_assignments"]==1
+    assert f["counts"]["partial_processes"]==1
+    assert all(r["items"][0]["paths"]==[] for r in (f,q,t))
