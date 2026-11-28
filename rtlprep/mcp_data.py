@@ -326,6 +326,7 @@ class ReadOnlyRtl:
             **_page(matches, limit, offset),
             "scope": data.get("scope"),
             "counts": data.get("counts"),
+            "identity_policy": data.get("identity_policy", "legacy_unverified"),
             "source_snapshot_status": self._source_snapshot_status(),
             "caveat": data.get("caveat"),
         }
@@ -351,6 +352,7 @@ class ReadOnlyRtl:
             **_page(matches, limit, offset),
             "scope": data.get("scope"),
             "counts": data.get("counts"),
+            "identity_policy": data.get("identity_policy", "legacy_unverified"),
             "source_snapshot_status": self._source_snapshot_status(),
             "caveat": data.get("caveat"),
         }

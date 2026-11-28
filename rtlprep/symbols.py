@@ -63,9 +63,12 @@ class SignalResolver:
         self._ambiguous: set[tuple[str, str]] = set()
         self._by_name: dict[tuple[str, str], set[str]] = {}
         self._names_with_ids: set[tuple[str, str]] = set()
+        self._has_declaration_addresses = False
 
         def add_declaration(node: dict[str, Any], owner: str,
                             scopes: tuple[str, ...]) -> None:
+            if node.get("addr") is not None:
+                self._has_declaration_addresses = True
             name = node.get("name")
             if not isinstance(name, str) or not name:
                 return
@@ -120,6 +123,11 @@ class SignalResolver:
                     add_declaration(node, owner, scopes)
 
         visit(ast.get("design", {}).get("members"))
+
+    @property
+    def addressless_legacy_ast(self) -> bool:
+        """Only an entirely addressless indexed declaration inventory may use legacy fallback."""
+        return not self._has_declaration_addresses
 
     def resolve(self, instance: str, node: Any) -> str | None:
         if not isinstance(node, dict) or node.get("kind") != "NamedValue":

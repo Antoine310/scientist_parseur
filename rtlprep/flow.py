@@ -9,6 +9,7 @@ from __future__ import annotations
 from typing import Any
 
 from .index import build_index
+from .symbols import SignalResolver
 
 FLOW_SCHEMA_VERSION = 1
 MAX_PROCESSES = 512
@@ -42,17 +43,7 @@ def _source(node: Any) -> dict[str, Any] | None:
     return {"file": file, "line": line if type(line) is int and line > 0 else None}
 
 
-def _name(node: Any) -> str | None:
-    if not isinstance(node, dict) or node.get("kind") != "NamedValue":
-        return None
-    raw = node.get("symbol")
-    if not isinstance(raw, str):
-        return None
-    tokens = raw.split(maxsplit=1)
-    return tokens[1] if len(tokens) == 2 and tokens[1] else None
-
-
-def _condition(node: Any, path: str, known: set[str], budget: list[int],
+def _condition(node: Any, path: str, resolve, budget: list[int],
                depth: int = 0) -> dict[str, Any]:
     budget[0] += 1
     if budget[0] > MAX_CONDITION_NODES or depth > MAX_CONDITION_DEPTH:
@@ -61,9 +52,9 @@ def _condition(node: Any, path: str, known: set[str], budget: list[int],
         raise _Unknown("condition_not_ast")
     kind = node.get("kind")
     if kind == "NamedValue":
-        name = _name(node)
-        if name in known:
-            return {"kind": "signal", "path": f"{path}.{name}"}
+        signal = resolve(path, node)
+        if signal is not None:
+            return {"kind": "signal", "path": signal}
         raise _Unknown("condition_unresolved_symbol")
     if kind in LITERALS:
         value = node.get("value")
@@ -74,20 +65,20 @@ def _condition(node: Any, path: str, known: set[str], budget: list[int],
         if not isinstance(op, str) or not op or len(op) > 64:
             raise _Unknown("invalid_unary_operator")
         return {"kind": "unary", "operator": op,
-                "operand": _condition(node.get("operand"), path, known,
+                "operand": _condition(node.get("operand"), path, resolve,
                                       budget, depth + 1)}
     if kind == "BinaryOp":
         op = node.get("op")
         if not isinstance(op, str) or not op or len(op) > 64:
             raise _Unknown("invalid_binary_operator")
         return {"kind": "binary", "operator": op,
-                "left": _condition(node.get("left"), path, known,
+                "left": _condition(node.get("left"), path, resolve,
                                     budget, depth + 1),
-                "right": _condition(node.get("right"), path, known,
+                "right": _condition(node.get("right"), path, resolve,
                                      budget, depth + 1)}
     if kind in ("Conversion", "SignedConversion"):
         return {"kind": "conversion", "ast_kind": kind,
-                "operand": _condition(node.get("operand"), path, known,
+                "operand": _condition(node.get("operand"), path, resolve,
                                       budget, depth + 1)}
     raise _Unknown("condition_unsupported_" + str(kind)[:64])
 
@@ -107,26 +98,75 @@ def _simple_rhs(node: Any, depth: int = 0) -> bool:
     return False
 
 
-def _candidate_targets(body: Any, known: set[str]) -> set[str]:
-    """Conserver les cibles évidentes même lorsque le bloc est partiel."""
-    result: set[str] = set()
-    pending = [body]
-    seen = 0
-    while pending and seen < MAX_PROBE_NODES:
-        node = pending.pop()
-        seen += 1
-        if isinstance(node, list):
-            pending.extend(node[:MAX_PROBE_NODES])
-        elif isinstance(node, dict):
+def _target_bases(node: Any, path: str, resolve, budget: list[int], depth=0):
+    """Identify possible base targets, not a supported whole-register write."""
+    budget[0] -= 1
+    if budget[0] < 0 or depth > MAX_DEPTH:
+        return set(), False, True
+    if not isinstance(node, dict):
+        return set(), False, False
+    kind = node.get("kind")
+    if kind == "NamedValue":
+        target = resolve(path, node)
+        return ({target}, True, False) if target is not None else (set(), False, False)
+    if kind in ("ElementSelect", "RangeSelect", "MemberAccess"):
+        return _target_bases(node.get("value"), path, resolve, budget, depth+1)
+    if kind == "Concatenation":
+        operands = node.get("operands")
+        if not isinstance(operands, list) or not operands:
+            return set(), False, False
+        result = set(); complete = True
+        for operand in operands:
+            targets, resolved, bounded = _target_bases(operand,path,resolve,budget,depth+1)
+            result.update(targets); complete &= resolved
+            if bounded:
+                return result, False, True
+        return result, complete, False
+    return set(), False, False
+
+
+def _candidate_targets(body: Any, path: str, resolve):
+    """Bounded syntax probe: retain identified bases and explicit unknowns."""
+    targets = set(); pending = [body]; seen = 0
+    counts = {"assignment_occurrences": 0, "nonwhole_target_assignments": 0,
+              "unresolved_target_assignments": 0, "probe_truncated": False}
+    budget = [MAX_PROBE_NODES]
+    while pending:
+        if seen >= MAX_PROBE_NODES:
+            counts["probe_truncated"] = True
+            break
+        node = pending.pop(); seen += 1
+        if isinstance(node,list):
+            children = node
+        elif isinstance(node,dict):
             if node.get("kind") == "Assignment":
-                name = _name(node.get("left"))
-                if name in known:
-                    result.add(name)
-            # Ignore metadata and serialized declaration subgraphs.
-            for key, value in node.items():
-                if key not in ("type", "definition", "internalSymbol") and isinstance(value, (dict, list)):
-                    pending.append(value)
-    return result
+                counts["assignment_occurrences"] += 1
+                lhs = node.get("left")
+                if not isinstance(lhs,dict) or lhs.get("kind") != "NamedValue":
+                    counts["nonwhole_target_assignments"] += 1
+                found, resolved, bounded = _target_bases(lhs,path,resolve,budget)
+                targets.update(found)
+                counts["unresolved_target_assignments"] += not resolved
+                counts["probe_truncated"] |= bounded
+            children = [v for k,v in node.items()
+                        if k not in ("type","definition","internalSymbol") and isinstance(v,(dict,list))]
+        else:
+            continue
+        remaining = max(0, MAX_PROBE_NODES-seen-len(pending))
+        if len(children)>remaining:
+            counts["probe_truncated"] = True
+        pending.extend(reversed(children[:remaining]))
+    return targets, counts
+
+
+FLOW_LIMIT_FIELDS = ("processes_without_writes", "processes_without_resolved_target",
+                     "unresolved_target_assignments", "nonwhole_target_assignments",
+                     "probe_truncated_processes")
+
+
+def inherited_flow_limits(counts):
+    """Legacy snapshots did not publish these diagnostics; absence is not zero."""
+    return {k: counts[k] for k in FLOW_LIMIT_FIELDS if k in counts}
 
 
 def build_register_flow(ast: dict[str, Any], *, expected_top: str,
@@ -141,19 +181,15 @@ def build_register_flow(ast: dict[str, Any], *, expected_top: str,
     if structural.get("schema_version") != 1 or structural.get("top") != expected_top:
         raise ValueError("Index RTL v1/top incohérent pour register_flow")
     instances = {x["path"]: x for x in structural["instances"]}
-    known_by_path = {p: {port["name"] for port in inst["ports"]}
-                     for p, inst in instances.items()}
-    # Le moteur de flow ne dispose pas encore des identités de scopes
-    # generate. Ne pas aplatir ces déclarations : cela fabriquerait des
-    # candidats de transition sur le mauvais signal homonyme.
-    for sig in structural["signals"]:
-        if not sig.get("scope"):
-            known_by_path[sig["instance_path"]].add(sig["name"])
-
+    resolver = SignalResolver(ast, structural)
+    legacy = resolver.addressless_legacy_ast
+    resolve = resolver.resolve if legacy else resolver.resolve_exact
+    process_inventory = []
     items: list[dict[str, Any]] = []
     stats: dict[str, Any] = {
         "always_ff_seen": 0, "complete_processes": 0,
         "partial_processes": 0, "truncated": False,
+        **dict.fromkeys(FLOW_LIMIT_FIELDS, 0),
     }
 
     def analyze(path: str, block: dict[str, Any]) -> None:
@@ -162,12 +198,19 @@ def build_register_flow(ast: dict[str, Any], *, expected_top: str,
             return
         stats["always_ff_seen"] += 1
         process = f"{path}#ff{stats['always_ff_seen']}"
-        known = known_by_path[path]
         source = _source(block)
         body = block.get("body")
-        targets = _candidate_targets(body, known)
-        if not targets:
-            return
+        targets, probe = _candidate_targets(body, path, resolve)
+        record = {"process": process, "instance": path, "source": source,
+                  "target_bases": sorted(targets), **probe}
+        process_inventory.append(record)
+        for key in ("nonwhole_target_assignments", "unresolved_target_assignments"):
+            stats[key] += probe[key]
+        if probe["probe_truncated"]:
+            stats["truncated"] = True
+            stats["probe_truncated_processes"] += 1
+        if not targets and probe["assignment_occurrences"]:
+            stats["processes_without_resolved_target"] += 1
 
         statements_seen = [0]
         order_by_ast_id: dict[int, int] = {}
@@ -221,10 +264,10 @@ def build_register_flow(ast: dict[str, Any], *, expected_top: str,
                 for event in raw:
                     if not isinstance(event, dict) or event.get("kind") != "SignalEvent":
                         raise _Unknown("unsupported_event")
-                    edge, name = event.get("edge"), _name(event.get("expr"))
-                    if edge not in ("PosEdge", "NegEdge") or name not in known:
+                    edge, signal = event.get("edge"), resolve(path, event.get("expr"))
+                    if edge not in ("PosEdge", "NegEdge") or signal is None:
                         raise _Unknown("unsupported_event_expression")
-                    events.append({"edge": edge, "signal": f"{path}.{name}"})
+                    events.append({"edge": edge, "signal": signal})
                 stmt = node.get("stmt")
                 if not isinstance(stmt, dict):
                     raise _Unknown("missing_timed_statement")
@@ -236,7 +279,7 @@ def build_register_flow(ast: dict[str, Any], *, expected_top: str,
                     raise _Unknown("unsupported_conditional")
                 if not isinstance(node.get("ifTrue"), dict):
                     raise _Unknown("missing_if_true_branch")
-                cond = _condition(conditions[0].get("expr"), path, known, [0])
+                cond = _condition(conditions[0].get("expr"), path, resolve, [0])
                 fork: list[State] = []
                 for branch, field in (("then", "ifTrue"), ("else", "ifFalse")):
                     expanded: list[State] = []
@@ -256,8 +299,8 @@ def build_register_flow(ast: dict[str, Any], *, expected_top: str,
                 assignment = node.get("expr")
                 if not isinstance(assignment, dict) or assignment.get("kind") != "Assignment":
                     raise _Unknown("unsupported_expression_statement")
-                target = _name(assignment.get("left"))
-                if target not in known or assignment.get("isNonBlocking") is not True:
+                target = resolve(path, assignment.get("left"))
+                if target is None or assignment.get("isNonBlocking") is not True:
                     raise _Unknown("unsupported_assignment_target_or_kind")
                 if not _simple_rhs(assignment.get("right")):
                     raise _Unknown("rhs_may_have_unsupported_side_effect")
@@ -265,7 +308,7 @@ def build_register_flow(ast: dict[str, Any], *, expected_top: str,
                 if marker not in order_by_ast_id:
                     order_by_ast_id[marker] = len(order_by_ast_id) + 1
                 try:
-                    rhs = _condition(assignment.get("right"), path, known, [0])
+                    rhs = _condition(assignment.get("right"), path, resolve, [0])
                 except _Unknown as exc:
                     # The flow may remain syntactically understood, but its
                     # next-state RHS must never be reported as a known value.
@@ -279,7 +322,7 @@ def build_register_flow(ast: dict[str, Any], *, expected_top: str,
                 for guards, writes in states:
                     if len(writes) >= MAX_WRITES_PER_PATH:
                         raise _Unknown("writes_limit")
-                    out.append((guards, writes + ({"target": f"{path}.{target}", **write},)))
+                    out.append((guards, writes + ({"target": target, **write},)))
                 return out
             raise _Unknown("unsupported_statement_" + str(kind)[:64])
 
@@ -296,26 +339,39 @@ def build_register_flow(ast: dict[str, Any], *, expected_top: str,
                 states = []
                 failure = str(exc)
 
+        if probe["probe_truncated"]:
+            failure = "target_probe_budget"
+        elif failure is None and probe["unresolved_target_assignments"]:
+            failure = "unresolved_assignment_target"
+        elif failure is None and probe["nonwhole_target_assignments"]:
+            failure = "nonwhole_assignment_target"
         if failure is not None:
+            record.update(status="partial", reason=failure)
             stats["partial_processes"] += 1
             for name in sorted(targets):
                 if len(items) >= MAX_TARGETS:
                     stats["truncated"] = True
                     return
                 items.append({
-                    "target": f"{path}.{name}", "process": process,
+                    "target": name, "process": process,
                     "coverage": "partial", "reason": failure,
                     "source": source, "events": events,
                     "hold_candidate": "unknown", "paths": [],
                 })
             return
 
+        if not targets:
+            # A fully walked empty body is not proof of no writer elsewhere.
+            record.update(status="no_explicit_writes_in_supported_process")
+            stats["processes_without_writes"] += 1
+            return
+        record.update(status="complete")
         stats["complete_processes"] += 1
         for name in sorted(targets):
             if len(items) >= MAX_TARGETS:
                 stats["truncated"] = True
                 return
-            target = f"{path}.{name}"
+            target = name
             paths: list[dict[str, Any]] = []
             for guards, writes in states:
                 active = [
@@ -373,12 +429,17 @@ def build_register_flow(ast: dict[str, Any], *, expected_top: str,
         "schema_version": FLOW_SCHEMA_VERSION,
         "scope": "always_ff_syntactic_paths_only",
         "items": items,
+        "identity_policy": "legacy_addressless_unique_name" if legacy else "exact_semantic_address",
+        "process_inventory": process_inventory,
         "counts": {"captured": len(items), **stats},
         "caveat": (
             "Chemins de contrôle syntaxiques, sans test de faisabilité des gardes. "
             "Un chemin sans écriture est un candidat de maintien local au processus, "
             "pas une preuve de maintien du signal. La dernière NBA est un ordre "
             "local au même chemin, sans simulation, X/Z ni analyse inter-processus. "
-            "Les procédures partielles ne permettent aucune conclusion."
+            "Les procédures partielles ne permettent aucune conclusion. "
+            "Les bases de cibles partielles ne sont pas des écritures entières. "
+            "Les processus sans cible résolue et les budgets restent visibles ; "
+            "une liste vide ne prouve pas l'absence d'écriture."
         ),
     }

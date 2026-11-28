@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from collections import Counter
 from typing import Any
+from .flow import inherited_flow_limits
 
 MAX_ROWS = 2000
 MAX_REFERENCES = 64
@@ -97,12 +98,14 @@ def build_intercycle_dependencies(seq: dict[str, Any]):
         result["coverage"]="syntactic_event_candidates_supported"
         result["paths"]=out
     return {"schema_version":1,"scope":"local_always_ff_event_dependencies",
-            "items":items,"counts":{"captured":len(items),
+            "items":items,"identity_policy":seq.get("identity_policy","legacy_unverified"),
+            "counts":{"captured":len(items), **inherited_flow_limits(counts),
                 "supported":sum(r["coverage"]!="partial" for r in items),
                 "partial":sum(r["coverage"]=="partial" for r in items),
                 "truncated":counts["truncated"] or len(raw)>MAX_ROWS},
             "caveat":"Syntactic data/control references for the final NBA or local hold, "
-                     "not proven influence, clock identification, latency, CDC or global writer analysis."}
+                     "not proven influence, clock identification, latency, CDC or global writer analysis. "
+                     "Flow inventory limits are retained; empty rows do not prove absence."}
 
 
 def trace_event_candidates(report, target, *, max_steps=4, max_paths=128):
