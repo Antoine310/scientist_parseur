@@ -121,6 +121,11 @@ class SignalResolver:
 
         visit(ast.get("design", {}).get("members"))
 
+    @property
+    def addressless_legacy_ast(self) -> bool:
+        """Only an entirely addressless indexed declaration inventory may use legacy fallback."""
+        return not self._names_with_ids
+
     def resolve(self, instance: str, node: Any) -> str | None:
         if not isinstance(node, dict) or node.get("kind") != "NamedValue":
             return None

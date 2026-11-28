@@ -946,3 +946,15 @@ Prochaine action : ...
 
 
 #125 correction de périmètre : le premier head 580eadd056d31dc6daabe460c95382ea99493bd1 passe 72/72 ciblés,2475/2475 suite,fixture4/4 et102400 checks, mais core0/4 ; Z3 local non exécuté (arrêt set -e). L'artefact #124 15269475349 prouve que C_FFLAG/C_RM sont des localparams directs du package cv32e40p_pkg (lignes796/797), pas du module CSR. Extension ciblée à la résolution de symboles de package par adresse+nom exact, déclaration unique, type/initialisateur/valeur vérifiés, budgets128 packages/4096 membres ; collision instance/package refusée. Pas de résolution par nom seul, ni inférence d'import à partir du nom. Fixture déplacée dans un package avec import explicite, tests module conservés, 28 tests supplémentaires (100 ciblés/2503 suite attendus). Oracle vérifie provenance package et détail des refus. Aucun changement de graphe, formel ou périmètre des quatre IDs ; revalidation complète nécessaire. Mutualisation progressive et regroupement des familles compatibles après #125, sans suppression de validations ni fermeture de dette. 
+
+### PR #126 — Identité flow et omissions (en cours)
+- [~] **PR126-FLOW-ID-01 · P0** — divergence scope homonyme flow/intercycle reproduite par Codex sur AST synthétique ; code vérifié. Correction proposée, tests/fixture/corpus à valider.
+- [~] **PR126-FLOW-OMIT-01 · P0** — 40/60 processus core non classés dans #125 ; inventaire explicite et refus de cibles non entières. Pas de clôture avant validation.
+- [ ] **PR126-GEN-INSTANCE-01 · P0** — qualification des instances sous generate, collisions et migration ; #127 indicative.
+- [ ] **PR126-TRACE-BOUND-01 · P1** — distinguer profondeur, pagination, limites de canal ; consultation CLI/MCP.
+- [ ] **PR126-AUDIT-SHARE-01 · P1** — partage captures vérifiées/inventaires avec référence indépendante, mesures appariées ; pas de gain annoncé.
+- [ ] **PR126-INCLUDE-PROV-01 · P0** — provenance includes transitifs et jonctions par identité d'élaboration/occurrence.
+- [ ] **PR126-OPTIONAL-01 · P1** — étudier mode exploratoire distinct du strict, refus explicites vs échec interne.
+- [ ] **PR126-SV-ORACLE-01 · P1** — bibliothèque de fragments SV, oracles indépendants positifs/négatifs, génération déterministe à étudier ; fixture #126 premier cas ciblé.
+- [ ] **PR126-EVIDENCE-VIEW-01 · P1** — exploiter résultats validés sans promotion, jointures exactes, confrontations réelles et ablations IA.
+Toutes dettes antérieures, y compris PR123-PERF-OBS-01, préservées. [Périmètre #126](flow-identity-pr126.md), [nouvelle roadmap](roadmap-after-pr125.md).

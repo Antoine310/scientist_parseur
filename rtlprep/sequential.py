@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from collections import Counter
 from typing import Any
+from .flow import inherited_flow_limits
 
 SEQUENTIAL_SCHEMA_VERSION = 1
 MAX_PATHS_PER_TARGET = 32
@@ -104,6 +105,7 @@ def build_sequential_candidates(flow: dict[str, Any]) -> dict[str, Any]:
         "reset_like_candidate_paths": 0,
         "cross_process_targets": sum(n > 1 for n in targets.values()),
         "truncated": truncated,
+        **inherited_flow_limits(counts),
     }
     rows: list[dict[str, Any]] = []
     for entry in raw:
@@ -215,6 +217,7 @@ def build_sequential_candidates(flow: dict[str, Any]) -> dict[str, Any]:
         "schema_version": SEQUENTIAL_SCHEMA_VERSION,
         "scope": "supported_always_ff_syntactic_transition_candidates",
         "items": rows,
+        "identity_policy": flow.get("identity_policy", "legacy_unverified"),
         "counts": stats,
         "caveat": (
             "Candidats syntaxiques par chemin always_ff, sans preuve de "
@@ -223,6 +226,7 @@ def build_sequential_candidates(flow: dict[str, Any]) -> dict[str, Any]:
             "Les motifs reset-like croisent un evenement, une garde externe "
             "et une RHS litterale, mais ne prouvent ni un reset asynchrone, "
             "ni sa priorite inter-processus. Les chemins et processus "
-            "partiels sont inconnus ; les autres processus ne sont pas ordonnes."
+            "partiels sont inconnus ; les autres processus ne sont pas ordonnes. "
+            "Les limites globales de l'inventaire flow sont conservées."
         ),
     }

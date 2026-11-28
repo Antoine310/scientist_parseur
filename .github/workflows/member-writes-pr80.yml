@@ -464,6 +464,15 @@ jobs:
           test -f "${refs[0]}"
           python -m scripts.run_arithmetic_range_pr125 --out reports/pr125 --reference "${refs[0]}"
 
+      - name: PR126 exact flow identity and independent RTL graph oracle
+        run: |
+          set -euo pipefail
+          python -m pytest -q tests/test_flow_identity_pr126.py
+          refs=(reports/pr80/run-*/reference/run-*/diagnostics.result.json)
+          test "${#refs[@]}" -eq 1
+          test -f "${refs[0]}"
+          python -m scripts.run_flow_identity_pr126 --out reports/pr126 --reference "${refs[0]}"
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -690,3 +699,8 @@ jobs:
             reports/pr125/**/fixture/elaborated_ast.json
             reports/pr125/**/fixture/rtl_index.json
             reports/pr125/**/fixture/rtl_dependencies.json
+            reports/pr126/**/summary.json
+            reports/pr126/**/simulation_results.xml
+            reports/pr126/**/fixture/elaborated_ast.json
+            reports/pr126/**/fixture/rtl_index.json
+            reports/pr126/**/fixture/rtl_dependencies.json
