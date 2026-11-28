@@ -102,11 +102,13 @@ def execute(out,reference=None):
             if name=="core":
                 assert summary[name]["flow"]["nonwhole_target_assignments"]==121
                 assert sum(p["assignment_occurrences"] for p in summary[name]["process_inventory"])==429
-                prior={f"cv32e40p_core.register_file_i#ff{i}" for i in range(8,40)} | {
+                prior={f"cv32e40p_core.id_stage_i.register_file_i#ff{i}" for i in range(8,40)} | {
                       f"cv32e40p_core.cs_registers_i#ff{i}" for i in range(53,61)}
                 old_missing=[p for p in summary[name]["process_inventory"] if p["process"] in prior]
-                assert len(old_missing)==40
-                assert sum(p["assignment_occurrences"] for p in old_missing)==122
+                actual={p["process"] for p in old_missing}
+                assert len(old_missing)==len(prior)==40 and actual==prior, {
+                    "missing": sorted(prior-actual), "unexpected": sorted(actual-prior)}
+                assert sum(p["assignment_occurrences"] for p in old_missing)==122, old_missing
                 assert all(p["status"] in ("complete","partial") for p in old_missing)
                 summary[name]["historically_unclassified_processes"]=old_missing
         summary["status"]="passed"
