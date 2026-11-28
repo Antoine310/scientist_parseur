@@ -18,6 +18,8 @@ def reconcile(graph, expected_processes):
     f=graph["register_flow"]; q=graph["sequential_candidates"]; t=graph["intercycle_dependencies"]
     c=f["counts"]; inventory=f["process_inventory"]
     assert c["always_ff_seen"]==len(inventory)==expected_processes
+    assert sum(p["nonwhole_target_assignments"] for p in inventory)==c["nonwhole_target_assignments"]
+    assert sum(p["unresolved_target_assignments"] for p in inventory)==c["unresolved_target_assignments"]
     assert len({p["process"] for p in inventory})==expected_processes
     assert c["always_ff_seen"]==c["complete_processes"]+c["partial_processes"]+c["processes_without_writes"]
     assert Counter(p["status"] for p in inventory)==Counter({
@@ -96,11 +98,17 @@ def execute(out,reference=None):
             c=g["bit_dependency_graph"]["counts"]
             assert tuple(c[k] for k in ("assignments","supported","partial","edges"))==bit
             summary[name]=reconcile(g,n)
+            assert (len(g["nodes"]),len(g["edges"]),len(g["warnings"]))==((149,328,3) if name=="alu" else (1597,3566,15))
             if name=="core":
                 assert summary[name]["flow"]["nonwhole_target_assignments"]==121
+                assert sum(p["assignment_occurrences"] for p in summary[name]["process_inventory"])==429
                 prior={f"cv32e40p_core.register_file_i#ff{i}" for i in range(8,40)} | {
                       f"cv32e40p_core.cs_registers_i#ff{i}" for i in range(53,61)}
-                assert prior <= {p["process"] for p in summary[name]["process_inventory"]}
+                old_missing=[p for p in summary[name]["process_inventory"] if p["process"] in prior]
+                assert len(old_missing)==40
+                assert sum(p["assignment_occurrences"] for p in old_missing)==122
+                assert all(p["status"] in ("complete","partial") for p in old_missing)
+                summary[name]["historically_unclassified_processes"]=old_missing
         summary["status"]="passed"
     except Exception as exc:
         summary["error"]=f"{type(exc).__name__}: {exc}"
