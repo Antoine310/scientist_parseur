@@ -47,8 +47,12 @@ def verify_row(row,owner,target,bit,sources,tree,active,family):
         p=x[k]; result={(e["source"],e["source_bit"],e["target"],e["target_bit"]) for e in p}
         assert len(p)==len(result),p
         return result
-    assert pairs("pairs")==(expected if active else set()),row
-    assert pairs("inactive_alternative_pairs")==(set() if active else expected),row
+    for key, wanted in (("pairs", expected if active else set()),
+                        ("inactive_alternative_pairs", set() if active else expected)):
+        actual = pairs(key)
+        assert actual == wanted, (row["flat_assignment_id"], key,
+                                   "missing", sorted(wanted - actual),
+                                   "unexpected", sorted(actual - wanted))
     assert x["potential_pairs"]==(len(expected) if active else 0)
     assert x["local_values"]==([] if active else [{"target":owner+"."+target,"target_bit":bit,"value":0}])
     assert x["permanent_constant"]=="not_inferred" and x["functional_influence"]=="not_proven"
@@ -98,8 +102,8 @@ def check_corpus(name,report):
     verify_row(by_id[846],"cv32e40p_core","fregs_we",0,
         [("regfile_alu_we_fw",[0]),("regfile_alu_waddr_fw",[5]),("regfile_we_wb",[0]),
          ("regfile_waddr_fw_wb_o",[5])],FREG_TREE,False,"parameter_scalar_mux")
-    verify_row(by_id[320],csr,"trigger_match_o",0,[("tmatch_control_exec_q",[0]),
-        ("pc_id_i",range(32)),("tmatch_value_q",range(32))],TRIGGER_TREE,True,"logical_comparison")
+    verify_row(by_id[320],csr,"trigger_match_o",0,[("gen_trigger_regs.tmatch_control_exec_q",[0]),
+        ("pc_id_i",range(32)),("gen_trigger_regs.tmatch_value_q",range(32))],TRIGGER_TREE,True,"logical_comparison")
     verify_row(by_id[887],"cv32e40p_core.id_stage_i","csr_apu_stall",0,[("csr_access",[0]),
         ("apu_en_ex_o",[0]),("apu_lat_ex_o",[1]),("apu_busy_i",[0])],STALL_TREE,True,"logical_comparison")
     assert all(r["historical_residual"] for r in good)
