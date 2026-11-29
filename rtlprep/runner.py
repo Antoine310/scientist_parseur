@@ -14,9 +14,6 @@ from .dependencies import build_dependency_graph
 from .manifest import Design
 from .analysis_budgets import read_ast, AnalysisBudgetError
 
-# The historical hash deliberately does not claim transitive include coverage.
-SOURCE_FINGERPRINT_SCOPE = "declared_source_bytes_top_include_paths_defines_only"
-
 TOOL_NAMES = ("slang", "verilator", "yosys", "sby", "eqy", "openroad")
 
 
@@ -207,8 +204,6 @@ def index_design(d: Design, out: Path, timeout: int) -> dict:
             ast = read_ast(out / "elaborated_ast.json")
             index = build_index(ast, expected_top=d.top)
             index["source_fingerprint"] = fingerprint(d)
-            index["source_fingerprint_scope"] = SOURCE_FINGERPRINT_SCOPE
-            index["transitive_includes_verified"] = False
             index["manifest"] = str(d.manifest)
             index["sources"] = [str(x) for x in d.sources]
             index_path.write_text(json.dumps(index, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -246,8 +241,6 @@ def dependency_design(d: Design, out: Path, timeout: int, *,
                 from .member_query import member_summary
                 result["member_evidence"] = member_summary(graph)
             graph["source_fingerprint"] = fingerprint(d)
-            graph["source_fingerprint_scope"] = SOURCE_FINGERPRINT_SCOPE
-            graph["transitive_includes_verified"] = False
             graph_path.write_text(json.dumps(graph, ensure_ascii=False, indent=2), encoding="utf-8")
             result["dependencies"] = str(graph_path)
             result["edges"] = graph["counts"]["edges"]

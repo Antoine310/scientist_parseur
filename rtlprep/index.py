@@ -12,6 +12,10 @@ from .analysis import summarize_ast
 from .symbols import declared_path, generate_scope
 from .instance_identity import instance_catalog, instance_path
 
+# Describes the historical fingerprint scheme, if a fingerprint is attached.
+# It never asserts that a fingerprint exists or proves transitive includes.
+SOURCE_FINGERPRINT_SCOPE = "declared_source_bytes_top_include_paths_defines_only"
+
 SCHEMA_VERSION = 1
 SYMBOL_KINDS = frozenset({"Variable", "Net"})
 
@@ -121,6 +125,8 @@ def build_index(ast: dict[str, Any], *, expected_top: str) -> dict[str, Any]:
     return {
         "schema_version": SCHEMA_VERSION,
         "backend": "slang-ast-json",
+        "source_fingerprint_scope": SOURCE_FINGERPRINT_SCOPE,
+        "transitive_includes_verified": False,
         "top": expected_top,
         "modules": sorted(modules.values(), key=lambda x: x["name"]),
         "instances": instances,

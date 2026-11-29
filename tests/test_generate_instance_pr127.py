@@ -169,3 +169,39 @@ def test_selected_bit_edges_keep_generated_instance_identity():
             for x in g["bit_dependency_graph"]["edges"]}=={
         ("top.g1.u.bits",0,"top.g1.u.bit_copy",0),
         ("top.g2.inner.u.bits",0,"top.g2.inner.u.bit_copy",0)}
+
+
+def test_published_graph_and_api_provenance_parity(tmp_path, monkeypatch):
+    from rtlprep import runner
+    from rtlprep.manifest import load_design
+    from scripts.run_member_benchmark_pr91 import historical_digest
+    from scripts.run_member_optimization_pr92 import historical_digest as digest92
+
+    # Real publication code with a synthetic AST; no tool execution claim.
+    source=tmp_path/"top.sv"
+    source.write_text("module top; endmodule\n")
+    manifest=tmp_path/"design.json"
+    manifest.write_text(json.dumps({"top":"top","sources":[str(source)],
+                                    "include_dirs":[],"defines":[]}))
+    a=design()
+    out=tmp_path/"out"
+    out.mkdir()
+    def fake_analyze(d,folder,timeout):
+        (folder/"elaborated_ast.json").write_text(json.dumps(a))
+        return {"status":"passed"}
+    monkeypatch.setattr(runner,"analyze",fake_analyze)
+    result=runner.dependency_design(load_design(manifest),out,180)
+    assert result["status"]=="passed",result
+    idx=json.loads((out/"rtl_index.json").read_text())
+    published=json.loads((out/"rtl_dependencies.json").read_text())
+    api=json.loads(json.dumps(build_dependency_graph(a,expected_top="top",index=idx)))
+    expected="declared_source_bytes_top_include_paths_defines_only"
+    for report in (idx,published,api,build_index(a,expected_top="top")):
+        assert report["source_fingerprint_scope"]==expected
+        assert report["transitive_includes_verified"] is False
+    assert published["source_fingerprint"]==idx["source_fingerprint"]
+    assert "source_fingerprint" not in api
+    # Same contract as #93; no extra exclusions.
+    assert {k:v for k,v in published.items() if k!="source_fingerprint"}==api
+    assert historical_digest(published)==historical_digest(api)
+    assert digest92(published)==digest92(api)
