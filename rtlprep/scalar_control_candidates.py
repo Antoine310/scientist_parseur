@@ -8,6 +8,7 @@ from collections import Counter
 from .addition_candidates import result_shape, coordinate_set
 from .zero_extended_additions import endpoint
 from .comparison_candidates import constant_operand
+from .bit_width_literals import literal_width
 from .array_dependencies import Unsupported, decompose
 from .constant_indices import evaluate, integer_value
 from .dynamic_conversion_candidates import at_pointer, require
@@ -37,7 +38,8 @@ def tag(expr, value):
 def signed_literal(expr):
     leaf = obj(expr.get("operand"))
     require(expr.get("kind") == "Conversion" and expr.get("type") == PARAM_TYPE
-            and leaf.get("kind") == "IntegerLiteral" and leaf.get("type") == "int",
+            and leaf.get("kind") == "IntegerLiteral" and leaf.get("type") == "int"
+            and literal_width(leaf) == 32,
             "unsupported_parameter_literal")
     v = evaluate(expr, {})
     require(type(v) is int and v in (0, 1), "unsupported_parameter_literal_value")
@@ -74,7 +76,9 @@ def parameter_value(expr, owner, resolve, inv, budget, depth=0, seen=frozenset()
     init = obj(p.get("initializer"))
     require(init.get("type") == PARAM_TYPE, "parameter_initializer_type_disagreement")
     if port and init.get("kind") == "Conversion":
+        literal = signed_literal(init)
         value, chain = parameter_chain(expr, owner, resolve, inv)
+        require(value == literal, "parameter_literal_proof_disagreement")
         proof = {"method": "typed_literal_port", "chain": chain}
     elif port and init.get("kind") == "NamedValue":
         parent = parents[owner]
@@ -174,6 +178,7 @@ def runtime_tree(expr, resolve, raw, declared, dst):
                     "comparison_operand_shape_disagreement")
             args = []
             for x in (left, right):
+                tick(budget, depth+1)
                 if x.get("kind") in LEAVES:
                     args.append(leaf(x, n))
                 else:
@@ -237,6 +242,7 @@ def expand(node, context, owner, resolve, raw, declared, inv):
         require(zero.get("type") == "logic"
                 and obj(zero.get("operand")).get("kind") == "IntegerLiteral"
                 and obj(zero.get("operand")).get("type") == "bit[0:0]"
+                and literal_width(zero["operand"]) == 1
                 and evaluate(zero, {}) == 0, "unproven_typed_zero_branch")
         active = (0 if value else 1) != zi
         if active:

@@ -21,3 +21,6 @@ Axes progressent alternativement ; une seule PR ouverte, aucune fusion sans acco
 
 ## Après #126 — continuité scientifique
 #126 fusionnée et validée50/50 sur main, #127 traite les chemins générés nommés. Les arrays et includes transitifs restent explicitement ouverts. Aucun changement de l'objectif100% résiduels ALU98/core384, actuellement87/340 caractérisés. Après cette correction, revenir à la mutualisation (#128) et aux familles statiques compatibles, sans transformer la phase fiabilisation en refonte générale. [Périmètre #127](generate-instance-pr127.md).
+
+
+#128 : clôture #127 vérifiée (main46288020555 50/50, commentaire7260059280). Retour à l'axe B en parallèle du partage de préparation (A), deux familles de contrôles scalaires bornés, huit IDs cœur visés (348/384 conditionnel), ALU87/98 inchangé. Oracles de fragments et validation binaire, pas de promotion. [Périmètre #128](scalar-control-pr128.md). #129 CLI/MCP et #130 NBA réel indicatifs ; toutes dettes et objectifs de complétude préservés.

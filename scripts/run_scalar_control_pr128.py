@@ -1,10 +1,13 @@
 """Real Slang, independent exact coordinate oracles, RTL simulation, shared audit differential."""
 import argparse
+from contextlib import ExitStack
+from unittest.mock import patch
 import json
 from pathlib import Path
 import tempfile
 from time import perf_counter
 from rtlprep.analysis_budgets import read_ast
+from rtlprep import capture_audit, shared_capture_preparation, localparam_range_concat_candidates, arithmetic_range_candidates
 from rtlprep.census_query import INPUTS, file_sha
 from rtlprep.scalar_control_candidates import audit_scalar_control
 from rtlprep.shared_capture_preparation import audit_compatible
@@ -118,14 +121,22 @@ def execute(out,reference=None):
         before={k:file_sha(folder/k) for k in INPUTS}
         ast=read_ast(folder/INPUTS[0]); idx=json.loads((folder/INPUTS[1]).read_text())
         graph=json.loads((folder/INPUTS[2]).read_text())
-        start=perf_counter()
-        independent={"pr123":audit_localparam_range_concat(ast,idx,graph),
-                     "pr125":audit_arithmetic_range(ast,idx,graph),
-                     "pr128":audit_scalar_control(ast,idx,graph)}
-        t_ind=perf_counter()-start
-        start=perf_counter()
-        shared=audit_compatible(ast,idx,graph)
-        t_shared=perf_counter()-start
+        def measure(fn):
+            with ExitStack() as stack:
+                mocks=[stack.enter_context(patch.object(module,"build_bit_access_index",
+                            wraps=module.build_bit_access_index))
+                       for module in (capture_audit,shared_capture_preparation,
+                                      localparam_range_concat_candidates,arithmetic_range_candidates)]
+                start=perf_counter()
+                value=fn()
+                elapsed=perf_counter()-start
+                return value,elapsed,sum(m.call_count for m in mocks)
+        independent,t_ind,n_ind=measure(lambda: {
+            "pr123":audit_localparam_range_concat(ast,idx,graph),
+            "pr125":audit_arithmetic_range(ast,idx,graph),
+            "pr128":audit_scalar_control(ast,idx,graph)})
+        shared,t_shared,n_shared=measure(lambda: audit_compatible(ast,idx,graph))
+        assert (n_ind,n_shared)==(6,2),(n_ind,n_shared)
         assert independent==shared,"shared_audit_differential_disagreement"
         assert before=={k:file_sha(folder/k) for k in INPUTS}
         report=shared["pr128"]
@@ -144,7 +155,9 @@ def execute(out,reference=None):
             "counts":report["counts"],"partial_reasons":report["partial_reasons"],
             "shared_differential_exact":True,"historical_unchanged":True,
             "input_sha256":before,"detail_file":detail.name,"detail_sha256":file_sha(detail),
-            "independent_seconds":t_ind,"shared_seconds":t_shared,"timing_scope":"single_pair_observation"})
+            "independent_seconds":t_ind,"shared_seconds":t_shared,
+            "independent_bit_access_replays":n_ind,"shared_bit_access_replays":n_shared,
+            "timing_scope":"single_pair_instrumented_observation"})
         save()
     try:
         extract(run/"fixture",TOP,[FIXTURE])
