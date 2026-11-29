@@ -491,6 +491,15 @@ jobs:
           test -f "${refs[0]}"
           python -m scripts.run_scalar_control_pr128 --out reports/pr128 --reference "${refs[0]}"
 
+      - name: PR129 selection composition and exact coordinate oracle
+        run: |
+          set -euo pipefail
+          python -m pytest -q tests/test_selection_composition_pr129.py
+          refs=(reports/pr80/run-*/reference/run-*/diagnostics.result.json)
+          test "${#refs[@]}" -eq 1
+          test -f "${refs[0]}"
+          python -m scripts.run_selection_composition_pr129 --out reports/pr129 --reference "${refs[0]}"
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -733,3 +742,9 @@ jobs:
             reports/pr128/**/fixture/elaborated_ast.json
             reports/pr128/**/fixture/rtl_index.json
             reports/pr128/**/fixture/rtl_dependencies.json
+            reports/pr129/**/summary.json
+            reports/pr129/**/*.selection-composition.json
+            reports/pr129/**/simulation_results.xml
+            reports/pr129/**/fixture/elaborated_ast.json
+            reports/pr129/**/fixture/rtl_index.json
+            reports/pr129/**/fixture/rtl_dependencies.json

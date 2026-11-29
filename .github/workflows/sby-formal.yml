@@ -141,6 +141,8 @@ jobs:
         run: python -m scripts.prove_arithmetic_range_pr125 --out reports/pr125-formal
       - name: PR128 scalar control binary models (Z3)
         run: python -m scripts.prove_scalar_control_pr128 --out reports/pr128-formal
+      - name: PR129 selection composition binary models (Z3)
+        run: python -m scripts.prove_selection_composition_pr129 --out reports/pr129-formal
       - name: Upload formal reports, proof logs and traces (even on failure)
         if: always()
         uses: actions/upload-artifact@v4
@@ -175,6 +177,7 @@ jobs:
             reports/pr124-formal/**
             reports/pr125-formal/**
             reports/pr128-formal/**
+            reports/pr129-formal/**
             reports/formal-*/formal.result.json
             reports/formal-*/formal_*.sby
             reports/formal-*/formal_*.result.json
