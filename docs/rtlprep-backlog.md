@@ -961,3 +961,12 @@ Toutes dettes antérieures, y compris PR123-PERF-OBS-01, préservées. [Périmè
 
 ## Correction de l'oracle corpus (head initial d6f488ca)
 Local SHA exact : 28/28 ciblés 0,31s,2531/2531 8,64s, fixture statique et cocotb128 vecteurs/640 checks PASS258ns. Core historique intact (1597/3566/15 ; bit1199/531/668/2842), ALU149/328/3 bit479/254/225/477, aucune troncature ; pipeline core3,867260s, graph1,849412s, RSS188024/109264 KiB, JSON graphe33498519 octets. Runner arrêté par assertion len(old_missing)==40 ; #47/#51/#52 locaux non exécutés (set -e). Rapport local reports/pr126/run-t4dr877t/summary.json. CI initiale46201664154 :48/50 succès, partagé et verdict en échec ; artefact15285977319, résumé pr126/run-t614ma5h/summary.json téléchargé et inspecté. Core flow176 lignes/60 processus,13 complets47 partiels,0 non classé,0 sans cible résolue,0 cible non résolue,121 affectations non entières,0 troncature ; sequential49 complets127 partiels, intercycle42 support134 partiels. Les 40 anciens absents sont tous partiels,122 Assignment,39 refus de cible/type d'écriture et1 RHS non supportée. L'AST historique #125 artefact15280888512 confirme le chemin exact cv32e40p_core.id_stage_i.register_file_i#ff8–39 (et CSR#ff53–60). Le runner avait omis id_stage_i pour32 identifiants. Correction limitée à l'oracle et diagnostic d'ensemble exact, sans modification du moteur ni réduction des assertions ; rapprochement des40/122 déjà vérifié hors runner sur l'artefact de la CI initiale. Nouvelle validation complète nécessaire sur le SHA corrigé. Pas de clôture des dettes avant validation.
+
+
+## #127 — Identités hiérarchiques (en cours)
+- PR126-FLOW-ID-01 / PR126-FLOW-OMIT-01 : #126 validée localement, CI avant/après fusion50/50 ; clôture du périmètre corrigé, limites des cibles sélectionnées et autres sémantiques toujours ouvertes.
+- PR126-GEN-INSTANCE-01 : correction proposée pour generate nommés, validation à effectuer ; reste partielle pour arrays et scopes non prouvés.
+- PR126-INCLUDE-PROV-01 : portée du fingerprint déclarée, includes transitifs non vérifiés ; ouverte.
+- PR127-GEN-ARRAY-01 P0 : identité genvar exacte, index/resolution/ports des instances dans generate loops et InstanceArray, refus explicites actuels ; ouverte.
+- PR127-PATH-MIGRATION-01 P1 : provenance des snapshots historiques, aucune migration silencieuse.
+Tous autres identifiants et dettes préservés.
