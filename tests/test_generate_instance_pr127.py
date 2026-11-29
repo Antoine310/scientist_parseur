@@ -68,8 +68,11 @@ def test_resolver_and_all_primary_views():
     g=build_dependency_graph(a,expected_top="top",index=idx)
     paths=("top.g1.u","top.g2.inner.u")
     expected={p+".q" for p in paths}
-    for key in ("expressions","bit_accesses","register_flow","sequential_candidates","intercycle_dependencies"):
+    for key in ("expressions","register_flow","sequential_candidates","intercycle_dependencies"):
         assert {x["target"] for x in g[key]["items"]}==expected,key
+    # Historical bit-access admission requires a selection or concat.
+    assert g["bit_accesses"]["items"]==[]
+    assert g["bit_dependency_graph"]["edges"]==[]
     edges={(x["source"],x["target"],x["kind"]) for x in g["edges"]}
     for p,other in zip(paths,reversed(paths)):
         assert (p+".d",p+".q","data") in edges
@@ -142,3 +145,27 @@ def test_catalog_budgets(monkeypatch,cap):
 def test_no_address_persisted_in_index():
     result=build_index(design(),expected_top="top")
     assert '"addr"' not in json.dumps(result)
+
+
+def test_selected_bit_edges_keep_generated_instance_identity():
+    a=design()
+    for outer in a["design"]["members"][0]["body"]["members"][:2]:
+        child=outer["members"][0]
+        if child["kind"]=="GenerateBlock":
+            child=child["members"][0]
+        members=child["body"]["members"]
+        members.extend([n("Variable",name="bits",addr=20,type="logic[1:0]"),
+                        var("bit_copy",21),
+                        n("ContinuousAssign",assignment=n("Assignment",
+                          left=ref("bit_copy",21),
+                          right=n("ElementSelect",type="logic",
+                                  value=n("NamedValue",symbol="20 bits",type="logic[1:0]"),
+                                  selector=n("IntegerLiteral",type="int",value="0")),
+                          isNonBlocking=False))])
+    g=build_dependency_graph(a,expected_top="top")
+    assert {x["target"] for x in g["bit_accesses"]["items"]}=={
+        "top.g1.u.bit_copy","top.g2.inner.u.bit_copy"}
+    assert {(x["source"],x["source_bit"],x["target"],x["target_bit"])
+            for x in g["bit_dependency_graph"]["edges"]}=={
+        ("top.g1.u.bits",0,"top.g1.u.bit_copy",0),
+        ("top.g2.inner.u.bits",0,"top.g2.inner.u.bit_copy",0)}

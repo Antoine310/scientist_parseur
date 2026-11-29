@@ -33,7 +33,7 @@ def check_fixture(folder,g,idx):
     sites=list(assignment_sites(ast))
     assert Counter(x[2] for x in census)==Counter(x[0] for x in sites)
     assert {id(x[0]) for x in census}=={id(x[2]) for x in sites}
-    assert Counter(x[2] for x in census)==Counter({TOP:2,expected[1]:1,expected[2]:1})
+    assert Counter(x[2] for x in census)==Counter({TOP:2,expected[1]:3,expected[2]:3})
     edges={(x["source"],x["target"],x["kind"]) for x in g["edges"]}
     bit_edges={(x["source"],x["source_bit"],x["target"],x["target_bit"]) for x in g["bit_dependency_graph"]["edges"]}
     required=set(); forbidden=set(); traces=[]
@@ -47,9 +47,13 @@ def check_fixture(folder,g,idx):
                          (q,TOP+"."+output_name,"port_output")})
         forbidden.update({(other+".d",q,"data"),(other+".clk",q,"event"),
                           (other+".q",TOP+"."+output_name,"port_output")})
-        assert (d,0,q,0) in bit_edges
-        assert (other+".d",0,q,0) not in bit_edges
-        for key in ("expressions","bit_accesses","register_flow","sequential_candidates","intercycle_dependencies"):
+        # q <= d is outside the historical selection gate; do not invent a row.
+        assert not any(r["target"]==q for r in g["bit_accesses"]["items"])
+        assert not any(e[2]==q for e in bit_edges)
+        assert (path+".bits",0,path+".bit_copy",0) in bit_edges
+        assert (other+".bits",0,path+".bit_copy",0) not in bit_edges
+        assert len([r for r in g["bit_accesses"]["items"] if r["target"]==path+".bit_copy"])==1
+        for key in ("expressions","register_flow","sequential_candidates","intercycle_dependencies"):
             rows=[r for r in g[key]["items"] if r["target"]==q]
             assert len(rows)==1,(key,q,rows)
         row=next(r for r in g["intercycle_dependencies"]["items"] if r["target"]==q)

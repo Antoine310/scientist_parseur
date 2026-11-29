@@ -2,6 +2,10 @@ module generate_instance_leaf_pr127(
     input logic clk, d,
     output logic q
 );
+    logic [1:0] bits;
+    logic bit_copy;
+    assign bits = {d,d};
+    assign bit_copy = bits[0];
     always_ff @(posedge clk) q <= d;
 endmodule
 

@@ -28,7 +28,10 @@ STRUCT = re.compile(r"struct packed\{([^{}]+)\}(" + IDENT + r")\.s\$[0-9]+\Z")
 
 def local_types(ast):
     """Do not resolve body references, inactive instances or nested typedefs."""
-    catalog = instance_catalog(ast)
+    try:
+        catalog = instance_catalog(ast)
+    except ValueError as exc:
+        raise Unsupported("local_type_instance_identity: " + str(exc)) from exc
     candidates = defaultdict(list)
     owners = Counter()
     count = 0
