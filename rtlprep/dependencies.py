@@ -11,7 +11,7 @@ from collections import deque
 import re
 from typing import Any
 
-from .index import build_index
+from .index import build_index, SOURCE_FINGERPRINT_SCOPE
 from .expressions import build_expression_index
 from .flow import build_register_flow
 from .bitaccess import build_bit_access_index, _constant as _static_integer
@@ -794,7 +794,7 @@ def build_dependency_graph(ast: dict[str, Any], *, expected_top: str,
 
     def visit(members: list[Any], parent: str | None = None) -> None:
         for node in members:
-            if not isinstance(node, dict):
+            if not isinstance(node, dict) or node.get("isUninstantiated") is True:
                 continue
             if node.get("kind") in ("GenerateBlock", "GenerateBlockArray", "Scope"):
                 # Les branches inactives ne font pas partie du matériel élaboré.
@@ -827,7 +827,7 @@ def build_dependency_graph(ast: dict[str, Any], *, expected_top: str,
                 continue
             if node.get("kind") != "Instance":
                 continue
-            path = f"{parent}.{node['name']}" if parent else node["name"]
+            path = symbols.instance_path(node,parent)
             if path not in instances:
                 raise ValueError(f"Instance non indexée : {path}")
             visited_instances.add(path)
@@ -849,6 +849,8 @@ def build_dependency_graph(ast: dict[str, Any], *, expected_top: str,
     captured_assignments=[] if enable_packed_coordinates or enable_bitwise or enable_mux or enable_dynamic else None
     graph = {
         "schema_version": GRAPH_SCHEMA_VERSION, "backend": "slang-ast-json",
+        "source_fingerprint_scope": SOURCE_FINGERPRINT_SCOPE,
+        "transitive_includes_verified": False,
         "top": expected_top, "nodes": nodes, "edges": edges,
         "initializations": initializations,
         "static_selections": static_selections,

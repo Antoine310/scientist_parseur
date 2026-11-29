@@ -11,6 +11,7 @@ import re
 from .analysis_budgets import inspect_ast
 from .array_dependencies import Unsupported, layout, lane_order
 from .complex_constructs import METADATA
+from .instance_identity import instance_catalog, instance_path
 from .symbols import SignalResolver, member_name
 from .typed_layout import raw_layouts
 
@@ -116,6 +117,7 @@ def member_sites(expr):
 
 def assignment_sites(ast):
     """Active continuous/process syntax, not declarations/functions/initializers."""
+    catalog=instance_catalog(ast)
     def walk(n, owner=None, context=None):
         if isinstance(n, list):
             for child in n:
@@ -127,7 +129,7 @@ def assignment_sites(ast):
         if k == "Instance":
             name, body = n.get("name"), n.get("body")
             if isinstance(name, str) and isinstance(body, dict):
-                yield from walk(body.get("members"), f"{owner}.{name}" if owner else name)
+                yield from walk(body.get("members"), instance_path(catalog,n,owner))
             return
         if k in ("GenerateBlock", "GenerateBlockArray", "Scope"):
             yield from walk(n.get("members"), owner, context)

@@ -10,6 +10,11 @@ from typing import Any
 
 from .analysis import summarize_ast
 from .symbols import declared_path, generate_scope
+from .instance_identity import instance_catalog, instance_path
+
+# Describes the historical fingerprint scheme, if a fingerprint is attached.
+# It never asserts that a fingerprint exists or proves transitive includes.
+SOURCE_FINGERPRINT_SCOPE = "declared_source_bytes_top_include_paths_defines_only"
 
 SCHEMA_VERSION = 1
 SYMBOL_KINDS = frozenset({"Variable", "Net"})
@@ -39,6 +44,7 @@ def build_index(ast: dict[str, Any], *, expected_top: str) -> dict[str, Any]:
     sont qualifiés sans changer les chemins historiques des signaux directs.
     """
     validated = summarize_ast(ast, expected_top=expected_top)
+    catalog = instance_catalog(ast)
     by_path = {item["hierarchy_path"]: item for item in validated["instances"]}
     instances: list[dict[str, Any]] = []
     signals: list[dict[str, Any]] = []
@@ -48,12 +54,12 @@ def build_index(ast: dict[str, Any], *, expected_top: str) -> dict[str, Any]:
                  scopes: tuple[str, ...] = (),
                  scoped_safe: bool = True) -> None:
         for node in members:
-            if not isinstance(node, dict):
+            if not isinstance(node, dict) or node.get("isUninstantiated") is True:
                 continue
             if node.get("kind") == "Instance":
                 body = node["body"]
-                path_parts = (*parents, node["name"])
-                path = ".".join(path_parts)
+                path = instance_path(catalog,node,".".join(parents) or None)
+                path_parts = (path,)
                 if path not in by_path:
                     raise ValueError(f"Instance non validée : {path}")
                 module_name = body["name"]
@@ -68,6 +74,8 @@ def build_index(ast: dict[str, Any], *, expected_top: str) -> dict[str, Any]:
                     "definition_source": source_location(body),
                     "ports": ports,
                 }
+                if catalog[id(node)][2]:
+                    instance["generate_scopes"] = list(catalog[id(node)][2])
                 instances.append(instance)
                 grouped = modules.setdefault(module_name, {"name": module_name, "instance_paths": []})
                 grouped["instance_paths"].append(path)
@@ -117,6 +125,8 @@ def build_index(ast: dict[str, Any], *, expected_top: str) -> dict[str, Any]:
     return {
         "schema_version": SCHEMA_VERSION,
         "backend": "slang-ast-json",
+        "source_fingerprint_scope": SOURCE_FINGERPRINT_SCOPE,
+        "transitive_includes_verified": False,
         "top": expected_top,
         "modules": sorted(modules.values(), key=lambda x: x["name"]),
         "instances": instances,
@@ -126,6 +136,7 @@ def build_index(ast: dict[str, Any], *, expected_top: str) -> dict[str, Any]:
             "Aucune dépendance fan-in/fan-out calculée",
             "Variable/Net directs et blocs generate actifs nommés seulement ; "
             "les scopes non nommés et arrays complexes restent non garantis",
+            "Instances sous generate qualifiées seulement pour scopes identifiés ; parent = instance lexicale",
             "Sources renseignées uniquement si slang fournit source_file/line/column",
             "Les spécialisations paramétrées d'un même module sont regroupées par nom",
         ],

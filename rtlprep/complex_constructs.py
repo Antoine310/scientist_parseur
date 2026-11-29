@@ -172,14 +172,14 @@ def build_complex_construct_index(ast,*,index,row_limit=None):
                 truncated=True
             pending.extend((x,owner,depth+1,context) for x in reversed(obj[:available]))
             continue
-        if not isinstance(obj,dict):
+        if not isinstance(obj,dict) or obj.get("isUninstantiated") is True:
             continue
         kind=obj.get("kind")
         if kind=="Instance":
             name=obj.get("name")
             body=obj.get("body")
             if isinstance(name,str) and isinstance(body,dict):
-                path=f"{owner}.{name}" if owner else name
+                path=resolver.instance_path(obj,owner)
                 pending.append((body.get("members",[]),path,depth+1,None))
             continue
         if kind in ("GenerateBlock","GenerateBlockArray","Scope"):

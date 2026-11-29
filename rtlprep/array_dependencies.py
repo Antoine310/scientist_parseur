@@ -317,11 +317,11 @@ def build_array_dependencies(ast,*,index,captured_assignments=None):
         visited+=len(members)
         constants=scope_constants(members,inherited,instance_parameters=instance_parameters)
         for node in members:
-            if not isinstance(node,dict):
+            if not isinstance(node,dict) or node.get("isUninstantiated") is True:
                 continue
             kind=node.get("kind")
             if kind=="Instance" and isinstance(node.get("body"),dict) and isinstance(node.get("name"),str):
-                child=f"{owner}.{node['name']}" if owner else node["name"]
+                child=resolver.instance_path(node,owner)
                 pending.append((node["body"].get("members",[]),child,{},depth+1,True))
             elif kind in ("GenerateBlock","GenerateBlockArray","Scope") and node.get("isUninstantiated") is not True:
                 pending.append((node.get("members",[]),owner,constants,depth+1,False))

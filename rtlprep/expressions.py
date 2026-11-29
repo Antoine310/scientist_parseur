@@ -496,7 +496,7 @@ def build_expression_index(ast: dict[str, Any], *, expected_top: str,
         if not isinstance(members, list):
             return
         for node in members:
-            if not isinstance(node, dict):
+            if not isinstance(node, dict) or node.get("isUninstantiated") is True:
                 continue
             kind = node.get("kind")
             if kind in ("GenerateBlock", "GenerateBlockArray", "Scope"):
@@ -515,7 +515,7 @@ def build_expression_index(ast: dict[str, Any], *, expected_top: str,
                 add_assignment(parent, node.get("assignment"), source_fallback=node)
                 continue
             if kind == "Instance":
-                path = f"{parent}.{node['name']}" if parent else node["name"]
+                path = symbols.instance_path(node,parent)
                 if path not in instances:
                     raise ValueError(f"Instance non indexée pour expressions : {path}")
                 body = node.get("body")

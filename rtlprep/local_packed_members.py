@@ -13,6 +13,7 @@ from .analysis_budgets import inspect_ast
 from .array_dependencies import Unsupported, layout, lane_order
 from .packed_members import token
 from .symbols import SignalResolver
+from .instance_identity import instance_catalog, instance_path
 from .typed_layout import raw_layouts, identity
 
 MAX_WIDTH = 1024
@@ -27,6 +28,10 @@ STRUCT = re.compile(r"struct packed\{([^{}]+)\}(" + IDENT + r")\.s\$[0-9]+\Z")
 
 def local_types(ast):
     """Do not resolve body references, inactive instances or nested typedefs."""
+    try:
+        catalog = instance_catalog(ast)
+    except ValueError as exc:
+        raise Unsupported("local_type_instance_identity: " + str(exc)) from exc
     candidates = defaultdict(list)
     owners = Counter()
     count = 0
@@ -42,7 +47,7 @@ def local_types(ast):
                 name, body = n.get("name"), n.get("body")
                 if not isinstance(name, str) or not isinstance(body, dict):
                     return
-                path = f"{owner}.{name}" if owner else name
+                path = instance_path(catalog,n,owner)
                 owners[path] += 1
                 module = body.get("name")
                 members = body.get("members", [])

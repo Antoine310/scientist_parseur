@@ -402,7 +402,7 @@ def build_register_flow(ast: dict[str, Any], *, expected_top: str,
         if not isinstance(members, list):
             return
         for node in members:
-            if not isinstance(node, dict):
+            if not isinstance(node, dict) or node.get("isUninstantiated") is True:
                 continue
             kind = node.get("kind")
             if kind in ("GenerateBlock", "GenerateBlockArray", "Scope"):
@@ -412,7 +412,7 @@ def build_register_flow(ast: dict[str, Any], *, expected_top: str,
                 name = node.get("name")
                 if not isinstance(name, str):
                     raise ValueError("Instance non nommée dans register_flow")
-                path = f"{parent}.{name}" if parent else name
+                path = resolver.instance_path(node,parent)
                 if path not in instances:
                     raise ValueError("Instance non indexée dans register_flow")
                 body = node.get("body")

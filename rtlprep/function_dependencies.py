@@ -139,7 +139,7 @@ def build_function_dependencies(ast,*,index):
             continue
         visited+=len(members)
         for node in members:
-            if not isinstance(node,dict):
+            if not isinstance(node,dict) or node.get("isUninstantiated") is True:
                 continue
             kind=node.get("kind")
             if kind=="Instance":
@@ -147,7 +147,7 @@ def build_function_dependencies(ast,*,index):
                 body=node.get("body")
                 if not isinstance(name,str) or not isinstance(body,dict):
                     continue
-                path=f"{owner}.{name}" if owner else name
+                path=resolver.instance_path(node,owner)
                 children=body.get("members",[])
                 local={}
                 if isinstance(children,list):
