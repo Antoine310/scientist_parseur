@@ -115,24 +115,27 @@ def historical_agreement(candidate,historical,edges,i):
     return 0
 
 
-def audit_localparam_range_concat(ast,index,graph):
-    census=audit_capture(ast,index,graph)
-    _,_,residual,_,_,_=exact_links(graph)
-    captured=[]
-    replay=build_bit_access_index(ast,expected_top=index["top"],index=index,captured_assignments=captured)
-    if json.loads(json.dumps(replay))!=graph["bit_accesses"]:
-        raise ValueError("bit_access_replay_disagreement")
-    cap=reconcile_capture(replay,captured)
-    resolver,raw=SignalResolver(ast,index),raw_layouts(index)
-    declared=layouts(index); inv=inventory(ast)
-    flat=graph["bit_dependency_graph"]
-    if len(flat["edges"])>MAX_HISTORICAL_EDGES: raise ValueError("historical_edge_budget")
-    edges=defaultdict(list)
-    for e in flat["edges"]:
-        i=e.get("assignment_id")
-        if type(i) is not int or not 0<=i<len(flat["items"]):
-            raise ValueError("invalid_historical_edge_identity")
-        edges[i].append(e)
+def audit_localparam_range_concat(ast,index,graph,*,_prepared=None):
+    if _prepared is None:
+        census=audit_capture(ast,index,graph)
+        _,_,residual,_,_,_=exact_links(graph)
+        captured=[]
+        replay=build_bit_access_index(ast,expected_top=index["top"],index=index,captured_assignments=captured)
+        if json.loads(json.dumps(replay))!=graph["bit_accesses"]:
+            raise ValueError("bit_access_replay_disagreement")
+        cap=reconcile_capture(replay,captured)
+        resolver,raw=SignalResolver(ast,index),raw_layouts(index)
+        declared=layouts(index); inv=inventory(ast)
+        flat=graph["bit_dependency_graph"]
+        if len(flat["edges"])>MAX_HISTORICAL_EDGES: raise ValueError("historical_edge_budget")
+        edges=defaultdict(list)
+        for e in flat["edges"]:
+            i=e.get("assignment_id")
+            if type(i) is not int or not 0<=i<len(flat["items"]):
+                raise ValueError("invalid_historical_edge_identity")
+            edges[i].append(e)
+    else:
+        census,residual,replay,cap,resolver,raw,declared,inv,flat,edges=_prepared.common(ast,index,graph)
     rows=[]; count=matched=0
     for occ in census["items"]:
         node=at_pointer(ast,occ["ast_path"])
