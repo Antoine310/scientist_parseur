@@ -59,9 +59,9 @@ def instance_catalog(ast: dict[str, Any]):
                     visit(node.get("members"),owner,(*scopes,label) if good else scopes,
                           safe and good,depth+1)
                 elif kind == "GenerateBlockArray":
-                    # Only already qualified child scope names can establish
-                    # an iteration identity; Slang empty names are refused.
-                    visit(node.get("members"),owner,scopes,safe,depth+1)
+                    # Slang 12.1 loop children have empty names; an iteration
+                    # identity must not be guessed from enumeration order.
+                    visit(node.get("members"),owner,scopes,False,depth+1)
                 else:
                     # Generic Scope has no proven hierarchy semantics here.
                     visit(node.get("members"),owner,scopes,False,depth+1)

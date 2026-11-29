@@ -6,6 +6,7 @@ No source-line matching, execution counting, or historical coverage promotion.
 import json
 from collections import Counter
 from .analysis_budgets import inspect_ast
+from .instance_identity import instance_catalog, instance_path
 from .bitaccess import build_bit_access_index
 from .bitgraph import build_bit_dependency_graph
 from .residual_audit import exact_links, reconcile_capture
@@ -60,6 +61,7 @@ class Budget:
 def inventory(ast,instances,budget):
     """Independent active process/continuous occurrence census (PR67 scope)."""
     sites=[]
+    catalog=instance_catalog(ast)
     def walk(obj,path,owner,context,depth):
         budget.visit(depth)
         if isinstance(obj,list):
@@ -73,7 +75,7 @@ def inventory(ast,instances,budget):
             name=obj.get("name")
             if not isinstance(name,str):
                 raise ValueError("unnamed_instance")
-            owner=(owner+"." if owner else "")+name
+            owner=instance_path(catalog,obj,owner)
             if owner not in instances:
                 raise ValueError("unindexed_instance")
             walk(obj["body"]["members"],path+"/body/members",owner,None,depth+2)
