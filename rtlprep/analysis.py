@@ -6,6 +6,7 @@ Elle refuse les arbres dont le schéma ne correspond pas à la structure attendu
 from __future__ import annotations
 
 from typing import Any
+from .instance_identity import instance_catalog, instance_path
 
 
 def summarize_ast(ast: dict[str, Any], *, expected_top: str | None = None) -> dict[str, Any]:
@@ -33,6 +34,7 @@ def summarize_ast(ast: dict[str, Any], *, expected_top: str | None = None) -> di
     ):
         raise ValueError(f"AST slang : top '{expected_top}' absent des instances racines")
 
+    catalog = instance_catalog(ast)
     result: list[dict[str, Any]] = []
     seen_paths: set[str] = set()
 
@@ -41,6 +43,8 @@ def summarize_ast(ast: dict[str, Any], *, expected_top: str | None = None) -> di
             for x in obj:
                 walk(x, parents)
         elif isinstance(obj, dict):
+            if obj.get("isUninstantiated") is True:
+                return
             new_parents = parents
             if obj.get("kind") == "Instance":
                 name = obj.get("name")
@@ -51,8 +55,8 @@ def summarize_ast(ast: dict[str, Any], *, expected_top: str | None = None) -> di
                 children = body.get("members")
                 if not isinstance(module, str) or not module or not isinstance(children, list):
                     raise ValueError(f"AST slang : InstanceBody invalide pour '{name}'")
-                new_parents = (*parents, name)
-                path = ".".join(new_parents)
+                path = instance_path(catalog,obj,".".join(parents) or None)
+                new_parents = (path,)
                 if path in seen_paths:
                     raise ValueError(f"AST slang : chemin d'instance dupliqué : {path}")
                 seen_paths.add(path)
@@ -74,13 +78,12 @@ def summarize_ast(ast: dict[str, Any], *, expected_top: str | None = None) -> di
                 # les métadonnées / connexions pouvant contenir des références.
                 walk(children, new_parents)
                 return
-            # Les instances peuvent être dans des scopes de generate.
-            for key, value in obj.items():
-                if key in ("addr", "type", "connections", "definition", "internalSymbol"):
-                    continue
-                walk(value, new_parents)
+            if obj.get("kind") in ("GenerateBlock","GenerateBlockArray","Scope"):
+                walk(obj.get("members"), new_parents)
 
     walk(members)
+    if len(result) != len(catalog):
+        raise ValueError("instance_identity_census_disagreement")
     return {
         "format": "slang-elaborated-ast",
         "instances": result,

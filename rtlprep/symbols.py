@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import re
 from typing import Any
+from .instance_identity import instance_catalog, instance_path
 
 SCOPED_NAME = re.compile(r"[A-Za-z_$][A-Za-z0-9_$]*(?:\[[0-9]+\])?\Z")
 DECL_KINDS = frozenset({"Variable", "Net", "Port"})
@@ -49,6 +50,7 @@ class SignalResolver:
     """Retrouve le signal indexé par l'adresse sémantique *et* son instance."""
 
     def __init__(self, ast: dict[str, Any], index: dict[str, Any]) -> None:
+        self._instance_catalog = instance_catalog(ast)
         existing: dict[tuple[str, str], str] = {}
         for instance in index["instances"]:
             owner = instance["path"]
@@ -95,14 +97,14 @@ class SignalResolver:
             if not isinstance(members, list):
                 return
             for node in members:
-                if not isinstance(node, dict):
+                if not isinstance(node, dict) or node.get("isUninstantiated") is True:
                     continue
                 kind = node.get("kind")
                 if kind == "Instance":
                     name = node.get("name")
                     body = node.get("body")
                     if isinstance(name, str) and isinstance(body, dict):
-                        child_owner = f"{owner}.{name}" if owner else name
+                        child_owner = self.instance_path(node, owner)
                         visit(body.get("members"), child_owner, (), True)
                     continue
                 if kind in ("GenerateBlock", "GenerateBlockArray", "Scope"):
@@ -123,6 +125,9 @@ class SignalResolver:
                     add_declaration(node, owner, scopes)
 
         visit(ast.get("design", {}).get("members"))
+
+    def instance_path(self, node, parent):
+        return instance_path(self._instance_catalog,node,parent)
 
     @property
     def addressless_legacy_ast(self) -> bool:

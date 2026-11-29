@@ -794,7 +794,7 @@ def build_dependency_graph(ast: dict[str, Any], *, expected_top: str,
 
     def visit(members: list[Any], parent: str | None = None) -> None:
         for node in members:
-            if not isinstance(node, dict):
+            if not isinstance(node, dict) or node.get("isUninstantiated") is True:
                 continue
             if node.get("kind") in ("GenerateBlock", "GenerateBlockArray", "Scope"):
                 # Les branches inactives ne font pas partie du matériel élaboré.
@@ -827,7 +827,7 @@ def build_dependency_graph(ast: dict[str, Any], *, expected_top: str,
                 continue
             if node.get("kind") != "Instance":
                 continue
-            path = f"{parent}.{node['name']}" if parent else node["name"]
+            path = symbols.instance_path(node,parent)
             if path not in instances:
                 raise ValueError(f"Instance non indexée : {path}")
             visited_instances.add(path)
