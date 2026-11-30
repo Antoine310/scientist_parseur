@@ -524,6 +524,24 @@ jobs:
           test -f "${nba[0]}"
           python -m scripts.run_knowledge_pr131 --out reports/pr131 --reference "${refs[0]}" --selection "${selections[0]}" --nba "${nba[0]}"
 
+      - name: PR132 knowledge frontiers and strict versus exploratory real protocol
+        run: |
+          set -euo pipefail
+          python -m pytest -q tests/test_knowledge_frontier_pr132.py
+          refs=(reports/pr80/run-*/reference/run-*/diagnostics.result.json)
+          selections=(reports/pr129/run-*/summary.json)
+          nba=(reports/pr130/run-*/summary.json)
+          knowledge=(reports/pr131/run-*/summary.json)
+          test "${#refs[@]}" -eq 1
+          test "${#selections[@]}" -eq 1
+          test "${#nba[@]}" -eq 1
+          test "${#knowledge[@]}" -eq 1
+          test -f "${refs[0]}"
+          test -f "${selections[0]}"
+          test -f "${nba[0]}"
+          test -f "${knowledge[0]}"
+          python -m scripts.run_knowledge_frontier_pr132 --out reports/pr132 --reference "${refs[0]}" --selection "${selections[0]}" --nba "${nba[0]}" --knowledge "${knowledge[0]}"
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -787,3 +805,5 @@ jobs:
             reports/pr80/**/reference/**/alu/rtl_index.json
             reports/pr131/**/summary.json
             reports/pr131/**/*.knowledge.json
+            reports/pr132/**/summary.json
+            reports/pr132/**/*.frontiers.json

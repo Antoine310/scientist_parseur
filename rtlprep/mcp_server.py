@@ -158,6 +158,17 @@ def create_server(snapshot: ReadOnlyRtl):
             """
             return snapshot.knowledge(category,target,status,assignment_id,outer_index,limit,offset)
 
+        @server.tool(structured_output=True)
+        def rtl_knowledge_frontier(mode: str, category: str, assignment_id: int | None = None,
+                                   target: str | None = None, outer_index: int | None = None,
+                                   limit: int = 20, offset: int = 0) -> dict[str, Any]:
+            """Strict: candidats locaux et arrêts explicites. Exploratoire: pistes structurelles séparées.
+
+            Pas de composition transitive, causalité ou latence prouvée.
+            Un refus, un canal absent et un mot non observé restent distincts.
+            """
+            return snapshot.knowledge_frontier(mode,category,assignment_id,target,outer_index,limit,offset)
+
     return server
 
 
