@@ -49,7 +49,7 @@ async def probe(snapshot_path,folder,expected,core=False):
     pages=0;sizes=[]
     async with Client(params) as client:
         tools=await client.list_tools();names={t.name for t in tools.tools}
-        assert len(names)==19 and "rtl_knowledge" in names
+        assert len(names)==20 and {"rtl_knowledge","rtl_knowledge_frontier"}<=names
         tool=next(t for t in tools.tools if t.name=="rtl_knowledge")
         schema=getattr(tool,"input_schema",None) or getattr(tool,"inputSchema",None)
         assert isinstance(schema,dict) and set(schema["properties"])=={"category","target","status","assignment_id","outer_index","limit","offset"}

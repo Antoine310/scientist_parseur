@@ -21,6 +21,8 @@ from .evidence import build_evidence_view
 from .analysis_budgets import DEFAULT_BUDGET, measure_tree
 from .census_query import load_report as load_census, query_census, file_sha
 from .knowledge_query import load_snapshot as load_knowledge, query_knowledge, CHANNELS as KNOWLEDGE_CHANNELS, MAX_RESPONSE_BYTES as KNOWLEDGE_RESPONSE_BYTES
+from .knowledge_frontier import query_frontier, check_binding
+from .census_query import _load as _load_with_digest
 from .member_query import (MAX_GRAPH_BYTES as MEMBER_GRAPH_BYTES, member_summary,
                            query_members)
 
@@ -87,8 +89,12 @@ class ReadOnlyRtl:
             raise ValueError("Fournir --index, --graph, --reports-dir, --selection-census ou --knowledge")
         self.index = (_load_json(Path(index_file), max_bytes=MAX_INDEX_BYTES)
                       if index_file is not None else None)
-        self.graph = (_load_json(Path(graph_file), max_bytes=MAX_GRAPH_BYTES)
-                      if graph_file is not None else None)
+        self._knowledge_graph_sha256 = None
+        if graph_file is not None and knowledge_file is not None:
+            self.graph,self._knowledge_graph_sha256 = _load_with_digest(Path(graph_file),MAX_GRAPH_BYTES)
+        else:
+            self.graph = (_load_json(Path(graph_file), max_bytes=MAX_GRAPH_BYTES)
+                          if graph_file is not None else None)
         if self.index is not None and self.index.get("schema_version") != SCHEMA_VERSION:
             raise ValueError("Index RTL non compatible (attendu : v1)")
         if self.graph is not None and self.graph.get("schema_version") != GRAPH_SCHEMA_VERSION:
@@ -118,6 +124,8 @@ class ReadOnlyRtl:
                 if data is not None and (data.get("top")!=knowledge["top"] or data.get("source_fingerprint")!=knowledge["source_fingerprint"]
                         or file_sha(path)!=knowledge["input_sha256"][name]):
                     raise ValueError("Knowledge : artefacts incompatibles")
+            if self.graph is not None:
+                check_binding(knowledge,self.graph,self._knowledge_graph_sha256)
             if self.selection_census_report is not None:
                 if any(self.selection_census_report[k]!=knowledge[k] for k in ("top","source_fingerprint","input_sha256")):
                     raise ValueError("Knowledge et census : artefacts incompatibles")
@@ -162,6 +170,8 @@ class ReadOnlyRtl:
             "selection_census_available": self.selection_census_report is not None,
             "selection_census_versions": [1,2] if self.selection_census_report is not None else [],
             "knowledge_available": self.knowledge_report is not None,
+            "knowledge_frontier_modes": ["strict","exploratory"] if self.knowledge_report is not None else [],
+            "knowledge_frontier_bound_graph": self.knowledge_report is not None and self._knowledge_graph_sha256 is not None,
             "knowledge_channel_status": {k:("published" if self.knowledge_report is not None and k in self.knowledge_report["channels"] else "not_published") for k in KNOWLEDGE_CHANNELS},
             "knowledge_query_limits": {"page_items":MAX_ITEMS,"response_compact_json_bytes":KNOWLEDGE_RESPONSE_BYTES},
             "knowledge_bound_artifacts": [name for name,present in (("rtl_index.json",self.index is not None),("rtl_dependencies.json",self.graph is not None)) if present and self.knowledge_report is not None],
@@ -509,6 +519,16 @@ class ReadOnlyRtl:
             raise ValueError("Knowledge non configuré")
         return query_knowledge(self.knowledge_report,category=category,target=target,status=status,
                                assignment_id=assignment_id,outer_index=outer_index,limit=limit,offset=offset)
+
+    def knowledge_frontier(self, mode: str, category: str, assignment_id: int | None = None,
+                           target: str | None = None, outer_index: int | None = None,
+                           limit: int = 20, offset: int = 0):
+        if self.knowledge_report is None:
+            raise ValueError("Knowledge non configuré")
+        return query_frontier(self.knowledge_report,mode=mode,category=category,
+                              assignment_id=assignment_id,target=target,outer_index=outer_index,
+                              graph=self.graph,graph_sha256=self._knowledge_graph_sha256,
+                              limit=limit,offset=offset)
 
     def validations(self, limit: int = 20, offset: int = 0) -> dict[str, Any]:
         items = [{

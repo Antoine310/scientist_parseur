@@ -66,6 +66,16 @@ def main() -> int:
     kq.add_argument("--outer-index", type=int)
     kq.add_argument("--limit", type=int, default=20)
     kq.add_argument("--offset", type=int, default=0)
+    kf = sub.add_parser("knowledge-frontier", help="frontières locales et pistes structurelles séparées")
+    kf.add_argument("snapshot", type=Path)
+    kf.add_argument("--mode", required=True, choices=("strict","exploratory"))
+    kf.add_argument("--category", required=True, choices=("selection_composition","packed_nba"))
+    kf.add_argument("--assignment-id", type=int)
+    kf.add_argument("--target")
+    kf.add_argument("--outer-index", type=int)
+    kf.add_argument("--graph", type=Path)
+    kf.add_argument("--limit", type=int, default=20)
+    kf.add_argument("--offset", type=int, default=0)
     members = sub.add_parser("member-evidence", help="consulter les candidats membres d'un graphe existant")
     members.add_argument("graph_file", type=Path)
     members.add_argument("--category", choices=("position","local_constant","configuration_constant",
@@ -156,6 +166,16 @@ def main() -> int:
             result=query_knowledge(load_snapshot(args.snapshot),category=args.category,target=args.target,
                                    status=args.status,assignment_id=args.assignment_id,outer_index=args.outer_index,
                                    limit=args.limit,offset=args.offset)
+            print(json.dumps(result,ensure_ascii=False,indent=2))
+            return 0
+        if args.cmd == "knowledge-frontier":
+            from .knowledge_query import load_snapshot
+            from .knowledge_frontier import load_bound_graph, query_frontier
+            snapshot=load_snapshot(args.snapshot)
+            graph,sha=load_bound_graph(args.graph,snapshot) if args.graph is not None else (None,None)
+            result=query_frontier(snapshot,mode=args.mode,category=args.category,
+                                  assignment_id=args.assignment_id,target=args.target,outer_index=args.outer_index,
+                                  graph=graph,graph_sha256=sha,limit=args.limit,offset=args.offset)
             print(json.dumps(result,ensure_ascii=False,indent=2))
             return 0
         if args.cmd == "member-evidence":
