@@ -149,6 +149,8 @@ jobs:
         run: python -m scripts.prove_enum_word_mux_pr133 --out reports/pr133-formal
       - name: PR134 declaration-bound high composition binary models (Z3)
         run: python -m scripts.prove_high_composition_pr134 --out reports/pr134-formal
+      - name: PR135 signed word mux binary models (Z3)
+        run: python -m scripts.prove_signed_word_mux_pr135 --out reports/pr135-formal
       - name: Upload formal reports, proof logs and traces (even on failure)
         if: always()
         uses: actions/upload-artifact@v4
@@ -187,6 +189,7 @@ jobs:
             reports/pr130-formal/**
             reports/pr133-formal/**
             reports/pr134-formal/**
+            reports/pr135-formal/**
             reports/formal-*/formal.result.json
             reports/formal-*/formal_*.sby
             reports/formal-*/formal_*.result.json

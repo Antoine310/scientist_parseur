@@ -1,0 +1,19 @@
+# PR135 — Multiplexeur 64 bits : duplication ou extension de signe sous garde
+
+## Périmètre
+Dernier ID résiduel historique de l'ALU (401) et occurrence correspondante du cœur (723). AST réels PR134, cv32e40p_alu.sv lignes266–270, CV32E40P épinglé b353438ff469c030c89f6804f3b24a2852880e8b. Owners cv32e40p_alu et cv32e40p_core.ex_stage_i.alu_i. Une seule racine de la forme ciblée par design. ALU_ROR=38 (7 bits), valeur établie par déclaration EnumValue, pas par son nom. L'assignation est continue :
+
+```systemverilog
+assign shift_op_a_32 = (operator_i == ALU_ROR) ?
+  {shift_op_a, shift_op_a} :
+  $signed({{32{shift_arithmetic & shift_op_a[31]}}, shift_op_a});
+```
+
+Le mot inférieur est toujours copié. La branche enum_true duplique le même mot dans le demi-mot supérieur ; enum_false répète 32 fois le résultat du ET scalaire entre le bit31 de ce mot et shift_arithmetic. Le $signed de 64 bits et la Conversion unsigned de 64 bits observés préservent les positions, sans élargissement ni troncature. Pas de preuve de la rotation complète ni de l'opérateur qui consomme le résultat.
+
+## Contrat
+Producteur séparé avec réutilisation de _Preparation, whole, fixed_literal et enum_guard. Dispatch par forme, pas par nom de signal ni ID. Égalité unique d'un enum package exact à 7 bits, type/codes/identité et tag éventuel corroborés via enum_table. Les quatre occurrences du mot doivent correspondre à la même déclaration/symbole et aux coordonnées exactes logic[31:0]. Contrôle de la concaténation 64 bits, de l'appel $signed unique signé64, de la conversion unsigned64, de la réplication32, du ET scalaire et de la sélection littérale31. Cible logic[63:0], garde et enum distincts du mot et de la cible. Continuous simple, aucun tag runtime, NBA, timing ou op composé. Deux branches disjointes couvrant les 128 encodages binaires, reachability non inférée. 64 paires positionnelles dans la branche true; 32 positionnelles et64 contributions logiques dans false, avec rôle gated_sign_input, ET explicite et quatre valuations sur deux coordonnées. Total160 paires par occurrence, dont96 positionnelles et64 contributions conditionnelles ; non des arêtes uniques, ni une relation de copie inconditionnelle. Le bit de contrôle est séparé de la comparaison enum; aucune constante permanente. Cible historique partial/0 arête, identité capture/replay exacte, absence de promotion. Budgets2000 racines,32768 paires+valuations, erreur au dépassement. Aucun support général de $signed, types signés, X/Z, propagation multi-sauts, priorité des writers, timing ou équivalence RTL. Pas de nouvelle vue MCP pour cette famille.
+
+## Validation prévue
+36 tests ciblés,2855 suite. Trois cas frais fixture/ALU/cœur, chacun1 candidat/160 paires/4 valuations, zéro refus. Oracle indépendant par coordonnées et reconstruction arithmétique sur16896 vecteurs par cas (128 opcodes *2 gardes *66 mots dont walking ones/zeros et extrêmes), simulation fixture16896 comparaisons. 12 modèles SMT-LIB Z3 (8 UNSAT,4 SAT avec témoins de mutants : opcode incorrect, mauvais bit de signe, garde ignorée, moitié haute de rotation nulle). Pas de mutation du RTL officiel. Empreintes des trois entrées avant/après, flat ALU479/254/225/477, cœur1199/531/668/2842 inchangés. Tous les jobs historiques préservés.
+Objectif conditionnel : union historique98/98 ALU et361/384 cœur, aucun résultat #135 acquis. Restants cœur3,8,16,103,104,105,184,313,319,321,804,860,862,866,869,902,903,913,914,1041,1042,1043,1159. L'audit sémantique consolidé reste nécessaire même si union98/98. Il ne s'agit pas de 100% de la sémantique SV ou du design, ni d'une preuve fonctionnelle globale. Dettes maintenues : PR123-PERF-OBS-01, includes transitifs, InstanceArray, X/Z, omissions, frontières et vues CLI/MCP, jointures typées, temporalité, hiérarchie, CPU/ISA, évaluation IA.
