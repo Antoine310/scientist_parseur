@@ -578,6 +578,15 @@ jobs:
           test -f "${refs[0]}"
           python -m scripts.run_consolidated_alu_pr136 --out reports/pr136 --reference "${refs[0]}" --reports-root reports
 
+      - name: PR137 packed two-bank read mux candidates and independent fixture oracle
+        run: |
+          set -euo pipefail
+          python -m pytest -q tests/test_packed_read_mux_pr137.py
+          refs=(reports/pr80/run-*/reference/run-*/diagnostics.result.json)
+          test "${#refs[@]}" -eq 1
+          test -f "${refs[0]}"
+          python -m scripts.run_packed_read_mux_pr137 --out reports/pr137 --reference "${refs[0]}"
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -866,3 +875,9 @@ jobs:
             reports/pr136/**/pr95.residuals.json
             reports/pr136/**/capture.json
             reports/pr136/**/alu.consolidated.json
+            reports/pr137/**/summary.json
+            reports/pr137/**/*.packed-read-mux.json
+            reports/pr137/**/simulation_results.xml
+            reports/pr137/**/fixture/elaborated_ast.json
+            reports/pr137/**/fixture/rtl_index.json
+            reports/pr137/**/fixture/rtl_dependencies.json
