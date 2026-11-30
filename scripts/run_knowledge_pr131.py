@@ -51,7 +51,8 @@ async def probe(snapshot_path,folder,expected,core=False):
         tools=await client.list_tools();names={t.name for t in tools.tools}
         assert len(names)==19 and "rtl_knowledge" in names
         tool=next(t for t in tools.tools if t.name=="rtl_knowledge")
-        assert set(tool.input_schema["properties"])=={"category","target","status","assignment_id","outer_index","limit","offset"}
+        schema=getattr(tool,"input_schema",None) or getattr(tool,"inputSchema",None)
+        assert isinstance(schema,dict) and set(schema["properties"])=={"category","target","status","assignment_id","outer_index","limit","offset"}
         async def call(name,kwargs):
             res=await client.call_tool(name,kwargs)
             assert not res.is_error,(name,res)
