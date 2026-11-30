@@ -551,6 +551,15 @@ jobs:
           test -f "${refs[0]}"
           python -m scripts.run_enum_word_mux_pr133 --out reports/pr133 --reference "${refs[0]}"
 
+      - name: PR134 declaration-bound high composition and independent fixture oracle
+        run: |
+          set -euo pipefail
+          python -m pytest -q tests/test_high_composition_pr134.py
+          refs=(reports/pr80/run-*/reference/run-*/diagnostics.result.json)
+          test "${#refs[@]}" -eq 1
+          test -f "${refs[0]}"
+          python -m scripts.run_high_composition_pr134 --out reports/pr134 --reference "${refs[0]}"
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -822,3 +831,9 @@ jobs:
             reports/pr133/**/fixture/elaborated_ast.json
             reports/pr133/**/fixture/rtl_index.json
             reports/pr133/**/fixture/rtl_dependencies.json
+            reports/pr134/**/summary.json
+            reports/pr134/**/*.high-composition.json
+            reports/pr134/**/simulation_results.xml
+            reports/pr134/**/fixture/elaborated_ast.json
+            reports/pr134/**/fixture/rtl_index.json
+            reports/pr134/**/fixture/rtl_dependencies.json
