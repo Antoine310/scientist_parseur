@@ -20,6 +20,7 @@ from .runner import fingerprint
 from .evidence import build_evidence_view
 from .analysis_budgets import DEFAULT_BUDGET, measure_tree
 from .census_query import load_report as load_census, query_census, file_sha
+from .knowledge_query import load_snapshot as load_knowledge, query_knowledge, CHANNELS as KNOWLEDGE_CHANNELS, MAX_RESPONSE_BYTES as KNOWLEDGE_RESPONSE_BYTES
 from .member_query import (MAX_GRAPH_BYTES as MEMBER_GRAPH_BYTES, member_summary,
                            query_members)
 
@@ -81,9 +82,9 @@ class ReadOnlyRtl:
                  graph_file: Path | None = None,
                  manifest_file: Path | None = None,
                  reports_dir: Path | None = None,
-                 census_file: Path | None = None) -> None:
-        if not any((index_file, graph_file, reports_dir, census_file)):
-            raise ValueError("Fournir --index, --graph, --reports-dir ou --selection-census")
+                 census_file: Path | None = None, knowledge_file: Path | None = None) -> None:
+        if not any((index_file, graph_file, reports_dir, census_file, knowledge_file)):
+            raise ValueError("Fournir --index, --graph, --reports-dir, --selection-census ou --knowledge")
         self.index = (_load_json(Path(index_file), max_bytes=MAX_INDEX_BYTES)
                       if index_file is not None else None)
         self.graph = (_load_json(Path(graph_file), max_bytes=MAX_GRAPH_BYTES)
@@ -110,19 +111,29 @@ class ReadOnlyRtl:
                 if data is not None and (data.get("top")!=census["top"] or data.get("source_fingerprint")!=census["source_fingerprint"]
                         or file_sha(path)!=census["input_sha256"][name]):
                     raise ValueError("Selection census : artefacts incompatibles")
+        self.knowledge_report=load_knowledge(knowledge_file) if knowledge_file is not None else None
+        if self.knowledge_report is not None:
+            knowledge=self.knowledge_report
+            for data,path,name in ((self.index,index_file,"rtl_index.json"),(self.graph,graph_file,"rtl_dependencies.json")):
+                if data is not None and (data.get("top")!=knowledge["top"] or data.get("source_fingerprint")!=knowledge["source_fingerprint"]
+                        or file_sha(path)!=knowledge["input_sha256"][name]):
+                    raise ValueError("Knowledge : artefacts incompatibles")
+            if self.selection_census_report is not None:
+                if any(self.selection_census_report[k]!=knowledge[k] for k in ("top","source_fingerprint","input_sha256")):
+                    raise ValueError("Knowledge et census : artefacts incompatibles")
         self.design = load_design(manifest_file) if manifest_file is not None else None
         # The same top is not sufficient to establish the same RTL revision.
         # Missing fingerprints remain explicitly unverifiable (older fixtures).
         fingerprints = {
             item["source_fingerprint"]
-            for item in (self.index, self.graph, self.selection_census_report)
+            for item in (self.index, self.graph, self.selection_census_report, self.knowledge_report)
             if item is not None and isinstance(item.get("source_fingerprint"), str)
             and item["source_fingerprint"]
         }
         if len(fingerprints) > 1:
             raise ValueError("Index et graphe : empreintes RTL incompatibles")
         self.artifact_fingerprint = next(iter(fingerprints), None)
-        tops = [item["top"] for item in (self.index, self.graph, self.selection_census_report) if item is not None]
+        tops = [item["top"] for item in (self.index, self.graph, self.selection_census_report, self.knowledge_report) if item is not None]
         if self.design is not None and tops and any(top != self.design.top for top in tops):
             raise ValueError("Le top du manifeste diffère des rapports")
         self.reports: dict[str, dict[str, Any]] = {}
@@ -150,6 +161,10 @@ class ReadOnlyRtl:
             "graph_available": self.graph is not None,
             "selection_census_available": self.selection_census_report is not None,
             "selection_census_versions": [1,2] if self.selection_census_report is not None else [],
+            "knowledge_available": self.knowledge_report is not None,
+            "knowledge_channel_status": {k:("published" if self.knowledge_report is not None and k in self.knowledge_report["channels"] else "not_published") for k in KNOWLEDGE_CHANNELS},
+            "knowledge_query_limits": {"page_items":MAX_ITEMS,"response_compact_json_bytes":KNOWLEDGE_RESPONSE_BYTES},
+            "knowledge_bound_artifacts": [name for name,present in (("rtl_index.json",self.index is not None),("rtl_dependencies.json",self.graph is not None)) if present and self.knowledge_report is not None],
             "evidence_available": self.graph is not None,
             "member_evidence_available": any(c["status"] == "published"
                                              for c in self._member_channels.values()),
@@ -181,7 +196,7 @@ class ReadOnlyRtl:
             "source_snapshot_status": self._source_snapshot_status(),
             "top": self.index.get("top") if self.index else (
                 self.graph.get("top") if self.graph else (
-                    self.design.top if self.design else (self.selection_census_report["top"] if self.selection_census_report is not None else None))),
+                    self.design.top if self.design else (self.selection_census_report["top"] if self.selection_census_report is not None else (self.knowledge_report["top"] if self.knowledge_report is not None else None)))),
             "graph_warnings_count": len(self.graph.get("warnings", []))
             if self.graph else None,
             "caveat": "Rapports existants, non recalculés ; graphe partiel et non preuve formelle.",
@@ -486,6 +501,14 @@ class ReadOnlyRtl:
             raise ValueError("Selection census non configuré")
         return query_census(self.selection_census_report,version=version,classification=classification,
                             instance=instance,limit=limit,offset=offset)
+
+    def knowledge(self, category: str, target: str | None = None, status: str | None = None,
+                  assignment_id: int | None = None, outer_index: int | None = None,
+                  limit: int = 20, offset: int = 0):
+        if self.knowledge_report is None:
+            raise ValueError("Knowledge non configuré")
+        return query_knowledge(self.knowledge_report,category=category,target=target,status=status,
+                               assignment_id=assignment_id,outer_index=outer_index,limit=limit,offset=offset)
 
     def validations(self, limit: int = 20, offset: int = 0) -> dict[str, Any]:
         items = [{

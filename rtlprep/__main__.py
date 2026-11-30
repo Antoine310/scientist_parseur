@@ -51,6 +51,21 @@ def main() -> int:
     cq.add_argument("--instance")
     cq.add_argument("--limit", type=int, default=20)
     cq.add_argument("--offset", type=int, default=0)
+    kb = sub.add_parser("knowledge-build", help="publier les candidats PR129/130 depuis des artefacts existants")
+    kb.add_argument("artifact_dir", type=Path)
+    kb.add_argument("--out", type=Path, required=True)
+    kb.add_argument("--no-selection", action="store_true")
+    kb.add_argument("--packed-owner")
+    kb.add_argument("--packed-target")
+    kq = sub.add_parser("knowledge", help="consulter un snapshot de connaissances sans EDA")
+    kq.add_argument("snapshot", type=Path)
+    kq.add_argument("--category", required=True, choices=("selection_composition","packed_nba"))
+    kq.add_argument("--target")
+    kq.add_argument("--status", choices=("candidate","refused"))
+    kq.add_argument("--assignment-id", type=int)
+    kq.add_argument("--outer-index", type=int)
+    kq.add_argument("--limit", type=int, default=20)
+    kq.add_argument("--offset", type=int, default=0)
     members = sub.add_parser("member-evidence", help="consulter les candidats membres d'un graphe existant")
     members.add_argument("graph_file", type=Path)
     members.add_argument("--category", choices=("position","local_constant","configuration_constant",
@@ -69,6 +84,7 @@ def main() -> int:
     mcp_cmd.add_argument("--manifest", type=Path, default=None, help="design.json autorisant les extraits RTL")
     mcp_cmd.add_argument("--reports-dir", type=Path, default=None, help="dossier des rapports JSON existants")
     mcp_cmd.add_argument("--selection-census", type=Path, default=None, help="census V1/V2 explicitement autorisé")
+    mcp_cmd.add_argument("--knowledge", type=Path, default=None, help="snapshot de connaissances explicitement autorisé")
     q = sub.add_parser("query", help="interroger un rtl_index.json déjà généré")
     q.add_argument("index_file")
     qsub = q.add_subparsers(dest="query_type", required=True)
@@ -99,7 +115,8 @@ def main() -> int:
             from .mcp_server import serve
             serve(index_file=args.index, graph_file=args.graph,
                   manifest_file=args.manifest, reports_dir=args.reports_dir,
-                  **({"census_file":args.selection_census} if args.selection_census is not None else {}))
+                  **({"census_file":args.selection_census} if args.selection_census is not None else {}),
+                  **({"knowledge_file":args.knowledge} if args.knowledge is not None else {}))
             return 0
         except (OSError, ValueError, RuntimeError) as exc:
             p.exit(2, f"Erreur MCP : {exc}\\n")
@@ -126,6 +143,19 @@ def main() -> int:
             from .census_query import load_report, query_census
             result=query_census(load_report(args.report),version=args.version,classification=args.classification,
                                 instance=args.instance,limit=args.limit,offset=args.offset)
+            print(json.dumps(result,ensure_ascii=False,indent=2))
+            return 0
+        if args.cmd == "knowledge-build":
+            from .knowledge_query import export_snapshot
+            result=export_snapshot(args.artifact_dir,args.out,selection=not args.no_selection,
+                                   packed_owner=args.packed_owner,packed_target=args.packed_target)
+            print(json.dumps(result,ensure_ascii=False,indent=2))
+            return 0
+        if args.cmd == "knowledge":
+            from .knowledge_query import load_snapshot, query_knowledge
+            result=query_knowledge(load_snapshot(args.snapshot),category=args.category,target=args.target,
+                                   status=args.status,assignment_id=args.assignment_id,outer_index=args.outer_index,
+                                   limit=args.limit,offset=args.offset)
             print(json.dumps(result,ensure_ascii=False,indent=2))
             return 0
         if args.cmd == "member-evidence":

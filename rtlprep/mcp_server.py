@@ -146,13 +146,26 @@ def create_server(snapshot: ReadOnlyRtl):
             """Lire un census stocké, version 1 ou 2 explicite, sans EDA ni preuve fonctionnelle."""
             return snapshot.selection_census(version,classification,instance,limit,offset)
 
+    if snapshot.knowledge_report is not None:
+        @server.tool(structured_output=True)
+        def rtl_knowledge(category: str, target: str | None = None, status: str | None = None,
+                          assignment_id: int | None = None, outer_index: int | None = None,
+                          limit: int = 20, offset: int = 0) -> dict[str, Any]:
+            """Candidats PR129/130 stockés. Cible exacte, pas de parcours du disque.
+
+            Canal absent != zéro résultat. Aucune preuve fonctionnelle, latence,
+            causalité ou complétude des writers. Lire provenance et limites.
+            """
+            return snapshot.knowledge(category,target,status,assignment_id,outer_index,limit,offset)
+
     return server
 
 
 def serve(*, index_file: Path | None = None, graph_file: Path | None = None,
           manifest_file: Path | None = None,
-          reports_dir: Path | None = None, census_file: Path | None = None) -> None:
+          reports_dir: Path | None = None, census_file: Path | None = None,
+          knowledge_file: Path | None = None) -> None:
     """Lancer un serveur stdio : aucune écoute HTTP, stdout réservé à MCP."""
     snapshot = ReadOnlyRtl(index_file=index_file, graph_file=graph_file,
-                           manifest_file=manifest_file, reports_dir=reports_dir, census_file=census_file)
+                           manifest_file=manifest_file, reports_dir=reports_dir, census_file=census_file, knowledge_file=knowledge_file)
     create_server(snapshot).run(transport="stdio")
