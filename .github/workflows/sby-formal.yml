@@ -143,6 +143,8 @@ jobs:
         run: python -m scripts.prove_scalar_control_pr128 --out reports/pr128-formal
       - name: PR129 selection composition binary models (Z3)
         run: python -m scripts.prove_selection_composition_pr129 --out reports/pr129-formal
+      - name: PR130 packed NBA binary event models (Z3)
+        run: python -m scripts.prove_packed_nba_pr130 --out reports/pr130-formal
       - name: Upload formal reports, proof logs and traces (even on failure)
         if: always()
         uses: actions/upload-artifact@v4
@@ -178,6 +180,7 @@ jobs:
             reports/pr125-formal/**
             reports/pr128-formal/**
             reports/pr129-formal/**
+            reports/pr130-formal/**
             reports/formal-*/formal.result.json
             reports/formal-*/formal_*.sby
             reports/formal-*/formal_*.result.json

@@ -500,6 +500,15 @@ jobs:
           test -f "${refs[0]}"
           python -m scripts.run_selection_composition_pr129 --out reports/pr129 --reference "${refs[0]}"
 
+      - name: PR130 packed NBA decision tables and pinned register-file oracle
+        run: |
+          set -euo pipefail
+          python -m pytest -q tests/test_packed_nba_pr130.py
+          refs=(reports/pr80/run-*/reference/run-*/diagnostics.result.json)
+          test "${#refs[@]}" -eq 1
+          test -f "${refs[0]}"
+          python -m scripts.run_packed_nba_pr130 --out reports/pr130 --reference "${refs[0]}"
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -748,3 +757,14 @@ jobs:
             reports/pr129/**/fixture/elaborated_ast.json
             reports/pr129/**/fixture/rtl_index.json
             reports/pr129/**/fixture/rtl_dependencies.json
+            reports/pr130/**/summary.json
+            reports/pr130/**/*.packed-nba.json
+            reports/pr130/**/simulation_results.xml
+            reports/pr130/**/fixture/elaborated_ast.json
+            reports/pr130/**/fixture/rtl_index.json
+            reports/pr130/**/fixture/rtl_dependencies.json
+            reports/pr130/**/real/elaborated_ast.json
+            reports/pr130/**/real/rtl_index.json
+            reports/pr130/**/real/rtl_dependencies.json
+            reports/pr130/**/regfile_pr63.sv
+            reports/pr130/**/mutant-source/*.sv
