@@ -34,7 +34,7 @@ package csr_pr143_pkg;
   typedef enum logic [3:0] {TTYPE_MCONTROL=4'd2,TTYPE_ICOUNT=4'd3,
                             TTYPE_ITRIGGER=4'd4,TTYPE_ETRIGGER=4'd5} trigger_type_e;
 endpackage
-module csr_control_pr143 import csr_pr143_pkg::*; #(
+module csr_control_pr143_child import csr_pr143_pkg::*; #(
     parameter logic signed [31:0] NUM_MHPMCOUNTERS=1,
     parameter logic signed [31:0] DEBUG_TRIGGER_EN=1,
     parameter logic signed [31:0] PULP_SECURE=0
@@ -103,4 +103,25 @@ module csr_control_pr143 import csr_pr143_pkg::*; #(
   end else begin : gen_no_trigger
     assign tmatch_control_rdata = 32'd0;
   end
+endmodule
+
+module csr_control_pr143 import csr_pr143_pkg::*; #(
+    parameter logic signed [31:0] NUM_MHPMCOUNTERS=1
+)(
+    input logic [31:0] mhpmcounter_write_lower,mhpmcounter_write_upper,mcountinhibit_q,
+    input logic [15:0] hpm_events,
+    input logic [31:0][31:0] mhpmevent_q,
+    input csr_num_e csr_addr_i,
+    input logic csr_we_int,exec_i,
+    output logic [31:0] mhpmcounter_write_increment,
+    output logic mhpmevent_we,
+    output logic [31:0] tmatch_control_rdata
+);
+  localparam logic signed [31:0] DEBUG_TRIGGER_EN=1;
+  localparam logic signed [31:0] PULP_SECURE=0;
+  csr_control_pr143_child #(
+    .NUM_MHPMCOUNTERS(NUM_MHPMCOUNTERS),
+    .DEBUG_TRIGGER_EN(DEBUG_TRIGGER_EN),
+    .PULP_SECURE(PULP_SECURE)
+  ) dut_i (.*);
 endmodule

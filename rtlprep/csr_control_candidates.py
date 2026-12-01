@@ -239,11 +239,49 @@ def decode(n,owner,types,resolver,raw,declared,inv,chain):
             "truth_rows":8192,"pairs":[],"local_values":[]}
 
 
+def trigger_parent_localparam(expr,owner,resolver,inv,expected):
+    """Exact child parameter port -> immediate parent direct literal localparam.
+
+    Separate from historical port-only chains: no fallback on names or tags,
+    no recursive localparam traversal, no generate/package lookup.
+    """
+    parents,parameters=inv
+    parent=parents.get(owner)
+    require(parent is not None and parent in parents and parent!=owner,
+            "missing_trigger_parameter_parent")
+    require(kind(expr)=="NamedValue" and expr.get("type")==PARAM_TYPE
+            and resolver(owner,expr) is None,"unsupported_trigger_port_reference")
+    symbol=expr.get("symbol");m=SYMBOL.fullmatch(symbol) if isinstance(symbol,str) else None
+    require(m is not None,"malformed_trigger_port_symbol")
+    addr,name=m.groups();actual,p=parameters.get(addr,(None,{}))
+    require(actual==owner and kind(p)=="Parameter" and identity(p)==addr
+            and p.get("name")==name and p.get("type")==PARAM_TYPE
+            and p.get("isPort") is True and p.get("isLocal") is False
+            and p.get("isBody") is False,"unproven_trigger_parameter_port")
+    ref=obj(p.get("initializer"))
+    require(kind(ref)=="NamedValue" and ref.get("type")==PARAM_TYPE
+            and resolver(parent,ref) is None,"unsupported_trigger_parent_reference")
+    raw=ref.get("symbol");m=SYMBOL.fullmatch(raw) if isinstance(raw,str) else None
+    require(m is not None,"malformed_trigger_parent_symbol")
+    pa,pn=m.groups();actual,decl=parameters.get(pa,(None,{}))
+    require(pa!=addr and pn==name and actual==parent and kind(decl)=="Parameter"
+            and identity(decl)==pa and decl.get("name")==pn and decl.get("type")==PARAM_TYPE
+            and decl.get("isLocal") is True and decl.get("isPort") is False
+            and decl.get("isBody") is True,"unproven_trigger_parent_localparam")
+    int_literal(obj(decl.get("initializer")),PARAM_TYPE,expected)
+    require(integer_value(decl.get("value"))==integer_value(p.get("value"))==expected
+            and evaluate(ref,{pa:(pn,expected)})==evaluate(expr,{addr:(name,expected)})==expected,
+            "trigger_parameter_value_or_tag_disagreement")
+    return {"value":expected,"chain":[
+        {"instance":owner,"parameter":name,"method":"immediate_parent_reference"},
+        {"instance":parent,"parameter":pn,"method":"direct_typed_literal_localparam"}]}
+
+
 def trigger(n,owner,types,resolver,raw,declared,inv,chain):
     ss=scopes(chain);require(len(ss)==1,"unsupported_trigger_scope")
     path,branch=ss[0];active_branch(branch)
     cond=obj(branch.get("conditionExpression"))
-    cfg=port_value(cond,owner,resolver,inv,1)
+    cfg=trigger_parent_localparam(cond,owner,resolver,inv,1)
     resolve=lambda e:resolver(owner,e)
     dst=whole(n["left"],WORD,resolve,raw,declared)
     parts=concat(n["right"],WORD,17)
@@ -268,7 +306,7 @@ def trigger(n,owner,types,resolver,raw,declared,inv,chain):
     test=parts[13]
     require(kind(test)=="BinaryOp" and test.get("op")=="Equality" and test.get("type")=="logic"
             and signed_literal(obj(test.get("right")))==1,"unsupported_trigger_parameter_test")
-    sec=port_value(obj(test.get("left")),owner,resolver,inv,0);tag(test,0);values[13]=(1,0)
+    sec=trigger_parent_localparam(obj(test.get("left")),owner,resolver,inv,0);tag(test,0);values[13]=(1,0)
     src=whole(parts[14],"logic",resolve,raw,declared)
     require(src["signal"]!=dst["signal"],"overlapping_trigger_endpoints")
     # Require the runtime scalar declaration inside this exact active branch.

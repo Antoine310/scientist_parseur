@@ -25,7 +25,7 @@ def val(text):
 
 def verify(row,name,ast,graph):
     c=row["candidate"];f=row["family"];owner=row["instance"];n=ptr(ast,row["ast_path"]);r=n["right"]
-    assert owner==(TOP if name=="fixture" else "cv32e40p_core.cs_registers_i") and row["context"]=="continuous"
+    assert owner==(TOP+".dut_i" if name=="fixture" else "cv32e40p_core.cs_registers_i") and row["context"]=="continuous"
     assert (c["potential_pairs"],c["local_value_records"],c["truth_rows"],len(c["logic_coordinates"]))==COUNTS[f]
     assert c["family"]==f and c["model_domain"]=="defined_binary_inputs_only" and c["permanent_constant"]=="not_inferred"
     assert all(c[k]=="not_proven" for k in ("functional_influence","guard_feasibility","priority","timing","writer_completeness","csr_access_legality"))
@@ -57,6 +57,33 @@ def verify(row,name,ast,graph):
                 assert init["kind"]=="Conversion" and init["operand"]["kind"]=="IntegerLiteral"
                 assert val(init["operand"]["value"])==expected
                 break
+    def trigger_parameter(ref,expected,receipt):
+        # Independent direct declaration checks, exactly two adjacent instances.
+        assert len(instances)>=2
+        addr,nm=ref["symbol"].split(" ",1)
+        child=[p for p in direct if p.get("kind")=="Parameter" and str(p.get("addr"))==addr and p.get("name")==nm]
+        assert len(child)==1
+        child=child[0]
+        assert (child["isPort"],child["isLocal"],child["isBody"])==(True,False,False)
+        assert ref["type"]==child["type"]=="logic signed[31:0]" and val(child["value"])==expected
+        if "constant" in ref:assert val(ref["constant"])==expected
+        init=child["initializer"];assert init["kind"]=="NamedValue" and init["type"]==child["type"]
+        pa,pn=init["symbol"].split(" ",1);assert pa!=addr and pn==nm
+        terminal=[p for p in instances[-2]["body"]["members"]
+                  if p.get("kind")=="Parameter" and str(p.get("addr"))==pa and p.get("name")==pn]
+        assert len(terminal)==1
+        terminal=terminal[0]
+        assert (terminal["isPort"],terminal["isLocal"],terminal["isBody"])==(False,True,True)
+        assert terminal["type"]==init["type"] and val(terminal["value"])==expected
+        if "constant" in init:assert val(init["constant"])==expected
+        lit=terminal["initializer"];leaf=lit["operand"]
+        assert lit["kind"]=="Conversion" and lit["type"]==terminal["type"]
+        assert leaf["kind"]=="IntegerLiteral" and leaf["type"]=="int" and val(leaf["value"])==expected
+        for e in (lit,leaf):
+            if "constant" in e:assert val(e["constant"])==expected
+        assert receipt=={"value":expected,"chain":[
+            {"instance":owner,"parameter":nm,"method":"immediate_parent_reference"},
+            {"instance":owner.rsplit(".",1)[0],"parameter":pn,"method":"direct_typed_literal_localparam"}]}
     i=row["flat_assignment_id"];h=graph["bit_dependency_graph"]["items"][i];access=graph["bit_accesses"]["items"][i]
     assert h["coverage"]=="partial" and h["edge_count"]==0 and h["constant_target_bits"]==[]
     assert not any(e["assignment_id"]==i for e in graph["bit_dependency_graph"]["edges"])
@@ -145,8 +172,8 @@ def verify(row,name,ast,graph):
         return 8192
     assert dst==owner+".tmatch_control_rdata"
     branch=ptr(ast,c["scope"]["branch_ast_path"]);assert branch["branchKind"]=="IfTrue" and not branch["isUninstantiated"]
-    parameter(branch["conditionExpression"],1);parts=r["operands"];assert len(parts)==17
-    parameter(parts[13]["left"],0);assert parts[13]["op"]=="Equality" and val(parts[13]["right"]["operand"]["value"])==1
+    trigger_parameter(branch["conditionExpression"],1,c["scope"]["configuration"]);parts=r["operands"];assert len(parts)==17
+    trigger_parameter(parts[13]["left"],0,c["parameter"]);assert parts[13]["op"]=="Equality" and val(parts[13]["right"]["operand"]["value"])==1
     sig=declaration(parts[14],branch["members"],owner+"."+branch["name"])
     assert sig==owner+".gen_trigger_regs.tmatch_control_exec_q"
     et=parts[0]["type"];ea,qname=et.split(" ",1);pkg,nm=qname.split("::")

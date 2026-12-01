@@ -3,7 +3,7 @@ import copy
 from types import SimpleNamespace
 import pytest
 from rtlprep.array_dependencies import Unsupported,layout
-from rtlprep.csr_control_candidates import expand,audit_csr_control,FAMILIES,WORD,EVENTS,BANK
+from rtlprep.csr_control_candidates import expand,audit_csr_control,FAMILIES,WORD,EVENTS,BANK,trigger_parent_localparam
 from rtlprep.parameter_mux_candidates import PARAM_TYPE
 from rtlprep.typed_layout import Types
 from test_csr_local_pr142 import enum_decl,signed,param,cat,eq,rng
@@ -66,6 +66,10 @@ def sample(f):
         for x in leaves[1:]:expr=binary("LogicalOr",expr,x)
         node=assignment(nv("dst"),binary("BinaryAnd",nv("enable"),expr))
     else:
+        inv[0]["top"]="parent";inv[0]["parent"]=None
+        for port,parent_addr,nm,v in ((53,153,"debug",1),(54,154,"secure",0)):
+            inv[1][str(port)][1]["initializer"]=named(nm,parent_addr,PARAM_TYPE)
+            inv[1][str(parent_addr)]=("parent",param(nm,parent_addr,v,True))
         decl={"kind":"Variable","name":"exec","addr":9,"type":"logic"}
         branch={"kind":"GenerateBlock","name":"trigger","branchKind":"IfTrue","isUninstantiated":False,
                 "conditionExpression":named("debug",53,PARAM_TYPE),"members":[decl]}
@@ -92,6 +96,9 @@ def test_contracts(f,expected):
         assert sum(x["value"] for x in c["truth_table"])==29
     else:
         assert c["pairs"][0]["target_bit"]==2
+        for receipt,nm,v in ((c["scope"]["configuration"],"debug",1),(c["parameter"],"secure",0)):
+            assert receipt=={"value":v,"chain":[{"instance":"top","parameter":nm,"method":"immediate_parent_reference"},
+                {"instance":"parent","parameter":nm,"method":"direct_typed_literal_localparam"}]}
         assert c["truth_table"]==[{"source_value":0,"assigned_value":0x28001040},
                                   {"source_value":1,"assigned_value":0x28001044}]
 
@@ -189,3 +196,29 @@ def test_audit_boundary(monkeypatch,bad):
         with pytest.raises(ValueError,match="budget"):audit_csr_control(ast,{}, {},_prepared=p)
         return
     assert audit_csr_control(ast,{}, {},_prepared=p)["counts"]["supported"]==0
+
+@pytest.mark.parametrize("bad",["missing_parent","child_owner","child_address","child_role","direct_port_literal",
+    "wrong_parent_owner","parent_address","parent_role","parent_name","parent_type",
+    "parent_value","parent_initializer","reference_tag","child_tag","runtime_parent","ambiguous_parent"])
+def test_trigger_parent_localparam_refusals(bad):
+    a=sample(FAMILIES[2]);inv=a[7];parents,params=inv
+    ref=a[8][1][1]["conditionExpression"];child=params["53"][1];terminal=params["153"][1]
+    resolver=a[4]
+    assert trigger_parent_localparam(ref,"top",resolver,inv,1)["value"]==1
+    if bad=="missing_parent":parents["top"]=None
+    elif bad=="child_owner":params["53"]=("parent",child)
+    elif bad=="child_address":child["addr"]=99
+    elif bad=="child_role":child["isLocal"]=True
+    elif bad=="direct_port_literal":child["initializer"]=signed(1)
+    elif bad=="wrong_parent_owner":params["153"]=("other",terminal)
+    elif bad=="parent_address":terminal["addr"]=99
+    elif bad=="parent_role":terminal.update(isLocal=False,isPort=True,isBody=False)
+    elif bad=="parent_name":terminal["name"]="other"
+    elif bad=="parent_type":terminal["type"]="int"
+    elif bad=="parent_value":terminal["value"]="0"
+    elif bad=="parent_initializer":terminal["initializer"]=named("debug",999,PARAM_TYPE)
+    elif bad=="reference_tag":child["initializer"]["constant"]="0"
+    elif bad=="child_tag":ref["constant"]="0"
+    elif bad=="runtime_parent":resolver=lambda owner,e:"parent.debug" if owner=="parent" else None
+    elif bad=="ambiguous_parent":params.pop("153")
+    with pytest.raises(Unsupported):trigger_parent_localparam(ref,"top",resolver,inv,1)
