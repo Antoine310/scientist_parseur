@@ -619,6 +619,14 @@ jobs:
           test "${#refs[@]}" -eq 1
           test -f "${refs[0]}"
           python -m scripts.run_masked_word_mux_pr141 --out reports/pr141 --reference "${refs[0]}"
+      - name: PR142 four CSR local families
+        run: |
+          set -euo pipefail
+          python -m pytest -q tests/test_csr_local_pr142.py
+          refs=(reports/pr80/run-*/reference/run-*/diagnostics.result.json)
+          test "${#refs[@]}" -eq 1
+          test -f "${refs[0]}"
+          python -m scripts.run_csr_local_pr142 --out reports/pr142 --reference "${refs[0]}"
 
       - uses: actions/upload-artifact@v4
         if: always()
@@ -941,3 +949,9 @@ jobs:
             reports/pr141/**/fixture/elaborated_ast.json
             reports/pr141/**/fixture/rtl_index.json
             reports/pr141/**/fixture/rtl_dependencies.json
+            reports/pr142/**/summary.json
+            reports/pr142/**/*.csr-local.json
+            reports/pr142/**/simulation_results.xml
+            reports/pr142/**/fixture/elaborated_ast.json
+            reports/pr142/**/fixture/rtl_index.json
+            reports/pr142/**/fixture/rtl_dependencies.json
