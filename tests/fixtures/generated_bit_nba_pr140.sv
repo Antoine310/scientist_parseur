@@ -6,7 +6,7 @@ module generated_bit_nba_pr140(
   for(genvar i=0;i<32;i++) begin : gen_bits
     if(i==0 || i==2 || i==3) begin : gen_implemented
       always_ff @(posedge clk or negedge rst_n)
-        if(!rst_n) q[i] <= 1'b1;
+        if(!rst_n) q[i] <= 32'd1;
         else q[i] <= d[i];
     end else begin : gen_unimplemented
       assign q[i] = 1'b1;

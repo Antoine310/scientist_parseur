@@ -924,3 +924,6 @@ jobs:
             reports/pr140/**/fixture/elaborated_ast.json
             reports/pr140/**/fixture/rtl_index.json
             reports/pr140/**/fixture/rtl_dependencies.json
+            reports/pr140/**/negative_fixture/elaborated_ast.json
+            reports/pr140/**/negative_fixture/rtl_index.json
+            reports/pr140/**/negative_fixture/rtl_dependencies.json

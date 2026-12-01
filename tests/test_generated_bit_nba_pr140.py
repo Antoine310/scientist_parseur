@@ -76,3 +76,15 @@ def test_refusals(bad):
     elif bad=="opaque_body":p["body"]["stmt"]["ifTrue"]["kind"]="Timed"
     elif bad=="source_overlap":n["right"]["value"]=copy.deepcopy(n["left"]["value"])
     with pytest.raises(Unsupported):expand(n,ancestors(a,path),resolve,raw,declared)
+
+@pytest.mark.parametrize("value,admitted",[(1,True),(0,False),(3,False)])
+def test_wide_reset_conversion(value,admitted):
+    a,path,n,r,_,_,_,_,_,resolve,raw,declared=sample()
+    r["right"]={"kind":"Conversion","type":"logic","operand":{"kind":"Conversion","type":"logic[31:0]",
+        "operand":{"kind":"IntegerLiteral","type":"bit[31:0]","value":f"32'd{value}"}}}
+    if admitted:
+        c=expand(n,ancestors(a,path),resolve,raw,declared)
+        assert c["reset_value"]==1 and [x["scheduled_value"] for x in c["truth_table"]]==[1,1,0,1]
+    else:
+        with pytest.raises(Unsupported,match="unproven_reset_one"):
+            expand(n,ancestors(a,path),resolve,raw,declared)

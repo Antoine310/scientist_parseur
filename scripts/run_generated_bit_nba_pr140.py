@@ -14,6 +14,8 @@ from scripts.rtl_fixtures import load_lock
 ROOT=Path(__file__).resolve().parents[1]
 TOP="generated_bit_nba_pr140"
 FIXTURE=ROOT/"tests/fixtures/generated_bit_nba_pr140.sv"
+NEGATIVE_TOP="generated_bit_nba_narrow_reset_pr140"
+NEGATIVE_FIXTURE=ROOT/"tests/fixtures/generated_bit_nba_narrow_reset_pr140.sv"
 EXPECTED={103:(0,100),104:(2,101),105:(3,102)}
 
 def ptr(ast,path):
@@ -47,6 +49,9 @@ def verify(ast,row,owner,target,source,bit,reset_id,graph):
     symbol=str(decl["addr"])+" "+decl["name"]
     assert node["left"]["selector"]["symbol"]==node["right"]["selector"]["symbol"]==symbol
     reset=ptr(ast,c["reset_ast_path"]);assert reset["left"]["selector"]["symbol"]==symbol
+    rhs=reset["right"];assert rhs["kind"]=="Conversion" and rhs["type"]=="logic"
+    inner=rhs["operand"];assert inner["kind"]=="Conversion" and inner["type"]=="logic[31:0]"
+    leaf=inner["operand"];assert leaf["kind"]=="IntegerLiteral" and leaf["type"]=="bit[31:0]" and leaf["value"]=="32'd1"
     assert reset["left"]["value"]["symbol"]==node["left"]["value"]["symbol"]
     assert proc[1]["body"]["stmt"]["ifTrue"]["expr"] is reset and proc[1]["body"]["stmt"]["ifFalse"]["expr"] is node
     if reset_id is not None:assert c["reset_flat_assignment_id"]==reset_id
@@ -91,10 +96,31 @@ def execute(out,reference=None):
         counts=report["counts"]
         assert report["historical_replay_exact"] and not report["historical_graph_promoted"] and not counts["truncated"] and report["new_historical_edges"]==0
         n=0 if name=="alu" else 3
-        assert tuple(counts[k] for k in ("roots","supported","partial","potential_pairs","truth_rows"))==(n,n,0,n,4*n),report["partial_reasons"]
+        expected_counts=(3,0,3,0,0) if name=="negative_fixture" else (n,n,0,n,4*n)
+        assert tuple(counts[k] for k in ("roots","supported","partial","potential_pairs","truth_rows"))==expected_counts,report["partial_reasons"]
         good=[r for r in report["items"] if "candidate" in r]
         ids=[]
-        if name=="fixture":
+        if name=="negative_fixture":
+            assert report["partial_reasons"]=={"historical_reset_disagreement":3}
+            # Preserve the original narrow-reset refusal, not an arbitrary failure.
+            flat=graph["bit_dependency_graph"]["items"];access=graph["bit_accesses"]["items"]
+            bits=set()
+            for row in report["items"]:
+                i=row["flat_assignment_id"]
+                assert row["historical_residual"] and flat[i]["coverage"]=="partial"
+                bit=access[i]["target_selection"]["index"];bits.add(bit)
+                reset=ptr(ast,row["ast_path"].rsplit("/ifFalse/expr",1)[0]+"/ifTrue/expr")
+                assert reset["right"]["kind"]=="Conversion" and reset["right"]["operand"]["type"]=="bit[0:0]"
+                assert reset["right"]["operand"]["value"] in ("1'b1","1'd1")
+                matches=[j for j,r in enumerate(access) if r["target"]==access[i]["target"]
+                         and r["target_selection"]=={"kind":"bit","index":bit}
+                         and r.get("guards")==[{"kind":"if","branch":"then","condition_ast_kind":"UnaryOp"}]]
+                assert len(matches)==1
+                j=matches[0]
+                assert flat[j]["coverage"]=="partial" and flat[j]["edge_count"]==0 and flat[j]["constant_target_bits"]==[]
+                assert flat[j]["reason"]=="unvalidated_ast_positions"
+            assert bits=={0,2,3}
+        elif name=="fixture":
             assert {r["candidate"]["bit"] for r in good}=={0,2,3}
             for row in good:verify(ast,row,TOP,"q","d",row["candidate"]["bit"],None,graph)
         else:
@@ -111,6 +137,7 @@ def execute(out,reference=None):
             "historical_unchanged":True,"input_sha256":before,"detail_file":detail.name,"detail_sha256":file_sha(detail)})
         save()
     try:
+        extract(run/"negative_fixture",NEGATIVE_TOP,[NEGATIVE_FIXTURE]);case("negative_fixture",run/"negative_fixture")
         extract(run/"fixture",TOP,[FIXTURE]);case("fixture",run/"fixture")
         counts,_=simulate([FIXTURE],TOP,"rtlprep.sim_tests.generated_bit_nba_pr140",run/"simulation")
         assert (counts["tests"],counts["passed"],counts["failed"],counts["skipped"])==(1,1,0,0)
