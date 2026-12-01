@@ -46,7 +46,7 @@ def expand(node,context,resolve,raw,declared):
             "functional_influence":"not_proven","timing":"not_proven","permanent_constant":"not_inferred"}
 
 
-def control_path(ast,path):
+def control_path(ast,path,*,require_inside=True):
     """Exact ancestry receipts, with no interpretation of case labels/guards."""
     parts=path.split("/")
     require(path.startswith("/") and len(parts)<=MAX_PATH_DEPTH+1,"control_path_depth_budget")
@@ -83,7 +83,7 @@ def control_path(ast,path):
                                  "labels_ast_path":p+f"/items/{n}/expressions"})
             elif k not in ("Block","List","StatementList","ExpressionStatement",None):
                 raise Unsupported("unsupported_projection_ancestor")
-    require(process is not None and any(x.get("mode")=="Inside" for x in controls),
+    require(process is not None and (not require_inside or any(x.get("mode")=="Inside" for x in controls)),
             "missing_case_inside_ancestor")
     require(kind(at_pointer(ast,path))=="Assignment","projection_path_not_assignment")
     return {"process_ast_path":process,"controls":controls,"interpretation":"syntax_only"}

@@ -155,6 +155,8 @@ jobs:
         run: python -m scripts.prove_packed_read_mux_pr137 --out reports/pr137-formal
       - name: PR138 procedural bit copy and fixture-only binary models (Z3)
         run: python -m scripts.prove_procedural_bit_copy_pr138 --out reports/pr138-formal
+      - name: PR139 constant-prefix package mux binary models (Z3)
+        run: python -m scripts.prove_constant_prefix_mux_pr139 --out reports/pr139-formal
       - name: Upload formal reports, proof logs and traces (even on failure)
         if: always()
         uses: actions/upload-artifact@v4
@@ -196,6 +198,7 @@ jobs:
             reports/pr135-formal/**
             reports/pr137-formal/**
             reports/pr138-formal/**
+            reports/pr139-formal/**
             reports/formal-*/formal.result.json
             reports/formal-*/formal_*.sby
             reports/formal-*/formal_*.result.json
