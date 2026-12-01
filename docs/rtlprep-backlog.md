@@ -1045,3 +1045,9 @@ Local : branche/SHA contrôlés, Python3.13.5/slang12.1/Verilator5.055, arrêt a
 - [ ] **PR138-PROCEDURAL-BIT-COPY-01 · P0** — valider quatre projections locales AlwaysComb, identité exacte, chemins d'ancêtres et sites whole observés; ne pas assimiler copie locale à valeur finale.
 - [ ] **PR138-PROCEDURAL-CONTROL-01 · P1** — étudier faisabilité et sémantique des guards Case Inside et autres writers, priorité et complétude, sans inférence depuis les seuls reçus syntaxiques.
 - [ ] **PR138-CORE-REMAINDER-01 · P0** — poursuivre le reste de l'inventaire cœur, audit consolidé et omissions; autres dettes ouvertes.
+
+
+## #138 clôture et #139 — mux de constantes de package à préfixe zéro
+#138 head 75f8d72e6c97cf9be0cbc5107b45bc6d2a26ca3b, local36/36,2969/2969,8 Z3, validation-k6Rofk.log; CI PR46448360156 50/50. Fusion autorisée 03d62d691da666188dc06eed169033ad85b37b92, arbre 17dd96c64fe2b10563eafffd0273b0114250ce22 identique; CI push46454322636 50/50, artefacts15397121538/15395995888 CRC et SHA256 OK (449/237), neuf empreintes d'entrée et trois de détail vérifiées, XML1/1, 2112 vecteurs/4224 checks et8 verdicts Z3 (4 UNSAT/4 SAT) rapportés. Clôture7307135159. Union recalculée ALU98/98, cœur368/384. #139 : [mux locaux de constantes de package](constant-prefix-mux-pr139.md), quatre IDs cœur860/862/866/869, 10 valuations/60 valeurs locales/5 coordonnées de contrôle/0 paire de données attendues, fixture idem, ALU0. 33 tests ciblés et3002 suite visés,64 vecteurs/64 checks,8 Z3 modèles. Cible conditionnelle372/384, aucune promotion ni preuve de priorité, faisabilité, valeur finale, X/Z ou équivalence RTL originale. Toutes dettes historiques conservées.
+- [ ] **PR139-CONSTANT-PREFIX-MUX-01 · P0** — valider quatre mux locaux et identités de paramètres de package, gardes binaires et reçus syntaxiques.
+- [ ] **PR139-CORE-REMAINDER-01 · P0** — autres résiduels cœur puis audit consolidé, omissions et toutes dettes antérieures.
