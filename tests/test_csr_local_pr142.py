@@ -85,7 +85,7 @@ def sample(f):
     return [node,"continuous" if f==FAMILIES[3] else "AlwaysComb","top",types,resolve,
             raw,{k:layout(v) for k,v in raw.items() if layout(v) is not None},inv,{"54":("p",pw)},obs]
 
-@pytest.mark.parametrize("f,expected",zip(FAMILIES,[(7,25,0,0),(1024,0,32,5),(0,32,0,0),(12,12,2,1)]))
+@pytest.mark.parametrize("f,expected",tuple(zip(FAMILIES,[(7,25,0,0),(1024,0,32,5),(0,32,0,0),(12,12,2,1)])))
 def test_four_contracts(f,expected):
     a=sample(f);before=copy.deepcopy(a[0]);c=expand(*a)
     assert a[0]==before and c["family"]==f
