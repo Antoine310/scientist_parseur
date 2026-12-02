@@ -94,3 +94,9 @@ Les plus grandes familles du cœur sont les littéraux et noms après relevé de
 Les [certifications #155](https://github.com/Antoine310/scientist_parseur/pull/155#issuecomment-7359553444) et [#156](https://github.com/Antoine310/scientist_parseur/pull/156#issuecomment-7359598702) attestent 50/50 jobs sur leurs heads et l'audit des archives. La [#157](non-selection-literals-pr157.md) part de la #156 `03601ab780477a334fca1da70368458f02701555`. Le rejeu local `reports/pr157/run-40ge2dyx/summary.json` confirme 1 131 valeurs locales du cœur et 31 de l'ALU, avec 24 refus sur le cœur, 15 tests ciblés, 3 516 au total et six contrôles en simulation. La CI et l'audit du head restent à constater.
 
 Le relevé indépendant de l'archive #156 indique aussi 725 formes AST de copie directe entre deux noms de type sérialisé identique dans le cœur et 43 dans l'ALU. Ce nombre sert de point de départ à un contrôle de résolution des cibles et sources. Les formes avec conversion ou types différents restent ouvertes.
+
+## Copies directes #158
+
+La [PR157](https://github.com/Antoine310/scientist_parseur/pull/157) est empilée sur la #156. La [#158](non-selection-copies-pr158.md) part de son head `89aec7689686ef5813b365ca1d6c6ef1bfa4d914`. Le rejeu local `reports/pr158/run-065_t2q1/summary.json` admet 384 copies sur le cœur et 37 sur l'ALU, soit 6 702 et 867 paires. Validation Cloud, 11 tests ciblés, 3 527 au total, 256 valeurs binaires simulées et 513 vérifications. Les CI et audits du jalon restent à constater.
+
+Le relevé des déclarations identifie 250 références à des localparams directs de `cv32e40p_pkg` dans les 252 refus liés à une source non résolue comme signal. Il motive un lot séparé avec preuve de déclaration, d'initialiseur et de valeur locale. Les autres refus, la composition de contexte et les contrats temporels restent ouverts.
