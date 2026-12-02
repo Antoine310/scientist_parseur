@@ -31,3 +31,7 @@ La [#149](omitted-selected-shift-pr149.md) part de ce head et couvre le décalag
 La [certification pré-fusion #147](https://github.com/Antoine310/scientist_parseur/pull/147#issuecomment-7351393850) fixe l'état du brouillon `8f42130f1c5e175fceb0e311094bf99027b2d9c8`. CI 46919658243 à 50/50, archives 15627997159 et 15626976805 auditées. 140 valuations reconstruites, les quatre témoins Z3 recalculés. Le brouillon reste ouvert.
 
 La [#149](https://github.com/Antoine310/scientist_parseur/pull/149) est empilée sur `66839e527357fe0193b4ad0d0614f8f888155837`. La validation locale a exécuté 9 tests ciblés, 3 442 pour la suite, 524 288 reconstructions par corpus, 304 vecteurs de fixture et 7 requêtes Z3. Le runner a confirmé le reçu PR146 et le refus explicite de la concaténation au site 114. Rapports `reports/pr149/run-6xvr875f/summary.json` et `reports/pr149-formal/run-0wy7cdk4/summary.json`. La CI et l'audit restent à constater sur le head publié.
+
+## Jalon initial #150
+
+La [#150](omitted-selected-sums-pr150.md) part de la #149 validée localement sur `17b6e9c5a8668cf412307052b9c32d077f734f04`. Le rejeu du producteur des sommes modulaires sur l'archive #146 admet les sites mult 271 et 305, 259 positions d'opérandes. L'oracle, les tests, la simulation, le formel et la CI de ce nouveau contrat restent à établir. Après ces deux sites, les compositions du multiplicateur aux lignes 108 et 114 restent ouvertes, avec le champ de pattern structuré et les cinq cibles refusées.
