@@ -88,3 +88,9 @@ Les [certifications #152](https://github.com/Antoine310/scientist_parseur/pull/1
 La [PR155](https://github.com/Antoine310/scientist_parseur/pull/155) a été publiée sur `4ac6a7e60d7eb8650fdb55de259df974c9cc9573`. Sa CI est le [run 46974604060](https://github.com/Antoine310/scientist_parseur/actions/runs/46974604060). Le [sous-inventaire #156](non-selection-inventory-pr156.md) reprend les 2 594 occurrences sans syntaxe de sélection sur le cœur et les 133 de l'ALU. Le rejeu local est `reports/pr156/run-pna0ckmz/summary.json`, avec 8 tests ciblés et 3 501 au total. Les CI et audits du jalon restent à constater.
 
 Les plus grandes familles du cœur sont les littéraux et noms après relevé des conversions extérieures. Ce résultat donne une base pour choisir des contrats locaux de valeur et de liaison exactes. Les analyses de contexte, les conversions, la composition intercycle et la migration du walker restent ouvertes.
+
+## Valeurs locales #157
+
+Les [certifications #155](https://github.com/Antoine310/scientist_parseur/pull/155#issuecomment-7359553444) et [#156](https://github.com/Antoine310/scientist_parseur/pull/156#issuecomment-7359598702) attestent 50/50 jobs sur leurs heads et l'audit des archives. La [#157](non-selection-literals-pr157.md) part de la #156 `03601ab780477a334fca1da70368458f02701555`. Le rejeu local `reports/pr157/run-40ge2dyx/summary.json` confirme 1 131 valeurs locales du cœur et 31 de l'ALU, avec 24 refus sur le cœur, 15 tests ciblés, 3 516 au total et six contrôles en simulation. La CI et l'audit du head restent à constater.
+
+Le relevé indépendant de l'archive #156 indique aussi 725 formes AST de copie directe entre deux noms de type sérialisé identique dans le cœur et 43 dans l'ALU. Ce nombre sert de point de départ à un contrôle de résolution des cibles et sources. Les formes avec conversion ou types différents restent ouvertes.

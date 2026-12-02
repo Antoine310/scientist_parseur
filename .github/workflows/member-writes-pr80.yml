@@ -754,6 +754,15 @@ jobs:
           test -f "${refs[0]}"
           python -m scripts.run_non_selection_inventory_pr156 --out reports/pr156 --reference "${refs[0]}" --reports-root reports
 
+      - name: PR157 equal-width literal candidates without selections
+        run: |
+          set -euo pipefail
+          python -m pytest -q tests/test_non_selection_literals_pr157.py
+          refs=(reports/pr80/run-*/reference/run-*/diagnostics.result.json)
+          test "${#refs[@]}" -eq 1
+          test -f "${refs[0]}"
+          python -m scripts.run_non_selection_literals_pr157 --out reports/pr157 --reference "${refs[0]}" --reports-root reports
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1111,3 +1120,5 @@ jobs:
             reports/pr154/**/*.json
             reports/pr155/**/*.json
             reports/pr156/**/*.json
+            reports/pr157/**/*.json
+            reports/pr157/**/simulation/simulation_results.xml
