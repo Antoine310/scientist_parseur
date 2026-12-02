@@ -11,4 +11,15 @@ L'identité part du rejeu PR146 et des déclarations exactes. Seuls `$signed` et
 
 ## Jalon initial
 
-Rejeu Python sur l'AST, l'index et le graphe archivés de la #146, avec deux candidats, cinq refus, 37 paires de positions et 27 zéros locaux. Ce contrôle a exercé le producteur sur une référence réelle archivée. L'oracle de corpus séparé, les tests, la simulation, les propriétés Z3 et la CI restent à valider avant certification. Les soustractions, multiplications, sommes et décalages contenant des appels imbriqués restent à traiter.
+Rejeu Python sur l'AST, l'index et le graphe archivés de la #146, avec deux candidats, cinq refus, 37 paires de positions et 27 zéros locaux. Les cinq vecteurs d'expression imbriqués, le pattern structuré et les cibles refusées restent au registre, notamment `PR146-OMISSION-SEMANTICS-01`.
+
+## Validations
+
+Le runner élabore une fixture et vérifie aussi le cœur épinglé. Il compare le rapport frère PR146 sur la même référence lorsqu'il est disponible. L'oracle compare l'identité des deux sites, les sélections et conversions, et toutes les 131 104 entrées binaires locales des deux formes par corpus. La fixture exerce une branche englobante, les deux signes, la lane opposée et un appel imbriqué refusé. Verilator et cocotb vérifient 1 024 vecteurs et 2 048 sorties. Z3 confronte deux modèles binaires à des formules indépendantes et fournit trois témoins pour les mutants de signe, de zéro et de lane. L'oracle statique est appliqué au RTL officiel. La simulation et le formel couvrent respectivement la fixture et les modèles locaux.
+
+```bash
+python -m pytest -q tests/test_omitted_selected_cast_pr148.py
+python -m pytest -q
+python -m scripts.run_omitted_selected_cast_pr148 --out reports/pr148
+python -m scripts.prove_omitted_selected_cast_pr148 --out reports/pr148-formal
+```

@@ -1110,3 +1110,7 @@ Head initial 645b752b4c20368689537537805cae26e641c6d8 : local fixture 3/3, simul
 - [x] **PR146-OMISSION-RECEIPTS-01 · P0** — contrat de reçus certifié [après fusion](https://github.com/Antoine310/scientist_parseur/pull/146#issuecomment-7350808522). L'entrée précédente conserve l'état à l'ouverture de la PR.
 - **PR146-OMISSION-SEMANTICS-01 · P0** — la #147 traite cinq des 13 formes au niveau du site. Les sept arguments d'appel, le champ de pattern structuré, les cinq cibles refusées et la migration du walker restent ouverts.
 - [ ] **PR147-ENUM-MUX-SCOPE-01 · P1** — composer les résultats locaux avec les gardes et les écritures, couvrir X/Z et confronter les résultats au RTL d'origine. Le [contrat #147](omitted-enum-mux-pr147.md) borne les deux formes analysées.
+
+## #148 — conversions de sélections dans les appels
+
+Le [contrat #148](omitted-selected-casts-pr148.md) couvre deux appels directs sur sept. Cinq formes composées restent dans `PR146-OMISSION-SEMANTICS-01`. Le site mult 312 permet d'étudier ensuite le décalage arithmétique suivi de troncature. Garder les autres familles et la migration du walker ouvertes.

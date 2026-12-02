@@ -39,7 +39,7 @@ def expand(ast, receipt, resolve, raw, declared):
         conversions.append((expr, pointer))
         expr = expr.get("operand")
         pointer += "/operand"
-    require(kind(expr) == "Call", "not_direct_signedness_call")
+    require(conversions and kind(expr) == "Call", "not_direct_signedness_call")
     callee = expr.get("subroutine")
     require(isinstance(callee, str) and callee in SIGNEDNESS, "not_builtin_signedness_call")
     arguments = expr.get("arguments")
