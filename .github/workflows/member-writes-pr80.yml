@@ -680,6 +680,15 @@ jobs:
           test -f "${refs[0]}"
           python -m scripts.run_omitted_selected_cast_pr148 --out reports/pr148 --reference "${refs[0]}" --reports-root reports
 
+      - name: PR149 arithmetic shift of an omitted fixed slice
+        run: |
+          set -euo pipefail
+          python -m pytest -q tests/test_omitted_selected_shift_pr149.py
+          refs=(reports/pr80/run-*/reference/run-*/diagnostics.result.json)
+          test "${#refs[@]}" -eq 1
+          test -f "${refs[0]}"
+          python -m scripts.run_omitted_selected_shift_pr149 --out reports/pr149 --reference "${refs[0]}" --reports-root reports
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1025,3 +1034,5 @@ jobs:
             reports/pr147/**/simulation/simulation_results.xml
             reports/pr148/**/*.json
             reports/pr148/**/simulation/simulation_results.xml
+            reports/pr149/**/*.json
+            reports/pr149/**/simulation/simulation_results.xml

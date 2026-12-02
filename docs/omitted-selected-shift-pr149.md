@@ -7,3 +7,14 @@ Le résultat est une table de coordonnées pour chaque encodage du décalage. La
 ## Jalon initial
 
 Rejeu Python sur les artefacts post-fusion de la #146. Résultat, un candidat au site 312 avec quatre choix et 64 positions, et un refus au site 114. La fixture, l'oracle exhaustif, les tests, la simulation, les propriétés formelles et la CI restent à construire avant certification.
+
+## Validation locale
+
+Tests ciblés, 9. Suite Python, 3 442. L'oracle arithmétique indépendant vérifie 524 288 reconstructions binaires par corpus, au cœur et sur fixture, à partir des coordonnées rapportées. Le runner compare exactement le rapport frère PR146 sur la même référence. La simulation de la fixture couvre 304 entrées, y compris les quatre décalages et des variations de bits hors tranche. Les quatre propriétés de modèles Z3 sont UNSAT et trois mutants produisent chacun un témoin SAT. La CI du head et l'audit des archives restent à vérifier.
+
+```bash
+python -m pytest -q tests/test_omitted_selected_shift_pr149.py
+python -m pytest -q
+python -m scripts.run_omitted_selected_shift_pr149 --out reports/pr149
+python -m scripts.prove_omitted_selected_shift_pr149 --out reports/pr149-formal
+```

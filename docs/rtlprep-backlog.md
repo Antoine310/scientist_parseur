@@ -1114,3 +1114,7 @@ Head initial 645b752b4c20368689537537805cae26e641c6d8 : local fixture 3/3, simul
 ## #148 — conversions de sélections dans les appels
 
 Le [contrat #148](omitted-selected-casts-pr148.md) couvre deux appels directs sur sept. Cinq formes composées restent dans `PR146-OMISSION-SEMANTICS-01`. Le site mult 312 permet d'étudier ensuite le décalage arithmétique suivi de troncature. Garder les autres familles et la migration du walker ouvertes.
+
+## #149 — décalage arithmétique d'une tranche
+
+Le [contrat #149](omitted-selected-shift-pr149.md) couvre le site mult 312 et conserve le refus explicite de la concaténation du site mult 114. Quatre appels composés restent à traiter dans `PR146-OMISSION-SEMANTICS-01`, avec le pattern structuré et les cibles refusées. Ce canal local n'établit ni la valeur finale du signal ni un effet intercycle.
