@@ -296,3 +296,9 @@ Head initial 645b752b4c20368689537537805cae26e641c6d8 : local fixture 3/3, simul
 
 ## #145 clôture et #146 — reçus syntaxiques des omissions
 #145 fusion 64d5c58a235d620c07470f31cf3d763b8d1e9646, CI push 46855507437 50/50, clôture 7342109625. Local 77/3389, audit post-fusion conforme. #146 : 13 omissions et 5 cibles refusées, reçus syntaxiques et provenance, aucune promotion ni résolution sémantique de cible. Voir [contrat](capture-omissions-pr146.md). Validation à effectuer ; toutes dettes conservées.
+
+## #146 clôture et #147 — sémantique locale des conditions de mux
+
+La [certification post-fusion #146](https://github.com/Antoine310/scientist_parseur/pull/146#issuecomment-7350808522) consigne le run 46914368986 à 50/50 sur `69e6a7409ea7f2d55ae4813b554da8b352fb7286`, les 18 sites, les 30 reçus et les archives auditées. La suite Python de la base a été réexécutée avec 3 406 succès.
+
+La #147 ajoute des étapes aux jobs historiques member et formal. Validation Cloud avant publication sur Python 3.11.18, slang 12.1.0, OSS CAD Suite 2026-11-18 et cocotb 2.0.1. 17 tests ciblés et 3 423 pour la suite complète, cinq candidats et 70 valuations sur le cœur, cinq candidats et un refus sur la fixture, 512 vecteurs de simulation (2 560 contrôles), 4 résultats UNSAT et 4 témoins SAT sur modèles locaux. Une exécution initiale a révélé une unité de compilation vide lors de la récupération du pointeur enum et a été corrigée avec un test de régression. L'[artefact](omitted-enum-mux-pr147.md) décrit le contrat et les commandes. Les résultats GitHub de la #147 seront liés au SHA testé dans la discussion de la PR.

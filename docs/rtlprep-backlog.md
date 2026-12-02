@@ -1104,3 +1104,9 @@ Head initial 645b752b4c20368689537537805cae26e641c6d8 : local fixture 3/3, simul
 
 - [ ] **PR146-OMISSION-RECEIPTS-01 · P0** — valider 18 reçus de sites et les sélections, sans changement des identifiants historiques.
 - [ ] **PR146-OMISSION-SEMANTICS-01 · P0** — résolution des 13 formes et 5 cibles, migration et portée du walker, dettes PR101-CAPTURE-01 et PR104-MIGRATE-01 conservées.
+
+## #146 clôture et #147 — conditions de mux enum
+
+- [x] **PR146-OMISSION-RECEIPTS-01 · P0** — contrat de reçus certifié [après fusion](https://github.com/Antoine310/scientist_parseur/pull/146#issuecomment-7350808522). L'entrée précédente conserve l'état à l'ouverture de la PR.
+- **PR146-OMISSION-SEMANTICS-01 · P0** — la #147 traite cinq des 13 formes au niveau du site. Les sept arguments d'appel, le champ de pattern structuré, les cinq cibles refusées et la migration du walker restent ouverts.
+- [ ] **PR147-ENUM-MUX-SCOPE-01 · P1** — composer les résultats locaux avec les gardes et les écritures, couvrir X/Z et confronter les résultats au RTL d'origine. Le [contrat #147](omitted-enum-mux-pr147.md) borne les deux formes analysées.
