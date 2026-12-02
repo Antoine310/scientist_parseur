@@ -1126,3 +1126,7 @@ Le [contrat #150](omitted-selected-sums-pr150.md) traite les sites mult 271 et 3
 ## #151 — dernières compositions d'arguments d'appel du lot PR146
 
 Le [contrat #151](omitted-signed-concats-pr151.md) traite mult 108 et 114 par deux compositions de concaténations signées. Le champ de pattern structuré et les cinq cibles refusées restent dans `PR146-OMISSION-SEMANTICS-01`, avec la migration de la capture. L'exposition des nouveaux faits et la composition des contextes restent ouvertes dans les axes C, D et H.
+
+## #152 — pattern structuré et union des omissions de la porte historique
+
+Le [contrat #152](omitted-structured-pattern-pr152.md) traite le champ de pattern au site CSR 954 et vérifie l'union des 13 occurrences de la porte historique dans les rapports #147–#152. La dette `PR146-OMISSION-SEMANTICS-01` reste ouverte pour les cinq cibles, la migration du walker et le passage des résultats locaux à la composition.

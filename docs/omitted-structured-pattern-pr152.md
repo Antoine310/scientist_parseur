@@ -16,3 +16,16 @@ L'identité combine l'alias exact du package, les reçus de tokens de membres du
 ## Jalon initial
 
 Rejeu du producteur sur l'archive #146, un candidat, six champs, sept positions. La validation indépendante, la fixture, les tests négatifs, la simulation, les preuves et la CI restent à construire. Les cinq cibles historiques refusées constituent la prochaine population prioritaire.
+
+## Validation locale
+
+8 tests ciblés et 3 468 dans la suite complète. L'oracle de positions confirme les sept coordonnées et les quatre valeurs enum. Il reconstruit 128 encodages sur le cœur et autant sur la fixture. La simulation de la fixture couvre les mêmes encodages avec variations du garde et des bits ignorés, soit 512 contrôles. Un sélecteur littéral reste en refus explicite sur la fixture. Le modèle binaire Z3 donne un UNSAT et trois témoins SAT pour les permutations ou sélections erronées.
+
+Le runner vérifie sur les mêmes empreintes d'entrée l'union exacte des 13 occurrences de la porte historique couvertes par les rapports #147 à #152. Comptes par producteur, 5, 2, 1, 2, 2, 1. Les cinq cibles refusées et les 2 594 occurrences sans syntaxe de sélection appartiennent à d'autres classes du census. La CI et l'audit du head restent à constater.
+
+```bash
+python -m pytest -q tests/test_omitted_structured_pattern_pr152.py
+python -m pytest -q
+python -m scripts.run_omitted_structured_pattern_pr152 --out reports/pr152
+python -m scripts.prove_omitted_structured_pattern_pr152 --out reports/pr152-formal
+```
