@@ -1097,3 +1097,10 @@ Head initial 645b752b4c20368689537537805cae26e641c6d8 : local fixture 3/3, simul
 
 - [ ] **PR145-PERF-OBS-01 · P1** — mesures CPU/RSS couplées du replay consolidé cœur, mêmes corpus et versions ; les budgets structurels ne sont pas des budgets de temps ou mémoire. À articuler avec PR123-PERF-OBS-01.
 - [ ] **PR145-CORE-CONSOLIDATION-01 · P0 (validation)** — 77 ciblés,3389 suite attendus ; matrice et partitions, 31 accords de vecteurs locaux, comparaison fraternelle36 rapports et certification post-fusion. Aucune clôture avant validation du SHA.
+
+
+## #145 clôture et #146 — reçus syntaxiques des omissions
+#145 fusion 64d5c58a235d620c07470f31cf3d763b8d1e9646, CI push 46855507437 50/50, clôture 7342109625. Local 77/3389, audit post-fusion conforme. #146 : 13 omissions et 5 cibles refusées, reçus syntaxiques et provenance, aucune promotion ni résolution sémantique de cible. Voir [contrat](capture-omissions-pr146.md). Validation à effectuer ; toutes dettes conservées.
+
+- [ ] **PR146-OMISSION-RECEIPTS-01 · P0** — valider 18 reçus de sites et les sélections, sans changement des identifiants historiques.
+- [ ] **PR146-OMISSION-SEMANTICS-01 · P0** — résolution des 13 formes et 5 cibles, migration et portée du walker, dettes PR101-CAPTURE-01 et PR104-MIGRATE-01 conservées.
