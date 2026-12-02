@@ -41,3 +41,7 @@ La [#150](omitted-selected-sums-pr150.md) part de la #149 validée localement su
 La [certification pré-fusion #148](https://github.com/Antoine310/scientist_parseur/pull/148#issuecomment-7351580931) fixe le brouillon `66839e527357fe0193b4ad0d0614f8f888155837`, CI 46921232737 à 50/50. Archives 15630330526 et 15629150326 auditées, 262 208 reconstructions et trois témoins SAT recalculés. La #149 est en attente d'audit au [run 46922424492](https://github.com/Antoine310/scientist_parseur/actions/runs/46922424492).
 
 La [#150](https://github.com/Antoine310/scientist_parseur/pull/150) a passé 10 tests ciblés, 3 452 dans la suite, les 3 250 combinaisons par corpus, les 512 stimuli simulés et les cinq requêtes Z3. Le premier test négatif de largeur attendait un diagnostic de layout alors que le contrôle de largeur du cast intervient avant. Les deux refus sont testés séparément sur la version validée. Rapports `reports/pr150/run-ytdqv65f/summary.json` et `reports/pr150-formal/run-vfxhqftu/summary.json`. La CI et l'audit du head restent à constater.
+
+## Jalon initial #151
+
+La [#151](omitted-signed-concats-pr151.md) part de la #150 validée localement sur `37ea864a35db7520c69390a731e986f5ab04ff15`. Le rejeu de l'archive #146 retrouve les sites mult 108 et 114 qui complètent le lot des sept arguments d'appel. À ce jalon, le producteur et le contrat sont sauvegardés, la validation indépendante et la CI restent à effectuer. Le champ de pattern structuré et les cinq cibles refusées sont toujours au backlog.
