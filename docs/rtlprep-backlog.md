@@ -1118,3 +1118,7 @@ Le [contrat #148](omitted-selected-casts-pr148.md) couvre deux appels directs su
 ## #149 — décalage arithmétique d'une tranche
 
 Le [contrat #149](omitted-selected-shift-pr149.md) couvre le site mult 312 et conserve le refus explicite de la concaténation du site mult 114. Quatre appels composés restent à traiter dans `PR146-OMISSION-SEMANTICS-01`, avec le pattern structuré et les cibles refusées. Ce canal local n'établit ni la valeur finale du signal ni un effet intercycle.
+
+## #150 — sommes modulaires de sélections
+
+Le [contrat #150](omitted-selected-sums-pr150.md) traite les sites mult 271 et 305. Les compositions aux lignes 108 et 114, le pattern structuré et les cinq cibles refusées restent suivis par `PR146-OMISSION-SEMANTICS-01`.

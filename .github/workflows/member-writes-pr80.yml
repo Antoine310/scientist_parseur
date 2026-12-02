@@ -689,6 +689,15 @@ jobs:
           test -f "${refs[0]}"
           python -m scripts.run_omitted_selected_shift_pr149 --out reports/pr149 --reference "${refs[0]}" --reports-root reports
 
+      - name: PR150 signed modular sums of omitted selections
+        run: |
+          set -euo pipefail
+          python -m pytest -q tests/test_omitted_selected_sum_pr150.py
+          refs=(reports/pr80/run-*/reference/run-*/diagnostics.result.json)
+          test "${#refs[@]}" -eq 1
+          test -f "${refs[0]}"
+          python -m scripts.run_omitted_selected_sum_pr150 --out reports/pr150 --reference "${refs[0]}" --reports-root reports
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1036,3 +1045,5 @@ jobs:
             reports/pr148/**/simulation/simulation_results.xml
             reports/pr149/**/*.json
             reports/pr149/**/simulation/simulation_results.xml
+            reports/pr150/**/*.json
+            reports/pr150/**/simulation/simulation_results.xml

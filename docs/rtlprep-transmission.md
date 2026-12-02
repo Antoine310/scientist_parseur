@@ -35,3 +35,9 @@ La [#149](https://github.com/Antoine310/scientist_parseur/pull/149) est empilée
 ## Jalon initial #150
 
 La [#150](omitted-selected-sums-pr150.md) part de la #149 validée localement sur `17b6e9c5a8668cf412307052b9c32d077f734f04`. Le rejeu du producteur des sommes modulaires sur l'archive #146 admet les sites mult 271 et 305, 259 positions d'opérandes. L'oracle, les tests, la simulation, le formel et la CI de ce nouveau contrat restent à établir. Après ces deux sites, les compositions du multiplicateur aux lignes 108 et 114 restent ouvertes, avec le champ de pattern structuré et les cinq cibles refusées.
+
+## Certification #148 et validation locale #150
+
+La [certification pré-fusion #148](https://github.com/Antoine310/scientist_parseur/pull/148#issuecomment-7351580931) fixe le brouillon `66839e527357fe0193b4ad0d0614f8f888155837`, CI 46921232737 à 50/50. Archives 15630330526 et 15629150326 auditées, 262 208 reconstructions et trois témoins SAT recalculés. La #149 est en attente d'audit au [run 46922424492](https://github.com/Antoine310/scientist_parseur/actions/runs/46922424492).
+
+La [#150](https://github.com/Antoine310/scientist_parseur/pull/150) a passé 10 tests ciblés, 3 452 dans la suite, les 3 250 combinaisons par corpus, les 512 stimuli simulés et les cinq requêtes Z3. Le premier test négatif de largeur attendait un diagnostic de layout alors que le contrôle de largeur du cast intervient avant. Les deux refus sont testés séparément sur la version validée. Rapports `reports/pr150/run-ytdqv65f/summary.json` et `reports/pr150-formal/run-vfxhqftu/summary.json`. La CI et l'audit du head restent à constater.
