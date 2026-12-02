@@ -734,6 +734,17 @@ jobs:
           test -f "${refs[0]}"
           python -m scripts.run_omission_knowledge_pr154 --out reports/pr154 --reference "${refs[0]}" --reports-root reports
 
+      - name: PR155 omission knowledge API, CLI and MCP stdio parity
+        run: |
+          set -euo pipefail
+          catalogs=(reports/pr154/run-*/core.omission-knowledge.json)
+          indexes=(reports/pr80/run-*/reference/run-*/core/run-*/static/rtl_index.json)
+          test "${#catalogs[@]}" -eq 1
+          test "${#indexes[@]}" -eq 1
+          test -f "${catalogs[0]}"
+          test -f "${indexes[0]}"
+          python -m scripts.run_omission_query_pr155 --out reports/pr155 --catalog "${catalogs[0]}" --index "${indexes[0]}"
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1089,3 +1100,4 @@ jobs:
             reports/pr152/**/simulation/simulation_results.xml
             reports/pr153/**/*.json
             reports/pr154/**/*.json
+            reports/pr155/**/*.json

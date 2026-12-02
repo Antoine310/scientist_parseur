@@ -76,3 +76,9 @@ Le prochain chantier peut réutiliser ces rapports pour un premier canal de cons
 - Le [catalogue #154](omission-knowledge-pr154.md) part de la #153 sur `d0c5acd072b219a243057fc49fc93427018538bb`. Il conserve les huit rapports natifs et relie 18 occurrences, avec 13 candidats locaux, cinq liaisons historiques et six refus de périmètre. Huit tests ciblés, 3 485 tests au total et runner `reports/pr154/run-4_j8iqwj/summary.json` réussi. Les premiers tests synthétiques utilisaient des pointeurs hors du préfixe `/design/members/`. Les fixtures ont été corrigées. CI et audit à constater.
 
 La consultation de ce catalogue est le prochain jalon des axes C et H. Les reçus locaux et candidats NBA gardent leurs propres contrats. Le travail de composition de l'axe D reste ouvert.
+
+## Reprise #155
+
+La [consultation #155](omission-query-pr155.md) s'appuie sur le catalogue versionné du head #154 `3b2c09a752370068a134b3003695edbbcd89878b`. Une commande CLI et l'outil MCP optionnel exposent les résultats par instance, pointeur AST et statut, avec des pages bornées. L'outil reçoit des filtres et jamais de chemin. Validation Cloud, 16 tests ciblés, 3 493 tests au total et sept réponses identiques par API, CLI et MCP dans `reports/pr155-final/run-npqbusj2/summary.json`. Le verdict CI et l'audit du head restent à constater.
+
+Les [certifications #152](https://github.com/Antoine310/scientist_parseur/pull/152#issuecomment-7359298712), [#153](https://github.com/Antoine310/scientist_parseur/pull/153#issuecomment-7359296713) et [#154](https://github.com/Antoine310/scientist_parseur/pull/154#issuecomment-7359300246) établissent 50/50 jobs sur chaque head et consignent les audits ZIP/CRC/SHA256. L'audit indépendant du catalogue #154 reproduit les digests compacts en conservant l'ordre des clés des rapports, comme le format de publication. Les statuts historiques du flat sont préservés.

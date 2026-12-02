@@ -66,6 +66,14 @@ def main() -> int:
     kq.add_argument("--outer-index", type=int)
     kq.add_argument("--limit", type=int, default=20)
     kq.add_argument("--offset", type=int, default=0)
+    oq = sub.add_parser("omission-knowledge", help="consulter un catalogue d'occurrences hors capture")
+    oq.add_argument("catalog", type=Path)
+    oq.add_argument("--ast-path")
+    oq.add_argument("--instance")
+    oq.add_argument("--status", choices=("binary_local_candidate", "prior_positional_evidence"))
+    oq.add_argument("--include-native", action="store_true")
+    oq.add_argument("--limit", type=int, default=20)
+    oq.add_argument("--offset", type=int, default=0)
     kf = sub.add_parser("knowledge-frontier", help="frontières locales et pistes structurelles séparées")
     kf.add_argument("snapshot", type=Path)
     kf.add_argument("--mode", required=True, choices=("strict","exploratory"))
@@ -95,6 +103,7 @@ def main() -> int:
     mcp_cmd.add_argument("--reports-dir", type=Path, default=None, help="dossier des rapports JSON existants")
     mcp_cmd.add_argument("--selection-census", type=Path, default=None, help="census V1/V2 explicitement autorisé")
     mcp_cmd.add_argument("--knowledge", type=Path, default=None, help="snapshot de connaissances explicitement autorisé")
+    mcp_cmd.add_argument("--omission-knowledge", type=Path, help="catalogue hors capture explicitement autorisé")
     q = sub.add_parser("query", help="interroger un rtl_index.json déjà généré")
     q.add_argument("index_file")
     qsub = q.add_subparsers(dest="query_type", required=True)
@@ -126,7 +135,8 @@ def main() -> int:
             serve(index_file=args.index, graph_file=args.graph,
                   manifest_file=args.manifest, reports_dir=args.reports_dir,
                   **({"census_file":args.selection_census} if args.selection_census is not None else {}),
-                  **({"knowledge_file":args.knowledge} if args.knowledge is not None else {}))
+                  **({"knowledge_file":args.knowledge} if args.knowledge is not None else {}),
+                  **({"omission_knowledge_file":args.omission_knowledge} if args.omission_knowledge is not None else {}))
             return 0
         except (OSError, ValueError, RuntimeError) as exc:
             p.exit(2, f"Erreur MCP : {exc}\\n")
@@ -177,6 +187,13 @@ def main() -> int:
                                   assignment_id=args.assignment_id,target=args.target,outer_index=args.outer_index,
                                   graph=graph,graph_sha256=sha,limit=args.limit,offset=args.offset)
             print(json.dumps(result,ensure_ascii=False,indent=2))
+            return 0
+        if args.cmd == "omission-knowledge":
+            from .omission_knowledge import load_catalog, query_catalog
+            result = query_catalog(load_catalog(args.catalog), ast_path=args.ast_path,
+                                   instance=args.instance, status=args.status, include_native=args.include_native,
+                                   limit=args.limit, offset=args.offset)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
             return 0
         if args.cmd == "member-evidence":
             from .member_query import load_member_graph, query_members

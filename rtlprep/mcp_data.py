@@ -22,6 +22,7 @@ from .analysis_budgets import DEFAULT_BUDGET, measure_tree
 from .census_query import load_report as load_census, query_census, file_sha
 from .knowledge_query import load_snapshot as load_knowledge, query_knowledge, CHANNELS as KNOWLEDGE_CHANNELS, MAX_RESPONSE_BYTES as KNOWLEDGE_RESPONSE_BYTES
 from .knowledge_frontier import query_frontier, check_binding
+from .omission_knowledge import load_catalog, query_catalog
 from .census_query import _load as _load_with_digest
 from .member_query import (MAX_GRAPH_BYTES as MEMBER_GRAPH_BYTES, member_summary,
                            query_members)
@@ -84,14 +85,22 @@ class ReadOnlyRtl:
                  graph_file: Path | None = None,
                  manifest_file: Path | None = None,
                  reports_dir: Path | None = None,
-                 census_file: Path | None = None, knowledge_file: Path | None = None) -> None:
-        if not any((index_file, graph_file, reports_dir, census_file, knowledge_file)):
-            raise ValueError("Fournir --index, --graph, --reports-dir, --selection-census ou --knowledge")
-        self.index = (_load_json(Path(index_file), max_bytes=MAX_INDEX_BYTES)
-                      if index_file is not None else None)
+                 census_file: Path | None = None, knowledge_file: Path | None = None,
+                 omission_knowledge_file: Path | None = None) -> None:
+        if not any((index_file, graph_file, reports_dir, census_file, knowledge_file, omission_knowledge_file)):
+            raise ValueError("Fournir --index, --graph, --reports-dir, --selection-census, --knowledge ou --omission-knowledge")
+        artifact_hashes = {}
+        if index_file is not None and omission_knowledge_file is not None:
+            self.index, artifact_hashes["rtl_index.json"] = _load_with_digest(Path(index_file), MAX_INDEX_BYTES)
+        else:
+            self.index = (_load_json(Path(index_file), max_bytes=MAX_INDEX_BYTES)
+                          if index_file is not None else None)
         self._knowledge_graph_sha256 = None
-        if graph_file is not None and knowledge_file is not None:
-            self.graph,self._knowledge_graph_sha256 = _load_with_digest(Path(graph_file),MAX_GRAPH_BYTES)
+        if graph_file is not None and (knowledge_file is not None or omission_knowledge_file is not None):
+            self.graph, graph_hash = _load_with_digest(Path(graph_file), MAX_GRAPH_BYTES)
+            artifact_hashes["rtl_dependencies.json"] = graph_hash
+            if knowledge_file is not None:
+                self._knowledge_graph_sha256 = graph_hash
         else:
             self.graph = (_load_json(Path(graph_file), max_bytes=MAX_GRAPH_BYTES)
                           if graph_file is not None else None)
@@ -129,6 +138,14 @@ class ReadOnlyRtl:
             if self.selection_census_report is not None:
                 if any(self.selection_census_report[k]!=knowledge[k] for k in ("top","source_fingerprint","input_sha256")):
                     raise ValueError("Knowledge et census : artefacts incompatibles")
+        self.omission_catalog = load_catalog(omission_knowledge_file) if omission_knowledge_file is not None else None
+        if self.omission_catalog is not None:
+            expected = self.omission_catalog["input_sha256"]
+            if any(expected[k] != digest for k, digest in artifact_hashes.items()):
+                raise ValueError("Catalogue hors capture : artefacts incompatibles")
+            for other in (self.selection_census_report, self.knowledge_report):
+                if other is not None and other["input_sha256"] != expected:
+                    raise ValueError("Catalogue hors capture : rapport d'une autre élaboration")
         self.design = load_design(manifest_file) if manifest_file is not None else None
         # The same top is not sufficient to establish the same RTL revision.
         # Missing fingerprints remain explicitly unverifiable (older fixtures).
@@ -519,6 +536,14 @@ class ReadOnlyRtl:
             raise ValueError("Knowledge non configuré")
         return query_knowledge(self.knowledge_report,category=category,target=target,status=status,
                                assignment_id=assignment_id,outer_index=outer_index,limit=limit,offset=offset)
+
+    def omission_knowledge(self, ast_path: str | None = None, instance: str | None = None,
+                           status: str | None = None, include_native: bool = False,
+                           limit: int = 20, offset: int = 0):
+        if self.omission_catalog is None:
+            raise ValueError("Catalogue hors capture non configuré")
+        return query_catalog(self.omission_catalog, ast_path=ast_path, instance=instance, status=status,
+                             include_native=include_native, limit=limit, offset=offset)
 
     def knowledge_frontier(self, mode: str, category: str, assignment_id: int | None = None,
                            target: str | None = None, outer_index: int | None = None,

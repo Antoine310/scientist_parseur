@@ -169,14 +169,26 @@ def create_server(snapshot: ReadOnlyRtl):
             """
             return snapshot.knowledge_frontier(mode,category,assignment_id,target,outer_index,limit,offset)
 
+    if snapshot.omission_catalog is not None:
+        @server.tool(structured_output=True)
+        def rtl_omission_knowledge(ast_path: str | None = None, instance: str | None = None,
+                                   status: str | None = None, include_native: bool = False,
+                                   limit: int = 20, offset: int = 0) -> dict[str, Any]:
+            """Lire les faits hors capture liés à une élaboration et leurs reçus.
+
+            Les candidats binaires locaux et les positions historiques ont leurs contrats natifs.
+            """
+            return snapshot.omission_knowledge(ast_path, instance, status, include_native, limit, offset)
+
     return server
 
 
 def serve(*, index_file: Path | None = None, graph_file: Path | None = None,
           manifest_file: Path | None = None,
           reports_dir: Path | None = None, census_file: Path | None = None,
-          knowledge_file: Path | None = None) -> None:
+          knowledge_file: Path | None = None, omission_knowledge_file: Path | None = None) -> None:
     """Lancer un serveur stdio : aucune écoute HTTP, stdout réservé à MCP."""
     snapshot = ReadOnlyRtl(index_file=index_file, graph_file=graph_file,
-                           manifest_file=manifest_file, reports_dir=reports_dir, census_file=census_file, knowledge_file=knowledge_file)
+                           manifest_file=manifest_file, reports_dir=reports_dir, census_file=census_file,
+                           knowledge_file=knowledge_file, omission_knowledge_file=omission_knowledge_file)
     create_server(snapshot).run(transport="stdio")
