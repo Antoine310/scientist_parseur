@@ -10,3 +10,14 @@ Le producteur réutilise la résolution de déclaration, les dispositions packed
 ## Jalon initial
 
 Rejeu du producteur sur les artefacts post-fusion #146. Deux sites admis, 66 positions pour les deux branches du mux et 1 088 pour les 32 montants de décalage. La fixture, les tests négatifs, l'oracle indépendant, la simulation, les preuves et la CI restent à valider.
+
+## Validation locale
+
+Les huit tests ciblés et les 3 460 tests de la suite ont réussi. L'oracle de corpus vérifie les 1 154 positions et 1 040 évaluations binaires sur chacun des deux corpus. Le rapport du cœur reproduit exactement les reçus PR146. La fixture admet deux sites et refuse une porte OR. Verilator et cocotb vérifient 4 096 vecteurs et 8 192 sorties. Z3 confronte les deux modèles binaires à des formules indépendantes et fournit trois témoins pour les mutants de préfixe, de signe et de décalage logique. La CI et l'audit du head restent à constater.
+
+```bash
+python -m pytest -q tests/test_omitted_signed_concat_pr151.py
+python -m pytest -q
+python -m scripts.run_omitted_signed_concat_pr151 --out reports/pr151
+python -m scripts.prove_omitted_signed_concat_pr151 --out reports/pr151-formal
+```

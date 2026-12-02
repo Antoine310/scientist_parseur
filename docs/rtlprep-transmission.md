@@ -45,3 +45,9 @@ La [#150](https://github.com/Antoine310/scientist_parseur/pull/150) a passé 10 
 ## Jalon initial #151
 
 La [#151](omitted-signed-concats-pr151.md) part de la #150 validée localement sur `37ea864a35db7520c69390a731e986f5ab04ff15`. Le rejeu de l'archive #146 retrouve les sites mult 108 et 114 qui complètent le lot des sept arguments d'appel. À ce jalon, le producteur et le contrat sont sauvegardés, la validation indépendante et la CI restent à effectuer. Le champ de pattern structuré et les cinq cibles refusées sont toujours au backlog.
+
+## Certification #149 et validation locale #151
+
+La [certification pré-fusion #149](https://github.com/Antoine310/scientist_parseur/pull/149#issuecomment-7351691206) fixe le brouillon `17b6e9c5a8668cf412307052b9c32d077f734f04`. CI 46922424492 à 50/50, archives 15630336214 et 15629810356 auditées, 1 048 576 reconstructions et trois témoins SAT recalculés. La #150 attend son audit sur le [run 46923954065](https://github.com/Antoine310/scientist_parseur/actions/runs/46923954065).
+
+La [#151](https://github.com/Antoine310/scientist_parseur/pull/151) a validé localement 8 tests ciblés et 3 460 dans la suite complète, 4 096 vecteurs simulés, 8 192 sorties et cinq requêtes Z3. Rapports `reports/pr151/run-_iqz501s/summary.json` et `reports/pr151-formal/run-sr5g79v6/summary.json`. Les sept arguments d'appel et les cinq conditions de mux disposent maintenant de modèles locaux dans les brouillons empilés. La #151 attend sa CI et son audit. Le pattern structuré est le dernier des 13 sites de la porte historique à caractériser. Les cinq cibles refusées et les 2 594 occurrences sans syntaxe de sélection suivent des contrats distincts.
