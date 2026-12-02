@@ -100,3 +100,9 @@ Le relevé indépendant de l'archive #156 indique aussi 725 formes AST de copie 
 La [PR157](https://github.com/Antoine310/scientist_parseur/pull/157) est empilée sur la #156. La [#158](non-selection-copies-pr158.md) part de son head `89aec7689686ef5813b365ca1d6c6ef1bfa4d914`. Le rejeu local `reports/pr158/run-065_t2q1/summary.json` admet 384 copies sur le cœur et 37 sur l'ALU, soit 6 702 et 867 paires. Validation Cloud, 11 tests ciblés, 3 527 au total, 256 valeurs binaires simulées et 513 vérifications. Les CI et audits du jalon restent à constater.
 
 Le relevé des déclarations identifie 250 références à des localparams directs de `cv32e40p_pkg` dans les 252 refus liés à une source non résolue comme signal. Il motive un lot séparé avec preuve de déclaration, d'initialiseur et de valeur locale. Les autres refus, la composition de contexte et les contrats temporels restent ouverts.
+
+## Constantes de package #159
+
+La [PR158](https://github.com/Antoine310/scientist_parseur/pull/158) est publiée au head `c2e33c618e17f6213cb078054c178de311add476`. La [#159](non-selection-package-pr159.md) part de ce head et confirme, dans `reports/pr159/run-2qq8ozlr/summary.json`, 250 valeurs binaires locales du cœur et deux refus de paramètres d'instance. Le rejeu concorde avec le rapport frère #158. Validation Cloud, 11 tests ciblés, 3 538 au total et six vérifications en simulation. Les audits CI viennent après la publication des heads.
+
+Les trois contrats #157–#159 s'appuient sur le sous-inventaire #156. Les admissions sont attachées aux mêmes pointeurs d'occurrences. Les répétitions entre modèles, les refus hérités et les formes encore hors contrat doivent rester distingués lors d'un rapprochement futur. Les parties du census avec conversion de largeur ou de signe, les types agrégés et la composition des contextes restent ouverts.
