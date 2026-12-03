@@ -1194,3 +1194,7 @@ Le [contrat #163](non-selection-resize-pr163.md) établit trois élargissements 
 ## #178 — contexte des écritures directes du contrôleur et du décodeur
 
 - [~] **PR178-ENUM-WRITER-CONTEXT-01 · P1** — le [rapport #178](enum-writer-context-pr178.md) lie les sites directs observés et leurs ancêtres syntaxiques. Les gardes atteignables, les interactions entre écritures, l'ordre effectif, les écritures indirectes, les transitions multi-cycles et les actions au reset restent ouverts en D et F.
+
+## #179 — les deux gardes booléennes restantes de ctrl_fsm_ns
+
+- [~] **PR179-COMPOSED-ENUM-GUARD-SCOPE-01 · P1** — le [contrat #179](composed-enum-guards-pr179.md) caractérise les deux derniers RHS locaux recensés par la #178 pour cette cible directe. Les conditions de chemin, la faisabilité, les priorités et les transitions restent ouvertes. Le catalogue et les consommateurs #176 à #178 conservent leur référentiel #175. Leur extension reste au backlog.

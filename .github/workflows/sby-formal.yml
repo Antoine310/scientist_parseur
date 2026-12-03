@@ -207,6 +207,8 @@ jobs:
         run: python -m scripts.run_non_selection_packed_transfer_pr174 --formal --out reports/pr174-formal
       - name: PR175 independent enum mux fixture (Yosys SAT)
         run: python -m scripts.run_non_selection_enum_mux_pr175 --formal --out reports/pr175-formal
+      - name: PR179 independent composed enum guard fixture (Yosys SAT)
+        run: python -m scripts.run_non_selection_composed_enum_guard_pr179 --formal --out reports/pr179-formal
       - name: Upload formal reports, proof logs and traces (even on failure)
         if: always()
         uses: actions/upload-artifact@v4
@@ -269,6 +271,7 @@ jobs:
             reports/pr173-formal/**
             reports/pr174-formal/**
             reports/pr175-formal/**
+            reports/pr179-formal/**
             reports/pr140-formal/**
             reports/pr141-formal/**
             reports/pr142-formal/**

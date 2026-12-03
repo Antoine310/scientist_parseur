@@ -27,17 +27,9 @@ def tree(expr, budget):
     raise Unsupported("not_named_scalar_tree")
 
 
-def expand(node, context, resolve, raw):
-    lhs, rhs = node["left"], node["right"]
-    nonblocking = node.get("isNonBlocking")
-    require((context in ("continuous", "AlwaysComb") and nonblocking is False)
-            or (context == "AlwaysFF" and nonblocking is True), "unsupported_scalar_tree_context")
-    require(node.get("kind") == "Assignment" and node.get("op") is None
-            and node.get("timingControl") is None, "unsupported_scalar_tree_assignment")
-    require(lhs.get("kind") == "NamedValue" and node.get("type") == lhs.get("type") == "logic",
-            "scalar_tree_type_disagreement")
-    target = endpoint(lhs, resolve, raw)
-    expression = tree(rhs, [MAX_NODES])
+def binary_tree_model(expr, resolve, raw, *, target=None, min_operators=1):
+    """Report the binary truth table and exact reads of a scalar expression."""
+    expression = tree(expr, [MAX_NODES])
     inputs = {}
     program = []
 
@@ -48,7 +40,7 @@ def expand(node, context, resolve, raw):
         if not children:
             terminal = endpoint(value, resolve, raw)
             name = terminal["signal"]
-            require(name != target["signal"], "aliased_scalar_tree_target")
+            require(name != target, "aliased_scalar_tree_target")
             inputs[name] = terminal
             program.append({"rhs_path": path, "signal": name})
         else:
@@ -58,7 +50,7 @@ def expand(node, context, resolve, raw):
             program.append({"rhs_path": path, "operator": value["op"]})
 
     emit(expression, "")
-    require(sum("operator" in term for term in program) >= 2, "not_composed_scalar_tree")
+    require(sum("operator" in term for term in program) >= min_operators, "not_composed_scalar_tree")
     require(len(inputs) <= MAX_INPUTS, "scalar_tree_input_budget")
     names = sorted(inputs)
 
@@ -75,14 +67,30 @@ def expand(node, context, resolve, raw):
                 stack[-1] = int(TABLES[term["operator"]][2 * stack[-1] + right])
         return str(stack[0])
 
+    return {"inputs": [inputs[name] for name in names], "postfix": program,
+            "output_by_input_mask": "".join(map(evaluate, range(1 << len(names))))}
+
+
+
+def expand(node, context, resolve, raw):
+    lhs, rhs = node["left"], node["right"]
+    nonblocking = node.get("isNonBlocking")
+    require((context in ("continuous", "AlwaysComb") and nonblocking is False)
+            or (context == "AlwaysFF" and nonblocking is True), "unsupported_scalar_tree_context")
+    require(node.get("kind") == "Assignment" and node.get("op") is None
+            and node.get("timingControl") is None, "unsupported_scalar_tree_assignment")
+    require(lhs.get("kind") == "NamedValue" and node.get("type") == lhs.get("type") == "logic",
+            "scalar_tree_type_disagreement")
+    target = endpoint(lhs, resolve, raw)
+    model = binary_tree_model(rhs, resolve, raw, target=target["signal"], min_operators=2)
     return {
-        "target": target, "inputs": [inputs[name] for name in names], "postfix": program,
-        "output_by_input_mask": "".join(map(evaluate, range(1 << len(names)))),
+        "target": target, **model,
         "nonblocking": nonblocking, "model_domain": "defined_binary_inputs_only",
         "observation": "rhs_at_assignment_evaluation_not_final_target",
         "guard_feasibility": "not_proven", "functional_influence": "not_proven",
         "permanent_constant": "not_inferred",
     }
+
 
 
 def audit_scalar_trees(ast, index, remaining):
