@@ -1162,3 +1162,7 @@ Le [contrat #163](non-selection-resize-pr163.md) établit trois élargissements 
 ## #170 — égalité et inégalité binaires directes
 
 - [~] **PR170-EQUALITY-SCOPE-01 · P1** — le [contrat #170](non-selection-equality-pr170.md) traite les noms exacts et constantes prouvées de même disposition binaire. Les comparaisons composées, de largeur ou signe mixtes, d'ordre et quatre états, ainsi que l'exécution et le devenir des affectations NBA restent ouverts.
+
+## #171 — composition d'une comparaison et d'un choix local
+
+- [~] **PR171-COMPARED-MUX-SCOPE-01 · P1** — le [contrat #171](non-selection-compared-mux-pr171.md) combine les coordonnées de comparaison et les provenances des branches. Les gardes composées, multiplexeurs à branches calculées, X/Z et la faisabilité des gardes et priorités de writers restent ouverts.
