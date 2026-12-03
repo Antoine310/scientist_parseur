@@ -34,7 +34,7 @@ def verify_observations(log):
             "next_state_checks": len(expected), "readings": readings}
 
 
-def simulate(run, official):
+def simulate(run, official, *, arguments=(), verify_log=verify_observations):
     entry, = [e for e in load_lock() if e["repository"] == "openhwfoundation/cv32e40p"]
     assert entry["commit"] == COMMIT
     pins = {PKG: entry["blobs"][PKG], CONTROLLER: EXTRA_BLOBS[CONTROLLER]}
@@ -49,10 +49,10 @@ def simulate(run, official):
         subprocess.run(command, stdout=out, stderr=subprocess.STDOUT, check=True, timeout=180)
     log = run / "simulation.log"
     with log.open("w") as out:
-        subprocess.run([run / "model" / ("V" + model)], stdout=out, stderr=subprocess.STDOUT, check=True, timeout=30)
+        subprocess.run([run / "model" / ("V" + model), *arguments], stdout=out, stderr=subprocess.STDOUT, check=True, timeout=30)
     for relative, digest in pins.items():
         assert blob_bytes((official / relative).read_bytes()) == digest
-    return {**verify_observations(log.read_text()), "verilator": version, "official_git_blobs": pins,
+    return {**verify_log(log.read_text()), "verilator": version, "official_git_blobs": pins,
             "fixture_sha256": file_sha(FIXTURE), "simulation_log_sha256": file_sha(log)}
 
 
