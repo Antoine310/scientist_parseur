@@ -1122,3 +1122,7 @@ Le [contrat #149](omitted-selected-shift-pr149.md) couvre le site mult 312 et co
 ## #150 — sommes modulaires de sélections
 
 Le [contrat #150](omitted-selected-sums-pr150.md) traite les sites mult 271 et 305. Les compositions aux lignes 108 et 114, le pattern structuré et les cinq cibles refusées restent suivis par `PR146-OMISSION-SEMANTICS-01`.
+
+## #151 — dernières compositions d'arguments d'appel du lot PR146
+
+Le [contrat #151](omitted-signed-concats-pr151.md) traite mult 108 et 114 par deux compositions de concaténations signées. Le champ de pattern structuré et les cinq cibles refusées restent dans `PR146-OMISSION-SEMANTICS-01`, avec la migration de la capture. L'exposition des nouveaux faits et la composition des contextes restent ouvertes dans les axes C, D et H.
