@@ -1138,3 +1138,7 @@ Les [rapports natifs PR107 et PR108](omitted-target-reconciliation-pr153.md) fou
 ## #160 — résidu par occurrence et remplissages binaires
 
 Le [contrat #160](non-selection-fill-pr160.md) reconstitue le sous-inventaire par différence sur des rapports frères et caractérise les littéraux binaires de remplissage dans le périmètre scalaire ou packed à une dimension. Les 10 refus du cœur et le refus ALU restent dans le résidu. Le packed multidimensionnel, les agrégats, les quatre états, les conversions restantes, les paramètres d'instance et la composition des contextes restent ouverts sous `PR146-OMISSION-SEMANTICS-01` et dans les axes B–D.
+
+## #161 — valeurs de membres enum directs
+
+Le [contrat #161](non-selection-enum-pr161.md) établit les encodages au site pour 270 occurrences du cœur et quatre de l'ALU. Les 157 refus cœur et deux refus ALU restent à traiter, dont les casts, les copies entre signaux enum et les bases scalaires ou larges. Les changements de largeur et de signe, les paramètres d'instance, les agrégats, les gardes et la temporalité restent ouverts.
