@@ -51,3 +51,13 @@ La [#151](omitted-signed-concats-pr151.md) part de la #150 validée localement s
 La [certification pré-fusion #149](https://github.com/Antoine310/scientist_parseur/pull/149#issuecomment-7351691206) fixe le brouillon `17b6e9c5a8668cf412307052b9c32d077f734f04`. CI 46922424492 à 50/50, archives 15630336214 et 15629810356 auditées, 1 048 576 reconstructions et trois témoins SAT recalculés. La #150 attend son audit sur le [run 46923954065](https://github.com/Antoine310/scientist_parseur/actions/runs/46923954065).
 
 La [#151](https://github.com/Antoine310/scientist_parseur/pull/151) a validé localement 8 tests ciblés et 3 460 dans la suite complète, 4 096 vecteurs simulés, 8 192 sorties et cinq requêtes Z3. Rapports `reports/pr151/run-_iqz501s/summary.json` et `reports/pr151-formal/run-sr5g79v6/summary.json`. Les sept arguments d'appel et les cinq conditions de mux disposent maintenant de modèles locaux dans les brouillons empilés. La #151 attend sa CI et son audit. Le pattern structuré est le dernier des 13 sites de la porte historique à caractériser. Les cinq cibles refusées et les 2 594 occurrences sans syntaxe de sélection suivent des contrats distincts.
+
+## Jalon initial #152
+
+La [#152](omitted-structured-pattern-pr152.md) part de la #151 validée localement sur `e0ed00a64d55dec369195c1f2e892467e844066f`. Le rejeu de l'archive #146 confirme les six champs et sept positions du pattern CSR au site 954, avec les identités de membre et les localparams corroborés. Le code et le contrat sont sauvegardés. La validation indépendante, les tests, la simulation, les modèles formels et la CI restent à construire.
+
+## Jalon de validation locale #152
+
+La [#152](https://github.com/Antoine310/scientist_parseur/pull/152) a passé 8 tests ciblés, 3 468 dans la suite, 256 reconstructions (128 par corpus), 512 contrôles de fixture et quatre requêtes Z3. Le runner compare les mêmes empreintes d'entrée et retrouve 13/13 sites uniques dans l'union #147–#152, avec le rapport frère PR146 identique. Rapports `reports/pr152/run-2gi79oio/summary.json` et `reports/pr152-formal/run-vtf755a7/summary.json`. La CI et l'audit du head restent à constater.
+
+La #150 et la #151 sont en cours de validation sur les [runs 46923954065](https://github.com/Antoine310/scientist_parseur/actions/runs/46923954065) et [46925147470](https://github.com/Antoine310/scientist_parseur/actions/runs/46925147470). Les autres dettes appartiennent aux cinq cibles refusées, à la migration du walker et aux axes A–K. Pour les cibles, repartir des trois accès membre et des deux cibles nommées de l'archive PR146. Les chantiers PR107/108 documentent le recouvrement historique à vérifier avant toute nouvelle carte de bits.

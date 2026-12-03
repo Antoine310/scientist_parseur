@@ -707,6 +707,15 @@ jobs:
           test -f "${refs[0]}"
           python -m scripts.run_omitted_signed_concat_pr151 --out reports/pr151 --reference "${refs[0]}" --reports-root reports
 
+      - name: PR152 structured assignment pattern and 13-site union
+        run: |
+          set -euo pipefail
+          python -m pytest -q tests/test_omitted_structured_pattern_pr152.py
+          refs=(reports/pr80/run-*/reference/run-*/diagnostics.result.json)
+          test "${#refs[@]}" -eq 1
+          test -f "${refs[0]}"
+          python -m scripts.run_omitted_structured_pattern_pr152 --out reports/pr152 --reference "${refs[0]}" --reports-root reports
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1058,3 +1067,5 @@ jobs:
             reports/pr150/**/simulation/simulation_results.xml
             reports/pr151/**/*.json
             reports/pr151/**/simulation/simulation_results.xml
+            reports/pr152/**/*.json
+            reports/pr152/**/simulation/simulation_results.xml
