@@ -61,3 +61,9 @@ La [#152](omitted-structured-pattern-pr152.md) part de la #151 validée localeme
 La [#152](https://github.com/Antoine310/scientist_parseur/pull/152) a passé 8 tests ciblés, 3 468 dans la suite, 256 reconstructions (128 par corpus), 512 contrôles de fixture et quatre requêtes Z3. Le runner compare les mêmes empreintes d'entrée et retrouve 13/13 sites uniques dans l'union #147–#152, avec le rapport frère PR146 identique. Rapports `reports/pr152/run-2gi79oio/summary.json` et `reports/pr152-formal/run-vtf755a7/summary.json`. La CI et l'audit du head restent à constater.
 
 La #150 et la #151 sont en cours de validation sur les [runs 46923954065](https://github.com/Antoine310/scientist_parseur/actions/runs/46923954065) et [46925147470](https://github.com/Antoine310/scientist_parseur/actions/runs/46925147470). Les autres dettes appartiennent aux cinq cibles refusées, à la migration du walker et aux axes A–K. Pour les cibles, repartir des trois accès membre et des deux cibles nommées de l'archive PR146. Les chantiers PR107/108 documentent le recouvrement historique à vérifier avant toute nouvelle carte de bits.
+
+## Jalon #153
+
+La [réconciliation #153](omitted-target-reconciliation-pr153.md) part de la #152 validée localement sur `ae29acf217414af98fb2b5316ad547eabbe0d87b`. Les preuves historiques des cinq cibles CSR concordent avec les reçus PR146 sur la même référence. Le nouveau rapport lie trois positions de membres et 33 positions NBA historiques, avec zéro nouvelle position. Rejeu local `reports/pr153/run-g5vdmyzc/summary.json` réussi. CI et audit du head restent à constater.
+
+Le prochain chantier peut réutiliser ces rapports pour un premier canal de consultation des occurrences hors flat, attaché à l'empreinte d'élaboration, avec refus et catégories d'évidence explicites. Les 2 594 sites sans sélection, la migration du walker, la faisabilité des gardes, la composition intercycle, X/Z et les autres dettes A–K restent ouverts.

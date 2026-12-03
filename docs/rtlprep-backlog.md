@@ -1130,3 +1130,7 @@ Le [contrat #151](omitted-signed-concats-pr151.md) traite mult 108 et 114 par de
 ## #152 — pattern structuré et union des omissions de la porte historique
 
 Le [contrat #152](omitted-structured-pattern-pr152.md) traite le champ de pattern au site CSR 954 et vérifie l'union des 13 occurrences de la porte historique dans les rapports #147–#152. La dette `PR146-OMISSION-SEMANTICS-01` reste ouverte pour les cinq cibles, la migration du walker et le passage des résultats locaux à la composition.
+
+## #153 — réconciliation des cinq cibles refusées
+
+Les [rapports natifs PR107 et PR108](omitted-target-reconciliation-pr153.md) fournissent déjà 36 positions reliables aux cinq reçus PR146. Le statut de capture refusée est maintenu. La migration du walker, l'exposition des faits, les gardes et la composition des contextes restent au backlog.

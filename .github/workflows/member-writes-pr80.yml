@@ -716,6 +716,15 @@ jobs:
           test -f "${refs[0]}"
           python -m scripts.run_omitted_structured_pattern_pr152 --out reports/pr152 --reference "${refs[0]}" --reports-root reports
 
+      - name: PR153 prior evidence for five refused targets
+        run: |
+          set -euo pipefail
+          python -m pytest -q tests/test_omitted_target_reconciliation_pr153.py
+          refs=(reports/pr80/run-*/reference/run-*/diagnostics.result.json)
+          test "${#refs[@]}" -eq 1
+          test -f "${refs[0]}"
+          python -m scripts.run_omitted_target_reconciliation_pr153 --out reports/pr153 --reference "${refs[0]}" --reports-root reports
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1069,3 +1078,4 @@ jobs:
             reports/pr151/**/simulation/simulation_results.xml
             reports/pr152/**/*.json
             reports/pr152/**/simulation/simulation_results.xml
+            reports/pr153/**/*.json
