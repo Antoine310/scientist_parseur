@@ -1178,3 +1178,7 @@ Le [contrat #163](non-selection-resize-pr163.md) établit trois élargissements 
 ## #174 — copies et remplissages sur deux axes packed
 
 - [~] **PR174-PACKED-TRANSFER-SCOPE-01 · P1** — le [contrat #174](non-selection-packed-transfer-pr174.md) établit des coordonnées déclarées de la disposition packed. Les trois cibles par accès membre, les agrégats, les conversions de disposition et la temporalité restent au backlog.
+
+## #175 — choix local de valeurs enum
+
+- [~] **PR175-ENUM-MUX-SCOPE-01 · P1** — le [contrat #175](non-selection-enum-mux-pr175.md) caractérise les choix binaires avec identité nominale. La faisabilité des gardes, les priorités entre affectations du contrôleur et les véritables transitions de l'automate restent ouvertes.
