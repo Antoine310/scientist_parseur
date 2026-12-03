@@ -1208,3 +1208,5 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR181-WRITER-PAIR-SCOPE-01 · P1** — le [rapport #181](writer-pair-relations-pr181.md) établit les relations d'ascendance et l'ordre syntaxique conditionnel des paires observées. Les 202 paires ordonnées sont une population pour l'étude de co-exécution et des priorités. Les gardes, les écritures indirectes, les différents processus et les effets d'une activation à l'autre restent ouverts.
 
 - [~] **PR182-WRITER-BINARY-CASE-01 · P1** — le [contrat #182](writer-case-guards-pr182.md) qualifie 8 des 202 paires ordonnées de la #181 au point d'évaluation d'un case enum de tête. Il garde les 194 autres paires ouvertes. La composition de gardes imbriquées, l'analyse des alias, l'atteignabilité et la priorité effective restent à établir.
+
+- [~] **PR183-WRITER-NESTED-IF-01 · P1** — le [contrat #183](writer-nested-if-pr183.md) ajoute sept paires avec un if scalaire au point de contrôle. Il conserve 187 obligations. Le cas du paramètre d'instance `COREV_CLUSTER` et les compositions de plusieurs contrôles restent à vérifier.
