@@ -1,11 +1,11 @@
 // Drive the selector in the pinned controller without changing its source.
 // This observes the settled next-state signal with all external inputs zero.
-module writer_case_probe_pr182;
+module writer_case_probe_pr182 #(parameter int CLUSTER = 0, PULP = 0);
   timeunit 1ns;
   timeprecision 1ps;
   logic [4:0] state;
-  logic fetch, debug_req, data_err, single_step, debug_mode;
-  cv32e40p_controller #(.COREV_CLUSTER(0), .COREV_PULP(0), .FPU(0)) dut (
+  logic fetch, debug_req, data_err, single_step, debug_mode, instr_valid, id_ready;
+  cv32e40p_controller #(.COREV_CLUSTER(CLUSTER), .COREV_PULP(PULP), .FPU(0)) dut (
     .clk('0),
     .clk_ungated_i('0),
     .rst_n('0),
@@ -23,7 +23,7 @@ module writer_case_probe_pr182;
     .ebrk_insn_i('0),
     .fencei_insn_i('0),
     .csr_status_i('0),
-    .instr_valid_i('0),
+    .instr_valid_i(instr_valid),
     .pc_id_i('0),
     .hwlp_start_addr_i('0),
     .hwlp_end_addr_i('0),
@@ -66,7 +66,7 @@ module writer_case_probe_pr182;
     .reg_d_alu_is_reg_a_i('0),
     .reg_d_alu_is_reg_b_i('0),
     .reg_d_alu_is_reg_c_i('0),
-    .id_ready_i('0),
+    .id_ready_i(id_ready),
     .id_valid_i('0),
     .ex_valid_i('0),
     .wb_ready_i('0)
@@ -84,8 +84,31 @@ module writer_case_probe_pr182;
              dut.ctrl_fsm_cs, dut.fetch_enable_i, dut.debug_req_pending,
              dut.data_err_i, dut.debug_single_step_i, dut.debug_mode_q, dut.ctrl_fsm_ns);
   endtask
+  task automatic parameter_sample(input logic [4:0] selector);
+    state = selector;
+    #1ns;
+    $display("PARAMETER %0d %0d %0d %0d", CLUSTER, PULP, dut.ctrl_fsm_cs, dut.ctrl_fsm_ns);
+  endtask
   initial begin
     force dut.ctrl_fsm_cs = cv32e40p_pkg::ctrl_state_e'(state);
+    instr_valid = 0;
+    id_ready = 0;
+    if ($test$plusargs("parameter_probe")) begin
+      fetch = 0;
+      debug_req = 1;
+      data_err = 0;
+      single_step = 0;
+      debug_mode = 0;
+      instr_valid = 1;
+      id_ready = 1;
+      force dut.debug_mode_q = debug_mode;
+      parameter_sample(5'd15);
+      // The clustered ELW observations use no debug request.
+      debug_req = 0;
+      parameter_sample(5'd6);
+      parameter_sample(5'd7);
+      $finish;
+    end
     if ($test$plusargs("nested_if_probe")) begin
       force dut.debug_mode_q = debug_mode;
       nested_sample(5'd0,  0, 0, 0, 0, 0);
