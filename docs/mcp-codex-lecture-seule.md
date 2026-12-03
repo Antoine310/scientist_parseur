@@ -379,3 +379,7 @@ Voir [register-flow-mcp.md](register-flow-mcp.md).
 ## Candidats membres (PR #94)
 
 Voir [CLI et consultation MCP des candidats membres](member-mcp-pr94.md). Outil `rtl_member_evidence` en lecture seule, graphe généré avec `--member-all`, pagination et budget explicites. Redémarrer le serveur après régénération.
+
+## Consultation du catalogue des contrats hors sélection
+
+Le [canal #177](non-selection-query-pr177.md) ajoute `rtl_non_selection_catalog` lorsque l'opérateur fournit `--non-selection-catalog` au lancement. Il rend les admissions et refus par occurrence, avec provenance, filtres exacts et pagination bornée.
