@@ -20,3 +20,7 @@ Le rapprochement exhaustif conserve les 202 obligations ordonnées, dont 8 quali
 Un banc externe force les 32 états encodables dans le module épinglé, avec les entrées externes à zéro, et vérifie les 32 lectures de `ctrl_fsm_cs` et les 23 valeurs attendues de `ctrl_fsm_ns` après stabilisation. La valeur finale observée et le modèle d'éligibilité des deux sites sont des résultats distincts. L'atteignabilité des états, les effets de toutes les autres écritures, l'ordre temporel et le comportement X/Z restent à établir. Ce jalon n'ajoute aucune admission au catalogue des RHS ni arête au graphe historique.
 
 Le rejeu Cloud réussit avec Verilator 5.055. Dix-sept tests ciblés passent, dont douze pour ce jalon. Le raisonnement binaire est borné au case, et aucune nouvelle preuve solveur n'est revendiquée. La CI avec Verilator 5.040 et le contre-audit restent à constater.
+
+## Compatibilité du banc avec Verilator 5.040
+
+Le [premier run 47228752148](https://github.com/Antoine310/scientist_parseur/actions/runs/47228752148) a échoué à la compilation du banc et au verdict de CI, avec 48 jobs réussis. Verilator 5.040 repliait cinq entrées constantes avant de vérifier les étiquettes des cases internes, ce qui créait des avertissements de recouvrement. Le banc pilote ces entrées distinctement avec des valeurs nulles vérifiées. Les assertions, les observations attendues et les sources épinglées restent identiques. La CI corrigée et son contre-audit restent à constater.

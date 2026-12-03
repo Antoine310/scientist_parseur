@@ -4,6 +4,9 @@ module writer_case_probe_pr182 #(parameter int CLUSTER = 0, PULP = 0);
   timeunit 1ns;
   timeprecision 1ps;
   logic [4:0] state;
+  // Keep the five inputs distinct at elaboration. Verilator 5.040 can
+  // otherwise merge the two-state zero literals into overlapping case labels.
+  logic [4:0] decoded_controls;
   logic fetch, debug_req, data_err, single_step, debug_mode, instr_valid, id_ready;
   cv32e40p_controller #(.COREV_CLUSTER(CLUSTER), .COREV_PULP(PULP), .FPU(0)) dut (
     .clk('0),
@@ -12,15 +15,15 @@ module writer_case_probe_pr182 #(parameter int CLUSTER = 0, PULP = 0);
     .fetch_enable_i(fetch),
     .is_fetch_failed_i('0),
     .illegal_insn_i('0),
-    .ecall_insn_i('0),
+    .ecall_insn_i(decoded_controls[0]),
     .mret_insn_i('0),
     .uret_insn_i('0),
     .dret_insn_i('0),
-    .mret_dec_i('0),
-    .uret_dec_i('0),
-    .dret_dec_i('0),
+    .mret_dec_i(decoded_controls[2]),
+    .uret_dec_i(decoded_controls[3]),
+    .dret_dec_i(decoded_controls[4]),
     .wfi_i('0),
-    .ebrk_insn_i('0),
+    .ebrk_insn_i(decoded_controls[1]),
     .fencei_insn_i('0),
     .csr_status_i('0),
     .instr_valid_i(instr_valid),
@@ -90,6 +93,9 @@ module writer_case_probe_pr182 #(parameter int CLUSTER = 0, PULP = 0);
     $display("PARAMETER %0d %0d %0d %0d", CLUSTER, PULP, dut.ctrl_fsm_cs, dut.ctrl_fsm_ns);
   endtask
   initial begin
+    decoded_controls = '0;
+    if ($value$plusargs("decoded_controls=%b", decoded_controls) && decoded_controls !== '0)
+      $fatal(1, "This probe requires zero decoded controls");
     force dut.ctrl_fsm_cs = cv32e40p_pkg::ctrl_state_e'(state);
     instr_valid = 0;
     id_ready = 0;
