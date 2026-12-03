@@ -74,6 +74,15 @@ def main() -> int:
     oq.add_argument("--include-native", action="store_true")
     oq.add_argument("--limit", type=int, default=20)
     oq.add_argument("--offset", type=int, default=0)
+    nq = sub.add_parser("non-selection-catalog", help="consulter le catalogue des contrats locaux hors sélection")
+    nq.add_argument("catalog", type=Path)
+    nq.add_argument("--ast-path")
+    nq.add_argument("--instance")
+    nq.add_argument("--status", choices=("admitted", "open"))
+    nq.add_argument("--admitted-by")
+    nq.add_argument("--refused-by")
+    nq.add_argument("--limit", type=int, default=20)
+    nq.add_argument("--offset", type=int, default=0)
     kf = sub.add_parser("knowledge-frontier", help="frontières locales et pistes structurelles séparées")
     kf.add_argument("snapshot", type=Path)
     kf.add_argument("--mode", required=True, choices=("strict","exploratory"))
@@ -104,6 +113,7 @@ def main() -> int:
     mcp_cmd.add_argument("--selection-census", type=Path, default=None, help="census V1/V2 explicitement autorisé")
     mcp_cmd.add_argument("--knowledge", type=Path, default=None, help="snapshot de connaissances explicitement autorisé")
     mcp_cmd.add_argument("--omission-knowledge", type=Path, help="catalogue hors capture explicitement autorisé")
+    mcp_cmd.add_argument("--non-selection-catalog", type=Path, help="catalogue local hors sélection explicitement autorisé")
     q = sub.add_parser("query", help="interroger un rtl_index.json déjà généré")
     q.add_argument("index_file")
     qsub = q.add_subparsers(dest="query_type", required=True)
@@ -136,7 +146,8 @@ def main() -> int:
                   manifest_file=args.manifest, reports_dir=args.reports_dir,
                   **({"census_file":args.selection_census} if args.selection_census is not None else {}),
                   **({"knowledge_file":args.knowledge} if args.knowledge is not None else {}),
-                  **({"omission_knowledge_file":args.omission_knowledge} if args.omission_knowledge is not None else {}))
+                  **({"omission_knowledge_file":args.omission_knowledge} if args.omission_knowledge is not None else {}),
+                  **({"non_selection_catalog_file":args.non_selection_catalog} if args.non_selection_catalog is not None else {}))
             return 0
         except (OSError, ValueError, RuntimeError) as exc:
             p.exit(2, f"Erreur MCP : {exc}\\n")
@@ -193,6 +204,13 @@ def main() -> int:
             result = query_catalog(load_catalog(args.catalog), ast_path=args.ast_path,
                                    instance=args.instance, status=args.status, include_native=args.include_native,
                                    limit=args.limit, offset=args.offset)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return 0
+        if args.cmd == "non-selection-catalog":
+            from .non_selection_query import load_catalog, query_catalog
+            result = query_catalog(load_catalog(args.catalog), ast_path=args.ast_path,
+                                   instance=args.instance, status=args.status, admitted_by=args.admitted_by,
+                                   refused_by=args.refused_by, limit=args.limit, offset=args.offset)
             print(json.dumps(result, ensure_ascii=False, indent=2))
             return 0
         if args.cmd == "member-evidence":
