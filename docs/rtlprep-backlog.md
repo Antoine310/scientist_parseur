@@ -1154,3 +1154,7 @@ Le [contrat #163](non-selection-resize-pr163.md) établit trois élargissements 
 ## #168 — multiplexeurs à branches littérales
 
 - [~] **PR168-LITERAL-MUX-SCOPE-01 · P1** — le [contrat #168](non-selection-literal-mux-pr168.md) traite les types `logic` binaires à garde nommée, sur le résidu exact de #167. Cinq refus cœur de typage restent attachés à leur occurrence. Les gardes composées, types enum et agrégats, précédences d'écriture, NBA et quatre états restent à traiter avec les dettes des #164–167 et les axes A–K.
+
+## #169 — compositions booléennes scalaires
+
+- [~] **PR169-SCALAR-TREE-SCOPE-01 · P1** — le [contrat #169](non-selection-scalar-tree-pr169.md) traite 28 RHS scalaires du cœur. Sont ouverts les arbres vectoriels, les comparaisons comme feuilles, X/Z, les déductions de faisabilité, la priorité de writers et les effets temporels, avec les dettes préexistantes des axes B–F.

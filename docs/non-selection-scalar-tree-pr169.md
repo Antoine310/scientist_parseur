@@ -1,0 +1,7 @@
+# PR169 — Compositions booléennes scalaires
+
+Le contrat décrit le RHS des affectations dont la seule expression est un arbre d'au moins deux opérateurs AND, OR, XOR ou de négation avec feuilles nommées. Toutes les valeurs ont le type scalaire `logic`. Les identités de déclaration sont résolues dans l'instance exacte, avec un maximum de 63 nœuds et de neuf entrées. Les entrées répétées partagent leur identité mais conservent leurs pointeurs d'expression. La table binaire donne le résultat par masque d'entrées, avec les noms triés du bit faible au bit fort.
+
+Le rejeu du résidu certifié #168 donne 28 admissions, 908 valuations et cinq refus de type sur les 33 sites cœur. Sur l'ALU, deux sites de type vectoriel restent en refus. Six admissions cœur portent sur un RHS NBA. Elles décrivent l'évaluation locale. Les conditions d'exécution, la priorité et la valeur effectivement écrite au cycle restent à établir. Les résidus sont de 250 et 27 sites. Le canal conserve les métriques du graphe historique et les domaines de preuve antérieurs.
+
+Le lecteur indépendant compare l'ordre des entrées, chaque pointeur et la table à son évaluation par vecteurs de bits. Les 8 tests locaux ciblés, les 48 observations sur 16 vecteurs de fixture et la preuve Yosys SAT ont réussi. La simulation inclut l'observation d'une NBA de la fixture. La preuve SAT porte sur les deux sorties combinatoires de cette fixture. Le mutant donne le témoin `select_i = 1`. La CI complète et son audit restent à constater.
