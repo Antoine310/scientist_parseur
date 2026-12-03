@@ -1,0 +1,7 @@
+# PR178 — Contextes d'écriture observés autour des multiplexeurs enum
+
+Le rapprochement part des cibles résolues dans le rapport #175 et les retrouve par déclaration exacte dans le recensement des affectations actives #102. Le catalogue #176 permet de relier chaque site à son reçu et à son admission locale éventuelle. La remontée des pointeurs distingue l'affectation continue, le processus, les deux branches de `if`, les items de `case` et leurs labels, et le `default`. Les contrôles sont donnés dans l'ordre des ancêtres syntaxiques.
+
+Le contre-oracle, construit par parcours indépendant de l'AST avant implémentation, confirme 71 sites directs observés. Le signal `ctrl_fsm_ns` en compte 70 dans un même `AlwaysComb`. Soixante-huit disposent déjà d'une admission locale. Les lignes 627 et 1004 du contrôleur restent ouvertes dans le catalogue. Le signal `csr_op_o` a un site continu observé, admis en #175. Huit annotations d'ancêtre concernent un `default`. L'ALU a zéro cible issue de #175. Le résidu reste de 162 et 15.
+
+Ce rapport traite les écritures directes nommées à l'intérieur du périmètre du census. La faisabilité des gardes, la couverture de toutes les formes d'écriture, la priorité et les transitions au cycle nécessitent leurs propres preuves. Les cinq tests ciblés et le rejeu Cloud réussissent. Ce jalon de provenance syntaxique utilise les AST élaborés du vrai RTL et n'ajoute pas de nouveau scénario de simulation ni de preuve de transition.

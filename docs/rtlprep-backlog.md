@@ -1190,3 +1190,7 @@ Le [contrat #163](non-selection-resize-pr163.md) établit trois élargissements 
 ## #177 — lecture du catalogue par CLI et MCP
 
 - [~] **PR177-LOCAL-CATALOG-QUERY-01 · P1** — le [canal #177](non-selection-query-pr177.md) expose les reçus du catalogue #176. L'accès aux modèles natifs, la composition de preuves entre sites, la temporalité et l'évaluation comparative sur agents restent à établir.
+
+## #178 — contexte des écritures directes du contrôleur et du décodeur
+
+- [~] **PR178-ENUM-WRITER-CONTEXT-01 · P1** — le [rapport #178](enum-writer-context-pr178.md) lie les sites directs observés et leurs ancêtres syntaxiques. Les gardes atteignables, les interactions entre écritures, l'ordre effectif, les écritures indirectes, les transitions multi-cycles et les actions au reset restent ouverts en D et F.
