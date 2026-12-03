@@ -20,7 +20,7 @@ EXPECTED = {
 }
 
 
-def verify(design, catalog, census, reports):
+def verify(design, catalog, census, reports, expected_catalogs=EXPECTED):
     # Reconstruct the independent long form (site, contract, verdict)
     # and compare it with the projection that is published per site.
     sites = {r["ast_path"]: r for r in census["items"]}
@@ -48,13 +48,14 @@ def verify(design, catalog, census, reports):
         contract for _, contract, reason in actual if reason is None)
     observed = (*[counts[k] for k in ("population", "admitted", "remaining",
                                      "remaining_with_refusal", "refusal_events")], fingerprint(signatures))
-    assert observed == EXPECTED[design], observed
+    assert observed == expected_catalogs[design], observed
     assert counts["remaining_without_refusal"] == sum(not row["refusals"] for row in open_sites)
     assert not catalog["historical_graph_promoted"] and catalog["new_historical_edges"] == 0
     return residual(open_sites)
 
 
-def execute(out, reference, reports_root):
+def execute(out, reference, reports_root, *, pr=176, contracts=tuple(range(157, 176)),
+            expected_catalogs=EXPECTED):
     out = out.resolve()
     if "official_sources" in out.parts or any(
         out.is_relative_to((ROOT / entry["destination"]).resolve()) for entry in load_lock()
@@ -69,13 +70,13 @@ def execute(out, reference, reports_root):
         assert diagnostics["status"] == "passed"
         inputs = {"alu": reference.parent / "alu",
                   "core": Path(diagnostics["core_reference_report"]).resolve().parent / "static"}
-        previous, = (reports_root / "pr175").glob("run-*/summary.json")
+        previous, = (reports_root / f"pr{contracts[-1]}").glob("run-*/summary.json")
         predecessor = load(previous)
         for design, folder in inputs.items():
             hashes = {key: file_sha(folder / key) for key in INPUTS}
             original, census_sha = sibling_case(reports_root, 156, design, hashes)
             reports, lineage = {}, {"156": census_sha}
-            for number in range(157, 176):
+            for number in contracts:
                 key = str(number)
                 detail, lineage[key] = sibling_case(reports_root, number, design, hashes)
                 reports[key] = detail["fills"] if number == 160 else detail
@@ -83,7 +84,7 @@ def execute(out, reference, reports_root):
             catalog.update(input_sha256=hashes, sibling_detail_sha256=lineage)
             path = run / f"{design}.non-selection-catalog.json"
             path.write_text(json.dumps(catalog, indent=2), encoding="utf-8")
-            remaining = verify(design, catalog, original, reports)
+            remaining = verify(design, catalog, original, reports, expected_catalogs)
             assert remaining == predecessor["cases"][design]["remaining"]
             assert hashes == {key: file_sha(folder / key) for key in INPUTS}
             summary["cases"][design] = {
@@ -97,14 +98,18 @@ def execute(out, reference, reports_root):
     finally:
         path = run / "summary.json"
         path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
-        print("PR176", summary["status"], "summary:", path)
+        print(f"PR{pr}", summary["status"], "summary:", path)
     return path
 
 
-if __name__ == "__main__":
+def main(**options):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--reference", type=Path, required=True)
     parser.add_argument("--reports-root", type=Path, required=True)
     args = parser.parse_args()
-    execute(args.out, args.reference, args.reports_root)
+    execute(args.out, args.reference, args.reports_root, **options)
+
+
+if __name__ == "__main__":
+    main()
