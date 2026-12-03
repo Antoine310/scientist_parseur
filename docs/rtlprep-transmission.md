@@ -19,3 +19,15 @@ La [#148](omitted-selected-casts-pr148.md) part de cette branche. Le producteur 
 La [#148](https://github.com/Antoine310/scientist_parseur/pull/148) est ouverte en brouillon sur la branche de la #147. Premier commit `1ffd9adb6dec7a8f0cd5391fde774c12ec59aedd`. Le runner retrouve deux candidats et cinq refus sur la nouvelle élaboration du cœur et compare exactement le rapport frère PR146. La suite Cloud donne 10 tests ciblés et 3 433 au total, 131 104 reconstructions binaires par corpus, 1 024 vecteurs de fixture et 2 048 sorties en simulation, 2 résultats UNSAT et 3 témoins SAT sur modèles. Les rapports locaux sont `reports/pr148/run-8s212io4/summary.json` et `reports/pr148-formal/run-a9ogxi3x/summary.json`. Le premier rejeu exploratoire refusait les deux sites car il comparait le domaine de `shape` à un nom de type. Le code compare désormais les deux domaines booléens attendus et les tests couvrent un changement de domaine. La CI du head contenant les validations reste à effectuer à ce jalon.
 
 Le prochain site étudié est mult 312, un décalage arithmétique qui applique `$signed` à `dot_short_result[31:15]` avant décalage par `clpx_shift_i`, puis tronque à 16 bits. Le contrat devra prouver la composition des coordonnées et conserver séparément les quatre appels à l'intérieur des compositions arithmétiques, le pattern structuré et les cibles refusées.
+
+## Jalon initial #149
+
+La [#148](https://github.com/Antoine310/scientist_parseur/pull/148) a publié le jalon de validation locale sur `66839e527357fe0193b4ad0d0614f8f888155837`. La CI initiale du premier commit a été annulée par GitHub au profit du [run 46921232737](https://github.com/Antoine310/scientist_parseur/actions/runs/46921232737) sur ce nouveau head. L'audit reste en attente.
+
+La [#149](omitted-selected-shift-pr149.md) part de ce head et couvre le décalage du site mult 312. Rejeu exploratoire de l'archive #146, un candidat, quatre choix, 64 positions et un refus au site mult 114. Tests, fixture, runner, formel et CI de ce nouveau contrat restent à construire. Les autres dettes historiques et les axes A–K restent au backlog.
+
+## Certification #147 et validation locale #149
+
+La [certification pré-fusion #147](https://github.com/Antoine310/scientist_parseur/pull/147#issuecomment-7351393850) fixe l'état du brouillon `8f42130f1c5e175fceb0e311094bf99027b2d9c8`. CI 46919658243 à 50/50, archives 15627997159 et 15626976805 auditées. 140 valuations reconstruites, les quatre témoins Z3 recalculés. Le brouillon reste ouvert.
+
+La [#149](https://github.com/Antoine310/scientist_parseur/pull/149) est empilée sur `66839e527357fe0193b4ad0d0614f8f888155837`. La validation locale a exécuté 9 tests ciblés, 3 442 pour la suite, 524 288 reconstructions par corpus, 304 vecteurs de fixture et 7 requêtes Z3. Le runner a confirmé le reçu PR146 et le refus explicite de la concaténation au site 114. Rapports `reports/pr149/run-6xvr875f/summary.json` et `reports/pr149-formal/run-0wy7cdk4/summary.json`. La CI et l'audit restent à constater sur le head publié.
