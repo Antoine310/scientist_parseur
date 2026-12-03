@@ -1142,3 +1142,7 @@ Le [contrat #160](non-selection-fill-pr160.md) reconstitue le sous-inventaire pa
 ## #161 — valeurs de membres enum directs
 
 Le [contrat #161](non-selection-enum-pr161.md) établit les encodages au site pour 270 occurrences du cœur et quatre de l'ALU. Les 157 refus cœur et deux refus ALU restent à traiter, dont les casts, les copies entre signaux enum et les bases scalaires ou larges. Les changements de largeur et de signe, les paramètres d'instance, les agrégats, les gardes et la temporalité restent ouverts.
+
+## #162 — conversion d'un membre enum vers sa base packed
+
+Le [contrat #162](non-selection-encoding-pr162.md) caractérise 96 sites du décodeur par conversion vers la base de même largeur. Un élargissement hors du contrat reste dans ce lot. Conserver les changements de largeur ou de signe, les graphes de gardes, les agrégats et les paramètres d'instance dans la suite des axes B–D.
