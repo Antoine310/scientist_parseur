@@ -234,3 +234,28 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) ajou
 ## Jalon #181 — relations syntaxiques entre écritures du contrôleur
 
 La [#180](https://github.com/Antoine310/scientist_parseur/pull/180) est sur `3e0f334327b61c28431d9b12aace5085e292c139`, [CI 47196911641](https://github.com/Antoine310/scientist_parseur/actions/runs/47196911641). Le [rapport #181](writer-pair-relations-pr181.md) rapproche les 2 415 paires des 70 sites directs observés de `ctrl_fsm_ns`. Le rejeu confirme 2 213 relations de branches distinctes et 202 relations d'ordre si les deux sites s'exécutent, dont l'empreinte est `fb25ea3050098439a8d967955420c6dc7bb7c2a4b2b2c4229d3020d91a850fed`. Rejeu `/workspace/work/pr181-local/member/run-170cfnvu/summary.json` et cinq tests ciblés réussis. CI et audit à constater. Les 202 paires constituent un point de départ pour les oracles de co-exécution, puis pour les études de priorité et de temporalité.
+
+## Reprise après #181
+
+Les quatre certifications pré-fusion ont été publiées après contre-audit indépendant des archives et contrôle exact du tree et des deux parents du commit de test. Chaque CI totalise 50/50.
+
+| PR | Head | Run | Archives scientifique et formelle | Certification |
+| --- | --- | --- | --- | --- |
+| #177 | `b9d658e1161717689d597d0aedddc30e783db8c2` | 47194590290 | 15770349051, 15767963675 | [7395589330](https://github.com/Antoine310/scientist_parseur/pull/177#issuecomment-7395589330) |
+| #178 | `f3719ed33c0715ceabfa007816b3f51eb26ee913` | 47195434767 | 15770758448, 15769272062 | [7395595149](https://github.com/Antoine310/scientist_parseur/pull/178#issuecomment-7395595149) |
+| #179 | `739979336e684fc4c8a6442d6c2a991a80631d75` | 47196500922 | 15771375822, 15769802885 | [7395590557](https://github.com/Antoine310/scientist_parseur/pull/179#issuecomment-7395590557) |
+| #180 | `3e0f334327b61c28431d9b12aace5085e292c139` | 47196911641 | 15769964054, 15770738737 | [7395592787](https://github.com/Antoine310/scientist_parseur/pull/180#issuecomment-7395592787) |
+
+La [#181](https://github.com/Antoine310/scientist_parseur/pull/181) est ouverte au head `0e0872ffac39d39661352caccca0502b5960f2f4`. Sa [CI 47227200317](https://github.com/Antoine310/scientist_parseur/actions/runs/47227200317) était en cours au début de la #182.
+
+## Préparation #182 — gardes d'un case enum de tête
+
+L'oracle de la #182 vient du code épinglé du contrôleur et de la déclaration des 16 valeurs de `ctrl_state_e`. Huit paires relient l'écriture initiale de la ligne 285 à une écriture directement sous le case externe. Sept items ont chacun un témoin binaire, et le bras par défaut en a seize, parmi les valeurs 16 à 31 encodables sur cinq bits. Les 194 autres paires ordonnées de la #181 restent ouvertes. Le périmètre est une invocation locale qui arrive au case avec une valeur définie de sélection. L'atteignabilité des états, les effets des écritures intermédiaires et la temporalité restent des dettes.
+
+Une expérience Cloud préliminaire a piloté les 32 codes sur le véritable contrôleur avec Verilator 5.055, entrées à zéro et valeur courante forcée par un banc externe. Le RTL épinglé est intact. Le modèle a produit 32 valeurs de `ctrl_fsm_ns`. La comparaison instrumentée et archivée, le producteur de rapport et sa CI restent à construire.
+
+## Jalon #182 — gardes binaires d'écritures dans un case enum
+
+Le [contrat #182](writer-case-guards-pr182.md) qualifie 8 paires locales, avec 23 codes positifs et 194 paires ouvertes. Le rejeu complet du contrat, effectué sur les mêmes octets que les rapports locaux #178 et #181, est dans `/workspace/work/resume-audits/pr182/run-p78jwovt/summary.json`. Le véritable contrôleur épinglé a donné 32 contrôles de sélection et 23 contrôles de prochaine valeur réussis dans le banc externe sous Verilator 5.055. Dix-sept tests ciblés ont réussi. La suite locale complète n'a pas été relancée pour ce producteur autonome. CI et audit à constater.
+
+Les dénominateurs du catalogue restent 2 434/2 594 cœur et 118/133 ALU, avec 160 et 15 sites résiduels. Le sous-inventaire des paires et le catalogue des RHS portent sur deux populations différentes. La prochaine étude peut traiter en priorité les paires où le seul contrôle supplémentaire est un test scalaire direct du même bloc. Elle devra vérifier la provenance et la stabilité des opérandes avant de composer des gardes. La simulation complète du CPU, l'oracle ISA, le formel à plus grande portée, CVA6/OpenTitan et l'évaluation MCP restent au programme A–K.
