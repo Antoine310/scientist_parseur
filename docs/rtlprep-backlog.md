@@ -1174,3 +1174,7 @@ Le [contrat #163](non-selection-resize-pr163.md) établit trois élargissements 
 ## #173 — transfert local de valeurs enum
 
 - [~] **PR173-ENUM-TRANSFER-SCOPE-01 · P1** — le [contrat #173](non-selection-enum-transfer-pr173.md) établit des copies et valeurs au site. Les structures, aliases, X/Z, conditions d'exécution et transitions des machines d'état restent ouverts, avec les dettes des axes B–F.
+
+## #174 — copies et remplissages sur deux axes packed
+
+- [~] **PR174-PACKED-TRANSFER-SCOPE-01 · P1** — le [contrat #174](non-selection-packed-transfer-pr174.md) établit des coordonnées déclarées de la disposition packed. Les trois cibles par accès membre, les agrégats, les conversions de disposition et la temporalité restent au backlog.

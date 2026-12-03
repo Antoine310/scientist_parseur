@@ -907,6 +907,15 @@ jobs:
           test -f "${refs[0]}"
           python -m scripts.run_non_selection_enum_transfer_pr173 --out reports/pr173 --reference "${refs[0]}" --reports-root reports
 
+      - name: PR174 exact two-axis packed transfers in the non-selection residual
+        run: |
+          set -euo pipefail
+          python -m pytest -q tests/test_non_selection_packed_transfer_pr174.py
+          refs=(reports/pr80/run-*/reference/run-*/diagnostics.result.json)
+          test "${#refs[@]}" -eq 1
+          test -f "${refs[0]}"
+          python -m scripts.run_non_selection_packed_transfer_pr174 --out reports/pr174 --reference "${refs[0]}" --reports-root reports
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1298,3 +1307,5 @@ jobs:
             reports/pr172/**/simulation/simulation_results.xml
             reports/pr173/**/*.json
             reports/pr173/**/simulation/simulation_results.xml
+            reports/pr174/**/*.json
+            reports/pr174/**/simulation/simulation_results.xml
