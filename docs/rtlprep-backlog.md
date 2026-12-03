@@ -1210,3 +1210,5 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR182-WRITER-BINARY-CASE-01 · P1** — le [contrat #182](writer-case-guards-pr182.md) qualifie 8 des 202 paires ordonnées de la #181 au point d'évaluation d'un case enum de tête. Il garde les 194 autres paires ouvertes. La composition de gardes imbriquées, l'analyse des alias, l'atteignabilité et la priorité effective restent à établir.
 
 - [~] **PR183-WRITER-NESTED-IF-01 · P1** — le [contrat #183](writer-nested-if-pr183.md) ajoute sept paires avec un if scalaire au point de contrôle. Il conserve 187 obligations. Le cas du paramètre d'instance `COREV_CLUSTER` et les compositions de plusieurs contrôles restent à vérifier.
+
+- [~] **PR184-WRITER-INSTANCE-PARAMETER-01 · P1** — le [contrat #184](writer-parameter-guards-pr184.md) explique l'exclusion de 86 paires dans l'élaboration exacte. Il préserve 101 obligations. Une autre instanciation demande une nouvelle résolution, et une simulation dirigée ne tranche que les observations effectivement faites.
