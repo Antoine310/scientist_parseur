@@ -1182,3 +1182,7 @@ Le [contrat #163](non-selection-resize-pr163.md) établit trois élargissements 
 ## #175 — choix local de valeurs enum
 
 - [~] **PR175-ENUM-MUX-SCOPE-01 · P1** — le [contrat #175](non-selection-enum-mux-pr175.md) caractérise les choix binaires avec identité nominale. La faisabilité des gardes, les priorités entre affectations du contrôleur et les véritables transitions de l'automate restent ouvertes.
+
+## #176 — consolidation des rapports sans sélection
+
+- [~] **PR176-LOCAL-CATALOG-01 · P1** — le [catalogue](non-selection-catalog-pr176.md) relie les faits aux reçus et aux empreintes des rapports #156–175. Restent les vues de consultation bornées, les autres familles non caractérisées, les priorités et les relations dynamiques et temporelles des axes C–H.
