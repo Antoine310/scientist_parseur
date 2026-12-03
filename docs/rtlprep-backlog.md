@@ -1134,3 +1134,7 @@ Le [contrat #152](omitted-structured-pattern-pr152.md) traite le champ de patter
 ## #153 — réconciliation des cinq cibles refusées
 
 Les [rapports natifs PR107 et PR108](omitted-target-reconciliation-pr153.md) fournissent déjà 36 positions reliables aux cinq reçus PR146. Le statut de capture refusée est maintenu. La migration du walker, l'exposition des faits, les gardes et la composition des contextes restent au backlog.
+
+## #160 — résidu par occurrence et remplissages binaires
+
+Le [contrat #160](non-selection-fill-pr160.md) reconstitue le sous-inventaire par différence sur des rapports frères et caractérise les littéraux binaires de remplissage dans le périmètre scalaire ou packed à une dimension. Les 10 refus du cœur et le refus ALU restent dans le résidu. Le packed multidimensionnel, les agrégats, les quatre états, les conversions restantes, les paramètres d'instance et la composition des contextes restent ouverts sous `PR146-OMISSION-SEMANTICS-01` et dans les axes B–D.
