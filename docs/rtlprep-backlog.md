@@ -1170,3 +1170,7 @@ Le [contrat #163](non-selection-resize-pr163.md) établit trois élargissements 
 ## #172 — compositions de prédicats comparés
 
 - [~] **PR172-COMPOSED-PREDICATE-SCOPE-01 · P1** — le [contrat #172](non-selection-predicate-pr172.md) compose les comparaisons binaires, les noms scalaires et les portes booléennes. Les conversions d'opérande en chaîne, les comparaisons d'ordre, les opérations quatre états et la faisabilité des gardes intersites restent ouverts.
+
+## #173 — transfert local de valeurs enum
+
+- [~] **PR173-ENUM-TRANSFER-SCOPE-01 · P1** — le [contrat #173](non-selection-enum-transfer-pr173.md) établit des copies et valeurs au site. Les structures, aliases, X/Z, conditions d'exécution et transitions des machines d'état restent ouverts, avec les dettes des axes B–F.
