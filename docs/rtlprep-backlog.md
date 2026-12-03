@@ -1198,3 +1198,7 @@ Le [contrat #163](non-selection-resize-pr163.md) établit trois élargissements 
 ## #179 — les deux gardes booléennes restantes de ctrl_fsm_ns
 
 - [~] **PR179-COMPOSED-ENUM-GUARD-SCOPE-01 · P1** — le [contrat #179](composed-enum-guards-pr179.md) caractérise les deux derniers RHS locaux recensés par la #178 pour cette cible directe. Les conditions de chemin, la faisabilité, les priorités et les transitions restent ouvertes. Le catalogue et les consommateurs #176 à #178 conservent leur référentiel #175. Leur extension reste au backlog.
+
+## #180 — catalogue étendu aux gardes composées
+
+La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actualise le catalogue des admissions et des refus. Le rapprochement des écritures directes observées a sa provenance. La suite doit modéliser les conditions de chemin, les priorités d'écriture et les effets temporels, avec leurs propres preuves.

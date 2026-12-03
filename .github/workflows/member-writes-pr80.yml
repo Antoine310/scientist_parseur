@@ -963,6 +963,14 @@ jobs:
           test -f "${refs[0]}"
           python -m scripts.run_non_selection_composed_enum_guard_pr179 --out reports/pr179 --reference "${refs[0]}" --reports-root reports
 
+      - name: PR180 refreshed catalog with composed enum guards
+        run: |
+          set -euo pipefail
+          refs=(reports/pr80/run-*/reference/run-*/diagnostics.result.json)
+          test "${#refs[@]}" -eq 1
+          test -f "${refs[0]}"
+          python -m scripts.run_non_selection_catalog_pr180 --out reports/pr180 --reference "${refs[0]}" --reports-root reports
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1363,3 +1371,4 @@ jobs:
             reports/pr178/**/*.json
             reports/pr179/**/*.json
             reports/pr179/**/simulation/simulation_results.xml
+            reports/pr180/**/*.json
