@@ -1007,6 +1007,15 @@ jobs:
           test -f "${refs[0]}"
           python -m scripts.run_writer_parameter_guards_pr184 --out reports/pr184 --reference "${refs[0]}" --reports-root reports
 
+      - name: PR185 short scalar if chains and directed controller observations
+        run: |
+          set -euo pipefail
+          python -m pytest -q tests/test_writer_if_chains_pr185.py
+          refs=(reports/pr80/run-*/reference/run-*/diagnostics.result.json)
+          test "${#refs[@]}" -eq 1
+          test -f "${refs[0]}"
+          python -m scripts.run_writer_if_chains_pr185 --out reports/pr185 --reference "${refs[0]}" --reports-root reports
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1418,3 +1427,6 @@ jobs:
             reports/pr184/**/*.json
             reports/pr184/**/build.log
             reports/pr184/**/simulation.log
+            reports/pr185/**/*.json
+            reports/pr185/**/build.log
+            reports/pr185/**/simulation.log

@@ -7,13 +7,14 @@ module writer_case_probe_pr182 #(parameter int CLUSTER = 0, PULP = 0);
   // Keep the five inputs distinct at elaboration. Verilator 5.040 can
   // otherwise merge the two-state zero literals into overlapping case labels.
   logic [4:0] decoded_controls;
+  logic irq_wakeup, branch_taken, fetch_failed, ex_valid;
   logic fetch, debug_req, data_err, single_step, debug_mode, instr_valid, id_ready;
   cv32e40p_controller #(.COREV_CLUSTER(CLUSTER), .COREV_PULP(PULP), .FPU(0)) dut (
     .clk('0),
     .clk_ungated_i('0),
     .rst_n('0),
     .fetch_enable_i(fetch),
-    .is_fetch_failed_i('0),
+    .is_fetch_failed_i(fetch_failed),
     .illegal_insn_i('0),
     .ecall_insn_i(decoded_controls[0]),
     .mret_insn_i('0),
@@ -41,13 +42,13 @@ module writer_case_probe_pr182 #(parameter int CLUSTER = 0, PULP = 0);
     .apu_read_dep_i('0),
     .apu_read_dep_for_jalr_i('0),
     .apu_write_dep_i('0),
-    .branch_taken_ex_i('0),
+    .branch_taken_ex_i(branch_taken),
     .ctrl_transfer_insn_in_id_i('0),
     .ctrl_transfer_insn_in_dec_i('0),
     .irq_req_ctrl_i('0),
     .irq_sec_ctrl_i('0),
     .irq_id_ctrl_i('0),
-    .irq_wu_ctrl_i('0),
+    .irq_wu_ctrl_i(irq_wakeup),
     .current_priv_lvl_i('0),
     .debug_req_i(debug_req),
     .debug_single_step_i(single_step),
@@ -71,7 +72,7 @@ module writer_case_probe_pr182 #(parameter int CLUSTER = 0, PULP = 0);
     .reg_d_alu_is_reg_c_i('0),
     .id_ready_i(id_ready),
     .id_valid_i('0),
-    .ex_valid_i('0),
+    .ex_valid_i(ex_valid),
     .wb_ready_i('0)
   );
   task automatic nested_sample(input logic [4:0] selector,
@@ -92,11 +93,49 @@ module writer_case_probe_pr182 #(parameter int CLUSTER = 0, PULP = 0);
     #1ns;
     $display("PARAMETER %0d %0d %0d %0d", CLUSTER, PULP, dut.ctrl_fsm_cs, dut.ctrl_fsm_ns);
   endtask
+  task automatic chain_sample(input logic [4:0] selector,
+                              input logic w, d, b, e, f, x);
+    state = selector;
+    irq_wakeup = w;
+    debug_req = d;
+    branch_taken = b;
+    data_err = e;
+    fetch_failed = f;
+    ex_valid = x;
+    #1ns;
+    $display("CHAIN %0d %0d %0d %0d %0d %0d %0d %0d %0d %0d %0d %0d",
+             dut.ctrl_fsm_cs, dut.irq_wu_ctrl_i, dut.debug_req_i, dut.branch_taken_ex_i,
+             dut.data_err_i, dut.is_fetch_failed_i, dut.ex_valid_i, dut.wake_from_sleep_o,
+             dut.debug_req_pending, dut.data_err_ack_o, dut.csr_save_if_o, dut.ctrl_fsm_ns);
+  endtask
   initial begin
     decoded_controls = '0;
     if ($value$plusargs("decoded_controls=%b", decoded_controls) && decoded_controls !== '0)
       $fatal(1, "This probe requires zero decoded controls");
     force dut.ctrl_fsm_cs = cv32e40p_pkg::ctrl_state_e'(state);
+    irq_wakeup = 0;
+    branch_taken = 0;
+    fetch_failed = 0;
+    ex_valid = 0;
+    if ($test$plusargs("if_chain_probe")) begin
+      fetch = 0;
+      single_step = 0;
+      debug_mode = 0;
+      instr_valid = 0;
+      id_ready = 0;
+      force dut.debug_mode_q = debug_mode;
+      chain_sample(5'd2, 0, 0, 0, 0, 0, 0);
+      chain_sample(5'd2, 1, 0, 0, 0, 0, 0);
+      chain_sample(5'd2, 0, 1, 0, 0, 0, 0);
+      chain_sample(5'd5, 0, 0, 0, 0, 0, 0);
+      chain_sample(5'd5, 0, 0, 1, 1, 1, 0);
+      chain_sample(5'd5, 0, 0, 0, 1, 1, 0);
+      chain_sample(5'd5, 0, 0, 0, 0, 1, 0);
+      chain_sample(5'd8, 0, 0, 0, 0, 0, 0);
+      chain_sample(5'd8, 0, 0, 0, 1, 0, 1);
+      chain_sample(5'd8, 0, 0, 0, 0, 0, 1);
+      $finish;
+    end
     instr_valid = 0;
     id_ready = 0;
     if ($test$plusargs("parameter_probe")) begin
