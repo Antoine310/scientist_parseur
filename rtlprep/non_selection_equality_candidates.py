@@ -5,7 +5,7 @@ from .arithmetic_range_candidates import package_bounds
 from .array_dependencies import Unsupported
 from .capture_omissions import at
 from .dynamic_conversion_candidates import MAX_COORDINATES, endpoint, require
-from .enum_conversion_candidates import enum_table
+from .enum_conversion_candidates import MAX_ENUM_WIDTH, enum_table
 from .enum_member_writes import SYMBOL
 from .non_selection_arithmetic_candidates import constant_value, literal_leaf
 from .non_selection_literal_candidates import BIT_VECTOR, LOGIC_VALUE, decode
@@ -48,7 +48,7 @@ def package_operand(expr, width, params, locals_):
             "bits_lsb_first": [int(v) for v in bits]}
 
 
-def comparison(ast, path, expr, resolve, raw, types, params, locals_):
+def comparison(ast, path, expr, resolve, raw, types, params, locals_, *, max_enum_width=MAX_ENUM_WIDTH):
     """Normalize one binary comparison at its precise AST site."""
     require(in_scope(expr) and expr.get("type") == "logic" and "constant" not in expr,
             "unsupported_comparison_expression")
@@ -73,7 +73,7 @@ def comparison(ast, path, expr, resolve, raw, types, params, locals_):
             # The existing table verifies the same one-bit codes for a
             # scalar implicit enum as for a packed [0:0] implicit enum.
             definition = {**definition, "baseType": "logic[0:0]"}
-        _, width, table = enum_table(definition)
+        _, width, table = enum_table(definition, max_width=max_enum_width)
 
         def operand(e):
             signal = resolve(e)

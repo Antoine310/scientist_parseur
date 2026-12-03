@@ -1,0 +1,7 @@
+# PR172 — Compositions de prédicats comparés
+
+Ce canal compose les comparaisons exactes de la #170 avec les opérations booléennes scalaires, sous un budget de 63 nœuds. Chaque instruction cite son pointeur RHS. Les comparaisons conservent leurs paires de positions et les constantes corroborées par déclaration. Une lecture répétée conserve son identité, y compris si plusieurs comparaisons portent sur le même champ. Le calcul porte sur les entrées binaires locales. Le statut NBA est conservé sans conclusion sur les cycles ni la faisabilité.
+
+Le contre-oracle, construit par parcours indépendant de l'AST avant implémentation, fixe 16 sites cœur et six sur l'ALU, dont deux NBA sur le cœur. Le rejeu les admet et retrouve respectivement 48 et 35 comparaisons au sein des expressions. Les quatre comparaisons CSR utilisent un enum de 12 bits. Le producteur des prédicats autorise explicitement une base enum jusqu'à 16 bits. Le décodeur conserve son plafond par défaut pour les autres canaux. L'oracle confirme aussi les deux cibles dans le bloc `gen_trigger_regs`. Les résidus sont de 217 et 18 sites.
+
+Les six tests ciblés, la suite Cloud de 3 660 réussites avec 10 ignorés, les 768 contrôles cocotb sur 256 vecteurs et la preuve Yosys SAT de la fixture réussissent. La preuve porte sur les sorties combinatoires de la fixture. La NBA est observée en simulation. Le contrôle négatif SAT donne `select_i = 1`. Les contrôles CI et le contre-audit restent à constater.
