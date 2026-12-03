@@ -22,7 +22,13 @@ def taken_value(control):
     return int(control["branch"] == "ifTrue")
 
 
-def expand(ast, early, later, target, resolve, raw, types):
+def scalar_projection(expr, resolve, raw):
+    require(expr.get("kind") == "NamedValue" and expr.get("type") == "logic" and "constant" not in expr,
+            "writer_if_chain_requires_runtime_scalar")
+    return endpoint(expr, resolve, raw)
+
+
+def expand(ast, early, later, target, resolve, raw, types, *, project=scalar_projection):
     initial, destination = early["ancestry"], later["ancestry"]
     controls = destination["controls"]
     require(not initial["controls"] and 3 <= len(controls) <= 4
@@ -43,9 +49,7 @@ def expand(ast, early, later, target, resolve, raw, types):
     for control in chain:
         pred_path = control["condition_ast_path"]
         expr = at(ast, pred_path)
-        require(expr.get("kind") == "NamedValue" and expr.get("type") == "logic" and "constant" not in expr,
-                "writer_if_chain_requires_runtime_scalar")
-        read = endpoint(expr, resolve, raw)
+        read = project(expr, resolve, raw)
         reads.append({"condition_ast_path": pred_path, "required_value": taken_value(control), **read})
         at_if = position(sequence, control["ast_path"])
         prefixes.append(sequence[:at_if])
