@@ -12,7 +12,7 @@ from scripts.rtl_fixtures import load_lock
 from scripts.run_non_selection_encoding_pr162 import FIXTURE, ROOT, TOP
 
 
-def execute(out):
+def execute(out, *, fixture=FIXTURE, top=TOP):
     out = out.resolve()
     if "official_sources" in out.parts or any(
         out.is_relative_to((ROOT / entry["destination"]).resolve()) for entry in load_lock()
@@ -21,15 +21,15 @@ def execute(out):
     out.mkdir(parents=True, exist_ok=True)
     run = Path(tempfile.mkdtemp(prefix="run-", dir=out))
     summary = {"status": "failed", "scope": "binary_combinational_fixture",
-               "rtl_sha256": file_sha(FIXTURE), "model": TOP + "_proof"}
+               "rtl_sha256": file_sha(fixture), "model": top + "_proof"}
     try:
         yosys = shutil.which("yosys")
         if yosys is None:
             summary["status"] = "missing_tool"
             raise FileNotFoundError("yosys")
-        top = summary["model"]
-        source = FIXTURE.relative_to(ROOT).as_posix()
-        command = f"read_slang --top {top} {source}; prep -top {top} -flatten; "
+        model = summary["model"]
+        source = fixture.relative_to(ROOT).as_posix()
+        command = f"read_slang --top {model} {source}; prep -top {model} -flatten; "
         command += "sat -verify -prove good 1 -show select_i; sat -falsify -prove mutant 1 -show select_i"
         completed = subprocess.run([yosys, "-Q", "-T", "-m", "slang", "-p", command], cwd=ROOT,
                                    capture_output=True, text=True, timeout=120, check=False)
@@ -47,7 +47,7 @@ def execute(out):
         raise
     finally:
         (run / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
-        print("PR162 formal", summary["status"], run)
+        print(top, "formal", summary["status"], run)
     return run
 
 
