@@ -1,0 +1,7 @@
+# PR162 — Encodages de membres enum vers leur base packed
+
+Le lot est extrait du résidu #161. Il contient les affectations dont la seule conversion de tête s'applique à un `NamedValue`. Le contrat exige une affectation bloquante simple, une cible nommée et exactement résolue, un membre de package identifié par déclaration et une conversion vers le type `logic[N:0]` exact de la base enum, jusqu'à huit bits. Il réutilise la table déclarative du contrat #117. Le rapport cite la définition et le membre dans le même AST, puis donne la valeur binaire locale dans les coordonnées de la destination.
+
+Sur le cœur officiel, les 97 occurrences examinées donnent 96 admissions et 330 positions. Le refus restant correspond à un élargissement de signal `logic[15:0]` vers `logic[31:0]`, sans membre enum. La configuration ALU ne présente aucun site dans ce lot. Le résidu complet est de 360 occurrences sur le cœur et 48 sur l'ALU. Le parcours indépendant de l'archive #159 vérifie la provenance et les encodages des trois types de `cv32e40p_fpu_pkg`.
+
+La validation Cloud passe 7 tests ciblés, 3 568 tests Python au total et deux vérifications cocotb sur la fixture. Yosys SAT lit la fixture RTL avec le frontend Slang et établit que son encodage est correct pour les deux entrées binaires de la sélection. Le contrôle négatif donne un contre-exemple `select_i = 1`. Cette preuve vise la fixture. L'audit du véritable cœur porte sur la sémantique locale des valeurs, avec les gardes et l'influence fonctionnelle à établir.

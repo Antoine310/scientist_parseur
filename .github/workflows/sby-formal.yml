@@ -179,6 +179,8 @@ jobs:
         run: python -m scripts.prove_omitted_signed_concat_pr151 --out reports/pr151-formal
       - name: PR152 packed pattern binary models (Z3)
         run: python -m scripts.prove_omitted_structured_pattern_pr152 --out reports/pr152-formal
+      - name: PR162 independent enum encoding fixture (Yosys SAT)
+        run: python -m scripts.prove_non_selection_encoding_pr162 --out reports/pr162-formal
       - name: Upload formal reports, proof logs and traces (even on failure)
         if: always()
         uses: actions/upload-artifact@v4
@@ -227,6 +229,7 @@ jobs:
             reports/pr150-formal/**
             reports/pr151-formal/**
             reports/pr152-formal/**
+            reports/pr162-formal/**
             reports/pr140-formal/**
             reports/pr141-formal/**
             reports/pr142-formal/**
