@@ -110,3 +110,5 @@ scientist_parseur/
 ## Documentation et vérité du code
 
 Les extraits de ce cours décrivent la v0.1 existante ; si une future version change une fonction, il faudra mettre à jour le chapitre associé. Les blocs JSON marqués « schéma simplifié » servent à expliquer le mécanisme et ne promettent pas le format exact produit par chaque version de slang ou Yosys.
+
+Pour les travaux récents, voir les [reçus d'omissions #146](capture-omissions-pr146.md), les [faits locaux sur les mux enum #147](omitted-enum-mux-pr147.md) et le [point de reprise](rtlprep-transmission.md).

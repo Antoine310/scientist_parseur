@@ -1,0 +1,9 @@
+# RTLPrep — Point de reprise
+
+## 2 décembre 2026
+
+La #146 est certifiée post-fusion sur `69e6a7409ea7f2d55ae4813b554da8b352fb7286`, arbre `5e09399bbfc1eed2d4d83cbbfde99fd800862a94`, avec 50/50 jobs sur le [run 46914368986](https://github.com/Antoine310/scientist_parseur/actions/runs/46914368986). Les archives 15622823939 et 15624548182 ont été contrôlées par CRC et SHA256. L'audit indépendant a reconstruit 18 occurrences, 30 reçus et l'union des 34 producteurs historiques, 98/98 ALU et 384/384 cœur. Les 39 résumés formels archivés donnent `passed`. La [certification permanente #146](https://github.com/Antoine310/scientist_parseur/pull/146#issuecomment-7350808522) consigne les empreintes et les limites.
+
+Le [contrat #147](omitted-enum-mux-pr147.md) couvre les cinq conditions de mux enum du véritable cœur, avec 70 valuations locales. Il préserve les pointeurs dans l'AST exact et les reçus de contrôle syntaxique. Les sept arguments d'appel, le pattern structuré, les cinq cibles refusées et les 2 594 occurrences sans syntaxe de sélection restent au registre. La [roadmap A–K](roadmap-after-pr125.md) conserve les chantiers de composition sémantique, contrôle, temporalité, validation sur le RTL, simulation ISA, généralisation et évaluation IA. Les preuves et incidents antérieurs restent dans le [backlog](rtlprep-backlog.md) et l'[historique CI](ci-history.md).
+
+Les brouillons peuvent être empilés sur des branches distinctes. Enregistrer pour chaque certification la paire base/head, le SHA réellement testé et le SHA du run Actions. Si une base ou une branche précédente évolue, revalider la PR dépendante sur la nouvelle paire. Chaque fusion requiert un accord explicite et sa validation post-fusion. Les commentaires de PR consignent les SHA, rapports et résultats obtenus au fil de l'exécution.

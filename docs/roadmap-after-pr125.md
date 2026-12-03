@@ -93,3 +93,7 @@ Head initial 645b752b4c20368689537537805cae26e641c6d8 : local fixture 3/3, simul
 
 ## #145 clôture et #146 — reçus syntaxiques des omissions
 #145 fusion 64d5c58a235d620c07470f31cf3d763b8d1e9646, CI push 46855507437 50/50, clôture 7342109625. Local 77/3389, audit post-fusion conforme. #146 : 13 omissions et 5 cibles refusées, reçus syntaxiques et provenance, aucune promotion ni résolution sémantique de cible. Voir [contrat](capture-omissions-pr146.md). Validation à effectuer ; toutes dettes conservées.
+
+## #146 clôture et #147 — sémantique locale hors capture
+
+La [clôture #146](https://github.com/Antoine310/scientist_parseur/pull/146#issuecomment-7350808522) fixe le socle des reçus. La [#147](omitted-enum-mux-pr147.md) traduit cinq conditions de mux enum en tables binaires liées à leurs occurrences (axes A–C). Les autres familles PR146, la migration du walker et les chantiers A–K restent au backlog. Le [rapport de transmission](rtlprep-transmission.md) consigne les règles de reprise et d'empilement.
