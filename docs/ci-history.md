@@ -306,3 +306,12 @@ La #147 ajoute des étapes aux jobs historiques member et formal. Validation Clo
 ## #148 — conversions directes sur sélections
 
 Brouillon empilé sur `8f42130f1c5e175fceb0e311094bf99027b2d9c8`. Validation Cloud avec les mêmes outils épinglés, 10 tests ciblés et 3 433 dans la suite complète. Deux candidats, cinq refus, 37 paires et 27 zéros locaux sur le cœur. Deux candidats et un refus sur la fixture. Rejeu PR146 exact. 131 104 reconstructions par corpus, 1 024 vecteurs et 2 048 sorties en simulation, 2 UNSAT et 3 SAT sur modèles. Le verdict CI et l'audit sont à consigner dans la discussion du [brouillon #148](https://github.com/Antoine310/scientist_parseur/pull/148).
+
+## Brouillons empilés #160 et #161 — 3 décembre 2026 UTC
+
+| PR et head exact | Run, tentative et résultat | Création → fin | Gate Python | Fenêtre du job membre, le plus long | Durée cumulée |
+|---|---|---|---:|---|---:|
+| #160 `9e18fed21df5917bae983486355b7c202eb70164` | [47002730950](https://github.com/Antoine310/scientist_parseur/actions/runs/47002730950), `pull_request`, 1, 50/50 | 00:22:26 → 00:32:15, 589 s | 18 s | 00:24:06 → 00:31:25, 439 s | 2 694 s |
+| #161 `6c2709998c5c5c6b0393b677382193dece6ee7ab` | [47003254934](https://github.com/Antoine310/scientist_parseur/actions/runs/47003254934), `pull_request`, 1, 50/50 | 00:26:15 → 00:36:22, 607 s | 14 s | 00:26:36 → 00:36:15, 579 s | 2 825 s |
+
+Les commentaires [#160](https://github.com/Antoine310/scientist_parseur/pull/160#issuecomment-7363329869) et [#161](https://github.com/Antoine310/scientist_parseur/pull/161#issuecomment-7363400286) fixent les arbres, les parents du commit de test, les archives et leurs audits. Les mesures locales sont dans le [rapport de transmission](rtlprep-transmission.md).

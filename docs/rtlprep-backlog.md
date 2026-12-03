@@ -1146,3 +1146,7 @@ Le [contrat #161](non-selection-enum-pr161.md) établit les encodages au site po
 ## #162 — conversion d'un membre enum vers sa base packed
 
 Le [contrat #162](non-selection-encoding-pr162.md) caractérise 96 sites du décodeur par conversion vers la base de même largeur. Un élargissement hors du contrat reste dans ce lot. Conserver les changements de largeur ou de signe, les graphes de gardes, les agrégats et les paramètres d'instance dans la suite des axes B–D.
+
+## #163 — largeur des affectations directes
+
+Le [contrat #163](non-selection-resize-pr163.md) établit trois élargissements cœur et garde onze refus. Les changements de largeur ou de signe en chaîne, les bornes multidimensionnelles et les cibles non nommées restent ouverts, ainsi que les deux localparams du CSR, la composition de gardes et les axes D–K.
