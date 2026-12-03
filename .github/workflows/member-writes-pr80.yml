@@ -925,6 +925,15 @@ jobs:
           test -f "${refs[0]}"
           python -m scripts.run_non_selection_enum_mux_pr175 --out reports/pr175 --reference "${refs[0]}" --reports-root reports
 
+      - name: PR176 reconciled local contract catalog in the non-selection residual
+        run: |
+          set -euo pipefail
+          python -m pytest -q tests/test_non_selection_catalog_pr176.py
+          refs=(reports/pr80/run-*/reference/run-*/diagnostics.result.json)
+          test "${#refs[@]}" -eq 1
+          test -f "${refs[0]}"
+          python -m scripts.run_non_selection_catalog_pr176 --out reports/pr176 --reference "${refs[0]}" --reports-root reports
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1320,3 +1329,4 @@ jobs:
             reports/pr174/**/simulation/simulation_results.xml
             reports/pr175/**/*.json
             reports/pr175/**/simulation/simulation_results.xml
+            reports/pr176/**/*.json
