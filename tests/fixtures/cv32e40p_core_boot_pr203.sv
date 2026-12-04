@@ -1,0 +1,104 @@
+module cv32e40p_core_boot_pr203;
+    timeunit 1ns;
+    timeprecision 1ps;
+    localparam logic [31:0] BOOT = 32'h100;
+    logic clk = 0, reset_n = 0, fetch = 0;
+    logic stalled, data_waited = 0;
+    integer cycle = 0, finish_cycle = -1;
+    string image;
+    logic [31:0] rom [0:63];
+    wire instr_req, data_req, data_we;
+    wire [31:0] instr_addr, data_addr, write_data;
+    wire [3:0] data_be;
+    logic instr_valid = 0, data_valid = 0;
+    logic [31:0] instr_data, instr_pending_addr;
+    wire instr_grant = fetch && (!stalled || cycle % 4 == 1);
+    wire data_grant = !stalled || data_waited;
+
+    cv32e40p_core #(.COREV_PULP(0), .COREV_CLUSTER(0), .FPU(0), .FPU_ADDMUL_LAT(0),
+                    .FPU_OTHERS_LAT(0), .ZFINX(0), .NUM_MHPMCOUNTERS(1)) dut (
+        .clk_i(clk), .rst_ni(reset_n), .pulp_clock_en_i(1'b1), .scan_cg_en_i(1'b0),
+        .boot_addr_i(BOOT), .mtvec_addr_i(32'h200), .dm_halt_addr_i(32'b0),
+        .hart_id_i(32'b0), .dm_exception_addr_i(32'b0),
+        .instr_req_o(instr_req), .instr_gnt_i(instr_grant), .instr_rvalid_i(instr_valid),
+        .instr_addr_o(instr_addr), .instr_rdata_i(instr_data),
+        .data_req_o(data_req), .data_gnt_i(data_grant), .data_rvalid_i(data_valid),
+        .data_we_o(data_we), .data_be_o(data_be), .data_addr_o(data_addr),
+        .data_wdata_o(write_data), .data_rdata_i(32'b0),
+        .apu_gnt_i(1'b0), .apu_rvalid_i(1'b0), .apu_result_i(32'b0), .apu_flags_i('0),
+        .apu_busy_o(), .apu_req_o(), .apu_operands_o(), .apu_op_o(), .apu_flags_o(),
+        .irq_i(32'b0), .irq_ack_o(), .irq_id_o(), .debug_req_i(1'b0),
+        .debug_havereset_o(), .debug_running_o(), .debug_halted_o(),
+        .fetch_enable_i(fetch), .core_sleep_o()
+    );
+
+    always #5ns clk = !clk;
+
+    always @(posedge clk) begin
+        cycle <= cycle + 1;
+        if (!reset_n) begin
+            instr_valid <= 0;
+            data_valid <= 0;
+            data_waited <= 0;
+        end else begin
+            instr_valid <= instr_req && instr_grant;
+            data_valid <= data_req && data_grant;
+            data_waited <= data_req && !data_grant;
+            if (!fetch && (instr_req || data_req))
+                $fatal(1, "Request before fetch is enabled");
+            if (instr_valid)
+                $display("CPU_IF_RESPONSE %0d %08h %08h", cycle, instr_pending_addr, instr_data);
+            if (instr_req && !instr_grant)
+                $display("CPU_IF_WAIT %0d %08h", cycle, instr_addr);
+            if (instr_req && instr_grant) begin
+                if (instr_addr < BOOT || instr_addr >= BOOT + 256 || instr_addr[1:0] != 0)
+                    $fatal(1, "Instruction address out of fixture memory: %08h", instr_addr);
+                instr_pending_addr <= instr_addr;
+                instr_data <= rom[instr_addr[7:2]];
+                $display("CPU_IF_ACCEPT %0d %08h %08h", cycle, instr_addr, rom[instr_addr[7:2]]);
+            end
+            if (data_req && !data_grant)
+                $display("CPU_DATA_WAIT %0d %08h %08h %h", cycle, data_addr, write_data, data_be);
+            if (data_req && data_grant) begin
+                if (!data_we)
+                    $fatal(1, "Unexpected read in write-signature program");
+                $display("CPU_STORE %0d %08h %08h %h", cycle, data_addr, write_data, data_be);
+            end
+            if (data_valid) begin
+                $display("CPU_DATA_RESPONSE %0d", cycle);
+                finish_cycle <= cycle + 12;
+            end
+            if (finish_cycle == cycle) begin
+                $display("CPU_DONE %0d", cycle);
+                $finish;
+            end
+        end
+    end
+
+    always @(posedge dut.clk) begin
+        logic [4:0] q, d;
+        int edge_cycle;
+        if (reset_n) begin
+            q = dut.id_stage_i.controller_i.ctrl_fsm_cs;
+            d = dut.id_stage_i.controller_i.ctrl_fsm_ns;
+            edge_cycle = cycle;
+            #1ns;
+            $display("CPU_STATE %0d %0d %0d %0d", edge_cycle, q, d, dut.id_stage_i.controller_i.ctrl_fsm_cs);
+        end
+    end
+
+    initial begin
+        if (!$value$plusargs("image=%s", image))
+            $fatal(1, "Missing program image");
+        $readmemh(image, rom);
+        stalled = $test$plusargs("stall");
+        repeat (3) @(negedge clk);
+        reset_n = 1;
+        $display("CPU_RESET_RELEASE %0d", cycle);
+        repeat (3) @(negedge clk);
+        fetch = 1;
+        $display("CPU_FETCH_ENABLE %0d", cycle);
+        repeat (180) @(negedge clk);
+        $fatal(1, "No signature in bounded clock run");
+    end
+endmodule
