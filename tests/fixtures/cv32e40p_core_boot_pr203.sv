@@ -12,7 +12,7 @@ module cv32e40p_core_boot_pr203;
     wire instr_req, data_req, data_we;
     wire [31:0] instr_addr, data_addr, write_data;
     wire [3:0] data_be;
-    logic irq_test, irq_masked, wfi_test, id_events, minstret_test, irq_line = 0;
+    logic irq_test, irq_masked, wfi_test, id_events, minstret_test, division_test, irq_line = 0;
     wire irq_ack, core_sleep;
     wire [4:0] irq_id;
     logic instr_valid = 0, data_valid = 0;
@@ -145,6 +145,28 @@ module cv32e40p_core_boot_pr203;
     end
 
     always @(posedge dut.clk) begin
+        logic [1:0] state, operation;
+        logic input_valid, output_valid, output_ready;
+        logic [31:0] result;
+        int edge_cycle;
+        if (reset_n && division_test) begin
+            edge_cycle = cycle;
+            state = dut.ex_stage_i.alu_i.alu_div_i.State_SP;
+            operation = dut.ex_stage_i.alu_i.alu_div_i.OpCode_SI;
+            input_valid = dut.ex_stage_i.alu_i.alu_div_i.InVld_SI;
+            output_valid = dut.ex_stage_i.alu_i.alu_div_i.OutVld_SO;
+            output_ready = dut.ex_stage_i.alu_i.alu_div_i.OutRdy_SI;
+            result = dut.ex_stage_i.alu_i.alu_div_i.Res_DO;
+            if (state != 0 || input_valid) begin
+                #1ns;
+                $display("CPU_DIV %0d %0d %0d %0d %0d %0d %0d %08h",
+                         edge_cycle, state, dut.ex_stage_i.alu_i.alu_div_i.State_SP,
+                         operation, input_valid, output_valid, output_ready, result);
+            end
+        end
+    end
+
+    always @(posedge dut.clk) begin
         logic inhibit, event_minstret, csr_write, ex_valid;
         logic [63:0] before_count;
         logic [11:0] csr_addr;
@@ -200,6 +222,7 @@ module cv32e40p_core_boot_pr203;
         wfi_test = $test$plusargs("wfi");
         id_events = $test$plusargs("id_events");
         minstret_test = $test$plusargs("minstret");
+        division_test = $test$plusargs("division");
         if (minstret_test) begin
             reset_n = 1;
             #1ns;
@@ -214,7 +237,7 @@ module cv32e40p_core_boot_pr203;
         repeat (3) @(negedge clk);
         fetch = 1;
         $display("CPU_FETCH_ENABLE %0d", cycle);
-        repeat (180) @(negedge clk);
+        repeat (division_test ? 600 : 180) @(negedge clk);
         $fatal(1, "No signature in bounded clock run");
     end
 endmodule

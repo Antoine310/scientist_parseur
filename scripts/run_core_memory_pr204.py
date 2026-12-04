@@ -15,13 +15,14 @@ from scripts.oracle_core_wfi_pr210 import PROGRAMS as WFI_PROGRAMS, verify as wf
 from scripts.oracle_core_wfi_trap_pr211 import PROGRAMS as WFI_TRAP_PROGRAMS, verify as wfi_trap_evidence
 from scripts.oracle_core_id_events_pr212 import PROGRAMS as ID_EVENT_PROGRAMS, verify as id_event_evidence
 from scripts.oracle_core_minstret_pr213 import PROGRAMS as COUNTER_PROGRAMS, verify as counter_evidence
+from scripts.oracle_core_division_pr215 import PROGRAMS as DIVISION_PROGRAMS, verify as division_evidence
 from scripts.rtl_fixtures import load_lock
 from scripts.run_core_boot_pr203 import FIXTURE, ROOT, TOP
 from scripts.run_non_selection_literals_pr157 import load
 
 
 def execute(out, reports_root, *, byte_lanes=False, trap=False, irq=False, wfi=False, wfi_trap=False,
-            id_events=False, minstret=False):
+            id_events=False, minstret=False, division=False):
     out = out.resolve()
     if "official_sources" in out.parts or any(
         out.is_relative_to((ROOT / entry["destination"]).resolve()) for entry in load_lock()
@@ -42,6 +43,8 @@ def execute(out, reports_root, *, byte_lanes=False, trap=False, irq=False, wfi=F
         scope = "bounded_whole_core_id_performance_event_sampling"
     if minstret:
         scope = "bounded_whole_core_minstret_count_and_inhibit"
+    if division:
+        scope = "bounded_whole_core_multicycle_div_rem"
     summary = {"status": "failed", "scope": scope,
                "retirement_trace": "not_observed", "formal_proof": "not_performed", "cases": {}}
     try:
@@ -54,7 +57,8 @@ def execute(out, reports_root, *, byte_lanes=False, trap=False, irq=False, wfi=F
         programs = PROGRAMS
         for selected, alternatives in ((byte_lanes, LANE_PROGRAMS), (trap, TRAP_PROGRAMS),
                                        (irq, IRQ_PROGRAMS), (wfi, WFI_PROGRAMS), (wfi_trap, WFI_TRAP_PROGRAMS),
-                                       (id_events, ID_EVENT_PROGRAMS), (minstret, COUNTER_PROGRAMS)):
+                                       (id_events, ID_EVENT_PROGRAMS), (minstret, COUNTER_PROGRAMS),
+                                       (division, DIVISION_PROGRAMS)):
             if selected:
                 programs = alternatives
         for name, words in programs.items():
@@ -74,6 +78,8 @@ def execute(out, reports_root, *, byte_lanes=False, trap=False, irq=False, wfi=F
                     command.append("+id_events")
                 if minstret:
                     command.extend(("+minstret", "+finish_addr=40"))
+                if division:
+                    command.extend(("+division", "+finish_addr=50"))
                 masked = irq and name == "irq_globally_masked"
                 if irq:
                     command.append("+irq")
@@ -90,7 +96,9 @@ def execute(out, reports_root, *, byte_lanes=False, trap=False, irq=False, wfi=F
                 with transcript.open("w") as stream:
                     subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True, timeout=30)
                 log = transcript.read_text()
-                if minstret:
+                if division:
+                    evidence = division_evidence(log, name, words, stalled)
+                elif minstret:
                     evidence = counter_evidence(log, name, words, stalled)
                 elif id_events:
                     evidence = id_event_evidence(log, name, words, stalled)
@@ -131,6 +139,8 @@ if __name__ == "__main__":
     group.add_argument("--wfi-trap", action="store_true")
     group.add_argument("--id-events", action="store_true")
     group.add_argument("--minstret", action="store_true")
+    group.add_argument("--division", action="store_true")
     args = parser.parse_args()
     execute(args.out, args.reports_root.resolve(), byte_lanes=args.byte_lanes, trap=args.trap, irq=args.irq,
-            wfi=args.wfi, wfi_trap=args.wfi_trap, id_events=args.id_events, minstret=args.minstret)
+            wfi=args.wfi, wfi_trap=args.wfi_trap, id_events=args.id_events, minstret=args.minstret,
+            division=args.division)
