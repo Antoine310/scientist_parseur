@@ -645,7 +645,7 @@ def audit_cpu(archive, pr, revision, official):
     from scripts.rtl_fixtures import load_lock
     facts = {}
     parent_data = None
-    for n in (203, 204, 205, 207, 208, 210, 211, 212, 213, 215, 218, 219, 221, 222):
+    for n in (203, 204, 205, 207, 208, 210, 211, 212, 213, 215, 218, 219, 221, 222, 224):
         if n > pr:
             break
         name = named(archive, f"pr{n}/", "/summary.json")
@@ -715,6 +715,11 @@ def audit_cpu(archive, pr, revision, official):
             assert (result["pr203_summary_sha256"], result["model_sha256"]) == parent_data
             assert result["scope"] == "bounded_whole_core_multicycle_div_rem"
             programs = division
+        elif n == 224:
+            from scripts.oracle_core_load_waw_pr224 import PROGRAMS as waw, SCOPE, verify as verify_waw
+            assert (result["pr203_summary_sha256"], result["model_sha256"]) == parent_data
+            assert result["scope"] == SCOPE
+            programs = waw
         elif n == 222:
             from scripts.oracle_core_load_consumer_pr222 import PROGRAMS as loads, SCOPE, verify as verify_load
             assert (result["pr203_summary_sha256"], result["model_sha256"]) == parent_data
@@ -754,7 +759,13 @@ def audit_cpu(archive, pr, revision, official):
                 extra["data_transactions"] = transactions
             elif n == 205:
                 extra["data_transactions"] = interpret(words)
-            if n == 222:
+            if n == 224:
+                evidence = verify_waw(transcript.decode(), program, words, mode == "stalled")
+                writer_counts = {"load_waw_same_next-direct": 1, "load_waw_same_delayed-direct": 32}
+                assert evidence["writer_hazard_edges"] == writer_counts.get(tag, 0)
+                assert evidence["consumer_hazard_edges"] == (31 if tag == "load_waw_other_delayed-direct" else 0)
+                assert evidence["store_signature"][-1] == [0x44, 14 if "_same_" in tag else 26, 15]
+            elif n == 222:
                 evidence = verify_load(transcript.decode(), program, words, mode == "stalled")
                 wb_cases = {"load_consumer_immediate_next-direct", "load_consumer_immediate_delayed-direct",
                             "load_consumer_immediate_delayed-stalled"}
@@ -851,7 +862,7 @@ def main():
     if not __debug__:
         raise RuntimeError("Archive audit requires active assertions")
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("pr", type=int, choices=range(191, 224))
+    p.add_argument("pr", type=int, choices=range(191, 225))
     p.add_argument("head")
     p.add_argument("member", type=Path)
     p.add_argument("member_digest")

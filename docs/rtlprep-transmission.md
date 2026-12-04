@@ -535,3 +535,7 @@ Le [contrat #222](core-load-consumer-pr222.md) réutilise le banc #221 pour huit
 ### Jalon #223 en brouillon
 
 Le [contrat #223](controller-forwarding-priority-pr223.md) réconcilie 1 024 valuations et 3 072 sélections sur le contrôleur épinglé. Une inversion EX/WB modifie au moins une sortie sur 97 valuations. Yosys SAT prouve l'égalité du moniteur avec les sorties et trouve un contre-exemple pour l'inversion. L'atteignabilité CPU reste ouverte. Deux tests ciblés et 3 847 tests Python réussissent, dix sont ignorés. Rejeux `/workspace/work/resume-audits/pr223-sim-final/` et `/workspace/work/resume-audits/pr223-formal-final/run-zc_f9x09/summary.json`. CI et audit d'archives restent à constater.
+
+### Jalon #224 en brouillon
+
+Le [contrat #224](core-load-waw-pr224.md) mesure le hazard WAW sur huit trajectoires. En profil direct sous délai load de 32 fronts, le writer vers la même destination attend les 32 fronts. Avec une destination distincte il entre en EX au grant du load, et le consommateur RAW attend ensuite 31 fronts. Les signatures sont 14 et 26. Les 68 essais hérités, deux tests ciblés et 3 849 tests Python réussissent, dix sont ignorés. Rejeu `/workspace/work/resume-audits/pr224-load-waw-final/run-nnbty04s/summary.json`. CI et audit d'archives restent à constater. Reprendre par les écritures physiques du port A pendant l'attente du load, puis le chemin du retrait et les annulations.
