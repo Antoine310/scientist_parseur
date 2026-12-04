@@ -1267,6 +1267,11 @@ jobs:
           python -m pytest -q tests/test_core_branch_load_pr226.py
           python -m scripts.run_core_memory_pr204 --out reports/pr226 --reports-root reports --branch-load
 
+      - name: PR227 branch suppression of a store and OBI transactions
+        run: |
+          python -m pytest -q tests/test_core_branch_store_pr227.py
+          python -m scripts.run_core_memory_pr204 --out reports/pr227 --reports-root reports --branch-store
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1778,3 +1783,6 @@ jobs:
             reports/pr226/**/summary.json
             reports/pr226/**/*.log
             reports/pr226/**/*.hex
+            reports/pr227/**/summary.json
+            reports/pr227/**/*.log
+            reports/pr227/**/*.hex
