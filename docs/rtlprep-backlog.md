@@ -1272,3 +1272,5 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR214-CORE-EXTERNAL-ISA-REFERENCE-01 · P1** — le [contrat #214](core-external-isa-reference-pr214.md) ajoute une référence ISA externe à huit images. Les résultats WFI, interruptions et compteurs restent dans leurs contrats. Étendre l'ISA et vérifier la retraite réelle avant une mesure de conformité du cœur.
 
 - [~] **PR215-CORE-MULTICYCLE-DIVISION-01 · P1** — le [contrat #215](core-multicycle-division-pr215.md) vérifie les valeurs RV32M et la durée observée de DIVIDE sur vingt transferts. Poursuivre la contre-pression à la sortie et la retraite architecturale.
+
+- [~] **PR217-DIVIDER-OUTPUT-BACKPRESSURE-01 · P1** — le [contrat #217](divider-backpressure-pr217.md) vérifie le maintien en FINISH sur le diviseur épinglé isolé. Méthode de suite, observer un délai de réponse OBI qui retient réellement le chemin EX/WB du cœur et mesurer la relation avec le diviseur.
