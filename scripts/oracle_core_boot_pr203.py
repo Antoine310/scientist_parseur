@@ -42,7 +42,8 @@ def enabled_word(value, enable):
     return value & sum(0xFF << (8 * lane) for lane in range(4) if enable & (1 << lane))
 
 
-def verify_transcript(log, words, stalled, *, data_transactions=None, expected_fetch=None, rom_words=64):
+def verify_transcript(log, words, stalled, *, data_transactions=None, expected_fetch=None, rom_words=64,
+                      sleeping_cycles=()):
     events = defaultdict(list)
     hex_fields = {"IF_ACCEPT", "IF_RESPONSE", "IF_WAIT", "STORE", "DATA_WAIT",
                   "LOAD", "LOAD_WAIT", "LOAD_RESPONSE"}
@@ -89,7 +90,9 @@ def verify_transcript(log, words, stalled, *, data_transactions=None, expected_f
             following = waits.get(cycle + 1, following)
             assert following is not None and following[:len(fields)] == fields
     states = events["STATE"]
-    assert states and [c for c, *_ in states] == list(range(states[0][0], done[0]))
+    assert states
+    expected_edges = set(range(states[0][0], done[0])) - set(sleeping_cycles)
+    assert [c for c, *_ in states] == sorted(expected_edges)
     assert all(d == post for _, _, d, post in states)
     assert all(before[-1] == after[1] for before, after in zip(states, states[1:]))
     changes = [(old, post) for _, old, _, post in states if old != post]
