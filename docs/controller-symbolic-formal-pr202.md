@@ -1,0 +1,9 @@
+# Registre du contrôleur avec tous les ports d'entrée symboliques
+
+Le contrat élargit la preuve #199 sur le contrôleur CV32E40P épinglé. Les 64 entrées, soit 301 bits avant optimisation, sont raccordées à des signaux symboliques. Le moniteur ne fixe aucun port de contrôle à une constante. Les deux horloges sont distinctes et la connexion de privilège conserve le type nominal SV. L'oracle réconcilie les largeurs, les sélections et chacun des raccordements des wrappers générés. Les deux blobs officiels restent identiques.
+
+Les quatre combinaisons de `COREV_CLUSTER` et `COREV_PULP` sont élaborées séparément avec `FPU=0`. La preuve utilise la sémantique binaire du modèle, avec reset initialement actif et horloge du registre stable lors d'un changement du reset. Cette deuxième prémisse sépare les événements de la relation temporelle. La propriété relit le pas précédent pour vérifier l'échantillonnage au front montant et le maintien autrement. Sous reset le registre vaut zéro. L'horloge non gated demeure symbolique, y compris aux événements du reset.
+
+SBY/Z3 réussit la preuve inductive dans les quatre élaborations. Chaque profil produit les trois témoins VCD du passage DECODE vers DBG_FLUSH au front, du maintien en présence de D différent de Q et du reset asynchrone lorsque l'horloge reste basse. Quatre contre-exemples invalident le remplacement de Q par D dans le moniteur. L'oracle relit les douze témoins et les quatre contre-exemples d'après les pas SMT. Ils concernent le modèle du contrôleur isolé avec les présupposés indiqués. L'intégration CPU, les autres valeurs de FPU, les événements simultanés du registre et du reset et le timing physique restent ouverts.
+
+Six tests ciblés et 3 797 tests Python réussis, dix ignorés. Le premier essai d'inventaire échouait sur le point-virgule de l'import SV. La version finale reconnaît l'en-tête épinglé avant de réconcilier toutes ses entrées.

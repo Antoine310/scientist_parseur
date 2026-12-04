@@ -231,6 +231,10 @@ jobs:
           python -m scripts.run_controller_formal_pr199 --out reports/pr199-formal
       - name: PR200 FLUSH_WB last-writer fixture and exception bypass mutant (Yosys SAT)
         run: python -m scripts.run_writer_last_flush_pr200 --formal --out reports/pr200-formal
+      - name: PR202 pinned controller with all input ports symbolic (four profiles, SBY)
+        run: |
+          python -m pytest -q tests/test_controller_formal_pr202.py
+          python -m scripts.run_controller_formal_pr202 --out reports/pr202-formal
       - name: Upload formal reports, proof logs and traces (even on failure)
         if: always()
         uses: actions/upload-artifact@v4
@@ -304,6 +308,7 @@ jobs:
             reports/pr197-formal/**
             reports/pr199-formal/**
             reports/pr200-formal/**
+            reports/pr202-formal/**
             reports/pr140-formal/**
             reports/pr141-formal/**
             reports/pr142-formal/**

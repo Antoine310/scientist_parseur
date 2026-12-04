@@ -1245,4 +1245,6 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 
 - [~] **PR200-FLUSH-WB-LOCAL-LAST-01 · P1** — le [contrat #200](writer-flush-last-pr200.md) vérifie la dernière écriture sous 14 408 valuations et conserve 1 976 refus. Les observations héritées couvrent 576 valeurs finales avec sélection forcée. Rejoindre FLUSH_WB sans forçage, mesurer les lectures au front, puis traiter les autres bras et le passage au CPU complet.
 
-- [~] **PR201-FLUSH-WB-NBA-CORRESPONDENCE-01 · P1** — le [contrat #201](writer-flush-nba-pr201.md) rapproche onze fronts unforced et quatorze lectures exactes avec les neuf derniers sites de FLUSH_WB. Poursuivre les autres bras et le passage à des profils formels plus larges, puis relier les observations au CPU intégré et à un oracle ISA.
+- [~] **PR201-FLUSH-WB-NBA-CORRESPONDENCE-01 · P1** — le [contrat #201](writer-flush-nba-pr201.md) rapproche onze fronts sans forçage et quatorze lectures exactes avec les neuf derniers sites de FLUSH_WB. Poursuivre les autres bras et le passage à des profils formels plus larges, puis relier les observations au CPU intégré et à un oracle ISA.
+
+- [~] **PR202-CONTROLLER-SYMBOLIC-FORMAL-01 · P1** — le [contrat #202](controller-symbolic-formal-pr202.md) prouve la relation D/Q sur quatre configurations du contrôleur isolé avec 64 entrées symboliques et les prémisses temporelles explicites. Le clock gate, le profil FPU, l'intégration et l'ISA restent à valider séparément. Démarrer le banc CPU minimal et préserver l'inventaire des autres bras.
