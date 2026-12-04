@@ -1193,6 +1193,11 @@ jobs:
           python -m pytest -q tests/test_core_wfi_trap_pr211.py
           python -m scripts.run_core_memory_pr204 --out reports/pr211 --reports-root reports --wfi-trap
 
+      - name: PR212 hierarchical ID performance events on the whole core
+        run: |
+          python -m pytest -q tests/test_core_id_events_pr212.py
+          python -m scripts.run_core_memory_pr204 --out reports/pr212 --reports-root reports --id-events
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1659,3 +1664,6 @@ jobs:
             reports/pr211/**/*.json
             reports/pr211/**/*.hex
             reports/pr211/**/*.log
+            reports/pr212/**/*.json
+            reports/pr212/**/*.hex
+            reports/pr212/**/*.log
