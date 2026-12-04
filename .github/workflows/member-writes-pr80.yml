@@ -1242,6 +1242,11 @@ jobs:
           python -m pytest -q tests/test_core_divider_consumer_pr221.py
           python -m scripts.run_core_memory_pr204 --out reports/pr221 --reports-root reports --divider-consumer
 
+      - name: PR222 load consumer operand and WB forwarding
+        run: |
+          python -m pytest -q tests/test_core_load_consumer_pr222.py
+          python -m scripts.run_core_memory_pr204 --out reports/pr222 --reports-root reports --load-consumer
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1738,3 +1743,6 @@ jobs:
             reports/pr221/**/summary.json
             reports/pr221/**/*.log
             reports/pr221/**/*.hex
+            reports/pr222/**/summary.json
+            reports/pr222/**/*.log
+            reports/pr222/**/*.hex
