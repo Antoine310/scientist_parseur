@@ -1244,3 +1244,5 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR199-CONTROLLER-PINNED-FORMAL-01 · P1** — le [contrat #199](controller-formal-pr199.md) établit l'échantillonnage, le maintien et le reset du véritable registre sous le profil déclaré. Étendre séparément les profils et les liaisons hiérarchiques, puis relier les autres bras et les observations CPU, en gardant les contraintes de port explicites.
 
 - [~] **PR200-FLUSH-WB-LOCAL-LAST-01 · P1** — le [contrat #200](writer-flush-last-pr200.md) vérifie la dernière écriture sous 14 408 valuations et conserve 1 976 refus. Les observations héritées couvrent 576 valeurs finales avec sélection forcée. Rejoindre FLUSH_WB sans forçage, mesurer les lectures au front, puis traiter les autres bras et le passage au CPU complet.
+
+- [~] **PR201-FLUSH-WB-NBA-CORRESPONDENCE-01 · P1** — le [contrat #201](writer-flush-nba-pr201.md) rapproche onze fronts unforced et quatorze lectures exactes avec les neuf derniers sites de FLUSH_WB. Poursuivre les autres bras et le passage à des profils formels plus larges, puis relier les observations au CPU intégré et à un oracle ISA.
