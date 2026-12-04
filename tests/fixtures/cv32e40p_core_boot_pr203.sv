@@ -12,7 +12,7 @@ module cv32e40p_core_boot_pr203;
     wire instr_req, data_req, data_we;
     wire [31:0] instr_addr, data_addr, write_data;
     wire [3:0] data_be;
-    logic irq_test, irq_masked, wfi_test, id_events, irq_line = 0;
+    logic irq_test, irq_masked, wfi_test, id_events, minstret_test, irq_line = 0;
     wire irq_ack, core_sleep;
     wire [4:0] irq_id;
     logic instr_valid = 0, data_valid = 0;
@@ -145,6 +145,28 @@ module cv32e40p_core_boot_pr203;
     end
 
     always @(posedge dut.clk) begin
+        logic inhibit, event_minstret, csr_write, ex_valid;
+        logic [63:0] before_count;
+        logic [11:0] csr_addr;
+        logic [31:0] csr_read;
+        int edge_cycle;
+        if (reset_n && minstret_test) begin
+            edge_cycle = cycle;
+            inhibit = dut.cs_registers_i.mcountinhibit_q[2];
+            event_minstret = dut.mhpmevent_minstret;
+            before_count = dut.cs_registers_i.mhpmcounter_q[2];
+            csr_addr = dut.cs_registers_i.csr_addr_i;
+            csr_write = dut.cs_registers_i.csr_we_int;
+            csr_read = dut.cs_registers_i.csr_rdata_o;
+            ex_valid = dut.ex_valid;
+            #1ns;
+            $display("CPU_MINSTRET %0d %0d %0d %0d %h %h %h %0d %h %0d",
+                     edge_cycle, inhibit, dut.cs_registers_i.mcountinhibit_q[2], event_minstret,
+                     before_count, dut.cs_registers_i.mhpmcounter_q[2], csr_addr, csr_write, csr_read, ex_valid);
+        end
+    end
+
+    always @(posedge dut.clk) begin
         logic [6:0] inputs_at_edge;
         logic [31:0] pc_at_edge, word_at_edge;
         int edge_cycle;
@@ -177,6 +199,12 @@ module cv32e40p_core_boot_pr203;
         irq_test = $test$plusargs("irq");
         wfi_test = $test$plusargs("wfi");
         id_events = $test$plusargs("id_events");
+        minstret_test = $test$plusargs("minstret");
+        if (minstret_test) begin
+            reset_n = 1;
+            #1ns;
+            reset_n = 0;
+        end
         irq_masked = $test$plusargs("irq_masked") || $test$plusargs("wfi_masked");
         if (!$value$plusargs("finish_addr=%h", terminal_address))
             terminal_address = 32'h44;
