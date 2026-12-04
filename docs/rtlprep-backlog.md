@@ -1276,3 +1276,5 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR217-DIVIDER-OUTPUT-BACKPRESSURE-01 · P1** — le [contrat #217](divider-backpressure-pr217.md) vérifie le maintien en FINISH sur le diviseur épinglé isolé. Méthode de suite, observer un délai de réponse OBI qui retient réellement le chemin EX/WB du cœur et mesurer la relation avec le diviseur.
 
 - [~] **PR218-CORE-DIVIDER-OBI-BACKPRESSURE-01 · P1** — le [contrat #218](core-divider-obi-backpressure-pr218.md) montre un maintien intégré sous retard OBI et un témoin où l'exécution commence après la réponse. Relier ensuite le résultat au PC, à l'identité de registre et au transfert d'écriture du chemin EX.
+
+- [~] **PR219-CORE-DIVIDER-REGISTER-PROVENANCE-01 · P1** — le [contrat #219](core-divider-register-provenance-pr219.md) relie le PC et le mot admis en ID au diviseur puis aux écritures physiques de `x3` et au transfert. La priorité A/B en cas de conflit, la protection de `x0`, la variante `COREV_PULP=1` et le retrait architectural restent ouverts.

@@ -7,7 +7,7 @@ module cv32e40p_core_boot_pr203;
     logic [31:0] terminal_address;
     integer cycle = 0, finish_cycle = -1, irq_cycle = -1;
     int divider_response_delay = 0, response_at = -1;
-    bit trace_divider_wb;
+    bit trace_divider_wb, trace_divider_regfile;
     string image;
     logic [31:0] rom [0:127];
     logic [31:0] ram [0:63];
@@ -144,6 +144,33 @@ module cv32e40p_core_boot_pr203;
     end
 
     always @(posedge dut.clk) begin
+        logic [31:0] old_x3, value_a, value_b;
+        logic [5:0] addr_a, addr_b;
+        logic write_a, write_b, valid_ex, ready_ex;
+        int edge_cycle;
+        if (reset_n && trace_divider_regfile) begin
+            edge_cycle = cycle;
+            if (dut.id_stage_i.id_valid_o && dut.id_stage_i.is_decoding_o)
+                $display("CPU_DIV_ID %0d %08h %08h %0d", edge_cycle,
+                         dut.id_stage_i.pc_id_i, dut.id_stage_i.instr_rdata_i,
+                         dut.id_stage_i.regfile_alu_waddr_id);
+            old_x3 = dut.id_stage_i.register_file_i.mem[3];
+            write_a = dut.id_stage_i.register_file_i.we_a_i;
+            write_b = dut.id_stage_i.register_file_i.we_b_i;
+            addr_a = dut.id_stage_i.register_file_i.waddr_a_i;
+            addr_b = dut.id_stage_i.register_file_i.waddr_b_i;
+            value_a = dut.id_stage_i.register_file_i.wdata_a_i;
+            value_b = dut.id_stage_i.register_file_i.wdata_b_i;
+            valid_ex = dut.ex_valid;
+            ready_ex = dut.ex_ready;
+            #1ns;
+            $display("CPU_DIV_RF %0d %0d %0d %08h %0d %0d %08h %0d %0d %08h %08h",
+                     edge_cycle, write_a, addr_a, value_a, write_b, addr_b, value_b, valid_ex, ready_ex,
+                     old_x3, dut.id_stage_i.register_file_i.mem[3]);
+        end
+    end
+
+    always @(posedge dut.clk) begin
         logic [4:0] q, d;
         int edge_cycle;
         if (reset_n) begin
@@ -238,6 +265,7 @@ module cv32e40p_core_boot_pr203;
         minstret_test = $test$plusargs("minstret");
         division_test = $test$plusargs("division");
         trace_divider_wb = $value$plusargs("divider_response_delay=%d", divider_response_delay);
+        trace_divider_regfile = $test$plusargs("divider_regfile");
         if (minstret_test) begin
             reset_n = 1;
             #1ns;
