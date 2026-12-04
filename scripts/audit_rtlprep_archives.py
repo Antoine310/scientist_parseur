@@ -645,7 +645,7 @@ def audit_cpu(archive, pr, revision, official):
     from scripts.rtl_fixtures import load_lock
     facts = {}
     parent_data = None
-    for n in (203, 204, 205, 207, 208, 210, 211, 212, 213, 215, 218, 219, 221, 222, 224, 225):
+    for n in (203, 204, 205, 207, 208, 210, 211, 212, 213, 215, 218, 219, 221, 222, 224, 225, 226):
         if n > pr:
             break
         name = named(archive, f"pr{n}/", "/summary.json")
@@ -715,6 +715,11 @@ def audit_cpu(archive, pr, revision, official):
             assert (result["pr203_summary_sha256"], result["model_sha256"]) == parent_data
             assert result["scope"] == "bounded_whole_core_multicycle_div_rem"
             programs = division
+        elif n == 226:
+            from scripts.oracle_core_branch_load_pr226 import PROGRAMS as branch_load, SCOPE, verify as verify_branch_load
+            assert (result["pr203_summary_sha256"], result["model_sha256"]) == parent_data
+            assert result["scope"] == SCOPE
+            programs = branch_load
         elif n == 225:
             from scripts.oracle_core_load_register_pr225 import PROGRAMS as load_register, SCOPE, verify as verify_load_register
             assert (result["pr203_summary_sha256"], result["model_sha256"]) == parent_data
@@ -764,7 +769,15 @@ def audit_cpu(archive, pr, revision, official):
                 extra["data_transactions"] = transactions
             elif n == 205:
                 extra["data_transactions"] = interpret(words)
-            if n == 225:
+            if n == 226:
+                evidence = verify_branch_load(transcript.decode(), program, words, mode == "stalled")
+                taken = "_taken_" in tag
+                assert len(evidence["fallthrough_admissions"]) == int(not taken)
+                assert evidence["store_signature"][-1] == [0x44, 26 if taken else 14, 15]
+                earlier = "-direct" in tag and "_delayed-" in tag
+                if earlier and taken:
+                    assert evidence["load_response_cycle"] - (evidence["branch_id_cycle"] + 1) == 31
+            elif n == 225:
                 evidence = verify_load_register(transcript.decode(), program, words, mode == "stalled")
                 previous = facts["224"][tag]
                 assert all(evidence[k] == v for k, v in previous.items())
@@ -874,7 +887,7 @@ def main():
     if not __debug__:
         raise RuntimeError("Archive audit requires active assertions")
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("pr", type=int, choices=range(191, 226))
+    p.add_argument("pr", type=int, choices=range(191, 227))
     p.add_argument("head")
     p.add_argument("member", type=Path)
     p.add_argument("member_digest")
