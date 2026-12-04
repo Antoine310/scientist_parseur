@@ -1288,3 +1288,5 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR223-CONTROLLER-FORWARDING-PRIORITY-01 · P1** — le [contrat #223](controller-forwarding-priority-pr223.md) vérifie la priorité EX/WB et les dérogations sur les trois opérandes du contrôleur. Vérifier ensuite l'atteignabilité d'une correspondance simultanée dans le vrai cœur et les effets jusqu'au transfert EX, avec une expérience distincte pour les annulations et le retrait.
 
 - [~] **PR224-CORE-LOAD-WAW-ADMISSION-01 · P1** — le [contrat #224](core-load-waw-pr224.md) reproduit l'attente du writer de même destination et le contraste d'une attente RAW pour le consommateur suivant. L'analyse des écritures WB intermédiaires, la faisabilité générale de la concurrence EX/WB et les annulations restent ouvertes.
+
+- [~] **PR225-CORE-LOAD-REGISTER-PROVENANCE-01 · P1** — le [contrat #225](core-load-register-provenance-pr225.md) relie les écritures physiques du port A aux phases de la réponse et aux gardes d'admission. Étudier l'événement de validation de la donnée LSU, les lectures masquées et les annulations avant de composer une trace de retrait.
