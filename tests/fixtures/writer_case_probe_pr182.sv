@@ -111,12 +111,54 @@ module writer_case_probe_pr182 #(parameter int CLUSTER = 0, PULP = 0);
              dut.data_err_i, dut.is_fetch_failed_i, dut.ex_valid_i, dut.wake_from_sleep_o,
              dut.debug_req_pending, dut.data_err_ack_o, dut.csr_save_if_o, dut.ctrl_fsm_ns);
   endtask
+  task automatic decode_sample(input logic fail, err, branch, valid, ready, step, request,
+                               input logic [1:0] instruction);
+    fetch_failed = fail;
+    data_err = err;
+    branch_taken = branch;
+    instr_valid = valid;
+    id_ready = ready;
+    single_step = step;
+    debug_req = request;
+    decoded_controls[0] = instruction == 1;
+    flush_dispatch[2] = instruction == 2;
+    flush_dispatch[7] = instruction == 3;
+    #1ns;
+    $display("DECODE_GUARD %0d %0d %0d %0d %0d %0d %0d %0d %0d %0d",
+             dut.is_fetch_failed_i, dut.data_err_i, dut.branch_taken_ex_i, dut.instr_valid_i,
+             dut.id_ready_i, dut.debug_single_step_i, dut.debug_req_pending,
+             dut.fencei_insn_i ? 3 : dut.mret_insn_i ? 2 : dut.ecall_insn_i ? 1 : 0,
+             dut.ctrl_fsm_ns, dut.data_err_ack_o);
+  endtask
   initial begin
     decoded_controls = '0;
     if ($value$plusargs("decoded_controls=%b", decoded_controls) && decoded_controls !== '0)
       $fatal(1, "This probe requires zero decoded controls");
     force dut.ctrl_fsm_cs = cv32e40p_pkg::ctrl_state_e'(state);
     flush_dispatch = '0;
+    if ($test$plusargs("decode_guard_probe")) begin
+      state = 5'd5;
+      fetch = 0;
+      trigger = 0;
+      load_event = 0;
+      irq_wakeup = 0;
+      ex_valid = 0;
+      debug_mode = 0;
+      force dut.debug_mode_q = debug_mode;
+      decode_sample(0,0,0,1,1,0,0,1);
+      decode_sample(0,0,0,1,1,1,0,1);
+      decode_sample(0,0,0,1,1,0,0,2);
+      decode_sample(0,0,0,1,1,1,0,2);
+      decode_sample(0,0,0,1,1,0,0,3);
+      decode_sample(0,0,0,1,1,1,0,3);
+      decode_sample(0,0,0,1,0,1,0,3);
+      decode_sample(0,0,0,1,1,1,1,3);
+      decode_sample(1,0,0,1,1,1,0,3);
+      decode_sample(1,1,0,1,1,1,0,3);
+      decode_sample(1,1,1,1,1,1,0,3);
+      decode_sample(0,0,0,0,1,1,0,3);
+      $finish;
+    end
     if ($test$plusargs("flush_wb_probe")) begin
       state = 5'd9;
       fetch = 0;

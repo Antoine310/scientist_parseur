@@ -217,6 +217,8 @@ jobs:
         run: python -m scripts.run_writer_nested_case_pr189 --formal --out reports/pr189-formal
       - name: PR191 paired DECODE dispatch fixture and ecall mutant (Yosys SAT)
         run: python -m scripts.run_writer_decode_dispatch_pr191 --formal --out reports/pr191-formal
+      - name: PR192 DECODE guard contradictions and readiness mutant (Yosys SAT)
+        run: python -m scripts.run_writer_decode_guards_pr192 --formal --out reports/pr192-formal
       - name: Upload formal reports, proof logs and traces (even on failure)
         if: always()
         uses: actions/upload-artifact@v4
@@ -284,6 +286,7 @@ jobs:
             reports/pr186-formal/**
             reports/pr189-formal/**
             reports/pr191-formal/**
+            reports/pr192-formal/**
             reports/pr140-formal/**
             reports/pr141-formal/**
             reports/pr142-formal/**
