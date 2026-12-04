@@ -1254,3 +1254,5 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR204-CORE-MEMORY-BRANCH-01 · P1** — le [contrat #204](core-memory-pr204.md) vérifie une lecture alignée après écriture et deux signatures choisies par BEQ dans deux profils OBI. Compléter les voies d'octets, les charges signées et non signées, les redirects et la trace architecturale, sans assimiler fetch ou signature à un journal de retrait.
 
 - [~] **PR205-CORE-BYTE-LANES-01 · P1** — le [contrat #205](core-byte-lanes-pr205.md) vérifie 52 transactions sur deux configurations de voies et deux profils OBI. Les charges signées et non signées sont rapprochées par écritures de signature. Poursuivre les autres voies, les accès désalignés, les exceptions et l'ISA indépendante étendue.
+
+- [~] **PR207-CORE-SYNCHRONOUS-TRAP-01 · P1** — le [contrat #207](core-synchronous-trap-pr207.md) raccorde une exception ECALL en mode M à ses signatures, au trajet du contrôleur et à la reprise via MRET. Les interruptions, les effets de privilège et le retrait architectural restent ouverts.

@@ -42,7 +42,7 @@ def enabled_word(value, enable):
     return value & sum(0xFF << (8 * lane) for lane in range(4) if enable & (1 << lane))
 
 
-def verify_transcript(log, words, stalled, *, data_transactions=None):
+def verify_transcript(log, words, stalled, *, data_transactions=None, expected_fetch=None, rom_words=64):
     events = defaultdict(list)
     hex_fields = {"IF_ACCEPT", "IF_RESPONSE", "IF_WAIT", "STORE", "DATA_WAIT",
                   "LOAD", "LOAD_WAIT", "LOAD_RESPONSE"}
@@ -64,11 +64,12 @@ def verify_transcript(log, words, stalled, *, data_transactions=None):
     in_flight = request[:-1] if request[-1][0] == done[0] else request
     assert response == [(c + 1, address, word) for c, address, word in in_flight]
     for _, address, word in request:
-        assert BOOT <= address < BOOT + 256 and address % 4 == 0
+        assert BOOT <= address < BOOT + 4 * rom_words and address % 4 == 0
         index = (address - BOOT) // 4
         assert word == (words[index] if index < len(words) else NOP)
     addresses = {address for _, address, _ in response}
-    assert {BOOT + 4 * i for i in range(len(words))} <= addresses
+    expected = {BOOT + 4 * i for i in range(len(words))} if expected_fetch is None else expected_fetch
+    assert expected <= addresses
     data = sorted((cycle, tag.lower(), addr, enabled_word(value, be) if tag == "STORE" else value, be)
                   for tag in ("STORE", "LOAD") for cycle, addr, value, be in events[tag])
     expected = [("store", *item) for item in execute(words)] if data_transactions is None else data_transactions
