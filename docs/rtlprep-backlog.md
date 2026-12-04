@@ -1238,3 +1238,5 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR196-WRITER-LOCAL-LAST-01 · P1** — le [contrat #196](writer-local-last-pr196.md) vérifie la dernière écriture directe de DECODE sur 25 scénarios de modèle et rapproche 19 valeurs finales de banc. Les trajectoires, la définition de la stabilité aux points de lecture et les cas hors domaine restent à traiter.
 
 - [~] **PR197-CONTROLLER-NBA-01 · P1** — le [contrat #197](controller-nba-pr197.md) relie le D et le Q du contrôleur, confirme les événements d'horloge et de reset et vérifie une trajectoire autonome. La jonction exacte avec les dernières écritures du modèle DECODE, leurs entrées au point de lecture, la concurrence et le CPU complet restent à étudier.
+
+- [~] **PR198-WRITER-NBA-CORRESPONDENCE-01 · P1** — le [contrat #198](writer-nba-correspondence-pr198.md) lie cinq prédictions locales de DECODE à un échantillonnage observé avec 26 valeurs de lecture exactes par front. Un essai avec les mêmes valeurs finales demeure refusé. Étudier une autre branche du contrôleur et le cône réel du registre en formel ciblé avant d'étendre aux trajectoires du CPU.
