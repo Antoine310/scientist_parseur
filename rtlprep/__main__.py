@@ -83,6 +83,13 @@ def main() -> int:
     nq.add_argument("--refused-by")
     nq.add_argument("--limit", type=int, default=20)
     nq.add_argument("--offset", type=int, default=0)
+    wq = sub.add_parser("writer-pair-catalog", help="consulter les preuves locales de paires d'écritures")
+    wq.add_argument("catalog", type=Path)
+    wq.add_argument("--target")
+    wq.add_argument("--ast-path")
+    wq.add_argument("--status")
+    wq.add_argument("--limit", type=int, default=20)
+    wq.add_argument("--offset", type=int, default=0)
     kf = sub.add_parser("knowledge-frontier", help="frontières locales et pistes structurelles séparées")
     kf.add_argument("snapshot", type=Path)
     kf.add_argument("--mode", required=True, choices=("strict","exploratory"))
@@ -114,6 +121,7 @@ def main() -> int:
     mcp_cmd.add_argument("--knowledge", type=Path, default=None, help="snapshot de connaissances explicitement autorisé")
     mcp_cmd.add_argument("--omission-knowledge", type=Path, help="catalogue hors capture explicitement autorisé")
     mcp_cmd.add_argument("--non-selection-catalog", type=Path, help="catalogue local hors sélection explicitement autorisé")
+    mcp_cmd.add_argument("--writer-pair-catalog", type=Path, help="catalogue de paires explicitement autorisé")
     q = sub.add_parser("query", help="interroger un rtl_index.json déjà généré")
     q.add_argument("index_file")
     qsub = q.add_subparsers(dest="query_type", required=True)
@@ -147,7 +155,8 @@ def main() -> int:
                   **({"census_file":args.selection_census} if args.selection_census is not None else {}),
                   **({"knowledge_file":args.knowledge} if args.knowledge is not None else {}),
                   **({"omission_knowledge_file":args.omission_knowledge} if args.omission_knowledge is not None else {}),
-                  **({"non_selection_catalog_file":args.non_selection_catalog} if args.non_selection_catalog is not None else {}))
+                  **({"non_selection_catalog_file":args.non_selection_catalog} if args.non_selection_catalog is not None else {}),
+                  **({"writer_pair_catalog_file":args.writer_pair_catalog} if args.writer_pair_catalog is not None else {}))
             return 0
         except (OSError, ValueError, RuntimeError) as exc:
             p.exit(2, f"Erreur MCP : {exc}\\n")
@@ -211,6 +220,12 @@ def main() -> int:
             result = query_catalog(load_catalog(args.catalog), ast_path=args.ast_path,
                                    instance=args.instance, status=args.status, admitted_by=args.admitted_by,
                                    refused_by=args.refused_by, limit=args.limit, offset=args.offset)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return 0
+        if args.cmd == "writer-pair-catalog":
+            from .writer_pair_query import load_pair_catalog, query_pair_catalog
+            result = query_pair_catalog(load_pair_catalog(args.catalog), target=args.target, ast_path=args.ast_path,
+                                        status=args.status, limit=args.limit, offset=args.offset)
             print(json.dumps(result, ensure_ascii=False, indent=2))
             return 0
         if args.cmd == "member-evidence":

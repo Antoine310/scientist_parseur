@@ -1218,3 +1218,5 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR186-WRITER-COMPOSED-IF-01 · P1** — le [contrat #186](writer-composed-if-pr186.md) qualifie les deux derniers chemins de DBG_FLUSH sur les paires ordonnées. Les 94 paires ouvertes de DECODE et FLUSH_WB demandent la composition des contrôles imbriqués. L'atteignabilité CPU et la temporalité restent ouvertes.
 
 - [~] **PR187-WRITER-PAIR-CATALOG-01 · P1** — le [catalogue #187](writer-pair-catalog-pr187.md) réconcilie 2 415 relations syntaxiques et les preuves locales #182–186. Le résidu exact de 94 paires est prêt pour les contrôles imbriqués et une future consultation MCP. Les dettes de portée, de priorité et d'atteignabilité restent au registre.
+
+- [~] **PR188-WRITER-PAIR-MCP-01 · P1** — la [consultation #188](writer-pair-query-pr188.md) expose le catalogue lié aux artefacts via Python, CLI et MCP en lecture seule. La composition de connaissances par les agents et son évaluation scientifique restent à mettre en œuvre.
