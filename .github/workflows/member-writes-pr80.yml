@@ -1208,6 +1208,15 @@ jobs:
           python -m pytest -q tests/test_external_isa_pr214.py
           python -m scripts.run_external_isa_pr214 --out reports/pr214 --reports-root reports
 
+      - name: PR215 multicycle division and independent ISA comparison
+        run: |
+          set -euo pipefail
+          python -m pytest -q tests/test_core_division_pr215.py
+          python -m scripts.run_core_memory_pr204 --out reports/pr215 --reports-root reports --division
+          sources=(reports/pr214/run-*)
+          test "${#sources[@]}" -eq 1
+          python -m scripts.run_external_isa_pr214 --out reports/pr215-isa --reports-root reports --external-source "${sources[0]}" --division
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1684,3 +1693,10 @@ jobs:
             reports/pr214/**/*.log
             reports/pr214/**/mini-rv32ima.h
             reports/pr214/**/LICENSE
+            reports/pr215/**/*.json
+            reports/pr215/**/*.hex
+            reports/pr215/**/*.log
+            reports/pr215-isa/**/*.json
+            reports/pr215-isa/**/*.log
+            reports/pr215-isa/**/mini-rv32ima.h
+            reports/pr215-isa/**/LICENSE
