@@ -438,3 +438,9 @@ La [#200 est certifiée](https://github.com/Antoine310/scientist_parseur/pull/20
 ## Jalon #204 — lecture OBI et signatures de branchement
 
 Le [contrat #204](core-memory-pr204.md) ajoute la RAM du banc et un oracle RV32I borné pour les deux programmes. Les quatre essais Verilator lisent `0xfffffff9` à `0x40` après écriture et observent les signatures 17 ou 115 à `0x44`. Les profils en attente comportent chacun 38 attentes instruction, deux attentes d'écriture et une attente de lecture. Le rejeu #203 sur la même compilation et la campagne #204 sont conservés dans `/workspace/work/resume-audits/pr204-pr203` et `/workspace/work/resume-audits/pr204/run-ox4waao7/summary.json`. Trois tests ciblés et 3 803 réussites Python, dix ignorés. CI et contre-audit à constater. Reprendre par les voies d'octets et les extensions de signe sur lecture, puis les exceptions et le retrait architectural.
+
+## Jalon #205 — voies d'octets et extensions de signe
+
+Le [contrat #205](core-byte-lanes-pr205.md) vérifie 52 transactions OBI dans quatre essais Verilator 5.040, dont 20 lectures. Les signatures des charges signées et non signées et les mots recomposés `0xfffe8023` et `0x8000fffe` concordent. Les huit essais #203–204 ont été rejoués sur la même compilation. Rejeu Cloud `/workspace/work/resume-audits/pr205/run-ron27ycz/summary.json` réussi, quatre tests ciblés et 3 807 réussites Python, dix ignorés. CI et contre-audit à constater.
+
+La [#201 est certifiée](https://github.com/Antoine310/scientist_parseur/pull/201#issuecomment-7402552007) sur `079d0946e2e80ce29a584051bd865d8ce2252515`, run [47273315060](https://github.com/Antoine310/scientist_parseur/actions/runs/47273315060) à 50/50 et archives 15812941148 et 15812875374. La suite doit préserver ces recettes et poursuivre les exceptions du cœur intégré et l'oracle ISA étendu.

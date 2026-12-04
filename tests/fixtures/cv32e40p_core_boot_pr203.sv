@@ -3,7 +3,8 @@ module cv32e40p_core_boot_pr203;
     timeprecision 1ps;
     localparam logic [31:0] BOOT = 32'h100;
     logic clk = 0, reset_n = 0, fetch = 0;
-    logic stalled, use_data_memory, data_waited = 0, terminal_store = 0;
+    logic stalled, use_data_memory, use_byte_lanes, data_waited = 0, terminal_store = 0;
+    logic [31:0] terminal_address;
     integer cycle = 0, finish_cycle = -1;
     string image;
     logic [31:0] rom [0:63];
@@ -67,13 +68,15 @@ module cv32e40p_core_boot_pr203;
                     $display("CPU_LOAD_WAIT %0d %08h %h", cycle, data_addr, data_be);
             end
             if (data_req && data_grant) begin
-                if (data_addr >= 256 || data_addr[1:0] != 0 || data_be != 4'hf)
-                    $fatal(1, "Unsupported data access in word-memory fixture");
+                if (data_addr >= 256 || data_be == 0 || (!use_byte_lanes && (data_addr[1:0] != 0 || data_be != 4'hf)))
+                    $fatal(1, "Unsupported data access in fixture memory");
                 data_pending_addr <= data_addr;
                 data_pending_write <= data_we;
-                terminal_store <= data_we && (!use_data_memory || data_addr == 32'h44);
+                terminal_store <= data_we && (!use_data_memory || data_addr == terminal_address);
                 if (data_we) begin
-                    ram[data_addr[7:2]] <= write_data;
+                    for (int lane = 0; lane < 4; lane++)
+                        if (data_be[lane])
+                            ram[data_addr[7:2]][lane * 8 +: 8] <= write_data[lane * 8 +: 8];
                     $display("CPU_STORE %0d %08h %08h %h", cycle, data_addr, write_data, data_be);
                 end else begin
                     if (!use_data_memory)
@@ -116,6 +119,9 @@ module cv32e40p_core_boot_pr203;
         read_data = '0;
         stalled = $test$plusargs("stall");
         use_data_memory = $test$plusargs("data_memory");
+        use_byte_lanes = $test$plusargs("byte_lanes");
+        if (!$value$plusargs("finish_addr=%h", terminal_address))
+            terminal_address = 32'h44;
         repeat (3) @(negedge clk);
         reset_n = 1;
         $display("CPU_RESET_RELEASE %0d", cycle);
