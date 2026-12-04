@@ -359,3 +359,7 @@ La branche part de la [#191](https://github.com/Antoine310/scientist_parseur/pul
 Le [contrat #192](writer-decode-guards-pr192.md) rapproche les 13 conditions `if` et les deux dispatchs des 60 paires. Parmi elles, 42 ont une incompatibilité sous prémisses, huit de plus qu'au #191, et 18 ont des témoins de modèle. L'oracle retrouve 846 couples paire-valuation et l'empreinte `72bbe0c4280dc48225a0055a73f8ed88c3a75eed11110556e44cf514fc018e0a`. Les 18 paires qui débutent à la ligne 285 restent hors de ce contrat.
 
 Le rejeu Cloud `/workspace/work/resume-audits/pr192/run-rwrrgo6y/summary.json` valide les douze essais du vrai contrôleur sous Verilator 5.040. Yosys SAT de fixture `/workspace/work/resume-audits/pr192-formal/run-85o8wbjj/summary.json` et témoin mutant réussis. Onze tests ciblés et une suite de 3 762 réussites et dix ignorés passent. Les scénarios hérités ont été rejoués avec le banc étendu. CI et contre-audit à constater.
+
+## Préparation #193 — les paires qui débutent à la ligne 285
+
+La branche prépare le contrat des 18 paires laissées hors du bloc commun par #192. Le modèle conditionne la qualification aux gardes rencontrées jusqu'au site tardif. Pour les sites du second case, il distingue le court-circuit du premier case et ses neuf bras possibles, dont le défaut, sous une hypothèse d'au plus une étiquette vraie. L'oracle source donne un témoin du modèle pour les 18 paires et 692 874 couples paire-valuation. Le banc épinglé, la preuve de fixture et la CI restent à établir.
