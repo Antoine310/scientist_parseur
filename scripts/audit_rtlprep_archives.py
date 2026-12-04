@@ -537,7 +537,7 @@ def audit_cpu(archive, pr, revision, official):
     from scripts.rtl_fixtures import load_lock
     facts = {}
     parent_data = None
-    for n in (203, 204, 205, 207, 208, 210, 211, 212, 213, 215, 218):
+    for n in (203, 204, 205, 207, 208, 210, 211, 212, 213, 215, 218, 219):
         if n > pr:
             break
         name = named(archive, f"pr{n}/", "/summary.json")
@@ -607,6 +607,12 @@ def audit_cpu(archive, pr, revision, official):
             assert (result["pr203_summary_sha256"], result["model_sha256"]) == parent_data
             assert result["scope"] == "bounded_whole_core_multicycle_div_rem"
             programs = division
+        elif n == 219:
+            from scripts.oracle_core_divider_backpressure_pr218 import PROGRAMS as backpressure
+            from scripts.oracle_core_divider_register_pr219 import SCOPE, verify as verify_register
+            assert (result["pr203_summary_sha256"], result["model_sha256"]) == parent_data
+            assert result["scope"] == SCOPE
+            programs = backpressure
         elif n == 218:
             from scripts.oracle_core_divider_backpressure_pr218 import PROGRAMS as backpressure, verify as verify_backpressure
             assert (result["pr203_summary_sha256"], result["model_sha256"]) == parent_data
@@ -630,7 +636,17 @@ def audit_cpu(archive, pr, revision, official):
                 extra["data_transactions"] = transactions
             elif n == 205:
                 extra["data_transactions"] = interpret(words)
-            if n == 218:
+            if n == 219:
+                evidence = verify_register(transcript.decode(), program, words, mode == "stalled")
+                previous = facts["218"][tag]
+                assert all(evidence[k] == v for k, v in previous.items())
+                rows = evidence["register_samples"]
+                transfer = previous["divider_packet"]["transfer_cycle"]
+                before_transfer = [row for row in rows if row[0] < transfer and row[4:6] == [1, 3]]
+                assert len(before_transfer) == (63 if tag == "divider_response_delayed-direct" else 32)
+                assert {row[-1] for row in before_transfer} >= {0, 1, 3}
+                assert sum(row[-1] == 6 for row in before_transfer) == (31 if len(before_transfer) == 63 else 0)
+            elif n == 218:
                 evidence = verify_backpressure(transcript.decode(), program, words, mode == "stalled")
             elif n == 215:
                 evidence = verify_division(transcript.decode(), program, words, mode == "stalled")
@@ -702,7 +718,7 @@ def main():
     if not __debug__:
         raise RuntimeError("Archive audit requires active assertions")
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("pr", type=int, choices=range(191, 219))
+    p.add_argument("pr", type=int, choices=range(191, 220))
     p.add_argument("head")
     p.add_argument("member", type=Path)
     p.add_argument("member_digest")

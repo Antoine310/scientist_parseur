@@ -1227,6 +1227,11 @@ jobs:
           python -m pytest -q tests/test_core_divider_backpressure_pr218.py
           python -m scripts.run_core_memory_pr204 --out reports/pr218 --reports-root reports --divider-backpressure
 
+      - name: PR219 decoded division and physical register writes
+        run: |
+          python -m pytest -q tests/test_core_divider_register_pr219.py
+          python -m scripts.run_core_memory_pr204 --out reports/pr219 --reports-root reports --divider-register
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1715,3 +1720,6 @@ jobs:
             reports/pr218/**/summary.json
             reports/pr218/**/*.log
             reports/pr218/**/*.hex
+            reports/pr219/**/summary.json
+            reports/pr219/**/*.log
+            reports/pr219/**/*.hex
