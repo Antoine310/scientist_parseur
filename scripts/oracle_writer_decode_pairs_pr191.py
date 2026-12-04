@@ -11,10 +11,45 @@ from scripts.run_non_selection_fill_pr160 import sibling_case
 from scripts.run_non_selection_literals_pr157 import load
 
 
+def nodes(value):
+    if isinstance(value, dict):
+        yield value
+        for child in value.values():
+            yield from nodes(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from nodes(child)
+
+
+def dispatch_profile(ast, regions):
+    (head, follow, parent), = regions
+    labels = []
+    for path in (head, follow):
+        case = dereference(ast, path)
+        assert case["condition"] == "Normal"
+        labels.append({n["symbol"] for item in case["items"] for n in nodes(item["expressions"])
+                       if n.get("kind") == "NamedValue"})
+    common = labels[0] & labels[1]
+    syntax = list(nodes(dereference(ast, parent)))
+    assignments = [n for n in syntax if n.get("kind") == "Assignment"]
+    direct = [n["left"]["symbol"] for n in assignments if n["left"].get("kind") == "NamedValue"]
+    shared_names = sorted(symbol.split(" ", 1)[1] for symbol in common)
+    assert shared_names == ["ebrk_insn_i", "ecall_insn_i", "mret_insn_i", "uret_insn_i"]
+    assert tuple(map(len, labels)) == (10, 7) and len(assignments) == 48 and len(direct) == 42
+    assert not common.intersection(direct)
+    return {
+        "case_ast_paths": [head, follow], "common_parent_ast_path": parent,
+        "distinct_label_reads": list(map(len, labels)), "shared_label_reads": shared_names,
+        "assignments": len(assignments), "direct_named_assignments": len(direct),
+        "direct_writes_to_shared_label_reads": 0, "read_stability": "not_proven",
+    }
+
+
 def profile(ast, context, catalogue):
     sites = {r["ast_path"]: r for g in context["targets"] for r in g["observed_direct_sites"]}
     rows, routes, origins = [], Counter(), Counter()
     direct_paths = Counter()
+    shared_regions = set()
     late_writers = Counter()
     for row in catalogue["items"]:
         if row["semantic_status"] != "unresolved":
@@ -32,7 +67,12 @@ def profile(ast, context, catalogue):
         left, right = early.split("/"), late.split("/")
         i = next(i for i, (l, r) in enumerate(zip(left, right)) if l != r)
         assert left[i - 1] == "list"
-        parent = dereference(ast, "/".join(left[:i - 1]))
+        parent_path = "/".join(left[:i - 1])
+        parent = dereference(ast, parent_path)
+        if route == ((330, 541), (330, 677)):
+            shared_regions.add(tuple(v[-1]["ast_path"] if v[-1]["kind"] == "Case"
+                                     else [c["ast_path"] for c in v if c["kind"] == "Case"][-1]
+                                     for v in ancestry) + (parent_path,))
         assert parent["kind"] in ("List", "StatementList")
         out = parent["source_line_start"], int(left[i]), int(right[i])
         assert out[1] < out[2]
@@ -50,6 +90,7 @@ def profile(ast, context, catalogue):
         "case_selector_line_routes": [[*route, count] for route, count in sorted(routes.items())],
         "diverging_statement_lists": [[*key, count] for key, count in sorted(direct_paths.items())],
         "early_lines": dict(sorted(origins.items())), "late_lines": dict(sorted(late_writers.items())),
+        "shared_case_labels": dispatch_profile(ast, shared_regions),
         "scope": "decode_writer_obligations_syntax_only",
     }
 
