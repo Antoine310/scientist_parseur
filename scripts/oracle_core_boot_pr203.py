@@ -38,16 +38,16 @@ def execute(words):
     raise ValueError("missing terminal jal")
 
 
-def verify_transcript(log, words, stalled):
+def verify_transcript(log, words, stalled, *, data_transactions=None):
     events = defaultdict(list)
-    hex_fields = {"IF_ACCEPT", "IF_RESPONSE", "IF_WAIT", "STORE", "DATA_WAIT"}
+    hex_fields = {"IF_ACCEPT", "IF_RESPONSE", "IF_WAIT", "STORE", "DATA_WAIT",
+                  "LOAD", "LOAD_WAIT", "LOAD_RESPONSE"}
+    allowed = {*hex_fields, "DATA_RESPONSE", "STATE", "RESET_RELEASE", "FETCH_ENABLE", "DONE"}
     for line in log.splitlines():
         if not line.startswith("CPU_"):
             continue
         tag, cycle, *fields = line.split()
         name = tag.removeprefix("CPU_")
-        allowed = {"IF_ACCEPT", "IF_RESPONSE", "IF_WAIT", "STORE", "DATA_WAIT",
-                   "DATA_RESPONSE", "STATE", "RESET_RELEASE", "FETCH_ENABLE", "DONE"}
         assert name in allowed
         events[name].append((int(cycle), *(int(x, 16 if name in hex_fields else 10) for x in fields)))
     release, = events["RESET_RELEASE"]
@@ -65,17 +65,22 @@ def verify_transcript(log, words, stalled):
         assert word == (words[index] if index < len(words) else NOP)
     addresses = {address for _, address, _ in response}
     assert {BOOT + 4 * i for i in range(len(words))} <= addresses
-    observed = [tuple(row[1:]) for row in events["STORE"]]
-    assert observed == execute(words)
-    assert events["DATA_RESPONSE"] == [(c + 1,) for c, *_ in events["STORE"]]
-    assert bool(events["IF_WAIT"]) == bool(events["DATA_WAIT"]) == stalled
-    for waiting, granted in (("IF_WAIT", "IF_ACCEPT"), ("DATA_WAIT", "STORE")):
+    data = sorted((cycle, tag.lower(), *fields) for tag in ("STORE", "LOAD") for cycle, *fields in events[tag])
+    expected = [("store", *item) for item in execute(words)] if data_transactions is None else data_transactions
+    assert [row[1:] for row in data] == expected
+    assert events["DATA_RESPONSE"] == [(c + 1,) for c, *_ in data]
+    assert events["LOAD_RESPONSE"] == [(c + 1, address, value) for c, address, value, _ in events["LOAD"]]
+    assert bool(events["IF_WAIT"]) == bool(events["DATA_WAIT"] or events["LOAD_WAIT"]) == stalled
+    for waiting, granted in (("IF_WAIT", "IF_ACCEPT"), ("DATA_WAIT", "STORE"), ("LOAD_WAIT", "LOAD")):
         grants = {c: fields for c, *fields in events[granted]}
         waits = {c: fields for c, *fields in events[waiting]}
         for cycle, fields in waits.items():
             if cycle == done[0]:
                 continue
-            following = waits.get(cycle + 1, grants.get(cycle + 1))
+            following = grants.get(cycle + 1)
+            if waiting == "LOAD_WAIT" and following is not None:
+                following = [following[0], following[2]]
+            following = waits.get(cycle + 1, following)
             assert following is not None and following[:len(fields)] == fields
     states = events["STATE"]
     assert states and [c for c, *_ in states] == list(range(states[0][0], done[0]))
@@ -83,8 +88,12 @@ def verify_transcript(log, words, stalled):
     assert all(before[-1] == after[1] for before, after in zip(states, states[1:]))
     changes = [(old, post) for _, old, _, post in states if old != post]
     assert changes[:3] == [(0, 1), (1, 4), (4, 5)]
-    return {"store_signature": [list(r) for r in observed], "cycles_until_done": done[0],
+    result = {"store_signature": [list(row[1:]) for row in events["STORE"]], "cycles_until_done": done[0],
             "instruction_accepts": len(request), "instruction_responses": len(response),
             "outstanding_fetches_at_stop": len(request) - len(response),
             "instruction_waits": len(events["IF_WAIT"]), "data_waits": len(events["DATA_WAIT"]),
             "state_edges": len(states), "startup_state_changes": [list(r) for r in changes[:3]]}
+    if data_transactions is not None:
+        result.update(loads=[list(row[1:]) for row in events["LOAD"]], load_waits=len(events["LOAD_WAIT"]),
+                      data_transactions=[list(row[1:]) for row in data])
+    return result
