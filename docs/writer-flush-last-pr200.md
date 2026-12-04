@@ -1,0 +1,9 @@
+# Dernière écriture de FLUSH_WB sur le domaine binaire fixé
+
+Le contrat réutilise le moteur #196 sur le bras FLUSH_WB du contrôleur CV32E40P et l'inventaire #195. Le modèle commence chacune de ses trajectoires en sélection 9. L'écriture de préfixe ligne 285 copie cette valeur et l'écriture ligne 1022 pose DECODE. Huit sites tardifs peuvent remplacer cette dernière écriture selon les lectures exactes et l'ordre du catalogue. Le modèle vérifie l'absence d'affectation de ses lectures dans le bras et traite leurs valeurs comme fixes.
+
+L'oracle source vérifie toutes les combinaisons des huit étiquettes et des six autres lectures. Le domaine compte 16 384 valuations, dont 14 408 donnent 29 364 écritures modélisées. Les neuf sites 1022, 1052, 1063, 1073, 1078, 1082, 1086, 1099 et 1102 sont chacun dernier site pour au moins une valuation. Les 1 976 valuations avec plusieurs étiquettes vraies alors que le case interne est évalué sont explicitement refusées. Quand les erreurs ou le chemin d'illégalité court-circuitent le case, cette contrainte supplémentaire ne s'applique pas.
+
+Le rapport compare les 576 valeurs finales de la simulation Verilator 5.040 de #189 avec les stimuli archivés, leurs masques et les résultats de l'oracle. La simulation force le sélecteur externe. Les écritures intermédiaires et le dernier pointeur restent des résultats du modèle. La fixture Yosys SAT vérifie le dernier site et son encodage, y compris les sites différents qui produisent la même valeur. Le mutant qui permet de contourner le test d'erreur de données donne un témoin.
+
+Empreinte de la matrice `c20691d8adf479bc2cf4485e84460c23365dee2d69701488e9575fa013f4a954`. Trois tests ciblés réussis. L'ALU produit un rapport vide. Les résidus historiques et le graphe gardent leur portée. L'atteignabilité des entrées dans le CPU et le rapprochement avec une trajectoire FLUSH_WB sans forçage restent ouverts.

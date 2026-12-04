@@ -397,3 +397,9 @@ Le [contrat #198](writer-nba-correspondence-pr198.md) concorde sur cinq essais V
 ## Jalon #199 — formel ciblé sur le contrôleur officiel
 
 Le [contrat #199](controller-formal-pr199.md) vérifie le D et le Q du contrôleur épinglé avec 64 connexions d'entrée explicites au profil `COREV_CLUSTER=COREV_PULP=FPU=0`. SBY/Z3 réussit la preuve inductive et les trois couvertures. Le contre-exemple du moniteur qui contourne Q concorde. Le rejeu Cloud est conservé dans `/workspace/work/resume-audits/pr199-formal-final/run-l03fw04f/summary.json`. Trois tests ciblés et 3 786 réussites Python, dix ignorés. CI et contre-audit à constater. Reprendre par les dernières écritures des autres branches, notamment FLUSH_WB dont les gardes existent, et les profils de port plus larges. Les obligations relatives à la composition temporelle dans le CPU demeurent ouvertes.
+
+## Jalon #200 — matrice de la dernière écriture de FLUSH_WB
+
+Le [contrat #200](writer-flush-last-pr200.md) applique le moteur #196 à FLUSH_WB. Il conserve 14 408 valuations modélisées, 29 364 écritures, neuf derniers sites et 1 976 refus. Les 576 valeurs finales Verilator 5.040 du banc #189 sont rapprochées sous sélection forcée. La fixture Yosys SAT vérifie le dernier site et l'encodage, avec un résultat négatif sur le mutant. L'empreinte est `c20691d8adf479bc2cf4485e84460c23365dee2d69701488e9575fa013f4a954`.
+
+Le rejeu Cloud `/workspace/work/resume-audits/pr200/run-8mv1t7ns/summary.json`, la fixture `/workspace/work/resume-audits/pr200-formal/run-3xj32yjb/summary.json` et les trois tests ciblés réussissent. Suite locale complète du jalon non exécutée, le moteur partagé est inchangé. CI et contre-audit à constater. Reprendre par l'entrée de FLUSH_WB sans forçage et les valeurs de ses lectures à la frontière NBA, puis par généralisation des profils hiérarchiques du contrôleur.
