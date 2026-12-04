@@ -4,6 +4,7 @@ module writer_case_probe_pr182 #(parameter int CLUSTER = 0, PULP = 0);
   timeunit 1ns;
   timeprecision 1ps;
   logic [4:0] state;
+  logic probe_clk, probe_rst_n;
   // Keep the five inputs distinct at elaboration. Verilator 5.040 can
   // otherwise merge the two-state zero literals into overlapping case labels.
   logic [4:0] decoded_controls;
@@ -14,9 +15,9 @@ module writer_case_probe_pr182 #(parameter int CLUSTER = 0, PULP = 0);
   logic [7:2] flush_dispatch;
   logic fetch, debug_req, data_err, single_step, debug_mode, instr_valid, id_ready;
   cv32e40p_controller #(.COREV_CLUSTER(CLUSTER), .COREV_PULP(PULP), .FPU(0)) dut (
-    .clk('0),
-    .clk_ungated_i('0),
-    .rst_n('0),
+    .clk(probe_clk),
+    .clk_ungated_i(probe_clk),
+    .rst_n(probe_rst_n),
     .fetch_enable_i(fetch),
     .is_fetch_failed_i(fetch_failed),
     .illegal_insn_i(illegal_input),
@@ -147,10 +148,67 @@ module writer_case_probe_pr182 #(parameter int CLUSTER = 0, PULP = 0);
              dut.csr_status_i ? 3 : dut.ebrk_insn_i ? 2 : dut.ecall_insn_i ? 1 : 0,
              dut.debug_mode_q, dut.id_ready_i, dut.debug_single_step_i, dut.ctrl_fsm_ns, dut.illegal_insn_n);
   endtask
+  task automatic state_edge_sample;
+    logic [4:0] old_q, sampled_d;
+    #1ns;
+    old_q = dut.ctrl_fsm_cs;
+    sampled_d = dut.ctrl_fsm_ns;
+    probe_clk = 1;
+    #1ns;
+    $display("FSM_EDGE %0d %0d %0d %0d", probe_rst_n, old_q, sampled_d, dut.ctrl_fsm_cs);
+    probe_clk = 0;
+    #1ns;
+  endtask
+  task automatic state_hold_sample(input logic reset_level);
+    logic [4:0] old_q;
+    old_q = dut.ctrl_fsm_cs;
+    probe_rst_n = reset_level;
+    #1ns;
+    $display("FSM_HOLD %0d %0d %0d %0d", probe_rst_n, probe_clk, old_q, dut.ctrl_fsm_cs);
+  endtask
   initial begin
     decoded_controls = '0;
     if ($value$plusargs("decoded_controls=%b", decoded_controls) && decoded_controls !== '0)
       $fatal(1, "This probe requires zero decoded controls");
+    probe_clk = 0;
+    probe_rst_n = 0;
+    if ($test$plusargs("fsm_clock_probe")) begin
+      fetch = 0;
+      illegal_input = 0;
+      data_err = 0;
+      single_step = 0;
+      debug_req = 0;
+      instr_valid = 0;
+      id_ready = 0;
+      irq_wakeup = 0;
+      branch_taken = 0;
+      fetch_failed = 0;
+      ex_valid = 0;
+      trigger = 0;
+      load_event = 0;
+      flush_dispatch = '0;
+      state_edge_sample();
+      state_hold_sample(1);
+      fetch = 1;
+      state_edge_sample();
+      state_edge_sample();
+      state_edge_sample();
+      state_edge_sample();
+      instr_valid = 1;
+      id_ready = 1;
+      single_step = 1;
+      flush_dispatch[7] = 1;
+      state_hold_sample(1);
+      state_edge_sample();
+      single_step = 0;
+      instr_valid = 0;
+      flush_dispatch[7] = 0;
+      state_edge_sample();
+      state_edge_sample();
+      state_hold_sample(0);
+      state_hold_sample(1);
+      $finish;
+    end
     force dut.ctrl_fsm_cs = cv32e40p_pkg::ctrl_state_e'(state);
     flush_dispatch = '0;
     illegal_input = 0;

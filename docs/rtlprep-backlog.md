@@ -1236,3 +1236,5 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR195-WRITER-PROCESS-INVENTORY-01 · P1** — le [contrat #195](writer-process-inventory-pr195.md) rapproche les 70 écritures directes du processus combinatoire et leur branche de case. Pour DECODE, il fixe l'écriture de préfixe et les 20 écritures d'armature. La dernière écriture et la valeur après exécution restent à étudier.
 
 - [~] **PR196-WRITER-LOCAL-LAST-01 · P1** — le [contrat #196](writer-local-last-pr196.md) vérifie la dernière écriture directe de DECODE sur 25 scénarios de modèle et rapproche 19 valeurs finales de banc. Les trajectoires, la définition de la stabilité aux points de lecture et les cas hors domaine restent à traiter.
+
+- [~] **PR197-CONTROLLER-NBA-01 · P1** — le [contrat #197](controller-nba-pr197.md) relie le D et le Q du contrôleur, confirme les événements d'horloge et de reset et vérifie une trajectoire autonome. La jonction exacte avec les dernières écritures du modèle DECODE, leurs entrées au point de lecture, la concurrence et le CPU complet restent à étudier.
