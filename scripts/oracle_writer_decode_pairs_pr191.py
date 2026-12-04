@@ -1,6 +1,7 @@
 """Profile the exact DECODE obligations without emitting a semantic verdict."""
 import argparse
 from collections import Counter
+from itertools import product
 import json
 from pathlib import Path
 
@@ -9,6 +10,32 @@ from rtlprep.census_query import INPUTS, file_sha
 from scripts.oracle_non_selection_literal_mux_pr168 import dereference, fingerprint
 from scripts.run_non_selection_fill_pr160 import sibling_case
 from scripts.run_non_selection_literals_pr157 import load
+
+
+EARLY_CASE = {562: 1, 566: 1, 569: 1, 577: 2, 583: 3, 589: 4, 595: 5,
+              601: 6, 603: 6, 614: 7, 627: -1}
+LATE_CASE = {681: 0, 686: 1, 691: 2, 696: 3, 701: -1}
+
+
+def projected_dispatch_pairs():
+    """Enumerate dispatch labels under stable inputs and one-hot-zero premises."""
+    observed = set()
+    for values in product((False, True), repeat=13):
+        (jump, ebreak, wfi, ecall, fence, mret, uret, dret, csr, load,
+         illegal, force_debug, branch) = values
+        first = [jump, ebreak, wfi, ecall, fence, mret or uret or dret, csr, load]
+        second = [illegal or ecall, not force_debug and ebreak, mret or uret, branch]
+        if sum(second) > 1:
+            continue
+        if illegal:
+            a = "illegal"
+        elif sum(first) <= 1:
+            a = first.index(True) if any(first) else -1
+        else:
+            continue
+        b = second.index(True) if any(second) else -1
+        observed.add((a, b))
+    return observed
 
 
 def nodes(value):
@@ -60,6 +87,8 @@ def profile(ast, context, catalogue):
     rows, routes, origins = [], Counter(), Counter()
     direct_paths = Counter()
     shared_regions = set()
+    excluded_in_projection = []
+    observed_dispatch = projected_dispatch_pairs()
     late_writers = Counter()
     for row in catalogue["items"]:
         if row["semantic_status"] != "unresolved":
@@ -74,6 +103,18 @@ def profile(ast, context, catalogue):
         routes[route] += 1
         origins[first["source"]["line"]] += 1
         late_writers[second["source"]["line"]] += 1
+        preceding, following = first["source"]["line"], second["source"]["line"]
+        if preceding != 285:
+            before = "illegal" if preceding == 535 else EARLY_CASE[preceding]
+            after = LATE_CASE[following]
+            first_cases, second_cases = [[c for c in controls if c["kind"] == "Case"] for controls in ancestry]
+            assert second_cases[-1].get("item_index", -1) == after
+            if before == "illegal":
+                assert len(first_cases) == 1
+            else:
+                assert len(first_cases) == 2 and first_cases[-1].get("item_index", -1) == before
+            if (before, after) not in observed_dispatch:
+                excluded_in_projection.append([preceding, following])
         left, right = early.split("/"), late.split("/")
         i = next(i for i, (l, r) in enumerate(zip(left, right)) if l != r)
         assert left[i - 1] == "list"
@@ -94,6 +135,7 @@ def profile(ast, context, catalogue):
         ((), (330, 541)): 11, ((), (330, 677)): 5, ((), (330,)): 2,
     }
     assert direct_paths == {(529, 0, 1): 60, (257, 17, 38): 18}
+    assert len(excluded_in_projection) == 34
     return {
         "residual_sha256": residue, "total": len(rows),
         "case_selector_line_routes": [[*route, count] for route, count in sorted(routes.items())],
@@ -101,6 +143,11 @@ def profile(ast, context, catalogue):
         "early_lines": dict(sorted(origins.items())), "late_lines": dict(sorted(late_writers.items())),
         "shared_case_labels": dispatch_profile(ast, shared_regions),
         "scope": "decode_writer_obligations_syntax_only",
+        "projection_only": {
+            "assumptions": ["shared_instruction_inputs_fixed", "one_hot_zero_when_each_case_is_evaluated"],
+            "incompatible_line_pairs": sorted(excluded_in_projection),
+            "remaining_checks": "prefix_if_guards_read_stability_and_producer_contract",
+        },
     }
 
 
