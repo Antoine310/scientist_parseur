@@ -313,3 +313,7 @@ Le [catalogue #187](writer-pair-catalog-pr187.md) lie les 2 415 paires syntaxi
 ## Jalon #188 — consultation des preuves de paires pour les agents
 
 Le [contrat #188](writer-pair-query-pr188.md) expose `rtl_writer_pair_catalog` via MCP stdio et `writer-pair-catalog` en CLI. Le fichier est lié à son résumé par SHA-256 et les artefacts éventuellement configurés doivent correspondre. Les réponses transportent la provenance et les limites scientifiques. Huit requêtes concordent entre balayage indépendant, API, CLI et véritable protocole MCP. Le rejeu est `/workspace/work/resume-audits/pr188/run-x7df4o6c/summary.json`. Douze tests ciblés et 3 750 tests de la suite Cloud ont réussi, avec dix ignorés. CI et contre-audit à constater.
+
+## Préparation #189 — les seize paires de FLUSH_WB
+
+La [#188](https://github.com/Antoine310/scientist_parseur/pull/188) est publiée au head `eb1c65c`. Le relevé du résidu exact trouve huit écritures tardives de FLUSH_WB, chacune associée aux deux écritures initiales 285 et 1022. L'[oracle source #189](../scripts/oracle_writer_nested_case_pr189.py) fixe leurs conditions, après les gardes d'erreur et d'instruction illégale. Le `unique case(1'b1)` interne est étudié sur le domaine où au plus une étiquette est vraie. Cette hypothèse ne vient pas du mot-clé et devra rester explicite dans le producteur et le banc. Les 576 essais indépendants croisent les neuf masques permis et six signaux de contexte. Implémentation, banc et CI restent à établir.
