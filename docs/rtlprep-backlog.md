@@ -1220,3 +1220,5 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR187-WRITER-PAIR-CATALOG-01 · P1** — le [catalogue #187](writer-pair-catalog-pr187.md) réconcilie 2 415 relations syntaxiques et les preuves locales #182–186. Le résidu exact de 94 paires est prêt pour les contrôles imbriqués et une future consultation MCP. Les dettes de portée, de priorité et d'atteignabilité restent au registre.
 
 - [~] **PR188-WRITER-PAIR-MCP-01 · P1** — la [consultation #188](writer-pair-query-pr188.md) expose le catalogue lié aux artefacts via Python, CLI et MCP en lecture seule. La composition de connaissances par les agents et son évaluation scientifique restent à mettre en œuvre.
+
+- [~] **PR189-WRITER-FLUSH-WB-DISPATCH-01 · P1** — le [contrat #189](writer-nested-case-pr189.md) qualifie les seize paires de FLUSH_WB. Le case interne porte l'hypothèse explicite d'au plus une étiquette vraie. Les 78 paires ouvertes du sous-inventaire sont maintenant dans DECODE. Les cas hors domaine, les corrélations entre contrôles et les preuves temporelles restent à étudier.

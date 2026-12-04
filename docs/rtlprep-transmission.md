@@ -317,3 +317,19 @@ Le [contrat #188](writer-pair-query-pr188.md) expose `rtl_writer_pair_catalog` v
 ## Préparation #189 — les seize paires de FLUSH_WB
 
 La [#188](https://github.com/Antoine310/scientist_parseur/pull/188) est publiée au head `eb1c65c`. Le relevé du résidu exact trouve huit écritures tardives de FLUSH_WB, chacune associée aux deux écritures initiales 285 et 1022. L'[oracle source #189](../scripts/oracle_writer_nested_case_pr189.py) fixe leurs conditions, après les gardes d'erreur et d'instruction illégale. Le `unique case(1'b1)` interne est étudié sur le domaine où au plus une étiquette est vraie. Cette hypothèse ne vient pas du mot-clé et devra rester explicite dans le producteur et le banc. Les 576 essais indépendants croisent les neuf masques permis et six signaux de contexte. Implémentation, banc et CI restent à établir.
+
+## Jalon #189 — dispatch interne sous FLUSH_WB
+
+Le [contrat #189](writer-nested-case-pr189.md) qualifie les seize paires de FLUSH_WB, avec une hypothèse explicite d'au plus une étiquette vraie lorsque le chemin passe par le case interne. Le résidu exact comporte 78 paires de DECODE. Le cumul après #189 atteint 38 qualifications, 86 exclusions propres à l'élaboration et 78 paires ouvertes sur les 202 ordres conditionnels. Le [catalogue #187](writer-pair-catalog-pr187.md) exposé par #188 reflète encore le périmètre #186.
+
+Le rejeu Cloud `/workspace/work/resume-audits/pr189-final/run-g9vp05i6/summary.json` valide les seize contrats et les 576 stimuli du contrôleur épinglé sous Verilator 5.040. Yosys SAT de fixture `/workspace/work/resume-audits/pr189-formal/run-puh0zogr/summary.json` vérifie la projection et détecte le mutant. Seize tests ciblés et suite de 3 754 réussites et dix ignorés. Les scénarios hérités ont été rejoués. CI et audit à constater.
+
+Les certifications pré-fusion des heads corrigés de #182 à #184, ainsi que celles de #185 et #186, attestent chacune les 50 jobs et les archives auditées.
+
+| PR | Run | Archives scientifique et formelle | Certification |
+| --- | --- | --- | --- |
+| #182 | 47231119878 | 15786984776, 15787515125 | [7396404849](https://github.com/Antoine310/scientist_parseur/pull/182#issuecomment-7396404849) |
+| #183 | 47231124195 | 15787024035, 15787182237 | [7396406124](https://github.com/Antoine310/scientist_parseur/pull/183#issuecomment-7396406124) |
+| #184 | 47231122516 | 15786908742, 15786098508 | [7396322959](https://github.com/Antoine310/scientist_parseur/pull/184#issuecomment-7396322959) |
+| #185 | 47231892405 | 15787940889, 15786522640 | [7396445997](https://github.com/Antoine310/scientist_parseur/pull/185#issuecomment-7396445997) |
+| #186 | 47232461640 | 15788940189, 15787063295 | [7396508645](https://github.com/Antoine310/scientist_parseur/pull/186#issuecomment-7396508645) |

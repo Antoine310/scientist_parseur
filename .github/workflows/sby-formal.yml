@@ -213,6 +213,8 @@ jobs:
         run: python -m scripts.run_writer_if_chains_pr185 --formal --out reports/pr185-formal
       - name: PR186 composed guard fixture and priority mutant (Yosys SAT)
         run: python -m scripts.run_writer_composed_if_pr186 --formal --out reports/pr186-formal
+      - name: PR189 nested case fixture on the one-hot-zero domain (Yosys SAT)
+        run: python -m scripts.run_writer_nested_case_pr189 --formal --out reports/pr189-formal
       - name: Upload formal reports, proof logs and traces (even on failure)
         if: always()
         uses: actions/upload-artifact@v4
@@ -278,6 +280,7 @@ jobs:
             reports/pr179-formal/**
             reports/pr185-formal/**
             reports/pr186-formal/**
+            reports/pr189-formal/**
             reports/pr140-formal/**
             reports/pr141-formal/**
             reports/pr142-formal/**
