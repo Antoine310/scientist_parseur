@@ -1,4 +1,4 @@
-"""Independently replay archived RTLPrep contracts from PR191 through PR208."""
+"""Independently replay archived RTLPrep contracts from PR191 through PR209."""
 import argparse
 import json
 from pathlib import Path
@@ -44,6 +44,57 @@ def source_bytes(revision, path):
 
 
 def audit_formal(archive, pr, revision, official):
+    if pr >= 209:
+        from scripts.cv32e40p_pr63 import COMMIT, blob_bytes
+        from scripts.oracle_controller_irq_pr209 import cover_case, mutant_case, source_oracle
+        parent = audit_formal(archive, 208, revision, official)
+        name = named(archive, "pr209-formal/", "/summary.json")
+        base = name.rsplit("/", 1)[0]
+        result = obj(archive, name)
+        assert result["status"] == "passed" and result["upstream_commit"] == COMMIT
+        assert result["scope"] == "pinned_interrupt_controller_nonsecure_profile"
+        assert result["parameters"] == {"PULP_SECURE": 0}
+        assert result["assumptions"] == ["reset_asserted_initially", "clock_stable_when_reset_changes"]
+        assert result["cpu_reachability"] == "not_proven"
+        pins = {"rtl/include/cv32e40p_pkg.sv": "319e790b62623d5daa0388cc92af1ce83aed61fc",
+                "rtl/cv32e40p_int_controller.sv": "af8489e0f5a86bfdf246e6cc1df7b75eefe4694b"}
+        assert result["official_git_blobs"] == pins
+        expected = {}
+        for path, digest in pins.items():
+            data = (official / path).read_bytes()
+            assert blob_bytes(data) == digest
+            expected[Path(path).name] = data
+        source_oracle(expected["cv32e40p_pkg.sv"].decode())
+        for file in ("cv32e40p_irq_probe_pr209.sv", "cv32e40p_irq_properties_pr209.sv"):
+            expected[file] = source_bytes(revision, f"tests/fixtures/{file}")
+        assert set(result["tasks"]) == {"prove", "cover", "mask", "priority"}
+        receipts = {}
+        for key, record in result["tasks"].items():
+            folder = base + "/" + key
+            mode = key if key in ("prove", "cover") else "bmc"
+            negative = mode == "bmc"
+            assert record["mode"] == mode and record["sby_status"] == ("FAIL" if negative else "PASS")
+            assert record["returncode"] == (2 if negative else 0)
+            assert record["status"] == ("expected_counterexample" if negative else "passed")
+            for file, data in expected.items():
+                assert archive.read(folder + "/" + file) == data
+                assert record["source_sha256"][file] == sha256(data).hexdigest()
+            log = archive.read(folder + "/console.log")
+            assert f"DONE ({record['sby_status']}, rc={record['returncode']})".encode() in log
+            if key == "prove":
+                assert b"successful proof by k-induction" in log and not record["traces"]
+                receipts[key] = "k-induction"
+            elif key == "cover":
+                witnesses = {trace: cover_case(archive.read(folder + "/" + trace).decode())
+                             for trace in record["traces"]}
+                assert witnesses == record["witnesses"] and len(set(witnesses.values())) == 3
+                receipts[key] = witnesses
+            else:
+                trace, = record["traces"]
+                step = mutant_case(archive.read(folder + "/" + trace).decode(), key)
+                assert step == record["first_violation"]
+                receipts[key] = step
+        return {"interrupts": receipts, "historical": parent}
     if pr >= 202:
         from scripts.cv32e40p_pr63 import COMMIT, blob_bytes
         from scripts.oracle_controller_formal_pr199 import cover_transition
@@ -502,7 +553,7 @@ def main():
     if not __debug__:
         raise RuntimeError("Archive audit requires active assertions")
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("pr", type=int, choices=range(191, 209))
+    p.add_argument("pr", type=int, choices=range(191, 210))
     p.add_argument("head")
     p.add_argument("member", type=Path)
     p.add_argument("member_digest")
