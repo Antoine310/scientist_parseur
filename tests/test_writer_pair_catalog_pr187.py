@@ -51,3 +51,23 @@ def test_branch_relation_stays_structural():
     item, = catalog["items"]
     assert item["semantic_status"] == "not_evaluated_for_this_syntax"
     assert item["semantic_receipts"] == [] and catalog["cpu_reachability"] == "not_proven"
+
+
+def test_refresh_does_not_mutate_prior_receipts_and_requires_exact_residual():
+    from rtlprep.writer_pair_catalog import refresh_writer_pair_catalog
+
+    syntax, stages, site = example()
+    stages[184]["items"] = [{**site, "status": "unresolved", "blockers": []}]
+    stages[185]["items"] = [{**site, "reason": "fifth"}]
+    stages[186]["items"] = [{**site, "reason": "sixth"}]
+    old = build_writer_pair_catalog(syntax, stages)
+    new_evidence = {"scope": "observed_writer_nested_scalar_dispatch",
+                    "items": [{**site, "candidate": {}}],
+                    "new_historical_edges": 0, "historical_graph_promoted": False}
+    new = refresh_writer_pair_catalog(old, new_evidence)
+    assert old["items"][0]["semantic_receipts"][-1]["contract"] == 186
+    assert old["semantic_counts"] == {"unresolved": 1}
+    assert new["items"][0]["semantic_receipts"][-1]["contract"] == 189
+    assert new["semantic_counts"] == {"qualified_local": 1}
+    with pytest.raises(ValueError, match="duplicate or out-of-scope pair"):
+        refresh_writer_pair_catalog(new, new_evidence)
