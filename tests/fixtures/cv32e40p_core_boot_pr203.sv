@@ -12,7 +12,7 @@ module cv32e40p_core_boot_pr203;
     wire instr_req, data_req, data_we;
     wire [31:0] instr_addr, data_addr, write_data;
     wire [3:0] data_be;
-    logic irq_test, irq_masked, wfi_test, irq_line = 0;
+    logic irq_test, irq_masked, wfi_test, id_events, irq_line = 0;
     wire irq_ack, core_sleep;
     wire [4:0] irq_id;
     logic instr_valid = 0, data_valid = 0;
@@ -144,6 +144,26 @@ module cv32e40p_core_boot_pr203;
         end
     end
 
+    always @(posedge dut.clk) begin
+        logic [6:0] inputs_at_edge;
+        logic [31:0] pc_at_edge, word_at_edge;
+        int edge_cycle;
+        if (reset_n && id_events) begin
+            edge_cycle = cycle;
+            pc_at_edge = dut.id_stage_i.pc_id_i;
+            word_at_edge = dut.id_stage_i.instr_rdata_i;
+            inputs_at_edge = {dut.id_stage_i.id_valid_o, dut.id_stage_i.is_decoding_o,
+                              dut.id_stage_i.illegal_insn_dec, dut.id_stage_i.ebrk_insn_dec,
+                              dut.id_stage_i.ecall_insn_dec, dut.id_stage_i.mhpmevent_branch_o,
+                              dut.id_stage_i.branch_decision_i};
+            #1ns;
+            $display("CPU_ID_EVENT %0d %08h %08h %02h %02h", edge_cycle, pc_at_edge, word_at_edge,
+                     inputs_at_edge, {dut.id_stage_i.mhpmevent_minstret_o, dut.id_stage_i.mhpmevent_load_o,
+                                      dut.id_stage_i.mhpmevent_store_o, dut.id_stage_i.mhpmevent_jump_o,
+                                      dut.id_stage_i.mhpmevent_branch_o, dut.id_stage_i.mhpmevent_branch_taken_o});
+        end
+    end
+
     initial begin
         if (!$value$plusargs("image=%s", image))
             $fatal(1, "Missing program image");
@@ -156,6 +176,7 @@ module cv32e40p_core_boot_pr203;
         trap_image = $test$plusargs("trap_image");
         irq_test = $test$plusargs("irq");
         wfi_test = $test$plusargs("wfi");
+        id_events = $test$plusargs("id_events");
         irq_masked = $test$plusargs("irq_masked") || $test$plusargs("wfi_masked");
         if (!$value$plusargs("finish_addr=%h", terminal_address))
             terminal_address = 32'h44;
