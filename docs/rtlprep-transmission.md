@@ -531,3 +531,22 @@ Le [contrat #221](core-divider-consumer-pr221.md) suit huit consommateurs du quo
 ### Jalon #222 en brouillon
 
 Le [contrat #222](core-load-consumer-pr222.md) réutilise le banc #221 pour huit consommateurs de load. Trois admissions au front de réponse choisissent WB et mémorisent 19 alors que le registre présente 3. Les cinq autres lisent 19 dans la banque. Les huit signatures valent 26 à `0x44`. Les deux essais directs retardés vérifient chacun 63 fronts d'attente de grant. Suite Cloud 3 845 réussites et dix ignorés. Rejeu `/workspace/work/resume-audits/pr222-load-final/run-j22t7yqu/summary.json`. CI et audit d'archives restent à constater. Reprendre par les correspondances simultanées EX/WB, les exceptions au choix selon l'opérande et la trace architecturale.
+
+## Point de reprise après #222
+
+Six brouillons empilés sur #216. Les sources officielles gardent leurs empreintes. Repartir du head #222. Ce checkpoint garde les résultats de CI sans modifier les heads de la pile.
+
+| PR et head exact | Run | État observé | Archives scientifique et formelle | Certification |
+| --- | --- | --- | --- | --- |
+| [#217](https://github.com/Antoine310/scientist_parseur/pull/217) `b4eae3409f346d760892c627b580a4c9a6e1d070` | [47371455463](https://github.com/Antoine310/scientist_parseur/actions/runs/47371455463) | 50/50, archives auditées | [15860082217](https://github.com/Antoine310/scientist_parseur/actions/runs/47371455463/artifacts/15860082217), [15857719361](https://github.com/Antoine310/scientist_parseur/actions/runs/47371455463/artifacts/15857719361) | [7417162970](https://github.com/Antoine310/scientist_parseur/pull/217#issuecomment-7417162970) |
+| [#218](https://github.com/Antoine310/scientist_parseur/pull/218) `25d4de84ed4dcb8a2b2d4256762665e81af0d190` | [47371976984](https://github.com/Antoine310/scientist_parseur/actions/runs/47371976984) | 50/50, archives auditées | [15862115452](https://github.com/Antoine310/scientist_parseur/actions/runs/47371976984/artifacts/15862115452), [15859518908](https://github.com/Antoine310/scientist_parseur/actions/runs/47371976984/artifacts/15859518908) | [7417262033](https://github.com/Antoine310/scientist_parseur/pull/218#issuecomment-7417262033) |
+| [#219](https://github.com/Antoine310/scientist_parseur/pull/219) `be0f69abd41b560685de661f93e7116701c74bb5` | [47372916333](https://github.com/Antoine310/scientist_parseur/actions/runs/47372916333) | 50/50, archives auditées | [15860058278](https://github.com/Antoine310/scientist_parseur/actions/runs/47372916333/artifacts/15860058278), [15858049957](https://github.com/Antoine310/scientist_parseur/actions/runs/47372916333/artifacts/15858049957) | [7417307843](https://github.com/Antoine310/scientist_parseur/pull/219#issuecomment-7417307843) |
+| [#220](https://github.com/Antoine310/scientist_parseur/pull/220) `4e0b6ee25e459cfb6803fdcfa9e40d7b9368c831` | [47374288514](https://github.com/Antoine310/scientist_parseur/actions/runs/47374288514) | CI en cours | — | — |
+| [#221](https://github.com/Antoine310/scientist_parseur/pull/221) `e7a14944271daf7351a3c275e152670df5b6c0d7` | [47374878410](https://github.com/Antoine310/scientist_parseur/actions/runs/47374878410) | CI en cours | — | — |
+| [#222](https://github.com/Antoine310/scientist_parseur/pull/222) `670629c1baf2a29996cb18feb19eefc9aafab41e` | [47375406432](https://github.com/Antoine310/scientist_parseur/actions/runs/47375406432) | En file | — | — |
+
+`main` est à `2fb928542ae7d834189417a412613a3824b02361`. Les obligations post-fusion restent ouvertes.
+
+La suite Cloud de #222 compte 3 845 réussites et dix ignorés. Le contre-audit local retrouve 68 essais CPU. Les nouvelles expériences distinguent réponse OBI, activation physique des ports, transfert EX et choix de forwarding. La retraite architecturale reste ouverte.
+
+Prochain contrat. Prouver la priorité des sélections EX/WB sur les trois opérandes du contrôleur épinglé, y compris les dérogations de désalignement et multiplication. Reprendre ensuite leur atteignabilité dans le cœur.
