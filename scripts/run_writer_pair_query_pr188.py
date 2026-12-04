@@ -35,7 +35,7 @@ async def protocol(catalog, index, checks, *, check_absent):
         assert (await client.call_tool(TOOL, {"limit": 101})).is_error
 
 
-def execute(out, summary_path, reference):
+def execute(out, summary_path, reference, *, core_open=94, core_qualified=22):
     out = out.resolve()
     if "official_sources" in out.parts or any(
         out.is_relative_to((ROOT / entry["destination"]).resolve()) for entry in load_lock()
@@ -56,9 +56,9 @@ def execute(out, summary_path, reference):
         assert catalog["catalog_sha256"] == c["detail_sha256"]
         assert catalog["input_sha256"] == c["input_sha256"]
         queries = [
-            ({"target": TARGET, "status": "unresolved", "limit": 3}, 94),
-            ({"status": "unresolved", "limit": 3, "offset": 93}, 94),
-            ({"status": "qualified_local", "limit": 2}, 22),
+            ({"target": TARGET, "status": "unresolved", "limit": 3}, core_open),
+            ({"status": "unresolved", "limit": 3, "offset": core_open - 1}, core_open),
+            ({"status": "qualified_local", "limit": 2}, core_qualified),
             ({"status": "excluded_exact_elaboration", "limit": 2}, 86),
             ({"status": "not_evaluated_for_this_syntax", "limit": 2}, 2213),
             ({"ast_path": "/design/members/not-observed"}, 0),
@@ -99,6 +99,7 @@ def execute(out, summary_path, reference):
     path = run / "summary.json"
     path.write_text(json.dumps({"status": "passed", "cases": cases, "queries": 8}, indent=2), encoding="utf-8")
     print(path)
+    return path
 
 
 if __name__ == "__main__":

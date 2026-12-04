@@ -333,3 +333,9 @@ Les certifications pré-fusion des heads corrigés de #182 à #184, ainsi que ce
 | #184 | 47231122516 | 15786908742, 15786098508 | [7396322959](https://github.com/Antoine310/scientist_parseur/pull/184#issuecomment-7396322959) |
 | #185 | 47231892405 | 15787940889, 15786522640 | [7396445997](https://github.com/Antoine310/scientist_parseur/pull/185#issuecomment-7396445997) |
 | #186 | 47232461640 | 15788940189, 15787063295 | [7396508645](https://github.com/Antoine310/scientist_parseur/pull/186#issuecomment-7396508645) |
+
+## Jalon #190 — le résidu DECODE exposé aux agents
+
+Le [rapport #190](writer-pair-refresh-pr190.md) réconcilie le catalogue #187 avec les seize qualifications de #189 et republie le résidu par les interfaces #188. Les 78 paires ouvertes se trouvent dans DECODE et leur empreinte vaut `d1c515f7e09a802dbf82d643cd3b7a00f67534d7d2b27b9c2347fa0ebcbce405`. Le catalogue doit rester lié au rapport de dispatch et à l'hypothèse commune d'au plus une étiquette vraie. Le rejeu `/workspace/work/resume-audits/pr190-final/run-xz9qdqzo/summary.json` confirme les effectifs et les huit requêtes. Dix-sept ciblés et 3 755 réussites, dix ignorés sur la suite Cloud. La CI et l'audit restent à constater.
+
+La [#187 certifiée](https://github.com/Antoine310/scientist_parseur/pull/187#issuecomment-7396580156) a 50/50 au run 47233025435, avec archives 15788346100 et 15787413965 auditées. Le catalogue des RHS reste à 2 434/2 594 cœur et 118/133 ALU. Aucun résultat de cette pile n'a été fusionné.
