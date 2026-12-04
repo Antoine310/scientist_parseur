@@ -1266,3 +1266,5 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR211-CORE-WFI-TRAP-01 · P1** — le [contrat #211](core-wfi-irq-trap-pr211.md) rapproche le réveil, l'acquittement externe et le retour MRET sans ajustement de mepc. La concurrence, le vecteur d'interruptions, la trace de retraite et un oracle ISA externe restent ouverts.
 
 - [~] **PR212-CORE-ID-PERFORMANCE-EVENTS-01 · P1** — le [contrat #212](core-id-performance-events-pr212.md) observe les événements ID et la direction EX sur les images de branchement et d'exception. Rapprocher séparément l'accumulation dans le CSR et les critères de retraite architecturale.
+
+- [~] **PR213-CORE-MINSTRET-COUNTER-01 · P1** — le [contrat #213](core-minstret-counter-pr213.md) relie les impulsions ID au compteur et au masque d'inhibition, et distingue valeur lue et présentations ultérieures du CSR. Poursuivre les écritures concurrentes du compteur, les événements multi-cycles et la trace architecturale.
