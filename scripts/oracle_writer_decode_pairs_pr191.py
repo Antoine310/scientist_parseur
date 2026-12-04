@@ -22,7 +22,7 @@ def nodes(value):
 
 
 def dispatch_profile(ast, regions):
-    (head, follow, parent), = regions
+    (head, follow, parent, process), = regions
     labels = []
     for path in (head, follow):
         case = dereference(ast, path)
@@ -37,11 +37,21 @@ def dispatch_profile(ast, regions):
     assert shared_names == ["ebrk_insn_i", "ecall_insn_i", "mret_insn_i", "uret_insn_i"]
     assert tuple(map(len, labels)) == (10, 7) and len(assignments) == 48 and len(direct) == 42
     assert not common.intersection(direct)
+    selected = [n["left"] for n in assignments if n["left"].get("kind") != "NamedValue"]
+    assert all(n["kind"] == "ElementSelect" and n["value"]["kind"] == "NamedValue" for n in selected)
+    selected_targets = {n["value"]["symbol"] for n in selected}
+    assert [symbol.split(" ", 1)[1] for symbol in selected_targets] == ["hwlp_dec_cnt_o"]
+    assert not common.intersection(selected_targets)
+    owner = dereference(ast, process.rsplit("/members/", 1)[0])
+    ports = {n["internalSymbol"] for n in owner["members"]
+             if n.get("kind") == "Port" and n.get("direction") == "In"}
+    assert common <= ports
     return {
         "case_ast_paths": [head, follow], "common_parent_ast_path": parent,
         "distinct_label_reads": list(map(len, labels)), "shared_label_reads": shared_names,
         "assignments": len(assignments), "direct_named_assignments": len(direct),
-        "direct_writes_to_shared_label_reads": 0, "read_stability": "not_proven",
+        "shared_reads_are_input_ports": True, "non_direct_target": "hwlp_dec_cnt_o",
+        "explicit_writes_to_shared_label_reads": 0, "read_stability": "not_proven",
     }
 
 
@@ -70,9 +80,8 @@ def profile(ast, context, catalogue):
         parent_path = "/".join(left[:i - 1])
         parent = dereference(ast, parent_path)
         if route == ((330, 541), (330, 677)):
-            shared_regions.add(tuple(v[-1]["ast_path"] if v[-1]["kind"] == "Case"
-                                     else [c["ast_path"] for c in v if c["kind"] == "Case"][-1]
-                                     for v in ancestry) + (parent_path,))
+            cases = [next(c["ast_path"] for c in reversed(v) if c["kind"] == "Case") for v in ancestry]
+            shared_regions.add((*cases, parent_path, first["ancestry"]["process_ast_path"]))
         assert parent["kind"] in ("List", "StatementList")
         out = parent["source_line_start"], int(left[i]), int(right[i])
         assert out[1] < out[2]
