@@ -1232,3 +1232,5 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR193-WRITER-DECODE-INITIAL-01 · P1** — le [contrat #193](writer-decode-initial-pr193.md) ajoute les 18 chemins sortant de l'affectation initiale dans le modèle binaire. Les 78 obligations ont maintenant un résultat conditionnel, avec les cas hors prémisses et les preuves temporelles toujours ouverts.
 
 - [~] **PR194-WRITER-DECODE-EVIDENCE-01 · P1** — le [catalogue #194](writer-guard-catalog-pr194.md) expose les reçus de garde associés aux 78 obligations sans modifier leurs dispositions. Les scénarios réels entre cycles et les cas hors prémisses restent à caractériser.
+
+- [~] **PR195-WRITER-PROCESS-INVENTORY-01 · P1** — le [contrat #195](writer-process-inventory-pr195.md) rapproche les 70 écritures directes du processus combinatoire et leur branche de case. Pour DECODE, il fixe l'écriture de préfixe et les 20 écritures d'armature. La dernière écriture et la valeur après exécution restent à étudier.
