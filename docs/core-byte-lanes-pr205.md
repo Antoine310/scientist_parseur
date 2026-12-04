@@ -1,0 +1,7 @@
+# Voies d'octets OBI et extensions de signe sur le cœur CV32E40P
+
+Le banc du cœur épinglé accepte les masques de voies de l'octet et du demi-mot. La mémoire conserve les octets non activés. Un oracle RV32I à mémoire adressée par octet vérifie les accès naturellement alignés `SB`, `SH`, `SW`, `LB`, `LBU`, `LH`, `LHU` et `LW`. Les valeurs des voies désactivées sont conservées dans le journal brut. La comparaison d'une écriture porte sur ses voies actives. Les réponses aux lectures portent sur le mot entier du bus.
+
+Un programme écrit l'octet négatif sur la voie 1 et le demi-mot négatif sur les voies 2–3. Le second choisit la voie 3 et les voies 0–1. Les stores de signature vérifient les lectures signées et non signées. L'octet donne 128 et `0xffffff80`. Le demi-mot donne 65 534 et `0xfffffffe`. Les mots recomposés sont `0xfffe8023` et `0x8000fffe`. Les deux profils en attente observent chacun 62 attentes instruction, huit attentes d'écriture et cinq attentes de lecture.
+
+Les quatre essais Verilator 5.040 concordent sur 52 transactions, dont 20 lectures. Les quatre essais #203 et les quatre essais #204 passent sur le même binaire. Les tests négatifs couvrent un demi-mot désaligné dans l'oracle et les voies inactives. Quatre nouveaux tests ciblés et 3 807 tests Python réussis, dix ignorés. Les résultats portent sur les programmes et le protocole d'accès du banc. Les accès désalignés du cœur, les erreurs, les exceptions et le retrait des instructions restent à caractériser.

@@ -1252,3 +1252,5 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR203-CV32E40P-CORE-BOOT-01 · P1** — le [contrat #203](core-boot-pr203.md) ouvre la simulation du cœur entier pour deux programmes et deux profils de bus. Deux signatures mémoire sont comparées à un petit oracle RV32I indépendant. La dette PR65-SIM-01 reste ouverte pour les lectures mémoire, branchements, interruptions, traces de retrait et l'oracle ISA étendu.
 
 - [~] **PR204-CORE-MEMORY-BRANCH-01 · P1** — le [contrat #204](core-memory-pr204.md) vérifie une lecture alignée après écriture et deux signatures choisies par BEQ dans deux profils OBI. Compléter les voies d'octets, les charges signées et non signées, les redirects et la trace architecturale, sans assimiler fetch ou signature à un journal de retrait.
+
+- [~] **PR205-CORE-BYTE-LANES-01 · P1** — le [contrat #205](core-byte-lanes-pr205.md) vérifie 52 transactions sur deux configurations de voies et deux profils OBI. Les charges signées et non signées sont rapprochées par écritures de signature. Poursuivre les autres voies, les accès désalignés, les exceptions et l'ISA indépendante étendue.

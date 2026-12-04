@@ -38,6 +38,10 @@ def execute(words):
     raise ValueError("missing terminal jal")
 
 
+def enabled_word(value, enable):
+    return value & sum(0xFF << (8 * lane) for lane in range(4) if enable & (1 << lane))
+
+
 def verify_transcript(log, words, stalled, *, data_transactions=None):
     events = defaultdict(list)
     hex_fields = {"IF_ACCEPT", "IF_RESPONSE", "IF_WAIT", "STORE", "DATA_WAIT",
@@ -65,7 +69,8 @@ def verify_transcript(log, words, stalled, *, data_transactions=None):
         assert word == (words[index] if index < len(words) else NOP)
     addresses = {address for _, address, _ in response}
     assert {BOOT + 4 * i for i in range(len(words))} <= addresses
-    data = sorted((cycle, tag.lower(), *fields) for tag in ("STORE", "LOAD") for cycle, *fields in events[tag])
+    data = sorted((cycle, tag.lower(), addr, enabled_word(value, be) if tag == "STORE" else value, be)
+                  for tag in ("STORE", "LOAD") for cycle, addr, value, be in events[tag])
     expected = [("store", *item) for item in execute(words)] if data_transactions is None else data_transactions
     assert [row[1:] for row in data] == expected
     assert events["DATA_RESPONSE"] == [(c + 1,) for c, *_ in data]
@@ -88,7 +93,8 @@ def verify_transcript(log, words, stalled, *, data_transactions=None):
     assert all(before[-1] == after[1] for before, after in zip(states, states[1:]))
     changes = [(old, post) for _, old, _, post in states if old != post]
     assert changes[:3] == [(0, 1), (1, 4), (4, 5)]
-    result = {"store_signature": [list(row[1:]) for row in events["STORE"]], "cycles_until_done": done[0],
+    result = {"store_signature": [[addr, enabled_word(value, be), be] for _, addr, value, be in events["STORE"]],
+              "cycles_until_done": done[0],
             "instruction_accepts": len(request), "instruction_responses": len(response),
             "outstanding_fetches_at_stop": len(request) - len(response),
             "instruction_waits": len(events["IF_WAIT"]), "data_waits": len(events["DATA_WAIT"]),

@@ -1168,6 +1168,11 @@ jobs:
           python -m pytest -q tests/test_core_boot_pr203.py tests/test_core_memory_pr204.py
           python -m scripts.run_core_memory_pr204 --out reports/pr204 --reports-root reports
 
+      - name: PR205 byte lanes and load extension in the whole core
+        run: |
+          python -m pytest -q tests/test_core_lanes_pr205.py
+          python -m scripts.run_core_memory_pr204 --out reports/pr205 --reports-root reports --byte-lanes
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1619,3 +1624,6 @@ jobs:
             reports/pr204/**/*.json
             reports/pr204/**/*.hex
             reports/pr204/**/*.log
+            reports/pr205/**/*.json
+            reports/pr205/**/*.hex
+            reports/pr205/**/*.log
