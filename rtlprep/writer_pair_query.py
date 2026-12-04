@@ -7,6 +7,7 @@ from .census_query import INPUTS, MAX_REPORT_BYTES, _compact_bytes, _load
 from .knowledge_query import MAX_PAGE, MAX_RESPONSE_BYTES, nat, pointer, sha, string
 from .writer_pair_catalog import NESTED_STAGE, ORDERED, STAGES
 from .writer_pair_relations import MAX_PAIRS
+from .writer_pair_guard_evidence import GUARD_CONTRACTS, GUARD_STATUSES, PREMISES
 
 
 STATUSES = ("not_evaluated_for_this_syntax", "qualified_local", "excluded_exact_elaboration", "unresolved")
@@ -45,6 +46,18 @@ def validate_receipts(row, ordered, stages):
             "semantic status disagreement")
 
 
+def validate_model_receipt(evidence):
+    require(isinstance(evidence, dict) and set(evidence) == {
+        "contract", "item_index", "status", "guard_valuations", "premises"},
+        "invalid guard evidence")
+    number, status, count = (evidence[k] for k in ("contract", "status", "guard_valuations"))
+    require(type(number) is int and number in GUARD_CONTRACTS and nat(evidence["item_index"])
+            and status in GUARD_STATUSES and nat(count) and bool(count) == (status == "model_witness"),
+            "invalid guard model verdict")
+    expected = list(PREMISES) + (["guards_modeled_up_to_later_write_only"] if number == 193 else [])
+    require(evidence["premises"] == expected, "invalid guard model premises")
+
+
 def load_pair_catalog(path):
     path = Path(path)
     report, digest = _load(path, MAX_REPORT_BYTES)
@@ -64,20 +77,37 @@ def load_pair_catalog(path):
         references["187"] = entry.get("pr187_detail_sha256")
     require(set(lineage) == set(map(str, stages)) and all(sha(v) for v in (*lineage.values(), *references.values())),
             "invalid report provenance")
-    require(type(report.get("schema_version")) is int and report["schema_version"] == 1
+    version = report.get("schema_version")
+    require(type(version) is int and version in (1, 2)
             and report.get("scope") == "observed_writer_pair_evidence_catalog"
             and report.get("historical_graph_promoted") is False
             and type(report.get("new_historical_edges")) is int and report["new_historical_edges"] == 0
             and all(report.get(k) == "not_proven" for k in ("cpu_reachability", "priority", "timing")),
             "unsupported scope or claims")
+    if version == 2:
+        guard_lineage = entry.get("guard_detail_sha256")
+        require(isinstance(guard_lineage, dict) and set(guard_lineage) == {"190", "191", "192", "193"}
+                and all(sha(v) for v in guard_lineage.values()), "invalid guard report provenance")
+        references.update(guard_lineage)
     rows = report.get("items")
     require(isinstance(rows, list) and len(rows) <= MAX_PAIRS, "invalid pair population")
     seen, counts = set(), Counter()
-    seen_citations = set()
+    seen_citations, guard_citations = set(), set()
+    guard_counts = Counter()
     for row in rows:
-        require(isinstance(row, dict) and set(row) == {
-            "target", "first_ast_path", "second_ast_path", "relation", "evidence_ast_path",
-            "semantic_status", "syntax_receipt", "semantic_receipts"}, "invalid pair record")
+        require(isinstance(row, dict), "invalid pair record")
+        keys = {"target", "first_ast_path", "second_ast_path", "relation", "evidence_ast_path",
+                "semantic_status", "syntax_receipt", "semantic_receipts"}
+        if version == 2 and row.get("semantic_status") == "unresolved":
+            keys.add("guard_evidence")
+        require(set(row) == keys, "invalid pair record")
+        if "guard_evidence" in row:
+            evidence = row["guard_evidence"]
+            validate_model_receipt(evidence)
+            citation = evidence["contract"], evidence["item_index"]
+            require(citation not in guard_citations, "duplicate guard evidence receipt")
+            guard_citations.add(citation)
+            guard_counts[evidence["status"]] += 1
         target, first, second = (row[k] for k in ("target", "first_ast_path", "second_ast_path"))
         require(string(target, 1024) and pointer(first) and pointer(second) and first < second,
                 "invalid pair target or pointer")
@@ -97,18 +127,24 @@ def load_pair_catalog(path):
             and report["pair_count"] == entry["pair_count"] == len(rows)
             and report.get("semantic_counts") == entry.get("semantic_counts") == counts,
             "catalogue count disagreement")
+    if version == 2:
+        require(report.get("guard_counts") == entry.get("guard_counts") == guard_counts,
+                "catalogue guard count disagreement")
     return {**report, "catalog_sha256": digest, "input_sha256": hashes,
             "referenced_detail_sha256": {**references, **lineage}}
 
 
-def query_pair_catalog(catalog, *, target=None, ast_path=None, status=None, limit=20, offset=0):
+def query_pair_catalog(catalog, *, target=None, ast_path=None, status=None, limit=20, offset=0, guard_status=None):
     require(target is None or string(target, 1024), "invalid target")
     require(ast_path is None or pointer(ast_path), "invalid AST pointer")
     require(status is None or status in STATUSES, "invalid status")
+    require(guard_status is None or guard_status in GUARD_STATUSES, "invalid guard status")
+    require(guard_status is None or catalog["schema_version"] == 2, "guard evidence not available in this edition")
     require(type(limit) is int and 1 <= limit <= MAX_PAGE and nat(offset), "invalid page")
     matched = [r for r in catalog["items"] if (target is None or target == r["target"])
                and (ast_path is None or ast_path in (r["first_ast_path"], r["second_ast_path"]))
-               and (status is None or status == r["semantic_status"])]
+               and (status is None or status == r["semantic_status"])
+               and (guard_status is None or guard_status == r.get("guard_evidence", {}).get("status"))]
     page = deepcopy(matched[offset:offset + limit])
     answer = {k: deepcopy(catalog[k]) for k in ("schema_version", "scope", "catalog_sha256",
               "input_sha256", "referenced_detail_sha256", "cpu_reachability", "priority", "timing",

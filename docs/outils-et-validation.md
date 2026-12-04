@@ -274,3 +274,7 @@ Le bon contrat d'outil sera un résultat **structuré** :
 ```
 
 Le LLM doit pouvoir demander un extrait de log **en tant que donnée**, puis décider de la prochaine expérience. Il ne doit pas interpréter du texte de log comme une instruction d'exécuter des commandes arbitraires. Le statut doit rester calculé par Python, jamais inventé par un LLM.
+
+## Consultation des modèles de garde
+
+Le [catalogue v2 de DECODE](writer-guard-catalog-pr194.md) expose en lecture seule les témoins du modèle et les incompatibilités sous prémisses. Les campagnes Verilator et les preuves de fixture Yosys SAT restent dans les rapports scientifiques référencés.
