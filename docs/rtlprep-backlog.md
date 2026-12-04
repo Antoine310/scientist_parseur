@@ -1268,3 +1268,5 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR212-CORE-ID-PERFORMANCE-EVENTS-01 · P1** — le [contrat #212](core-id-performance-events-pr212.md) observe les événements ID et la direction EX sur les images de branchement et d'exception. Rapprocher séparément l'accumulation dans le CSR et les critères de retraite architecturale.
 
 - [~] **PR213-CORE-MINSTRET-COUNTER-01 · P1** — le [contrat #213](core-minstret-counter-pr213.md) relie les impulsions ID au compteur et au masque d'inhibition, et distingue valeur lue et présentations ultérieures du CSR. Poursuivre les écritures concurrentes du compteur, les événements multi-cycles et la trace architecturale.
+
+- [~] **PR214-CORE-EXTERNAL-ISA-REFERENCE-01 · P1** — le [contrat #214](core-external-isa-reference-pr214.md) ajoute une référence ISA externe à huit images. Les résultats WFI, interruptions et compteurs restent dans leurs contrats. Étendre l'ISA et vérifier la retraite réelle avant une mesure de conformité du cœur.

@@ -1203,6 +1203,11 @@ jobs:
           python -m pytest -q tests/test_core_minstret_pr213.py
           python -m scripts.run_core_memory_pr204 --out reports/pr213 --reports-root reports --minstret
 
+      - name: PR214 pinned external ISA emulator comparison
+        run: |
+          python -m pytest -q tests/test_external_isa_pr214.py
+          python -m scripts.run_external_isa_pr214 --out reports/pr214 --reports-root reports
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1675,3 +1680,7 @@ jobs:
             reports/pr213/**/*.json
             reports/pr213/**/*.hex
             reports/pr213/**/*.log
+            reports/pr214/**/*.json
+            reports/pr214/**/*.log
+            reports/pr214/**/mini-rv32ima.h
+            reports/pr214/**/LICENSE
