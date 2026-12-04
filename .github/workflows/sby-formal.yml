@@ -241,6 +241,8 @@ jobs:
           python -m scripts.run_controller_irq_pr209 --out reports/pr209-formal
       - name: PR217 pinned divider retention and transfer under backpressure
         run: python -m scripts.run_divider_backpressure_pr217 --out reports/pr217-formal --formal
+      - name: PR220 pinned register file priority, zero and bank isolation
+        run: python -m scripts.run_register_file_pr220 --out reports/pr220-formal --formal
       - name: Upload formal reports, proof logs and traces (even on failure)
         if: always()
         uses: actions/upload-artifact@v4
@@ -317,6 +319,7 @@ jobs:
             reports/pr202-formal/**
             reports/pr209-formal/**
             reports/pr217-formal/**
+            reports/pr220-formal/**
             reports/pr140-formal/**
             reports/pr141-formal/**
             reports/pr142-formal/**
