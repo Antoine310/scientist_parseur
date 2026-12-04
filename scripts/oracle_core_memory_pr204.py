@@ -37,9 +37,9 @@ def interpret(words):
                 value = registers[b]
                 data[address] = value
             operations.append(("load" if loading else "store", address, value, 15))
-        elif (opcode, funct3) == (0x63, 0):
+        elif opcode == 0x63 and funct3 in (0, 1):
             encoded = ((word >> 31) << 12) | ((word >> 7 & 1) << 11) | ((word >> 25 & 63) << 5) | ((word >> 8 & 15) << 1)
-            taken = registers[a] == registers[b]
+            taken = (registers[a] == registers[b]) == (funct3 == 0)
             next_pc = pc + signed(encoded, 13) if taken else next_pc
             branches.append({"source_pc": pc, "taken": taken, "next_pc": next_pc})
         elif word == 0x0000006F and index == len(words) - 1:
