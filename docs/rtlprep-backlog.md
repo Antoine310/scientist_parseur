@@ -1274,3 +1274,5 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR215-CORE-MULTICYCLE-DIVISION-01 · P1** — le [contrat #215](core-multicycle-division-pr215.md) vérifie les valeurs RV32M et la durée observée de DIVIDE sur vingt transferts. Poursuivre la contre-pression à la sortie et la retraite architecturale.
 
 - [~] **PR217-DIVIDER-OUTPUT-BACKPRESSURE-01 · P1** — le [contrat #217](divider-backpressure-pr217.md) vérifie le maintien en FINISH sur le diviseur épinglé isolé. Méthode de suite, observer un délai de réponse OBI qui retient réellement le chemin EX/WB du cœur et mesurer la relation avec le diviseur.
+
+- [~] **PR218-CORE-DIVIDER-OBI-BACKPRESSURE-01 · P1** — le [contrat #218](core-divider-obi-backpressure-pr218.md) montre un maintien intégré sous retard OBI et un témoin où l'exécution commence après la réponse. Relier ensuite le résultat au PC, à l'identité de registre et au transfert d'écriture du chemin EX.
