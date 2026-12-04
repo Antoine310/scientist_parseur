@@ -12,8 +12,8 @@ module cv32e40p_core_boot_pr203;
     wire instr_req, data_req, data_we;
     wire [31:0] instr_addr, data_addr, write_data;
     wire [3:0] data_be;
-    logic irq_test, irq_masked, irq_line = 0;
-    wire irq_ack;
+    logic irq_test, irq_masked, wfi_test, irq_line = 0;
+    wire irq_ack, core_sleep;
     wire [4:0] irq_id;
     logic instr_valid = 0, data_valid = 0;
     logic [31:0] instr_data, instr_pending_addr;
@@ -36,7 +36,7 @@ module cv32e40p_core_boot_pr203;
         .apu_busy_o(), .apu_req_o(), .apu_operands_o(), .apu_op_o(), .apu_flags_o(),
         .irq_i(irq_line ? 32'h800 : 32'b0), .irq_ack_o(irq_ack), .irq_id_o(irq_id), .debug_req_i(1'b0),
         .debug_havereset_o(), .debug_running_o(), .debug_halted_o(),
-        .fetch_enable_i(fetch), .core_sleep_o()
+        .fetch_enable_i(fetch), .core_sleep_o(core_sleep)
     );
 
     always #5ns clk = !clk;
@@ -51,7 +51,17 @@ module cv32e40p_core_boot_pr203;
             instr_valid <= instr_req && instr_grant;
             data_valid <= data_req && data_grant;
             data_waited <= data_req && !data_grant;
-            if (irq_test) begin
+            if (irq_test || wfi_test) begin
+                if (wfi_test) begin
+                    $display("CPU_WFI_POWER %0d %0d %0d %0d %0d %0d %0d", cycle,
+                             core_sleep, irq_line, dut.id_stage_i.int_controller_i.irq_q[11],
+                             dut.id_stage_i.int_controller_i.irq_wu_ctrl_o,
+                             dut.id_stage_i.irq_req_ctrl, irq_ack);
+                    if (core_sleep && irq_cycle < 0)
+                        irq_cycle <= cycle + 4;
+                    if (irq_line && !irq_masked && cycle == irq_cycle + 5)
+                        irq_line <= 0;
+                end
                 if (cycle == irq_cycle) begin
                     irq_line <= 1;
                     $display("CPU_IRQ_DRIVE %0d", cycle + 1);
@@ -145,7 +155,8 @@ module cv32e40p_core_boot_pr203;
         use_byte_lanes = $test$plusargs("byte_lanes");
         trap_image = $test$plusargs("trap_image");
         irq_test = $test$plusargs("irq");
-        irq_masked = $test$plusargs("irq_masked");
+        wfi_test = $test$plusargs("wfi");
+        irq_masked = $test$plusargs("irq_masked") || $test$plusargs("wfi_masked");
         if (!$value$plusargs("finish_addr=%h", terminal_address))
             terminal_address = 32'h44;
         repeat (3) @(negedge clk);

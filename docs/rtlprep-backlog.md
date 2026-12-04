@@ -1260,3 +1260,5 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR208-CORE-MACHINE-EXTERNAL-IRQ-01 · P1** — le [contrat #208](core-machine-external-irq-pr208.md) distingue entrée, pending, requête qualifiée et acquittement d'une source machine sur deux profils OBI. Garder la portée bornée du témoin masqué et étudier séparément la priorité et le réveil.
 
 - [~] **PR209-IRQ-QUALIFICATION-FORMAL-01 · P1** — le [contrat #209](controller-irq-formal-pr209.md) prouve l'échantillonnage, le masque global et la priorité locale dans le module épinglé non sécurisé. Poursuivre les liaisons au CSR de MIE, la concurrence et le réveil dans le cœur entier.
+
+- [~] **PR210-CORE-WFI-WAKEUP-01 · P1** — le [contrat #210](core-wfi-wakeup-pr210.md) vérifie le réveil du cœur selon l'autorisation locale sous masque global, en observant les deux horloges. Poursuivre la prise de trap après réveil, les interruptions concurrentes intégrées et la trace architecturale.

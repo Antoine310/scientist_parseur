@@ -11,12 +11,13 @@ from scripts.oracle_core_memory_pr204 import PROGRAMS, interpret
 from scripts.oracle_core_lanes_pr205 import PROGRAMS as LANE_PROGRAMS, interpret as lanes
 from scripts.oracle_core_trap_pr207 import PROGRAMS as TRAP_PROGRAMS, ROM_WORDS, verify as trap_evidence
 from scripts.oracle_core_irq_pr208 import PROGRAMS as IRQ_PROGRAMS, verify as irq_evidence
+from scripts.oracle_core_wfi_pr210 import PROGRAMS as WFI_PROGRAMS, verify as wfi_evidence
 from scripts.rtl_fixtures import load_lock
 from scripts.run_core_boot_pr203 import FIXTURE, ROOT, TOP
 from scripts.run_non_selection_literals_pr157 import load
 
 
-def execute(out, reports_root, *, byte_lanes=False, trap=False, irq=False):
+def execute(out, reports_root, *, byte_lanes=False, trap=False, irq=False, wfi=False):
     out = out.resolve()
     if "official_sources" in out.parts or any(
         out.is_relative_to((ROOT / entry["destination"]).resolve()) for entry in load_lock()
@@ -29,6 +30,8 @@ def execute(out, reports_root, *, byte_lanes=False, trap=False, irq=False):
         scope = "bounded_whole_core_m_mode_ecall_and_mret"
     if irq:
         scope = "bounded_whole_core_machine_external_irq"
+    if wfi:
+        scope = "bounded_whole_core_wfi_local_wake"
     summary = {"status": "failed", "scope": scope,
                "retirement_trace": "not_observed", "formal_proof": "not_performed", "cases": {}}
     try:
@@ -38,7 +41,11 @@ def execute(out, reports_root, *, byte_lanes=False, trap=False, irq=False):
         assert previous["status"] == "passed" and previous["fixture_sha256"] == file_sha(FIXTURE)
         assert previous["model_sha256"] == file_sha(model)
         summary.update(pr203_summary_sha256=file_sha(parent), model_sha256=previous["model_sha256"])
-        programs = IRQ_PROGRAMS if irq else TRAP_PROGRAMS if trap else LANE_PROGRAMS if byte_lanes else PROGRAMS
+        programs = PROGRAMS
+        for selected, alternatives in ((byte_lanes, LANE_PROGRAMS), (trap, TRAP_PROGRAMS),
+                                       (irq, IRQ_PROGRAMS), (wfi, WFI_PROGRAMS)):
+            if selected:
+                programs = alternatives
         rom_words = ROM_WORDS if trap or irq else 64
         for name, words in programs.items():
             image = run / f"{name}.hex"
@@ -56,10 +63,17 @@ def execute(out, reports_root, *, byte_lanes=False, trap=False, irq=False):
                     command.append("+irq")
                     if masked:
                         command.append("+irq_masked")
+                if wfi:
+                    command.append("+wfi")
+                    masked = name == "wfi_local_masked"
+                    if masked:
+                        command.append("+wfi_masked")
                 with transcript.open("w") as stream:
                     subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True, timeout=30)
                 log = transcript.read_text()
-                if irq:
+                if wfi:
+                    evidence = wfi_evidence(log, words, stalled, masked)
+                elif irq:
                     evidence = irq_evidence(log, words, stalled, masked)
                 elif trap:
                     evidence = trap_evidence(log, words, stalled)
@@ -88,5 +102,7 @@ if __name__ == "__main__":
     group.add_argument("--byte-lanes", action="store_true")
     group.add_argument("--trap", action="store_true")
     group.add_argument("--irq", action="store_true")
+    group.add_argument("--wfi", action="store_true")
     args = parser.parse_args()
-    execute(args.out, args.reports_root.resolve(), byte_lanes=args.byte_lanes, trap=args.trap, irq=args.irq)
+    execute(args.out, args.reports_root.resolve(), byte_lanes=args.byte_lanes, trap=args.trap, irq=args.irq,
+            wfi=args.wfi)
