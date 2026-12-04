@@ -465,3 +465,7 @@ Le [contrat #207](core-synchronous-trap-pr207.md) rapproche les signatures de `m
 ## Jalon #208 — interruption machine externe et masque global
 
 Le [contrat #208](core-machine-external-irq-pr208.md) observe deux acquittements d'identifiant 11 sur profils direct et en attente et deux fenêtres masquées avec pending sans requête qualifiée. Les chemins autorisés écrivent `mcause=0x8000000b`, `mepc=0x128` et la signature après reprise à `0x12c`. Rejeu Cloud `/workspace/work/resume-audits/pr208-final/run-nvgmt20_/summary.json` réussi. Trois tests ciblés et 3 813 réussites Python, dix ignorés. Les seize essais hérités passent. CI et contre-audit à constater. Reprendre par les relations de qualification et de priorité dans le vrai module d'interruptions, puis par le réveil WFI du cœur.
+
+## Jalon #209 — formel du module d'interruptions épinglé
+
+Le [contrat #209](controller-irq-formal-pr209.md) vérifie séparément le pending, le masque local et global, le réveil brut et la priorité dans `cv32e40p_int_controller` avec `PULP_SECURE=0`. Le rejeu SBY/Z3 `/workspace/work/resume-audits/pr209-formal/run-1e28n5pv/summary.json` donne une preuve inductive, trois témoins VCD et deux contre-exemples de mutants. Sept tests ciblés réussis. Suite Python locale intégrale non exécutée, CI complète en attente. L'auditeur portable inclut le nouveau formel. Prochaine expérience de la feuille de route, vérifier sur cœur épinglé qu'une source localement autorisée réveille WFI même lorsque le masque global bloque le trap, puis comparer avec la source autorisée à prendre le trap.
