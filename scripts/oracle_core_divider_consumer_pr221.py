@@ -14,9 +14,7 @@ for gap, intervening in (("immediate", ()), ("spaced", (NOP, NOP))):
         DELAYS[name] = latency
 
 
-def verify(log, name, words, stalled):
-    if words != PROGRAMS[name]:
-        raise ValueError(f"unrecognized firmware for {name}")
+def parse_operands(log):
     lines, operands = [], []
     for line in log.splitlines():
         if line.startswith("CPU_FWD "):
@@ -26,6 +24,13 @@ def verify(log, name, words, stalled):
                              int(wd, 16), int(operand, 16)])
         else:
             lines.append(line)
+    return lines, operands
+
+
+def verify(log, name, words, stalled):
+    if words != PROGRAMS[name]:
+        raise ValueError(f"unrecognized firmware for {name}")
+    lines, operands = parse_operands(log)
     expected = 19 // 3
     consumer_index = words.index(CONSUMER)
     addend = words[consumer_index] >> 20

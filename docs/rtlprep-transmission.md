@@ -527,3 +527,7 @@ Le [contrat #220](register-file-port-priority-pr220.md) exerce les 64 adresses d
 ### Jalon #221 en brouillon
 
 Le [contrat #221](core-divider-consumer-pr221.md) suit huit consommateurs du quotient jusque dans le registre d'opérande EX. Trois reçoivent la valeur via EX dont deux avec lecture brute encore à 3. Dans le troisième, les entrées EX et registre valent déjà 6. Les cinq autres sélectionnent la banque de registres. Les huit signatures valent 13 à `0x44`. Les 52 essais hérités, quatre tests ciblés et 3 841 tests Python réussissent, dix sont ignorés. Rejeu Cloud `/workspace/work/resume-audits/pr221-consumer/run-go8ct4fu/summary.json`. CI et audit d'archives restent à constater. Reprendre par un consommateur de load qui sélectionne WB, puis par les traces PC/mot et les annulations liées au flush.
+
+### Jalon #222 en brouillon
+
+Le [contrat #222](core-load-consumer-pr222.md) réutilise le banc #221 pour huit consommateurs de load. Trois admissions au front de réponse choisissent WB et mémorisent 19 alors que le registre présente 3. Les cinq autres lisent 19 dans la banque. Les huit signatures valent 26 à `0x44`. Les deux essais directs retardés vérifient chacun 63 fronts d'attente de grant. Suite Cloud 3 845 réussites et dix ignorés. Rejeu `/workspace/work/resume-audits/pr222-load-final/run-j22t7yqu/summary.json`. CI et audit d'archives restent à constater. Reprendre par les correspondances simultanées EX/WB, les exceptions au choix selon l'opérande et la trace architecturale.
