@@ -1292,3 +1292,5 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR225-CORE-LOAD-REGISTER-PROVENANCE-01 · P1** — le [contrat #225](core-load-register-provenance-pr225.md) relie les écritures physiques du port A aux phases de la réponse et aux gardes d'admission. Étudier l'événement de validation de la donnée LSU, les lectures masquées et les annulations avant de composer une trace de retrait.
 
 - [~] **PR226-CORE-BRANCH-LOAD-REDIRECT-01 · P1** — le [contrat #226](core-branch-load-pr226.md) sépare le fetch d'une instruction de sa suppression à l'admission et observe une branche prise avant réponse d'un load plus ancien. Poursuivre les annulations côté mémoire, la provenance PC/mot au transfert et la trace architecturale de retrait.
+
+- [~] **PR227-CORE-BRANCH-STORE-SUPPRESSION-01 · P1** — le [contrat #227](core-branch-store-pr227.md) rapproche la suppression à l'admission d'un store de l'absence de requête dans quatre trajectoires, avec quatre témoins positifs et une signature finale égale. Reprendre par l'attribution PC/mot des effets mémoire dès EX et par la comparaison ordonnée avec l'oracle ISA.

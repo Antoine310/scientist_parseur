@@ -19,6 +19,10 @@ for direction, branch in (("taken", 0x00000463), ("fallthrough", 0x00001463)):
 def verify(log, name, words, stalled):
     if words != PROGRAMS[name]:
         raise ValueError(f"unrecognized firmware for {name}")
+    return verify_branch(log, words, stalled, DELAYS[name])
+
+
+def verify_branch(log, words, stalled, delay, *, has_side_store=False):
     lines, operands = parse_operands(log)
     lines, issued, writes, edges = parse_registers("\n".join(lines))
     events, bus = [], []
@@ -31,8 +35,9 @@ def verify(log, name, words, stalled):
     operations, branches = interpret(words)
     branch, = branches
     taken = branch["taken"]
-    evidence = verify_transcript("\n".join(bus), words, stalled, load_response_delay=DELAYS[name],
-                                 data_transactions=operations)
+    evidence = verify_transcript("\n".join(bus), words, stalled, load_response_delay=delay,
+                                 data_transactions=operations,
+                                 expect_data_wait=stalled or (has_side_store and delay > 1 and not taken))
     assert [r[0] for r in writes] == [r[0] for r in events] == sorted(set(edges)) == edges
     assert [r[:3] for r in issued] == [r[:3] for r in operands]
     expected_admitted = [[c, pc, word] for c, pc, word, status, _ in events
@@ -53,15 +58,18 @@ def verify(log, name, words, stalled):
     b3 = [r for r in writes if r[4:6] == [1, 3]]
     response, = [int(line.split()[1]) for line in bus if line.startswith("CPU_LOAD_RESPONSE ")]
     assert a3[-1][0] == response and a3[-1][-1] == 19
-    if taken:
-        assert not skipped_admissions and len(b3) == 1 and b3[-1][-1] == 3
+    assert (branch_cycle < response) == (not stalled)
+    if taken or has_side_store:
+        assert len(b3) == 1 and b3[-1][-1] == 3
+        assert len(skipped_admissions) == int(not taken)
     else:
         admission, = skipped_admissions
         assert len(b3) == 2 and b3[-1][0] == admission[0] + 1 and b3[-1][-1] == 7
         assert response <= admission[0]
-    assert (branch_cycle < response) == (not stalled)
     consumer, = [r for r in operands if r[1] == BOOT + 28]
-    assert consumer[0] > response and consumer[11] == (19 if taken else 7)
+    assert consumer[0] >= response and consumer[11] == (19 if taken or has_side_store else 7)
+    if not has_side_store:
+        assert consumer[0] > response
     return {**evidence, "branch_id_cycle": branch_cycle, "branch_reference": branch,
             "next_id_cycle": following[0][0], "load_response_cycle": response,
             "fallthrough_fetches": fetches, "fallthrough_admissions": skipped_admissions,

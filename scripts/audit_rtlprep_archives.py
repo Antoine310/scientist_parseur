@@ -645,7 +645,7 @@ def audit_cpu(archive, pr, revision, official):
     from scripts.rtl_fixtures import load_lock
     facts = {}
     parent_data = None
-    for n in (203, 204, 205, 207, 208, 210, 211, 212, 213, 215, 218, 219, 221, 222, 224, 225, 226):
+    for n in (203, 204, 205, 207, 208, 210, 211, 212, 213, 215, 218, 219, 221, 222, 224, 225, 226, 227):
         if n > pr:
             break
         name = named(archive, f"pr{n}/", "/summary.json")
@@ -715,6 +715,11 @@ def audit_cpu(archive, pr, revision, official):
             assert (result["pr203_summary_sha256"], result["model_sha256"]) == parent_data
             assert result["scope"] == "bounded_whole_core_multicycle_div_rem"
             programs = division
+        elif n == 227:
+            from scripts.oracle_core_branch_store_pr227 import PROGRAMS as branch_store, SCOPE, verify as verify_branch_store
+            assert (result["pr203_summary_sha256"], result["model_sha256"]) == parent_data
+            assert result["scope"] == SCOPE
+            programs = branch_store
         elif n == 226:
             from scripts.oracle_core_branch_load_pr226 import PROGRAMS as branch_load, SCOPE, verify as verify_branch_load
             assert (result["pr203_summary_sha256"], result["model_sha256"]) == parent_data
@@ -769,7 +774,15 @@ def audit_cpu(archive, pr, revision, official):
                 extra["data_transactions"] = transactions
             elif n == 205:
                 extra["data_transactions"] = interpret(words)
-            if n == 226:
+            if n == 227:
+                evidence = verify_branch_store(transcript.decode(), program, words, mode == "stalled")
+                taken = "_taken_" in tag
+                requests = evidence["side_store_requests"]
+                assert sum(r[0] == "CPU_STORE" for r in requests) == int(not taken)
+                assert (evidence["side_store_response"] is None) == taken
+                assert all(r[2:] == [0x48, 19, 15] for r in requests)
+                assert evidence["store_signature"][-1] == [0x44, 26, 15]
+            elif n == 226:
                 evidence = verify_branch_load(transcript.decode(), program, words, mode == "stalled")
                 taken = "_taken_" in tag
                 assert len(evidence["fallthrough_admissions"]) == int(not taken)
@@ -887,7 +900,7 @@ def main():
     if not __debug__:
         raise RuntimeError("Archive audit requires active assertions")
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("pr", type=int, choices=range(191, 227))
+    p.add_argument("pr", type=int, choices=range(191, 228))
     p.add_argument("head")
     p.add_argument("member", type=Path)
     p.add_argument("member_digest")
