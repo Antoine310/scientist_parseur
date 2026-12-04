@@ -4,7 +4,7 @@ from scripts.oracle_core_boot_pr203 import BOOT, NOP, signed, verify_transcript
 HANDLER = 0x200
 MTVEC, MEPC, MCAUSE = 0x305, 0x341, 0x342
 MSTATUS, MIE = 0x300, 0x304
-ECALL, MRET, TERMINAL_JAL = 0x00000073, 0x30200073, 0x0000006F
+ECALL, MRET, WFI, TERMINAL_JAL = 0x00000073, 0x30200073, 0x10500073, 0x0000006F
 ROM_WORDS = 128
 
 SETUP = (0x20000093, 0x30509073, 0x04000113, 0x01100193)
@@ -53,6 +53,9 @@ def interpret(words, *, irq_at=None, terminal_pc=BOOT + 4 * (len(SETUP) + len(FI
             registers[rd] = (registers[a] + signed(word >> 20, 12)) & 0xFFFFFFFF
         elif opcode == 0x37 and irq_at is not None:
             registers[rd] = word & 0xFFFFF000
+        elif word == WFI and irq_at == pc + 4 and csrs[MIE] & 0x800:
+            # The IRQ environment wakes the already sleeping pinned core.
+            controller_tail.extend([[5, 8], [8, 9], [9, 3], [3, 2], [2, 4], [4, 5]])
         elif (opcode, funct3) == (0x23, 2):
             address = (registers[a] + signed((word >> 25 << 5) | rd, 12)) & 0xFFFFFFFF
             if address % 4 or address >= 256:

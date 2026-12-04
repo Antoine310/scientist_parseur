@@ -1262,3 +1262,5 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR209-IRQ-QUALIFICATION-FORMAL-01 · P1** — le [contrat #209](controller-irq-formal-pr209.md) prouve l'échantillonnage, le masque global et la priorité locale dans le module épinglé non sécurisé. Poursuivre les liaisons au CSR de MIE, la concurrence et le réveil dans le cœur entier.
 
 - [~] **PR210-CORE-WFI-WAKEUP-01 · P1** — le [contrat #210](core-wfi-wakeup-pr210.md) vérifie le réveil du cœur selon l'autorisation locale sous masque global, en observant les deux horloges. Poursuivre la prise de trap après réveil, les interruptions concurrentes intégrées et la trace architecturale.
+
+- [~] **PR211-CORE-WFI-TRAP-01 · P1** — le [contrat #211](core-wfi-irq-trap-pr211.md) rapproche le réveil, l'acquittement externe et le retour MRET sans ajustement de mepc. La concurrence, le vecteur d'interruptions, la trace de retraite et un oracle ISA externe restent ouverts.
