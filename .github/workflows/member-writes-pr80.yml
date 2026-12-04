@@ -1178,6 +1178,11 @@ jobs:
           python -m pytest -q tests/test_core_trap_pr207.py
           python -m scripts.run_core_memory_pr204 --out reports/pr207 --reports-root reports --trap
 
+      - name: PR208 machine external interrupt and global mask
+        run: |
+          python -m pytest -q tests/test_core_irq_pr208.py
+          python -m scripts.run_core_memory_pr204 --out reports/pr208 --reports-root reports --irq
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1635,3 +1640,6 @@ jobs:
             reports/pr207/**/*.json
             reports/pr207/**/*.hex
             reports/pr207/**/*.log
+            reports/pr208/**/*.json
+            reports/pr208/**/*.hex
+            reports/pr208/**/*.log

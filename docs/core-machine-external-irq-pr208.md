@@ -1,0 +1,9 @@
+# Interruption machine externe et masque global sur le cœur CV32E40P
+
+Les deux images configurent le vecteur direct à `0x200` et autorisent la source machine externe `mie[11]`. Elles diffèrent par un mot qui prépare la valeur du bit global `mstatus.MIE`. Les programmes écrivent un marqueur à `0x4c` et restent en boucle à `0x128`. Le banc maintient la ligne externe 11 à partir de treize cycles après le marqueur. Il la relâche après acquittement.
+
+Les deux profils autorisés enregistrent la source au cycle suivant. L'acquittement porte l'identifiant 11. Il arrive un cycle après le début de la ligne dans le profil direct et cinq cycles après dans le profil en attente. Le handler écrit `mcause=0x8000000b` et `mepc=0x128`, puis choisit la reprise à `0x12c`. La signature après retour vaut 22. L'oracle rapproche le premier fetch du handler après acquittement, les signatures et une réponse du PC de reprise après les signatures du handler.
+
+Les deux témoins masqués enregistrent la source et gardent le contrôleur sans requête qualifiée sur vingt cycles avec pending observé. Ils se terminent à la borne du banc, avec uniquement le marqueur. Le rapport distingue le niveau d'entrée, le pending enregistré, la requête qualifiée et l'acquittement. L'absence d'acquittement vaut sur cette fenêtre et ce profil.
+
+L'oracle ajoute une injection d'interruption à une frontière architecturale dans la boucle, les accès dirigés à `mie` et `mstatus`, et la remise de MIE pour le retour du cas autorisé. Il ne couvre ni l'ensemble des CSR ni les transitions de privilège. Les quatre essais Verilator 5.040 et les seize essais hérités concordent. Trois tests ciblés et 3 813 tests Python réussissent, dix sont ignorés. Les priorités concurrentes, la qualification sous d'autres configurations, le réveil intégré depuis WFI et le retrait architectural restent ouverts.
