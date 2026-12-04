@@ -55,8 +55,8 @@ def witness_values(text, scope, names):
     return samples
 
 
-def cover_transition(text):
-    rows = witness_values(text, (TOP,), ("clk", "rst_n", "d", "q"))
+def cover_transition(text, scope=(TOP,)):
+    rows = witness_values(text, scope, ("clk", "rst_n", "d", "q"))
     kinds = set()
     for before, after in zip(rows, rows[1:]):
         if before["clk"] or before["rst_n"] != 1 or before["q"] != 5:
