@@ -225,6 +225,10 @@ jobs:
         run: python -m scripts.run_writer_last_decode_pr196 --formal --out reports/pr196-formal
       - name: PR197 asynchronous reset and register sampling fixture (SBY prove, cover, BMC)
         run: python -m scripts.run_controller_nba_pr197 --formal --out reports/pr197-formal
+      - name: PR199 pinned controller register (SBY prove, cover, BMC)
+        run: |
+          python -m pytest -q tests/test_controller_formal_pr199.py
+          python -m scripts.run_controller_formal_pr199 --out reports/pr199-formal
       - name: Upload formal reports, proof logs and traces (even on failure)
         if: always()
         uses: actions/upload-artifact@v4
@@ -296,6 +300,7 @@ jobs:
             reports/pr193-formal/**
             reports/pr196-formal/**
             reports/pr197-formal/**
+            reports/pr199-formal/**
             reports/pr140-formal/**
             reports/pr141-formal/**
             reports/pr142-formal/**
