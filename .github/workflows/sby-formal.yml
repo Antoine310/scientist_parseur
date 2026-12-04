@@ -219,6 +219,8 @@ jobs:
         run: python -m scripts.run_writer_decode_dispatch_pr191 --formal --out reports/pr191-formal
       - name: PR192 DECODE guard contradictions and readiness mutant (Yosys SAT)
         run: python -m scripts.run_writer_decode_guards_pr192 --formal --out reports/pr192-formal
+      - name: PR193 conditional evaluation of earlier dispatch (Yosys SAT)
+        run: python -m scripts.run_writer_decode_initial_pr193 --formal --out reports/pr193-formal
       - name: Upload formal reports, proof logs and traces (even on failure)
         if: always()
         uses: actions/upload-artifact@v4
@@ -287,6 +289,7 @@ jobs:
             reports/pr189-formal/**
             reports/pr191-formal/**
             reports/pr192-formal/**
+            reports/pr193-formal/**
             reports/pr140-formal/**
             reports/pr141-formal/**
             reports/pr142-formal/**

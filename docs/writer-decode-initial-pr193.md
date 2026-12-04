@@ -1,0 +1,9 @@
+# PR193 — Conditions des paires issues de l'écriture initiale de DECODE
+
+Les 18 paires hors contrat en #192 commencent par l'affectation de la ligne 285. Le producteur vérifie son ordre dans la liste combinatoire avant le case externe, l'identité de la destination et le code enum DECODE. Il modélise les gardes rencontrées jusqu'à l'écriture tardive. Pour une écriture dans le second case, il compte séparément le court-circuit du premier case et chacun de ses neuf bras. Ces alternatives sont disjointes dans le domaine où au plus une étiquette est vraie par case effectivement évalué.
+
+L'oracle source retrouve des témoins de modèle pour les 18 paires et 692 874 couples paire-valuation, parmi lesquels une même valuation peut apparaître pour plusieurs sites. L'empreinte est `66f08fa0b8603df1292f480873440608b3cb0c18e8c7ccc8fc7c02f24b7a82f7`. Les valeurs sont binaires et fixées aux lectures représentées. Les 18 témoins s'ajoutent aux 18 de #192, qui a aussi 42 incompatibilités sous prémisses. Les 78 statuts ouverts du catalogue #190 sont conservés.
+
+Le banc du vrai contrôleur vérifie 12 stimuli, 72 lectures d'entrée, 12 observations du drapeau d'illégalité et 12 prochaines valeurs avec Verilator 5.040. Il sépare les cas d'instruction illégale, d'ebreak, de CSR et d'événement de chargement, sous DECODE forcé. La fixture Yosys SAT vérifie que le domaine du premier case s'applique quand ce case est évalué. Elle détecte un mutant qui impose cette contrainte même sur le chemin qui le court-circuite.
+
+Les preuves portent sur la fixture et les observations sur les stimuli publiés. Les effets entre cycles, les cas hors domaine et l'atteignabilité du processeur restent à établir. Quatorze tests ciblés et une suite Cloud de 3 765 réussites et dix ignorés passent. Les scénarios hérités du banc sont rejoués. CI et contre-audit à constater.

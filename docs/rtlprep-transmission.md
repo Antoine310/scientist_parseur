@@ -359,3 +359,13 @@ La branche part de la [#191](https://github.com/Antoine310/scientist_parseur/pul
 Le [contrat #192](writer-decode-guards-pr192.md) rapproche les 13 conditions `if` et les deux dispatchs des 60 paires. Parmi elles, 42 ont une incompatibilité sous prémisses, huit de plus qu'au #191, et 18 ont des témoins de modèle. L'oracle retrouve 846 couples paire-valuation et l'empreinte `72bbe0c4280dc48225a0055a73f8ed88c3a75eed11110556e44cf514fc018e0a`. Les 18 paires qui débutent à la ligne 285 restent hors de ce contrat.
 
 Le rejeu Cloud `/workspace/work/resume-audits/pr192/run-rwrrgo6y/summary.json` valide les douze essais du vrai contrôleur sous Verilator 5.040. Yosys SAT de fixture `/workspace/work/resume-audits/pr192-formal/run-85o8wbjj/summary.json` et témoin mutant réussis. Onze tests ciblés et une suite de 3 762 réussites et dix ignorés passent. Les scénarios hérités ont été rejoués avec le banc étendu. CI et contre-audit à constater.
+
+## Préparation #193 — les paires qui débutent à la ligne 285
+
+La branche prépare le contrat des 18 paires laissées hors du bloc commun par #192. Le modèle conditionne la qualification aux gardes rencontrées jusqu'au site tardif. Pour les sites du second case, il distingue le court-circuit du premier case et ses neuf bras possibles, dont le défaut, sous une hypothèse d'au plus une étiquette vraie. L'oracle source donne un témoin du modèle pour les 18 paires et 692 874 couples paire-valuation. Le banc épinglé, la preuve de fixture et la CI restent à établir.
+
+## Jalon #193 — chemins depuis l'affectation initiale de DECODE
+
+Le [contrat #193](writer-decode-initial-pr193.md) conserve les 18 paires #192 hors du bloc commun et leur associe des témoins de modèle. Il vérifie 692 874 couples paire-valuation et l'empreinte `66f08fa0b8603df1292f480873440608b3cb0c18e8c7ccc8fc7c02f24b7a82f7`. Combiné à #192, le résultat couvre les 78 obligations sous prémisses, avec 36 paires ayant un témoin et 42 incompatibilités. Les statuts ouverts du catalogue restent distincts.
+
+Le rejeu Cloud `/workspace/work/resume-audits/pr193/run-3_8dty08/summary.json` valide les douze essais du vrai contrôleur sous Verilator 5.040. Yosys SAT de fixture `/workspace/work/resume-audits/pr193-formal/run-oeh855b1/summary.json` et témoin mutant réussis. Quatorze ciblés et 3 765 réussites, dix ignorés en suite locale. Le banc étendu rejoue les scénarios hérités. CI et contre-audit à constater.
