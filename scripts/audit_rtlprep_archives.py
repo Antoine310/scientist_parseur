@@ -1,4 +1,4 @@
-"""Independently replay archived RTLPrep contracts from PR191 through PR217."""
+"""Independently replay archived RTLPrep contracts from PR191 through PR218."""
 import argparse
 import json
 from pathlib import Path
@@ -537,7 +537,7 @@ def audit_cpu(archive, pr, revision, official):
     from scripts.rtl_fixtures import load_lock
     facts = {}
     parent_data = None
-    for n in (203, 204, 205, 207, 208, 210, 211, 212, 213, 215):
+    for n in (203, 204, 205, 207, 208, 210, 211, 212, 213, 215, 218):
         if n > pr:
             break
         name = named(archive, f"pr{n}/", "/summary.json")
@@ -607,6 +607,11 @@ def audit_cpu(archive, pr, revision, official):
             assert (result["pr203_summary_sha256"], result["model_sha256"]) == parent_data
             assert result["scope"] == "bounded_whole_core_multicycle_div_rem"
             programs = division
+        elif n == 218:
+            from scripts.oracle_core_divider_backpressure_pr218 import PROGRAMS as backpressure, verify as verify_backpressure
+            assert (result["pr203_summary_sha256"], result["model_sha256"]) == parent_data
+            assert result["scope"] == "bounded_whole_core_obi_divider_backpressure"
+            programs = backpressure
         assert result["cases"].keys() == {f"{p}-{mode}" for p in programs for mode in ("direct", "stalled")}
         campaign_facts = facts.setdefault(str(n), {})
         for tag, case in result["cases"].items():
@@ -625,7 +630,9 @@ def audit_cpu(archive, pr, revision, official):
                 extra["data_transactions"] = transactions
             elif n == 205:
                 extra["data_transactions"] = interpret(words)
-            if n == 215:
+            if n == 218:
+                evidence = verify_backpressure(transcript.decode(), program, words, mode == "stalled")
+            elif n == 215:
                 evidence = verify_division(transcript.decode(), program, words, mode == "stalled")
             elif n == 213:
                 evidence = verify_counter(transcript.decode(), program, words, mode == "stalled")
@@ -695,7 +702,7 @@ def main():
     if not __debug__:
         raise RuntimeError("Archive audit requires active assertions")
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("pr", type=int, choices=range(191, 218))
+    p.add_argument("pr", type=int, choices=range(191, 219))
     p.add_argument("head")
     p.add_argument("member", type=Path)
     p.add_argument("member_digest")

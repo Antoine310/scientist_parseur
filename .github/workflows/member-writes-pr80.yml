@@ -1222,6 +1222,11 @@ jobs:
           python -m pytest -q tests/test_divider_backpressure_pr217.py
           python -m scripts.run_divider_backpressure_pr217 --out reports/pr217
 
+      - name: PR218 delayed OBI response and integrated divider transfer
+        run: |
+          python -m pytest -q tests/test_core_divider_backpressure_pr218.py
+          python -m scripts.run_core_memory_pr204 --out reports/pr218 --reports-root reports --divider-backpressure
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1707,3 +1712,6 @@ jobs:
             reports/pr215-isa/**/LICENSE
             reports/pr217/**/summary.json
             reports/pr217/**/*.log
+            reports/pr218/**/summary.json
+            reports/pr218/**/*.log
+            reports/pr218/**/*.hex

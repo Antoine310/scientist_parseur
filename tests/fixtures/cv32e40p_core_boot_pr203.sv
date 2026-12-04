@@ -6,6 +6,8 @@ module cv32e40p_core_boot_pr203;
     logic stalled, use_data_memory, use_byte_lanes, trap_image, data_waited = 0, terminal_store = 0;
     logic [31:0] terminal_address;
     integer cycle = 0, finish_cycle = -1, irq_cycle = -1;
+    int divider_response_delay = 0, response_at = -1;
+    bit trace_divider_wb;
     string image;
     logic [31:0] rom [0:127];
     logic [31:0] ram [0:63];
@@ -20,7 +22,7 @@ module cv32e40p_core_boot_pr203;
     logic [31:0] read_data, data_pending_addr;
     logic data_pending_write;
     wire instr_grant = fetch && (!stalled || cycle % 4 == 1);
-    wire data_grant = !stalled || data_waited;
+    wire data_grant = response_at < 0 && (!stalled || data_waited);
 
     cv32e40p_core #(.COREV_PULP(0), .COREV_CLUSTER(0), .FPU(0), .FPU_ADDMUL_LAT(0),
                     .FPU_OTHERS_LAT(0), .ZFINX(0), .NUM_MHPMCOUNTERS(1)) dut (
@@ -47,9 +49,14 @@ module cv32e40p_core_boot_pr203;
             instr_valid <= 0;
             data_valid <= 0;
             data_waited <= 0;
+            response_at <= -1;
         end else begin
             instr_valid <= instr_req && instr_grant;
             data_valid <= data_req && data_grant;
+            if (response_at == cycle) begin
+                data_valid <= 1;
+                response_at <= -1;
+            end
             data_waited <= data_req && !data_grant;
             if (irq_test || wfi_test) begin
                 if (wfi_test) begin
@@ -105,6 +112,10 @@ module cv32e40p_core_boot_pr203;
                 data_pending_write <= data_we;
                 terminal_store <= data_we && (!use_data_memory || data_addr == terminal_address);
                 if (data_we) begin
+                    if (divider_response_delay > 1 && data_addr == 32'h40) begin
+                        response_at <= cycle + divider_response_delay - 1;
+                        data_valid <= 0;
+                    end
                     if (irq_test && data_addr == 32'h4c)
                         irq_cycle <= cycle + 12;
                     for (int lane = 0; lane < 4; lane++)
@@ -158,6 +169,9 @@ module cv32e40p_core_boot_pr203;
             output_ready = dut.ex_stage_i.alu_i.alu_div_i.OutRdy_SI;
             result = dut.ex_stage_i.alu_i.alu_div_i.Res_DO;
             if (state != 0 || input_valid) begin
+                if (trace_divider_wb)
+                    $display("CPU_DIV_WB %0d %0d %0d %0d", edge_cycle,
+                             dut.ex_stage_i.wb_ready_i, dut.ex_stage_i.lsu_ready_ex_i, data_valid);
                 #1ns;
                 $display("CPU_DIV %0d %0d %0d %0d %0d %0d %0d %08h",
                          edge_cycle, state, dut.ex_stage_i.alu_i.alu_div_i.State_SP,
@@ -223,6 +237,7 @@ module cv32e40p_core_boot_pr203;
         id_events = $test$plusargs("id_events");
         minstret_test = $test$plusargs("minstret");
         division_test = $test$plusargs("division");
+        trace_divider_wb = $value$plusargs("divider_response_delay=%d", divider_response_delay);
         if (minstret_test) begin
             reset_n = 1;
             #1ns;
