@@ -597,7 +597,7 @@ def audit_cpu(archive, pr, revision, official):
     from scripts.rtl_fixtures import load_lock
     facts = {}
     parent_data = None
-    for n in (203, 204, 205, 207, 208, 210, 211, 212, 213, 215, 218, 219):
+    for n in (203, 204, 205, 207, 208, 210, 211, 212, 213, 215, 218, 219, 221):
         if n > pr:
             break
         name = named(archive, f"pr{n}/", "/summary.json")
@@ -667,6 +667,11 @@ def audit_cpu(archive, pr, revision, official):
             assert (result["pr203_summary_sha256"], result["model_sha256"]) == parent_data
             assert result["scope"] == "bounded_whole_core_multicycle_div_rem"
             programs = division
+        elif n == 221:
+            from scripts.oracle_core_divider_consumer_pr221 import PROGRAMS as consumers, SCOPE, verify as verify_consumer
+            assert (result["pr203_summary_sha256"], result["model_sha256"]) == parent_data
+            assert result["scope"] == SCOPE
+            programs = consumers
         elif n == 219:
             from scripts.oracle_core_divider_backpressure_pr218 import PROGRAMS as backpressure
             from scripts.oracle_core_divider_register_pr219 import SCOPE, verify as verify_register
@@ -696,7 +701,15 @@ def audit_cpu(archive, pr, revision, official):
                 extra["data_transactions"] = transactions
             elif n == 205:
                 extra["data_transactions"] = interpret(words)
-            if n == 219:
+            if n == 221:
+                evidence = verify_consumer(transcript.decode(), program, words, mode == "stalled")
+                direct_ex = {"divider_consumer_immediate_next-direct", "divider_consumer_immediate_delayed-direct",
+                             "divider_consumer_immediate_delayed-stalled"}
+                older_raw = direct_ex - {"divider_consumer_immediate_delayed-direct"}
+                assert evidence["consumer_selector"] == (1 if tag in direct_ex else 0)
+                assert evidence["consumer_raw_a"] == (3 if tag in older_raw else 6)
+                assert evidence["consumer_operand_a"] == 6
+            elif n == 219:
                 evidence = verify_register(transcript.decode(), program, words, mode == "stalled")
                 previous = facts["218"][tag]
                 assert all(evidence[k] == v for k, v in previous.items())
@@ -778,7 +791,7 @@ def main():
     if not __debug__:
         raise RuntimeError("Archive audit requires active assertions")
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("pr", type=int, choices=range(191, 221))
+    p.add_argument("pr", type=int, choices=range(191, 222))
     p.add_argument("head")
     p.add_argument("member", type=Path)
     p.add_argument("member_digest")

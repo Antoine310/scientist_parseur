@@ -10,7 +10,12 @@ WAIT = {"divider_response_next": 1, "divider_response_delayed": 64}
 def verify(log, name, words, stalled):
     if words != PROGRAMS[name]:
         raise ValueError(f"unrecognized firmware for {name}")
-    delay = WAIT[name]
+    return verify_response(log, words, stalled, WAIT[name],
+                           [("store", 0x40, 19, 15), ("store", 0x44, 6, 15)])
+
+
+def verify_response(log, words, stalled, delay, transactions):
+    """Reconcile a single 19/3 division between the two stores of the experiment."""
     transcript, samples, packets = parse_packets(log)
     bus, wb, stores, responses = [], [], [], []
     for line in transcript:
@@ -24,7 +29,7 @@ def verify(log, name, words, stalled):
             if line.startswith("CPU_DATA_RESPONSE "):
                 responses.append(int(line.split()[1]))
     evidence = verify_transcript("\n".join(bus), words, stalled, data_response_delay=delay,
-                                 data_transactions=[("store", 0x40, 19, 15), ("store", 0x44, 6, 15)])
+                                 data_transactions=transactions)
     packet, = packets
     result_cycle = packet["transfer_cycle"]
     assert packet["operation"] == 1 and packet["result"] == 6 and packet["divide_cycles"] == 31

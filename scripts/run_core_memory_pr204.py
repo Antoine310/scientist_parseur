@@ -20,13 +20,17 @@ from scripts.oracle_core_divider_backpressure_pr218 import (
     PROGRAMS as BACKPRESSURE_PROGRAMS, WAIT, verify as backpressure_evidence,
 )
 from scripts.oracle_core_divider_register_pr219 import SCOPE as REGISTER_SCOPE, verify as register_evidence
+from scripts.oracle_core_divider_consumer_pr221 import (
+    DELAYS as CONSUMER_DELAYS, PROGRAMS as CONSUMER_PROGRAMS, SCOPE as CONSUMER_SCOPE, verify as consumer_evidence,
+)
 from scripts.rtl_fixtures import load_lock
 from scripts.run_core_boot_pr203 import FIXTURE, ROOT, TOP
 from scripts.run_non_selection_literals_pr157 import load
 
 
 def execute(out, reports_root, *, byte_lanes=False, trap=False, irq=False, wfi=False, wfi_trap=False,
-            id_events=False, minstret=False, division=False, divider_backpressure=False, divider_register=False):
+            id_events=False, minstret=False, division=False, divider_backpressure=False, divider_register=False,
+            divider_consumer=False):
     out = out.resolve()
     if "official_sources" in out.parts or any(
         out.is_relative_to((ROOT / entry["destination"]).resolve()) for entry in load_lock()
@@ -53,6 +57,8 @@ def execute(out, reports_root, *, byte_lanes=False, trap=False, irq=False, wfi=F
         scope = "bounded_whole_core_obi_divider_backpressure"
     if divider_register:
         scope = REGISTER_SCOPE
+    if divider_consumer:
+        scope = CONSUMER_SCOPE
     summary = {"status": "failed", "scope": scope,
                "retirement_trace": "not_observed", "formal_proof": "not_performed", "cases": {}}
     try:
@@ -67,7 +73,8 @@ def execute(out, reports_root, *, byte_lanes=False, trap=False, irq=False, wfi=F
                                        (irq, IRQ_PROGRAMS), (wfi, WFI_PROGRAMS), (wfi_trap, WFI_TRAP_PROGRAMS),
                                        (id_events, ID_EVENT_PROGRAMS), (minstret, COUNTER_PROGRAMS),
                                        (division, DIVISION_PROGRAMS),
-                                       (divider_backpressure or divider_register, BACKPRESSURE_PROGRAMS)):
+                                       (divider_backpressure or divider_register, BACKPRESSURE_PROGRAMS),
+                                       (divider_consumer, CONSUMER_PROGRAMS)):
             if selected:
                 programs = alternatives
         for name, words in programs.items():
@@ -93,6 +100,8 @@ def execute(out, reports_root, *, byte_lanes=False, trap=False, irq=False, wfi=F
                     command.extend(("+division", f"+divider_response_delay={WAIT[name]}"))
                 if divider_register:
                     command.append("+divider_regfile")
+                if divider_consumer:
+                    command.extend(("+division", f"+divider_response_delay={CONSUMER_DELAYS[name]}", "+divider_operand"))
                 masked = irq and name == "irq_globally_masked"
                 if irq:
                     command.append("+irq")
@@ -109,7 +118,9 @@ def execute(out, reports_root, *, byte_lanes=False, trap=False, irq=False, wfi=F
                 with transcript.open("w") as stream:
                     subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True, timeout=30)
                 log = transcript.read_text()
-                if divider_register:
+                if divider_consumer:
+                    evidence = consumer_evidence(log, name, words, stalled)
+                elif divider_register:
                     evidence = register_evidence(log, name, words, stalled)
                 elif divider_backpressure:
                     evidence = backpressure_evidence(log, name, words, stalled)
@@ -159,7 +170,9 @@ if __name__ == "__main__":
     group.add_argument("--division", action="store_true")
     group.add_argument("--divider-backpressure", action="store_true")
     group.add_argument("--divider-register", action="store_true")
+    group.add_argument("--divider-consumer", action="store_true")
     args = parser.parse_args()
     execute(args.out, args.reports_root.resolve(), byte_lanes=args.byte_lanes, trap=args.trap, irq=args.irq,
             wfi=args.wfi, wfi_trap=args.wfi_trap, id_events=args.id_events, minstret=args.minstret,
-            division=args.division, divider_backpressure=args.divider_backpressure, divider_register=args.divider_register)
+            division=args.division, divider_backpressure=args.divider_backpressure, divider_register=args.divider_register,
+            divider_consumer=args.divider_consumer)
