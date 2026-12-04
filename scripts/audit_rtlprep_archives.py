@@ -1,4 +1,4 @@
-"""Independently replay archived RTLPrep contracts from PR191 through PR215."""
+"""Independently replay archived RTLPrep contracts from PR191 through PR216."""
 import argparse
 import json
 from pathlib import Path
@@ -547,6 +547,7 @@ def audit_cpu(archive, pr, revision, official):
             assert result["scope"] == "bounded_whole_core_multicycle_div_rem"
             programs = division
         assert result["cases"].keys() == {f"{p}-{mode}" for p in programs for mode in ("direct", "stalled")}
+        campaign_facts = facts.setdefault(str(n), {})
         for tag, case in result["cases"].items():
             program, mode = tag.rsplit("-", 1)
             padded = archive.read(directory + "/" + case["program"])
@@ -581,7 +582,7 @@ def audit_cpu(archive, pr, revision, official):
             else:
                 evidence = verify_transcript(transcript.decode(), words, mode == "stalled", **extra)
             assert all(case[k] == v for k, v in evidence.items())
-            facts[tag] = evidence
+            campaign_facts[tag] = evidence
     return facts
 
 
@@ -633,7 +634,7 @@ def main():
     if not __debug__:
         raise RuntimeError("Archive audit requires active assertions")
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("pr", type=int, choices=range(191, 216))
+    p.add_argument("pr", type=int, choices=range(191, 217))
     p.add_argument("head")
     p.add_argument("member", type=Path)
     p.add_argument("member_digest")

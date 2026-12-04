@@ -15,3 +15,9 @@ python -m scripts.audit_rtlprep_archives \
 Le JSON de sortie contient les faits reconstruits. Les métadonnées GitHub du run, les 50 verdicts, la tête, la base et l'arbre du merge de test restent vérifiés avant publication du certificat permanent. Le rejeu local ne modifie ni les rapports téléchargés ni les sources RTL.
 
 La commande a été testée sur les archives réelles des #191, #194, #197, #200 et #202. Le délai de conservation des archives GitHub s'applique. Les commentaires conservent leurs identifiants et empreintes pour un rejeu ou une comparaison ultérieure.
+
+## Provenance par expérience à partir de #216
+
+Dans le JSON, `cpu` indexe les résultats par numéro de PR puis par nom de cas. Les branches et ECALL sont rejoués dans leurs contrats OBI d'origine, puis comme expériences d'événements ID dans #212. Une même étiquette peut donc apparaître avec des observables distincts. L'audit recalculait déjà les comparaisons des deux campagnes, mais le dernier résultat remplaçait le précédent lors de la sérialisation.
+
+Le rejeu local de l'archive de campagne assemblée sur #215 conserve les 44 entrées attendues dans dix expériences CPU. Les huit rapprochements ISA de #214 et les deux rapprochements ISA du diviseur sont conservés dans leurs rubriques propres.
