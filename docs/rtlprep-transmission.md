@@ -369,3 +369,9 @@ La branche prépare le contrat des 18 paires laissées hors du bloc commun par #
 Le [contrat #193](writer-decode-initial-pr193.md) conserve les 18 paires #192 hors du bloc commun et leur associe des témoins de modèle. Il vérifie 692 874 couples paire-valuation et l'empreinte `66f08fa0b8603df1292f480873440608b3cb0c18e8c7ccc8fc7c02f24b7a82f7`. Combiné à #192, le résultat couvre les 78 obligations sous prémisses, avec 36 paires ayant un témoin et 42 incompatibilités. Les statuts ouverts du catalogue restent distincts.
 
 Le rejeu Cloud `/workspace/work/resume-audits/pr193/run-3_8dty08/summary.json` valide les douze essais du vrai contrôleur sous Verilator 5.040. Yosys SAT de fixture `/workspace/work/resume-audits/pr193-formal/run-oeh855b1/summary.json` et témoin mutant réussis. Quatorze ciblés et 3 765 réussites, dix ignorés en suite locale. Le banc étendu rejoue les scénarios hérités. CI et contre-audit à constater.
+
+## Jalon #194 — les résultats conditionnels de DECODE accessibles en MCP
+
+Le [contrat #194](writer-guard-catalog-pr194.md) lie les 78 paires ouvertes de #190 aux rapports #192–193. La version 2 du catalogue expose 42 incompatibilités sous prémisses et 36 paires avec témoins du modèle. Les statuts d'origine et toutes les dettes restent au registre. L'empreinte des nouveaux reçus est `fd2d5e70b99baea1131d8718d9a835a1d148c4641e47883ce48cc13d3e0c01e7`.
+
+Le rejeu Cloud `/workspace/work/resume-audits/pr194/run-p7kmpzts/summary.json` valide les douze requêtes via les trois interfaces ainsi que les versions précédentes. Seize tests ciblés et 3 768 réussites, dix ignorés en suite complète. CI et contre-audit à constater. La [certification #191](https://github.com/Antoine310/scientist_parseur/pull/191#issuecomment-7401628341) fixe le run 47267547657, 50/50 et ses archives auditées 15808834450 et 15810035389.

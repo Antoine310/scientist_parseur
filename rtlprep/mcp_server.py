@@ -193,9 +193,9 @@ def create_server(snapshot: ReadOnlyRtl):
         @server.tool(structured_output=True)
         def rtl_writer_pair_catalog(target: str | None = None, ast_path: str | None = None,
                                      status: str | None = None, limit: int = 20,
-                                     offset: int = 0) -> dict[str, Any]:
+                                     offset: int = 0, guard_status: str | None = None) -> dict[str, Any]:
             """Lire les paires d'écritures et leurs reçus locaux avec une pagination bornée."""
-            return snapshot.writer_pairs(target, ast_path, status, limit, offset)
+            return snapshot.writer_pairs(target, ast_path, status, limit, offset, guard_status)
 
     return server
 

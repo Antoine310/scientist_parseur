@@ -88,6 +88,7 @@ def main() -> int:
     wq.add_argument("--target")
     wq.add_argument("--ast-path")
     wq.add_argument("--status")
+    wq.add_argument("--guard-status")
     wq.add_argument("--limit", type=int, default=20)
     wq.add_argument("--offset", type=int, default=0)
     kf = sub.add_parser("knowledge-frontier", help="frontières locales et pistes structurelles séparées")
@@ -225,7 +226,7 @@ def main() -> int:
         if args.cmd == "writer-pair-catalog":
             from .writer_pair_query import load_pair_catalog, query_pair_catalog
             result = query_pair_catalog(load_pair_catalog(args.catalog), target=args.target, ast_path=args.ast_path,
-                                        status=args.status, limit=args.limit, offset=args.offset)
+                                        status=args.status, limit=args.limit, offset=args.offset, guard_status=args.guard_status)
             print(json.dumps(result, ensure_ascii=False, indent=2))
             return 0
         if args.cmd == "member-evidence":

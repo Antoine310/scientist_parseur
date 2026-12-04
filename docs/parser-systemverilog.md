@@ -335,3 +335,7 @@ Question du LLM
 4. Imagine le JSON d'un CPU contenant dix instances du même module : pourquoi un seul nom de module ne suffit-il pas à identifier un signal ?
 
 **Étape suivante :** lire [le chapitre des outils de validation](outils-et-validation.md) pour comprendre ce qui arrive à l'AST après son extraction.
+
+## Provenance des gardes d'écriture
+
+Les [reçus de garde de DECODE](writer-guard-catalog-pr194.md) relient la paire d'écritures à un modèle de contrôle, aux prémisses et aux artefacts élaborés. Le catalogue conserve le statut de la paire avant d'y associer ce résultat conditionnel.
