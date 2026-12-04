@@ -539,3 +539,7 @@ Le [contrat #223](controller-forwarding-priority-pr223.md) réconcilie 1 024 v
 ### Jalon #224 en brouillon
 
 Le [contrat #224](core-load-waw-pr224.md) mesure le hazard WAW sur huit trajectoires. En profil direct sous délai load de 32 fronts, le writer vers la même destination attend les 32 fronts. Avec une destination distincte il entre en EX au grant du load, et le consommateur RAW attend ensuite 31 fronts. Les signatures sont 14 et 26. Les 68 essais hérités, deux tests ciblés et 3 849 tests Python réussissent, dix sont ignorés. Rejeu `/workspace/work/resume-audits/pr224-load-waw-final/run-nnbty04s/summary.json`. CI et audit d'archives restent à constater. Reprendre par les écritures physiques du port A pendant l'attente du load, puis le chemin du retrait et les annulations.
+
+### Jalon #225 en brouillon
+
+Le [contrat #225](core-load-register-provenance-pr225.md) relit 404 fronts dans les huit trajectoires #224 avec les ports physiques tracés. Les quatre essais à délai 32 ont chacun 31 écritures de zéro à `x3` avant réponse, puis une écriture de 19. Les quatre essais à délai 1 écrivent seulement 19 sur le port A. Les huit signatures restent identiques. Deux tests ciblés et 3 851 tests Python réussissent, dix sont ignorés. Rejeu `/workspace/work/resume-audits/pr225-load-register/run-l8hqmv_w/summary.json`. CI et audit d'archives restent à constater. Reprendre par les conditions de sélection de la donnée LSU et les annulations, puis relier les transferts avec un oracle ISA externe.
