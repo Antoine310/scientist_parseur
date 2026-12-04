@@ -1252,6 +1252,11 @@ jobs:
           python -m pytest -q tests/test_forwarding_priority_pr223.py
           python -m scripts.run_forwarding_priority_pr223 --out reports/pr223
 
+      - name: PR224 load response and same-destination admission
+        run: |
+          python -m pytest -q tests/test_core_load_waw_pr224.py
+          python -m scripts.run_core_memory_pr204 --out reports/pr224 --reports-root reports --load-waw
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1754,3 +1759,6 @@ jobs:
             reports/pr223/**/summary.json
             reports/pr223/run-*/*.log
             reports/pr223/run-*/*.sv
+            reports/pr224/**/summary.json
+            reports/pr224/**/*.log
+            reports/pr224/**/*.hex
