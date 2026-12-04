@@ -379,3 +379,9 @@ Le rejeu Cloud `/workspace/work/resume-audits/pr194/run-p7kmpzts/summary.json` v
 ## Jalon #195 — inventaire direct du processus combinatoire
 
 Le [contrat #195](writer-process-inventory-pr195.md) rapproche 373 affectations de l'AST et les 70 écritures directes de `ctrl_fsm_ns` du relevé source sous blob épinglé. L'empreinte est `f1da431d294a6717b30416383db3b65c3b9f8f59750364c26930b540adeacef9`. Une écriture précède le case, 20 se trouvent dans DECODE et 49 dans les autres bras. Le décodeur continu est refusé pour ce contrat. Sept tests ciblés et rejeu `/workspace/work/resume-audits/pr195-final/run-24hosowd/summary.json` réussis. CI et contre-audit à constater. Le prochain contrat peut étudier le dernier writer parmi les sites directs sous un modèle de lecture explicite.
+
+## Jalon #196 — dernière écriture directe sur 25 scénarios de DECODE
+
+Le [contrat #196](writer-local-last-pr196.md) combine l'inventaire #195 et l'ordre syntaxique de #181. Il vérifie 52 étapes dans 25 scénarios et rencontre les 21 sites comme dernier site. Une entrée à étiquettes multiples reçoit un refus. Le rapprochement de 19 valeurs finales réutilise les observations Verilator #192–193. La fixture bloque un mutant de priorité inversée. L'empreinte des séquences est `b5b14c8a9c346b6caf79ad03b46a910d1eefcc56ad693a06b2a3abf3f9c5f151`.
+
+Le rejeu Cloud `/workspace/work/resume-audits/pr196-final/run-1_v5dct3/summary.json` et Yosys SAT de fixture `/workspace/work/resume-audits/pr196-formal/run-bfyhc17t/summary.json` passent. Neuf tests ciblés et la suite de 3 774 réussites, dix ignorés. CI et contre-audit à constater. La prochaine étude peut relier `ctrl_fsm_ns` au NBA exact de `ctrl_fsm_cs`, puis observer la transition sur horloge et reset.

@@ -1234,3 +1234,5 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR194-WRITER-DECODE-EVIDENCE-01 · P1** — le [catalogue #194](writer-guard-catalog-pr194.md) expose les reçus de garde associés aux 78 obligations sans modifier leurs dispositions. Les scénarios réels entre cycles et les cas hors prémisses restent à caractériser.
 
 - [~] **PR195-WRITER-PROCESS-INVENTORY-01 · P1** — le [contrat #195](writer-process-inventory-pr195.md) rapproche les 70 écritures directes du processus combinatoire et leur branche de case. Pour DECODE, il fixe l'écriture de préfixe et les 20 écritures d'armature. La dernière écriture et la valeur après exécution restent à étudier.
+
+- [~] **PR196-WRITER-LOCAL-LAST-01 · P1** — le [contrat #196](writer-local-last-pr196.md) vérifie la dernière écriture directe de DECODE sur 25 scénarios de modèle et rapproche 19 valeurs finales de banc. Les trajectoires, la définition de la stabilité aux points de lecture et les cas hors domaine restent à traiter.
