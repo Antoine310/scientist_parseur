@@ -140,7 +140,7 @@ def audit_register_file(archive, revision, official, *, formal):
         neg = mode == "bmc"
         top = TOP + ("_mutant" if neg else "")
         options = {"depth": 4, "engine": "bitwuzla"} if mode == "prove" else {}
-        assert any(task_text == config(mode, files, top, plugin=plugin, slang_top=PROBE, **options)
+        assert any(task_text == config(mode, list(files), top, plugin=plugin, slang_top=PROBE, **options)
                    for plugin in (False, True))
         verdict, code = ("FAIL", 2) if neg else ("PASS", 0)
         assert (record["mode"], record["sby_status"], record["returncode"]) == (mode, verdict, code)
