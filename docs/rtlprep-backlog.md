@@ -1228,3 +1228,5 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR191-WRITER-DECODE-DISPATCH-01 · P1** — le [contrat #191](writer-decode-dispatch-pr191.md) donne 34 incompatibilités conditionnelles dans la projection des deux dispatchs. La composition des autres gardes, la stabilité des entrées au cours d'une invocation réelle et le périmètre hors modèle restent à traiter.
 
 - [~] **PR192-WRITER-DECODE-GUARDS-01 · P1** — le [contrat #192](writer-decode-guards-pr192.md) compose les gardes des 60 paires du bloc DECODE. Il conserve 42 incompatibilités conditionnelles, 18 paires avec témoins du modèle et 18 paires hors contrat. Les prémisses de stabilité, les observations sous forçage et la preuve de fixture gardent leurs propres portées.
+
+- [~] **PR193-WRITER-DECODE-INITIAL-01 · P1** — le [contrat #193](writer-decode-initial-pr193.md) ajoute les 18 chemins sortant de l'affectation initiale dans le modèle binaire. Les 78 obligations ont maintenant un résultat conditionnel, avec les cas hors prémisses et les preuves temporelles toujours ouverts.
