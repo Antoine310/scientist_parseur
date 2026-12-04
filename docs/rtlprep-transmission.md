@@ -531,3 +531,7 @@ Le [contrat #221](core-divider-consumer-pr221.md) suit huit consommateurs du quo
 ### Jalon #222 en brouillon
 
 Le [contrat #222](core-load-consumer-pr222.md) réutilise le banc #221 pour huit consommateurs de load. Trois admissions au front de réponse choisissent WB et mémorisent 19 alors que le registre présente 3. Les cinq autres lisent 19 dans la banque. Les huit signatures valent 26 à `0x44`. Les deux essais directs retardés vérifient chacun 63 fronts d'attente de grant. Suite Cloud 3 845 réussites et dix ignorés. Rejeu `/workspace/work/resume-audits/pr222-load-final/run-j22t7yqu/summary.json`. CI et audit d'archives restent à constater. Reprendre par les correspondances simultanées EX/WB, les exceptions au choix selon l'opérande et la trace architecturale.
+
+### Jalon #223 en brouillon
+
+Le [contrat #223](controller-forwarding-priority-pr223.md) réconcilie 1 024 valuations et 3 072 sélections sur le contrôleur épinglé. Une inversion EX/WB modifie au moins une sortie sur 97 valuations. Yosys SAT prouve l'égalité du moniteur avec les sorties et trouve un contre-exemple pour l'inversion. L'atteignabilité CPU reste ouverte. Deux tests ciblés et 3 847 tests Python réussissent, dix sont ignorés. Rejeux `/workspace/work/resume-audits/pr223-sim-final/` et `/workspace/work/resume-audits/pr223-formal-final/run-zc_f9x09/summary.json`. CI et audit d'archives restent à constater.

@@ -1284,3 +1284,5 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR221-CORE-DIVIDER-CONSUMER-OPERAND-01 · P1** — le [contrat #221](core-divider-consumer-pr221.md) compare la lecture brute et l'opérande effectivement reçu par ADDI. Le chemin A peut sélectionner EX même avec les mêmes valeurs aux deux entrées. Étendre à la source WB, aux chemins B/C, aux flush et au retrait avant un rapprochement ISA instruction par instruction.
 
 - [~] **PR222-CORE-LOAD-CONSUMER-WB-OPERAND-01 · P1** — le [contrat #222](core-load-consumer-pr222.md) complète le contraste registre/EX avec la voie WB d'un load. Étudier la priorité EX/WB sous correspondance simultanée et les dérogations du contrôleur avant une extrapolation aux autres opérandes et au retrait.
+
+- [~] **PR223-CONTROLLER-FORWARDING-PRIORITY-01 · P1** — le [contrat #223](controller-forwarding-priority-pr223.md) vérifie la priorité EX/WB et les dérogations sur les trois opérandes du contrôleur. Vérifier ensuite l'atteignabilité d'une correspondance simultanée dans le vrai cœur et les effets jusqu'au transfert EX, avec une expérience distincte pour les annulations et le retrait.
