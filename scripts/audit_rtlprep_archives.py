@@ -1,4 +1,4 @@
-"""Independently replay archived RTLPrep contracts from PR191 through PR213."""
+"""Independently replay archived RTLPrep contracts from PR191 through PR214."""
 import argparse
 import json
 from pathlib import Path
@@ -578,11 +578,54 @@ def audit_cpu(archive, pr, revision, official):
     return facts
 
 
+def audit_external_isa(archive, revision):
+    from scripts.oracle_external_isa_pr214 import reconcile
+    from scripts.run_external_isa_pr214 import CAMPAIGNS, COMMIT, SOURCES
+
+    name = named(archive, "pr214/", "/summary.json")
+    root = name.rsplit("/", 1)[0]
+    result = obj(archive, name)
+    assert result["status"] == "passed" and result["external_commit"] == COMMIT
+    assert result["external_source_sha256"] == SOURCES
+    assert result["scope"] == "external_rv32_reference_for_directed_core_images"
+    assert result["retirement_trace"] == "not_observed_in_rtl" and result["formal_proof"] == "not_performed"
+    adapter = source_bytes(revision, "tests/fixtures/mini_rv32_reference_pr214.c")
+    assert result["adapter_sha256"] == sha256(adapter).hexdigest()
+    assert result["build_log_sha256"] == sha256(archive.read(root + "/build.log")).hexdigest()
+    for path, digest in SOURCES.items():
+        assert sha256(archive.read(root + "/" + Path(path).name)).hexdigest() == digest
+    reports = {}
+    for n in CAMPAIGNS:
+        path = named(archive, f"pr{n}/", "/summary.json")
+        raw = archive.read(path)
+        assert sha256(raw).hexdigest() == result["parents"][str(n)]
+        reports[n] = (path.rsplit("/", 1)[0], json.loads(raw)["cases"])
+    expected_cases = {(n, name.rsplit("-", 1)[0]) for n in CAMPAIGNS[:-1] for name in reports[n][1]}
+    assert expected_cases == {(r["rtl_stage"], name) for name, r in result["cases"].items()}
+    facts = {}
+    for name, case in result["cases"].items():
+        n = case["rtl_stage"]
+        path, cases = reports[n]
+        tags = [f"{name}-direct", f"{name}-stalled"]
+        rtl = [cases[tag] for tag in tags]
+        program = archive.read(path + "/" + rtl[0]["program"])
+        assert sha256(program).hexdigest() == case["program_sha256"]
+        assert all(r["program_sha256"] == case["program_sha256"] for r in rtl)
+        ids = [reports[212][1][tag] for tag in tags] if n in (204, 207) else []
+        assert all(r["program_sha256"] == case["program_sha256"] for r in ids)
+        trace = archive.read(root + "/" + case["trace"])
+        assert sha256(trace).hexdigest() == case["trace_sha256"]
+        words = [int(line, 16) for line in program.splitlines()]
+        facts[name] = reconcile(trace.decode(), words, rtl, ids)
+        assert all(case[k] == v for k, v in facts[name].items())
+    return facts
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Archive audit requires active assertions")
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("pr", type=int, choices=range(191, 214))
+    p.add_argument("pr", type=int, choices=range(191, 215))
     p.add_argument("head")
     p.add_argument("member", type=Path)
     p.add_argument("member_digest")
@@ -605,6 +648,8 @@ def main():
                 facts[kind] = audit_member(z, 198 if a.pr == 199 else min(a.pr, 201), a.head, a.official_source_root)
                 if a.pr >= 203:
                     facts["cpu"] = audit_cpu(z, a.pr, a.head, a.official_source_root)
+                if a.pr >= 214:
+                    facts["external_isa"] = audit_external_isa(z, a.head)
     print(json.dumps(facts))
 
 

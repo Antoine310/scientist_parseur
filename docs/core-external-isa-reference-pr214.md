@@ -1,0 +1,9 @@
+# Référence ISA externe pour huit images dirigées
+
+Le banc indépendant utilise `mini-rv32ima` au commit `84858f58cb41899705e2ff2d6ee3b2d5c0795bfe`. L'adaptateur C fournit la mémoire little-endian, charge les images RTL comparées à leurs empreintes et consigne PC d'entrée, mot, PC suivant, trap et accès mémoire. Il n'implémente pas les instructions. Le compilateur est identifié dans le résultat et les deux sources externes sont vérifiées par SHA-256 avant compilation. La licence MIT est archivée avec l'en-tête. [Source épinglée](https://github.com/cnlohr/mini-rv32ima/tree/84858f58cb41899705e2ff2d6ee3b2d5c0795bfe)
+
+Les huit images de démarrage, branchement, accès sous-mot, ECALL et témoin NOP donnent 88 pas de référence et 38 opérations mémoire. Les signatures concordent avec seize essais RTL de bus, répartis sur les profils directs et en attente. L'oracle compare les voies actives pour rapprocher les valeurs multi-octets. Pour les deux programmes de branchement et les deux programmes d'exception, huit traces ID concordent avec le préfixe externe des couples PC/mot. L'instruction qui prend le trap est traitée séparément dans l'émulateur et l'exclusion qualifiée de l'événement ID est conservée.
+
+Le périmètre couvre les images citées. Les interruptions externes, WFI et le compteur `minstret` conservent leurs oracles spécialisés. Cette version de l'émulateur modifie son bit d'interruption globale dans son implémentation WFI, ce qui empêche son utilisation pour les témoins WFI de ce corpus. Les pas de l'émulateur et les événements ID du matériel gardent leurs propres preuves. Une observation de retraite architecturale du RTL demeure à construire.
+
+Les deux tests ciblés et les 3 824 tests Python réussissent, dix sont ignorés. La compilation et le rejeu sont vérifiés en Cloud avec le téléchargement épinglé et avec une copie locale du même en-tête.
