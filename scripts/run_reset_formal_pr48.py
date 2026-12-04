@@ -18,7 +18,7 @@ def verdict(mode, status, returncode, traces):
         return "expected_counterexample" if status == "FAIL" and returncode != 0 and traces else "failed"
     raise ValueError("unsupported mode")
 
-def config(mode, filenames, top, ras=False, plugin=False, *, slang_top=None):
+def config(mode, filenames, top, ras=False, plugin=False, *, slang_top=None, depth=16, engine="z3"):
     if mode not in ("prove","cover","bmc"):
         raise ValueError("unsupported mode")
     if ras or slang_top is not None:
@@ -27,16 +27,16 @@ def config(mode, filenames, top, ras=False, plugin=False, *, slang_top=None):
         script += "read -formal -sv " + filenames[-1] + "\n"
     else:
         script = "read -formal -sv " + " ".join(filenames) + "\n"
-    return f"[options]\nmode {mode}\ndepth 16\nmulticlock on\n\n[engines]\nsmtbmc z3\n\n[script]\n{script}prep -top {top}\n\n[files]\n" + "\n".join(filenames) + "\n"
+    return f"[options]\nmode {mode}\ndepth {depth}\nmulticlock on\n\n[engines]\nsmtbmc {engine}\n\n[script]\n{script}prep -top {top}\n\n[files]\n" + "\n".join(filenames) + "\n"
 
-def task(out, sources, top, mode, ras=False, plugin=False, *, slang_top=None):
+def task(out, sources, top, mode, ras=False, plugin=False, *, slang_top=None, depth=16, engine="z3"):
     out.mkdir(parents=True, exist_ok=True)
     names = [p.name for p in sources]
     if len(set(names)) != len(names):
         raise ValueError("duplicate source basename")
     for source in sources:
         shutil.copyfile(source,out/source.name)
-    (out/"task.sby").write_text(config(mode,names,top,ras,plugin,slang_top=slang_top))
+    (out/"task.sby").write_text(config(mode,names,top,ras,plugin,slang_top=slang_top,depth=depth,engine=engine))
     proc = subprocess.run(["sby","-f","-d","work","task.sby"],cwd=out,
                           stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=300)
     (out/"console.log").write_text(proc.stdout)

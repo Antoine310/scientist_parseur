@@ -1232,6 +1232,11 @@ jobs:
           python -m pytest -q tests/test_core_divider_register_pr219.py
           python -m scripts.run_core_memory_pr204 --out reports/pr219 --reports-root reports --divider-register
 
+      - name: PR220 flip-flop register file on three bank profiles
+        run: |
+          python -m pytest -q tests/test_register_file_pr220.py
+          python -m scripts.run_register_file_pr220 --out reports/pr220
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1723,3 +1728,5 @@ jobs:
             reports/pr219/**/summary.json
             reports/pr219/**/*.log
             reports/pr219/**/*.hex
+            reports/pr220/**/summary.json
+            reports/pr220/**/*.log
