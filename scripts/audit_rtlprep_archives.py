@@ -896,11 +896,45 @@ def audit_external_isa(archive, revision, *, division=False):
     return facts
 
 
+def audit_pipeline_isa(archive, revision):
+    from scripts.oracle_external_isa_pr228 import CAMPAIGNS, SCOPE, images, verify
+    from scripts.run_external_isa_pr214 import COMMIT, SOURCES
+
+    summary = named(archive, "pr228/", "/summary.json")
+    root = summary.rsplit("/", 1)[0]
+    result = obj(archive, summary)
+    assert result["status"] == "passed" and result["external_commit"] == COMMIT
+    assert result["external_source_sha256"] == SOURCES and result["scope"] == SCOPE
+    assert result["retirement_trace"] == "not_observed_in_rtl" and result["formal_proof"] == "not_performed"
+    assert result["adapter_sha256"] == sha256(source_bytes(revision, "tests/fixtures/mini_rv32_reference_pr214.c")).hexdigest()
+    assert result["build_log_sha256"] == sha256(archive.read(root + "/build.log")).hexdigest()
+    for path, digest in SOURCES.items():
+        assert sha256(archive.read(root + "/" + Path(path).name)).hexdigest() == digest
+    reports, directories = {}, {}
+    assert result["parents"].keys() == {str(n) for n in CAMPAIGNS}
+    for n in CAMPAIGNS:
+        name = named(archive, f"pr{n}/", "/summary.json")
+        raw = archive.read(name)
+        assert result["parents"][str(n)] == sha256(raw).hexdigest()
+        reports[n], directories[n] = json.loads(raw), name.rsplit("/", 1)[0]
+    groups = images(reports, lambda n, image: archive.read(directories[n] + "/" + image))
+    assert result["cases"].keys() == groups.keys() and len(groups) == 11
+    facts = {}
+    for digest, group in groups.items():
+        case = result["cases"][digest]
+        assert group["image"] == archive.read(root + "/" + digest + ".hex")
+        log = archive.read(root + "/" + case["trace"])
+        assert case["trace_sha256"] == sha256(log).hexdigest()
+        facts[digest] = verify(log.decode(), group)
+        assert all(case[key] == value for key, value in facts[digest].items())
+    return facts
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Archive audit requires active assertions")
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("pr", type=int, choices=range(191, 228))
+    p.add_argument("pr", type=int, choices=range(191, 229))
     p.add_argument("head")
     p.add_argument("member", type=Path)
     p.add_argument("member_digest")
@@ -933,6 +967,8 @@ def main():
                     facts["register_file"] = audit_register_file(z, a.head, a.official_source_root, formal=False)
                 if a.pr >= 223:
                     facts["forwarding"] = audit_forwarding_priority(z, a.head, a.official_source_root, formal=False)
+                if a.pr >= 228:
+                    facts["pipeline_isa"] = audit_pipeline_isa(z, a.head)
     print(json.dumps(facts))
 
 

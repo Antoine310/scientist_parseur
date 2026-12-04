@@ -1272,6 +1272,11 @@ jobs:
           python -m pytest -q tests/test_core_branch_store_pr227.py
           python -m scripts.run_core_memory_pr204 --out reports/pr227 --reports-root reports --branch-store
 
+      - name: PR228 independent ISA replay with exact image deduplication
+        run: |
+          python -m pytest -q tests/test_external_isa_pr228.py
+          python -m scripts.run_external_isa_pr228 --out reports/pr228 --reports-root reports
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1786,3 +1791,8 @@ jobs:
             reports/pr227/**/summary.json
             reports/pr227/**/*.log
             reports/pr227/**/*.hex
+            reports/pr228/**/summary.json
+            reports/pr228/**/*.log
+            reports/pr228/**/*.hex
+            reports/pr228/**/mini-rv32ima.h
+            reports/pr228/**/LICENSE

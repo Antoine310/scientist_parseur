@@ -551,3 +551,7 @@ Le [contrat #226](core-branch-load-pr226.md) réconcilie huit trajectoires. Le m
 ### Jalon #227 en brouillon
 
 Le [contrat #227](core-branch-store-pr227.md) réconcilie huit trajectoires. Le store de `0x118` est reçu sur OBI instruction dans les huit cas, admis et visible à `0x48` seulement dans les quatre témoins de poursuite séquentielle. En direct avec délai load de 32, le store attend 30 fronts et sa requête est acceptée au front de réponse du load. La signature terminale vaut 26 dans les huit essais. Deux tests ciblés et 3 855 tests Python réussissent, dix sont ignorés. Rejeu `/workspace/work/resume-audits/pr227-final/run-cc_38zv4/summary.json`. CI et audit d'archives restent à constater. Reprendre par la provenance PC/mot à la frontière EX/LSU et par l'observation d'un transfert et de son éventuelle annulation avant le rapprochement ISA externe.
+
+### Jalon #228 en brouillon
+
+Le [contrat #228](core-pipeline-external-isa-pr228.md) confronte 11 images uniques au moteur indépendant épinglé #214. Les 99 pas et 31 opérations de mémoire externes rapprochent 56 profils de bus et 52 traces d'admission, en gardant les empreintes des huit campagnes parentes. Deux tests ciblés et 3 857 tests Python réussissent, dix sont ignorés. Rejeu `/workspace/work/resume-audits/pr228-isa/run-pidfkw72/summary.json`. CI et audit d'archives restent à constater. Reprendre par une trace matérielle PC/mot attribuant l'effet mémoire au transfert EX/LSU, puis par les événements annulés et le retrait.
