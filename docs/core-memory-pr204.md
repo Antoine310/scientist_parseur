@@ -1,0 +1,9 @@
+# Lecture mémoire et branchement conditionnel sur le vrai cœur
+
+Le contrat utilise le binaire du banc #203 sous son empreinte exacte. Le modèle OBI ajoute une RAM de mots initialisée à zéro, avec une réponse par demande acceptée au cycle suivant. Le wrapper refuse un accès désaligné, une adresse hors mémoire ou une activation partielle. L'oracle RV32I interprète `ADDI`, `SW`, `LW`, `BEQ` et le `JAL x0,0` final. Il applique les immédiats signés et la comparaison de registres. Les charges partielles et les accès désalignés restent hors domaine.
+
+Deux programmes diffèrent par la constante de comparaison. Chacun stocke `0xfffffff9` à `0x40`, puis lit exactement ce mot. Dans l'oracle, le `BEQ` de `0x114` rejoint `0x11c` si l'égalité tient et `0x118` sinon. Les signatures observées à `0x44` sont respectivement 17 et 115, avec les quatre octets activés dans les deux cas. La distinction provient de la signature et de l'oracle. Le front de retrait du branchement n'est pas instrumenté et les fetchs spéculatifs ne certifient pas un PC exécuté.
+
+Les quatre essais Verilator 5.040 concordent. Les profils directs terminent aux indices de cycle 33 et 32. Les deux profils en attente terminent à 58 et comptent chacun 38 attentes instruction, deux attentes d'écriture et une attente de lecture. Les quatre essais #203 ont été rejoués sur la même compilation et conservent leurs effets. L'oracle rejette les accès désalignés et les programmes qui n'atteignent pas l'instruction terminale dans son budget. Trois nouveaux tests ciblés et 3 803 tests de la suite Python réussis, dix ignorés.
+
+Les images, les journaux OBI et les résumés liés au binaire rendent le résultat reproductible. Retraite architecturale, largeur variable, interruptions, exceptions, compatibilité avec un oracle ISA externe et preuve formelle du CPU restent des dettes ouvertes.
