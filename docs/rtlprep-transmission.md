@@ -353,3 +353,15 @@ Les étiquettes du case 541 lisent dix identités AST, celles du case 677 en lis
 Une énumération indépendante des étiquettes des deux cases trouve 34 incompatibilités parmi les 60 paires du bloc commun dans le modèle projeté. Elle suppose les entrées d'instruction partagées stables entre lectures et au plus une étiquette vraie par case évalué. Les indices des bras ont été rapprochés des pointeurs AST et le reste des gardes n'est pas encore composé. Le registre conserve donc les 78 paires ouvertes jusqu'au futur contrat et à sa validation.
 
 Le [script de contre-audit #190](../scripts/audit_writer_pair_refresh_pr190.py) permet de reproduire la vérification à partir des deux ZIP et de leurs SHA-256 publiés dans la certification. Il contrôle les CRC, les empreintes des rapports, la réconciliation indépendante, les huit réponses archivées et le verdict Yosys SAT de la fixture héritée.
+
+## Dernier état vérifié de la pile #181–190
+
+Les dix nouvelles PR restent en brouillon. Chacune a réussi 50/50 jobs avec un contre-audit de ses deux archives sur le head exact. Le [relevé de CI](ci-history.md#pile-181-à-190--contexte-et-composition-des-gardes-décriture) donne les heads, runs, archives et dix commentaires permanents. Les obligations post-fusion restent ouvertes. `main` est à `2fb928542ae7d834189417a412613a3824b02361`.
+
+| PR | Head | Run | Archives scientifique et formelle | Certification |
+| --- | --- | --- | --- | --- |
+| #188 | `eb1c65cb247c4a9183630008ca4fa863b7f93ee8` | [47233634749](https://github.com/Antoine310/scientist_parseur/actions/runs/47233634749) | 15788736982, 15788126095 | [7396653456](https://github.com/Antoine310/scientist_parseur/pull/188#issuecomment-7396653456) |
+| #189 | `aa839e3bb3486d1532a4f555246aea82d0ba9203` | [47234619387](https://github.com/Antoine310/scientist_parseur/actions/runs/47234619387) | 15787693641, 15787547635 | [7396879111](https://github.com/Antoine310/scientist_parseur/pull/189#issuecomment-7396879111) |
+| #190 | `4c242341636343eadb841d05cc8e7f0e5ea27caf` | [47235059700](https://github.com/Antoine310/scientist_parseur/actions/runs/47235059700) | 15788433066, 15788362024 | [7396873239](https://github.com/Antoine310/scientist_parseur/pull/190#issuecomment-7396873239) |
+
+Le script de reprise du contre-audit #190 a été testé d'abord sur un empaquetage local puis sur les ZIP du run GitHub. Le résultat confirme les 38 qualifications, 86 exclusions propres à l'élaboration et 78 paires ouvertes, ainsi que les huit réponses archivées et la preuve de fixture héritée. La prochaine branche peut partir du head #190 avec le [profil de DECODE](../scripts/oracle_writer_decode_pairs_pr191.py) du présent point de reprise. Les 34 incompatibilités du modèle projeté restent des résultats préparatoires. Le prochain contrat devra vérifier ses hypothèses avant de réconcilier la population.
