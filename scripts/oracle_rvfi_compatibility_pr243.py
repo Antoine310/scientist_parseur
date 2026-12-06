@@ -31,5 +31,5 @@ def build_status(log, returncode):
     diagnostic = r"(?m)^V\w+_cv32e40p_rvfi\w*\.cpp:\d+:\d+: error: .*__Vfork_\d+__sync.*was not declared in this scope.*"
     diagnostics = [line for line in log.splitlines() if ".cpp:" in line and "error:" in line]
     assert diagnostics and all(re.fullmatch(diagnostic, line) for line in diagnostics)
-    assert returncode == 1 and re.search(r"(?m)^%Error: make .* exited with 2", log)
+    assert returncode == 2 and re.search(r"(?m)^%Error: make .* exited with 2", log)
     return "generated_cpp_fork_sync_error"

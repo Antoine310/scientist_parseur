@@ -17,6 +17,6 @@ def test_inventory_distinguishes_unconnected_inputs_from_outputs():
 
 def test_nonmatching_compiler_failure_remains_a_failure():
     log = "Vtop_cv32e40p_rvfi__0.cpp:1:2: error: '__Vfork_2__sync' was not declared in this scope\n%Error: make model exited with 2"
-    assert build_status(log, 1) == "generated_cpp_fork_sync_error"
+    assert build_status(log, 2) == "generated_cpp_fork_sync_error"
     with pytest.raises(AssertionError):
-        build_status(log + "\nVother.cpp:1:2: error: unrelated", 1)
+        build_status(log + "\nVother.cpp:1:2: error: unrelated", 2)
