@@ -583,3 +583,23 @@ Le [contrat #234](core-split-latency-pr234.md) observe huit trajectoires avec r�
 ### Jalon #235 en brouillon
 
 Le [contrat #235](lsu-split-load-formal-pr235.md) prouve par induction l'assemblage sériel à l'offset 3 sur le LSU et l'adaptateur OBI épinglés. Trois témoins de couverture et un contre-exemple du moniteur mutant sont relus aux ports du module officiel. Rejeu avec matérialisation des sources `/workspace/work/resume-audits/pr235-formal-final/run-eqinc9yg/summary.json`. La suite donne 3 879 tests réussis et dix ignorés. CI et audit d'archives restent à constater. Reprendre par le cas de grant simultané à la première réponse, puis par la trace des événements architecturaux et ses limites.
+
+## Point de reprise après #235
+
+Sept nouveaux brouillons empilés sur #228. La [transmission après #228](https://github.com/Antoine310/scientist_parseur/blob/rtlprep/transmission-apres-228/docs/rtlprep-transmission.md) conserve les douze certifications de la pile précédente. Repartir du head #235. Ce checkpoint garde les résultats de CI sans modifier les heads de la pile.
+
+| PR et head exact | Run | État observé | Archives scientifique et formelle | Certification |
+| --- | --- | --- | --- | --- |
+| [#229](https://github.com/Antoine310/scientist_parseur/pull/229) `3f5e416783de92a47bb688134633090be289f015` | [47641202385](https://github.com/Antoine310/scientist_parseur/actions/runs/47641202385) | 50/50, archives auditées | [15984127655](https://github.com/Antoine310/scientist_parseur/actions/runs/47641202385/artifacts/15984127655), [15984346732](https://github.com/Antoine310/scientist_parseur/actions/runs/47641202385/artifacts/15984346732) | [7456390797](https://github.com/Antoine310/scientist_parseur/pull/229#issuecomment-7456390797) |
+| [#230](https://github.com/Antoine310/scientist_parseur/pull/230) `8c8d9298fd46390cb0da56bd2149140eb5098e3f` | [47641329228](https://github.com/Antoine310/scientist_parseur/actions/runs/47641329228) | 50/50, archives auditées | [15984597459](https://github.com/Antoine310/scientist_parseur/actions/runs/47641329228/artifacts/15984597459), [15984530569](https://github.com/Antoine310/scientist_parseur/actions/runs/47641329228/artifacts/15984530569) | [7456443602](https://github.com/Antoine310/scientist_parseur/pull/230#issuecomment-7456443602) |
+| [#231](https://github.com/Antoine310/scientist_parseur/pull/231) `69628deaeafba7a63e860922eaef4eebb3dc7b9e` | [47641563089](https://github.com/Antoine310/scientist_parseur/actions/runs/47641563089) | CI terminée (success) | — | — |
+| [#232](https://github.com/Antoine310/scientist_parseur/pull/232) `7a69e479823a98f67c39c5295ab5e12dc3e1acc7` | [47641769383](https://github.com/Antoine310/scientist_parseur/actions/runs/47641769383) | CI en cours | — | — |
+| [#233](https://github.com/Antoine310/scientist_parseur/pull/233) `b6c95f9ea8374f5be3b025cfa72e2b409c7f7f1a` | [47641996645](https://github.com/Antoine310/scientist_parseur/actions/runs/47641996645) | CI en cours | — | — |
+| [#234](https://github.com/Antoine310/scientist_parseur/pull/234) `857ec0764a5714574e02b5c50f620000a30e08a7` | [47642377453](https://github.com/Antoine310/scientist_parseur/actions/runs/47642377453) | CI en cours | — | — |
+| [#235](https://github.com/Antoine310/scientist_parseur/pull/235) `0112ab4ab11196de18e45ebf3f90f6dc4244307d` | [47642751739](https://github.com/Antoine310/scientist_parseur/actions/runs/47642751739) | En file | — | — |
+
+`main` est à `2fb928542ae7d834189417a412613a3824b02361`. Les obligations post-fusion restent ouvertes.
+
+La suite Cloud du head compte 3 879 réussites et dix ignorés. Le contre-audit local retrouve 148 essais CPU. Les analyses ajoutées relient PC/mot et OBI, confrontent les accès alignés à l’ISA et distingue les battements des accès fractionnés.
+
+Prochain contrat. Prouver le chevauchement de la première réponse et du second grant. Conserver le retrait et les limites des erreurs mémoire comme obligations distinctes.
