@@ -43,7 +43,7 @@ def enabled_word(value, enable):
 
 
 def verify_transcript(log, words, stalled, *, data_transactions=None, expected_fetch=None, rom_words=64,
-                      sleeping_cycles=(), data_response_delay=1, expect_data_wait=None, load_response_delay=None, load_response_delays=None):
+                      sleeping_cycles=(), data_response_delay=1, expect_data_wait=None, load_response_delay=None, load_response_delays=None, store_response_delays=None):
     events = defaultdict(list)
     hex_fields = {"IF_ACCEPT", "IF_RESPONSE", "IF_WAIT", "STORE", "DATA_WAIT",
                   "LOAD", "LOAD_WAIT", "LOAD_RESPONSE"}
@@ -82,11 +82,13 @@ def verify_transcript(log, words, stalled, *, data_transactions=None, expected_f
         assert load_response_delay is None and len(load_response_delays) == len(events["LOAD"])
     assert all(delay >= 1 for delay in load_response_delays)
     per_load = dict(zip((row[0] for row in events["LOAD"]), load_response_delays, strict=True))
-    assert events["DATA_RESPONSE"] == [
-        (c + (per_load[c] if kind == "load" and explicit_load_delays
-              else data_response_delay if index == 0 else 1),)
-        for index, (c, kind, *_) in enumerate(data)
-    ]
+    per_store = {}
+    if store_response_delays is not None:
+        assert len(store_response_delays) == len(events["STORE"]) and all(d >= 1 for d in store_response_delays)
+        per_store = dict(zip((row[0] for row in events["STORE"]), store_response_delays, strict=True))
+    explicit = {**(per_load if explicit_load_delays else {}), **per_store}
+    assert events["DATA_RESPONSE"] == [(c + explicit.get(c, data_response_delay if index == 0 else 1),)
+                                       for index, (c, *_) in enumerate(data)]
     assert events["LOAD_RESPONSE"] == [(c + per_load[c], address, value)
                                        for c, address, value, _ in events["LOAD"]]
     assert bool(events["IF_WAIT"]) == stalled

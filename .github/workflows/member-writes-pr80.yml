@@ -1302,6 +1302,11 @@ jobs:
           python -m pytest -q tests/test_core_split_latency_pr234.py
           python -m scripts.run_core_memory_pr204 --out reports/pr234 --reports-root reports --split-latency
 
+      - name: PR238 physical visibility between split store grants
+        run: |
+          python -m pytest -q tests/test_core_split_store_pr238.py
+          python -m scripts.run_core_memory_pr204 --out reports/pr238 --reports-root reports --split-store
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1834,3 +1839,6 @@ jobs:
             reports/pr234/**/summary.json
             reports/pr234/**/*.log
             reports/pr234/**/*.hex
+            reports/pr238/**/summary.json
+            reports/pr238/**/*.log
+            reports/pr238/**/*.hex

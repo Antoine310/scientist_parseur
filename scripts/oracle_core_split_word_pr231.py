@@ -54,11 +54,13 @@ def verify(log, name, words, stalled):
                             ((6, 2), (7, 2 + beats)), beats, memory_size=0)
 
 
-def verify_footprint(log, words, stalled, offset, operations, scopes, beats, *, memory_size, load_response_delays=None, expect_data_wait=None):
+def verify_footprint(log, words, stalled, offset, operations, scopes, beats, *, memory_size, load_response_delays=None,
+                     store_response_delays=None, expect_data_wait=None):
     lines, operands = parse_operands(log)
     bus, samples = parse("\n".join(lines))
     evidence = verify_transcript("\n".join(bus), words, stalled, data_transactions=operations,
-                                 load_response_delays=load_response_delays, expect_data_wait=expect_data_wait)
+                                 load_response_delays=load_response_delays, store_response_delays=store_response_delays,
+                                 expect_data_wait=expect_data_wait)
     done, = [int(line.split()[1]) for line in bus if line.startswith("CPU_DONE ")]
     assert [s.cycle for s in samples] == [int(line.split()[1]) for line in bus if line.startswith("CPU_STATE ")] + [done]
     assert [s.cycle for s in samples if s.bus & 6 == 6] == [int(line.split()[1]) for line in bus
@@ -73,8 +75,9 @@ def verify_footprint(log, words, stalled, offset, operations, scopes, beats, *, 
         outstanding += int(grant) - int(response)
     assert outstanding == 0
     by_cycle = {s.cycle: s for s in samples}
-    delays = iter([1] * sum(op[0] == "load" for op in operations) if load_response_delays is None else load_response_delays)
-    response_delays = [next(delays) if op[0] == "load" else 1 for op in operations]
+    delays = {"load": iter(load_response_delays) if load_response_delays is not None else None,
+              "store": iter(store_response_delays) if store_response_delays is not None else None}
+    response_delays = [next(delays[kind]) if delays[kind] is not None else 1 for kind, *_ in operations]
     scoped = []
     for idx, start in scopes:
         write = int(words[idx] & 127 == 0x23)

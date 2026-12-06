@@ -1,0 +1,7 @@
+# Visibilité des deux grants d'un store fractionné dans la RAM du banc
+
+Les images SW aux offsets 0 à 3 et SH aux offsets 1 et 3 sont rejouées sur le cœur épinglé, chacune dans les deux profils de bus. Pour un accès fractionné, la RAM du banc retarde la réponse du premier battement de huit fronts. Chaque écriture de la RAM reste appliquée au grant et par voie active. Un moniteur mesure les deux mots de RAM avant et après chaque front. L'oracle applique indépendamment les écritures accordées et rapproche les états RAM des adresses, des masques et du PC EX.
+
+Les huit trajectoires fractionnées présentent chacune huit fronts où seul le premier mot a changé après le premier grant. Le second grant arrive au front de réponse du premier battement. Dans le témoin SW à `0x43`, les mots passent de `ffffffff/ffffffff` à `78ffffff/ffffffff`, puis à `78ffffff/ff123456`. Dans le témoin SH à la même adresse, ils passent à `e5ffffff/ffffffff`, puis à `e5ffffff/ffffff80`. Les quatre témoins sans fractionnement effectuent toute l'écriture au seul grant. Les valeurs relues et les octets voisins restent vérifiés.
+
+Les douze trajectoires fournissent 134 transactions OBI et 649 fronts de vérification de mémoire. Les 64 fronts cumulatifs où seul le premier mot est modifié sont une observation du modèle de RAM avec ce protocole. Le contrat n'introduit ni observateur concurrent ni région mémoire à accès atomique. Les garanties d'une autre interconnexion, l'atomicité au niveau système et les erreurs entre battements restent à caractériser.
