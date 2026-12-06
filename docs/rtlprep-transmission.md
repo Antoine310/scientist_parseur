@@ -579,3 +579,7 @@ Le [contrat #233](lsu-byte-lanes-formal-pr233.md) prouve l'adresse, les voies et
 ### Jalon #234 en brouillon
 
 Le [contrat #234](core-split-latency-pr234.md) observe huit trajectoires avec réponses `8/1` et `1/8`, 100 transactions et 482 fronts. Douze accès LW/LH/LHU réconcilient le premier mot conservé et la valeur WB finale. Rejeu Cloud `/workspace/work/resume-audits/pr234-latency-verified/run-9vt71w6q/summary.json`. La suite donne 3 879 tests réussis et dix ignorés, et les 140 essais précédents sont rejoués. CI et audit d'archives restent à constater. Reprendre par une preuve séquentielle sur le LSU isolé avec données symboliques et hypothèses écrites sur les deux réponses, puis revenir à la retraite et aux limites des erreurs mémoire.
+
+### Jalon #235 en brouillon
+
+Le [contrat #235](lsu-split-load-formal-pr235.md) prouve par induction l'assemblage sériel à l'offset 3 sur le LSU et l'adaptateur OBI épinglés. Trois témoins de couverture et un contre-exemple du moniteur mutant sont relus aux ports du module officiel. Rejeu avec matérialisation des sources `/workspace/work/resume-audits/pr235-formal-final/run-eqinc9yg/summary.json`. La suite donne 3 879 tests réussis et dix ignorés. CI et audit d'archives restent à constater. Reprendre par le cas de grant simultané à la première réponse, puis par la trace des événements architecturaux et ses limites.

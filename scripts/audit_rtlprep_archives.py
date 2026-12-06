@@ -232,7 +232,60 @@ def audit_lsu_lanes(archive, revision, official):
     return {"proof": result["proof"], "mutant": result["mutant"]}
 
 
+def audit_lsu_split(archive, revision, official):
+    from scripts.cv32e40p_pr63 import COMMIT, blob_bytes
+    from scripts.oracle_lsu_split_formal_pr235 import LABELS, MUTANT, PROBE, TOP, witness
+    from scripts.run_lsu_byte_lanes_pr233 import PINS
+    from scripts.run_lsu_split_formal_pr235 import ASSUMPTIONS, DEPTH, PROFILES, SCOPE
+    from scripts.run_reset_formal_pr48 import config
+
+    name = named(archive, "pr235-formal/", "/summary.json")
+    root = name.rsplit("/", 1)[0]
+    result = obj(archive, name)
+    assert result["status"] == "passed" and result["upstream_commit"] == COMMIT
+    assert result["scope"] == SCOPE and result["official_git_blobs"] == PINS
+    assert result["parameters"] == {"PULP_OBI": 0, "TRANS_STABLE": 1}
+    assert result["profiles"] == PROFILES and result["assumptions"] == ASSUMPTIONS
+    files = {}
+    for key, blob in PINS.items():
+        raw = (official / key).read_bytes()
+        assert blob_bytes(raw) == blob
+        files[Path(key).name] = raw
+    for stem in (PROBE, TOP):
+        files[stem + ".sv"] = source_bytes(revision, f"tests/fixtures/{stem}.sv")
+    facts = {}
+    assert result["tasks"].keys() == {"prove", "cover", "bmc"}
+    for mode, record in result["tasks"].items():
+        directory = root + "/" + mode
+        negative = mode == "bmc"
+        top = TOP + ("_mutant" if negative else "")
+        assert record["source_sha256"].keys() == files.keys()
+        for label, raw in files.items():
+            assert archive.read(directory + "/" + label) == raw
+            assert record["source_sha256"][label] == sha256(raw).hexdigest()
+        task = archive.read(directory + "/task.sby").decode()
+        assert any(task == config(mode, list(files), top, plugin=plugin, slang_top=PROBE, depth=DEPTH)
+                   for plugin in (False, True))
+        verdict, code = ("FAIL", 2) if negative else ("PASS", 0)
+        assert (record["mode"], record["sby_status"], record["returncode"]) == (mode, verdict, code)
+        assert record["status"] == ("expected_counterexample" if negative else "passed")
+        log = archive.read(directory + "/console.log")
+        assert f"DONE ({verdict}, rc={code})".encode() in log
+        if mode == "prove":
+            assert b"successful proof by k-induction" in log and not record["traces"]
+            facts[mode] = "k-induction"
+        else:
+            traces = {path: witness(archive.read(directory + "/" + path).decode(), negative) for path in record["traces"]}
+            assert record["witnesses"] == traces and len(traces) == (1 if negative else len(LABELS))
+            assert {r["label"] for r in traces.values()} == ({MUTANT} if negative else set(LABELS))
+            facts[mode] = traces
+    return facts
+
+
 def audit_formal(archive, pr, revision, official):
+    if pr >= 235:
+        return {"lsu_split": audit_lsu_split(archive, revision, official),
+                "historical": audit_formal(archive, 234, revision, official)}
     if pr >= 233:
         return {"lsu_lanes": audit_lsu_lanes(archive, revision, official),
                 "historical": audit_formal(archive, 232, revision, official)}
@@ -1048,7 +1101,7 @@ def main():
     if not __debug__:
         raise RuntimeError("Archive audit requires active assertions")
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("pr", type=int, choices=range(191, 235))
+    p.add_argument("pr", type=int, choices=range(191, 236))
     p.add_argument("head")
     p.add_argument("member", type=Path)
     p.add_argument("member_digest")
