@@ -563,3 +563,7 @@ Le [contrat #229](core-memory-provenance-pr229.md) attribue 52 transactions à l
 ### Jalon #230 en brouillon
 
 Le [contrat #230](core-memory-isa-pr230.md) rapproche les 52 effets alignés des seize trajectoires #229 en rattachant chaque callback de l'oracle externe au pas qui l'a émis. Le rejeu Cloud `/workspace/work/resume-audits/pr230-isa/run-oz_ib9u5/summary.json` et le contre-audit de l'archive locale concordent. La suite compte 3 859 tests réussis et dix ignorés. CI et audit d'archives restent à constater. Reprendre par les accès mot franchissant une limite de mot et les rattacher à plusieurs battements sans compter plusieurs instructions.
+
+### Jalon #231 en brouillon
+
+Le [contrat #231](core-split-word-pr231.md) relie les battements OBI des offsets 0 à 3 à une admission unique par instruction. Huit trajectoires, 84 transactions, 398 échantillons EX et 28 battements pour les seize accès testés. Les trois offsets non alignés retrouvent les masques `e/1`, `c/3` et `8/7` en lecture et en écriture et la même valeur de signature. Rejeu `/workspace/work/resume-audits/pr231-split-final/run-y_a2bktt/summary.json`. Quatre tests ciblés et 3 863 tests Python réussissent, dix sont ignorés. CI et audit d'archives restent à constater. Reprendre par SH/LH/LHU au seuil de mot et ses témoins dans un seul mot.
