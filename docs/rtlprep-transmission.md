@@ -571,3 +571,7 @@ Le [contrat #231](core-split-word-pr231.md) relie les battements OBI des offsets
 ### Jalon #232 en brouillon
 
 Le [contrat #232](core-split-halfword-pr232.md) distingue l'offset impair 1 à battement unique et l'offset 3 à deux battements. LH et LHU diffèrent quand le bit 15 vaut 1. Seize trajectoires, 188 transactions, 870 échantillons EX et 60 battements pour les 48 accès demi-mot. Rejeu `/workspace/work/resume-audits/pr232-half-final/run-83y6vvpq/summary.json`. La suite donne 3 867 tests réussis et dix ignorés. Rejeu #231 et audit d'archive locale concordants, CI et audit distant à constater. Reprendre par les masques, l'adresse de phase et la rotation des données du LSU au niveau de ses ports.
+
+### Jalon #233 en brouillon
+
+Le [contrat #233](lsu-byte-lanes-formal-pr233.md) prouve l'adresse, les voies et la rotation de données pour les phases valides du LSU et de son adaptateur OBI épinglés. Le contre-exemple du mutant retrouve un masque de première phase `8` contre le masque `1` du second battement. Rejeu avec matérialisation des sources `/workspace/work/resume-audits/pr233-formal-ci-entry/run-34g4ae6y/summary.json`. Huit tests ciblés et 3 875 tests Python réussissent, dix sont ignorés. CI et audit d'archives restent à constater. Reprendre par les latences dissymétriques des deux battements puis par l'origine de la valeur reconstituée.

@@ -1304,3 +1304,5 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR231-CORE-SPLIT-WORD-BEATS-01 · P1** — le [contrat #231](core-split-word-pr231.md) vérifie les quatre offsets, les masques, la provenance PC et le résultat des accès LW/SW. Ajouter les demi-mots et l'extension de signe, puis étudier les délais propres à chaque battement et les limites en cas d'erreur.
 
 - [~] **PR232-CORE-SPLIT-HALF-SIGN-01 · P1** — le [contrat #232](core-split-halfword-pr232.md) vérifie SH, LH et LHU avec deux signes et quatre offsets. L'occurrence à l'offset 1 reste sur un battement. Poursuivre par le formel de génération des voies sur le LSU officiel et les délais de réponse dissymétriques.
+
+- [~] **PR233-LSU-OBI-BYTE-LANES-FORMAL-01 · P1** — le [contrat #233](lsu-byte-lanes-formal-pr233.md) prouve l'égalité locale des champs de transaction avec le modèle d'octets. Il reste à observer les réponses différées de chaque battement et à établir la composition de la donnée sur plusieurs fronts.

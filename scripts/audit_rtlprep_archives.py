@@ -203,7 +203,39 @@ def audit_forwarding_priority(archive, revision, official, *, formal):
     return evidence
 
 
+def audit_lsu_lanes(archive, revision, official):
+    from scripts.cv32e40p_pr63 import COMMIT, blob_bytes
+    from scripts.oracle_lsu_byte_lanes_pr233 import witness
+    from scripts.run_lsu_byte_lanes_pr233 import PINS, SCOPE, TOP
+
+    name = named(archive, "pr233-formal/", "/summary.json")
+    directory = name.rsplit("/", 1)[0]
+    result = obj(archive, name)
+    assert result["status"] == "passed" and result["upstream_commit"] == COMMIT
+    assert result["scope"] == SCOPE and result["official_git_blobs"] == PINS
+    assert result["parameters"] == {"PULP_OBI": 0, "TRANS_STABLE": 1} and result["reachability"] == "not_proven"
+    sources = {f"{TOP}.sv": source_bytes(revision, f"tests/fixtures/{TOP}.sv")}
+    for key, blob in PINS.items():
+        data = (official / key).read_bytes()
+        assert blob_bytes(data) == blob
+        sources[Path(key).name] = data
+    assert result["files"].keys() == sources.keys() | {"proof.log", "mutant.log"}
+    for file, digest in result["files"].items():
+        data = archive.read(directory + "/" + file)
+        assert sha256(data).hexdigest() == digest
+        if file in sources:
+            assert data == sources[file]
+    proof, mutant = [archive.read(directory + "/" + file).decode() for file in ("proof.log", "mutant.log")]
+    assert "-G MUTATE_SECOND_MASK=0" in proof and "sat -verify -prove match 1" in proof
+    assert "SAT proof finished - no model found: SUCCESS!" in proof and result["proof"] == "unsat_mismatch"
+    assert "-G MUTATE_SECOND_MASK=1" in mutant and result["mutant"] == witness(mutant)
+    return {"proof": result["proof"], "mutant": result["mutant"]}
+
+
 def audit_formal(archive, pr, revision, official):
+    if pr >= 233:
+        return {"lsu_lanes": audit_lsu_lanes(archive, revision, official),
+                "historical": audit_formal(archive, 232, revision, official)}
     if pr >= 223:
         return {"forwarding": audit_forwarding_priority(archive, revision, official, formal=True),
                 "historical": audit_formal(archive, 222, revision, official)}
@@ -1004,7 +1036,7 @@ def main():
     if not __debug__:
         raise RuntimeError("Archive audit requires active assertions")
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("pr", type=int, choices=range(191, 233))
+    p.add_argument("pr", type=int, choices=range(191, 234))
     p.add_argument("head")
     p.add_argument("member", type=Path)
     p.add_argument("member_digest")
