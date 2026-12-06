@@ -599,3 +599,7 @@ Le [contrat #238](core-split-store-visibility-pr238.md) vérifie la visibilité 
 ### Jalon #239 en brouillon
 
 Le [contrat #239](lsu-error-boundary-pr239.md) vérifie les deux attaches à zéro du cœur épinglé et la qualification locale des diagnostics LSU/OBI sous SAT. Le mutant qui confond fil brut et réponse valide produit un contre-exemple. Rejeu Cloud `/workspace/work/resume-audits/pr239-errors-final/run-16ybwqjh/summary.json`, retour #233 `/workspace/work/resume-audits/pr239-lanes-regression/run-widtn47q/summary.json`. La suite donne 3 882 réussites et dix ignorés. CI et audit d'archives restent à constater. Reprendre par une exception accessible dans ce cœur épinglé, en distinguant code d'exception, prévention d'effets du chemin écarté et événement de retrait.
+
+### Jalon #240 en brouillon
+
+Le [contrat #240](core-illegal-after-load-pr240.md) vérifie huit trajectoires avec opcode réservé ou NOP et load de un ou 32 fronts. Dans le profil direct retardé, l'exception est signalée au cycle 19, le load répond au cycle 51, et le handler est recherché au cycle 53. Cause 2, `mepc=0x118`, reprise `0x120` et quatre témoins positifs de store plus jeune. Rejeu Cloud `/workspace/work/resume-audits/pr240-illegal-final/run-dbsd_40d/summary.json`. La suite donne 3 883 tests réussis et dix ignorés. CI et audit d'archives restent à constater. Reprendre par l'oracle ISA de l'exception et l'attribution des événements et effets aux instructions conservées ou annulées.

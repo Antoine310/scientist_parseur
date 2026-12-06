@@ -1307,6 +1307,11 @@ jobs:
           python -m pytest -q tests/test_core_split_store_pr238.py
           python -m scripts.run_core_memory_pr204 --out reports/pr238 --reports-root reports --split-store
 
+      - name: PR240 illegal instruction with an older load outstanding
+        run: |
+          python -m pytest -q tests/test_core_illegal_pr240.py
+          python -m scripts.run_core_memory_pr204 --out reports/pr240 --reports-root reports --illegal-load
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1842,3 +1847,6 @@ jobs:
             reports/pr238/**/summary.json
             reports/pr238/**/*.log
             reports/pr238/**/*.hex
+            reports/pr240/**/summary.json
+            reports/pr240/**/*.log
+            reports/pr240/**/*.hex

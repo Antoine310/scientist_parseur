@@ -750,7 +750,7 @@ def audit_cpu(archive, pr, revision, official):
     from scripts.rtl_fixtures import load_lock
     facts = {}
     parent_data = None
-    for n in (203, 204, 205, 207, 208, 210, 211, 212, 213, 215, 218, 219, 221, 222, 224, 225, 226, 227, 229, 231, 232, 234, 238):
+    for n in (203, 204, 205, 207, 208, 210, 211, 212, 213, 215, 218, 219, 221, 222, 224, 225, 226, 227, 229, 231, 232, 234, 238, 240):
         if n > pr:
             break
         name = named(archive, f"pr{n}/", "/summary.json")
@@ -820,6 +820,11 @@ def audit_cpu(archive, pr, revision, official):
             assert (result["pr203_summary_sha256"], result["model_sha256"]) == parent_data
             assert result["scope"] == "bounded_whole_core_multicycle_div_rem"
             programs = division
+        elif n == 240:
+            from scripts.oracle_core_illegal_pr240 import PROGRAMS as illegal, SCOPE, verify as verify_illegal
+            assert (result["pr203_summary_sha256"], result["model_sha256"]) == parent_data
+            assert result["scope"] == SCOPE
+            programs = illegal
         elif n == 238:
             from scripts.oracle_core_split_store_pr238 import PROGRAMS as visible_store, SCOPE, verify as verify_store
             assert (result["pr203_summary_sha256"], result["model_sha256"]) == parent_data
@@ -895,7 +900,7 @@ def audit_cpu(archive, pr, revision, official):
             assert case["program_sha256"] == sha256(padded).hexdigest()
             assert case["transcript_sha256"] == sha256(transcript).hexdigest()
             words = programs[program]
-            rom_words = ROM_WORDS if n in (207, 208, 211) or (n == 212 and len(words) > 64) else 64
+            rom_words = ROM_WORDS if n in (207, 208, 211, 240) or (n == 212 and len(words) > 64) else 64
             assert [int(line, 16) for line in padded.splitlines()] == [*words, *([NOP] * (rom_words - len(words)))]
             extra = {}
             if n == 204:
@@ -904,7 +909,16 @@ def audit_cpu(archive, pr, revision, official):
                 extra["data_transactions"] = transactions
             elif n == 205:
                 extra["data_transactions"] = interpret(words)
-            if n == 238:
+            if n == 240:
+                evidence = verify_illegal(transcript.decode(), program, words, mode == "stalled")
+                trap = evidence["trap_observation"]
+                assert bool(trap) == program.startswith("illegal_trap_")
+                if trap:
+                    assert evidence["store_signature"][1:3] == [[0x50, 2, 15], [0x54, 0x118, 15]]
+                else:
+                    assert evidence["store_signature"][1] == [0x48, 19, 15]
+                assert evidence["store_signature"][-1] == [0x44, 26, 15]
+            elif n == 238:
                 evidence = verify_store(transcript.decode(), program, words, mode == "stalled")
                 offset = int(program[-1])
                 split = (offset != 0 if "_word_" in program else offset == 3)
@@ -1134,7 +1148,7 @@ def main():
     if not __debug__:
         raise RuntimeError("Archive audit requires active assertions")
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("pr", type=int, choices=range(191, 240))
+    p.add_argument("pr", type=int, choices=range(191, 241))
     p.add_argument("head")
     p.add_argument("member", type=Path)
     p.add_argument("member_digest")
