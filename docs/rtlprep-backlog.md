@@ -1322,3 +1322,5 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR240-CORE-ILLEGAL-OLDER-LOAD-01 · P1** — le [contrat #240](core-illegal-after-load-pr240.md) lie un opcode réservé au flush, au maintien du load plus ancien et à l'absence de requête du store plus jeune dans quatre cas. Poursuivre la comparaison des effets avec un oracle ISA supportant l'exception illégale et la reprise MRET.
 
 - [~] **PR241-CORE-ILLEGAL-ISA-PROVENANCE-01 · P1** — le [contrat #241](core-illegal-external-isa-pr241.md) rapproche les PC/mots, la cause, la reprise et les effets mémoire des huit trajectoires de l'ISA indépendante. Poursuivre les traces d'engagement temporel et de retrait sous blocage, sans utiliser directement un compteur ID comme oracle de retraite.
+
+- [~] **PR242-MINSTRET-SPLIT-LOAD-TIMING-01 · P1** — le [contrat #242](core-split-load-minstret-pr242.md) relie l'événement du load fractionné à une variation de compteur dès le début de l'accès, plusieurs fronts avant la dernière réponse. Poursuivre les événements matériels de fin d'instruction, les annulations et l'attribution du retrait.
