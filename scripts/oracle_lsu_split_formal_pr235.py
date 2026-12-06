@@ -8,8 +8,11 @@ LABELS = ("word", "signed_half", "unsigned_half")
 MUTANT = "first_byte_taken_from_second_response"
 
 
-def witness(text, mutant=False):
-    scope = (TOP + "_mutant", "altered") if mutant else (TOP,)
+def witness(text, mutant=False, *, overlap=False):
+    if overlap:
+        scope = (TOP + "_overlap_mutant", "altered", "properties") if mutant else (TOP + "_overlap", "properties")
+    else:
+        scope = (TOP + "_mutant", "altered") if mutant else (TOP,)
     pins = ("clk", "rst_n", "req", "second", "grant", "response", "size", "sign_extension", "rdata", "obi_req",
             "lsu_value", "buffered", "pending", "saved_size", "saved_offset", "saved_sign", "saved_store")
     observed = (*pins, "advance", "phase", "profile", "waited", "first_word", "second_word")
@@ -24,6 +27,7 @@ def witness(text, mutant=False):
     assert not rows[0]["rst_n"]
     saw_first = False
     observed_wait = False
+    overlapped = False
     for before, after in zip(rows, rows[1:]):
         if before["rst_n"] != after["rst_n"]:
             assert before["clk"] == after["clk"]
@@ -33,11 +37,15 @@ def witness(text, mutant=False):
         if before["phase"] == 1 and before["response"]:
             assert before["rdata"] == after["buffered"] == before["first_word"]
             saw_first = True
+            if before["grant"]:
+                assert before["obi_req"] and before["pending"] == after["pending"] == 1
+                assert after["phase"] == 3
+                overlapped = True
         if before["phase"] == 3 and not before["response"]:
             assert before["buffered"] == after["buffered"] == before["first_word"]
             observed_wait = True
     finals = [r for r in rows if r["rst_n"] and r["phase"] == 3 and r["response"]]
-    assert saw_first and finals
+    assert saw_first and finals and overlapped == overlap
     last = finals[-1]
     profile = last["profile"]
     first, second = last["first_word"], last["second_word"]
@@ -50,4 +58,5 @@ def witness(text, mutant=False):
         assert observed_wait and last["waited"]
         assert expected != 0 if profile == 0 else second & 128
     return {"label": MUTANT if mutant else LABELS[profile], "first_word": first, "second_word": second,
-            "lsu_value": expected, "monitor_value": last["expected"] if mutant else expected}
+            "lsu_value": expected, "monitor_value": last["expected"] if mutant else expected,
+            **({"concurrent_grant_and_first_response": True} if overlap else {})}

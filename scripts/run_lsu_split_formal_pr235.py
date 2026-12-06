@@ -17,9 +17,11 @@ PROFILES = ["LW", "LH", "LHU"]
 ASSUMPTIONS = ["initial_reset_asserted", "clock_stable_when_reset_changes", "offset_three",
                "two_grants_and_two_ordered_separate_responses", "no_bus_error"]
 DEPTH = 14
+OVERLAP_SCOPE = "pinned_lsu_overlapped_split_load_assembly"
+OVERLAP_ASSUMPTIONS = [*ASSUMPTIONS[:3], "two_ordered_responses_with_optional_concurrent_second_grant", ASSUMPTIONS[-1]]
 
 
-def execute(out, official):
+def execute(out, official, *, overlap=False):
     entry, = [e for e in load_lock() if e["repository"] == "openhwfoundation/cv32e40p"]
     upstream = safe_path(ROOT, entry["destination"])
     trees = [upstream] if official is None else [upstream, official]
@@ -27,9 +29,9 @@ def execute(out, official):
         raise ValueError("output must be disjoint from official RTL")
     out.mkdir(parents=True, exist_ok=True)
     work = Path(tempfile.mkdtemp(prefix="run-", dir=out))
-    summary = {"status": "failed", "scope": SCOPE, "upstream_commit": COMMIT, "official_git_blobs": PINS,
+    summary = {"status": "failed", "scope": OVERLAP_SCOPE if overlap else SCOPE, "upstream_commit": COMMIT, "official_git_blobs": PINS,
                "parameters": {"PULP_OBI": 0, "TRANS_STABLE": 1}, "profiles": PROFILES,
-               "assumptions": ASSUMPTIONS, "tasks": {}}
+               "assumptions": OVERLAP_ASSUMPTIONS if overlap else ASSUMPTIONS, "tasks": {}}
     try:
         if official is None:
             run(ROOT, install=True, entries=[entry])
@@ -41,14 +43,14 @@ def execute(out, official):
         for mode in ("prove", "cover", "bmc"):
             directory = work / mode
             negative = mode == "bmc"
-            top = TOP + ("_mutant" if negative else "")
+            top = TOP + ("_overlap" if overlap else "") + ("_mutant" if negative else "")
             result = task(directory, [*rtl, *fixture], top, mode, plugin=plugin, slang_top=PROBE, depth=DEPTH)
             summary["tasks"][mode] = result
             assert result["status"] == ("expected_counterexample" if negative else "passed"), result
             design = (directory / "work/model/design.log").read_text()
             assert "Warning: input port " not in design and "is used but has no driver" not in design
             if mode != "prove":
-                evidence = {path: witness((directory / path).read_text(), negative) for path in result["traces"]}
+                evidence = {path: witness((directory / path).read_text(), negative, overlap=overlap) for path in result["traces"]}
                 assert {r["label"] for r in evidence.values()} == ({MUTANT} if negative else set(LABELS))
                 assert len(evidence) == (1 if negative else len(LABELS))
                 result["witnesses"] = evidence
@@ -66,5 +68,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--source-root", type=Path)
+    parser.add_argument("--overlap", action="store_true")
     args = parser.parse_args()
-    execute(args.out.resolve(), args.source_root.resolve() if args.source_root else None)
+    execute(args.out.resolve(), args.source_root.resolve() if args.source_root else None, overlap=args.overlap)
