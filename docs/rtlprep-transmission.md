@@ -567,3 +567,7 @@ Le [contrat #230](core-memory-isa-pr230.md) rapproche les 52 effets alignés des
 ### Jalon #231 en brouillon
 
 Le [contrat #231](core-split-word-pr231.md) relie les battements OBI des offsets 0 à 3 à une admission unique par instruction. Huit trajectoires, 84 transactions, 398 échantillons EX et 28 battements pour les seize accès testés. Les trois offsets non alignés retrouvent les masques `e/1`, `c/3` et `8/7` en lecture et en écriture et la même valeur de signature. Rejeu `/workspace/work/resume-audits/pr231-split-final/run-y_a2bktt/summary.json`. Quatre tests ciblés et 3 863 tests Python réussissent, dix sont ignorés. CI et audit d'archives restent à constater. Reprendre par SH/LH/LHU au seuil de mot et ses témoins dans un seul mot.
+
+### Jalon #232 en brouillon
+
+Le [contrat #232](core-split-halfword-pr232.md) distingue l'offset impair 1 à battement unique et l'offset 3 à deux battements. LH et LHU diffèrent quand le bit 15 vaut 1. Seize trajectoires, 188 transactions, 870 échantillons EX et 60 battements pour les 48 accès demi-mot. Rejeu `/workspace/work/resume-audits/pr232-half-final/run-83y6vvpq/summary.json`. La suite donne 3 867 tests réussis et dix ignorés. Rejeu #231 et audit d'archive locale concordants, CI et audit distant à constater. Reprendre par les masques, l'adresse de phase et la rotation des données du LSU au niveau de ses ports.

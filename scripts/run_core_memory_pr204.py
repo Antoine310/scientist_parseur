@@ -43,6 +43,7 @@ from scripts.oracle_core_memory_provenance_pr229 import (
     verify as provenance_evidence,
 )
 from scripts.oracle_core_split_word_pr231 import PROGRAMS as SPLIT_PROGRAMS, SCOPE as SPLIT_SCOPE, verify as split_evidence
+from scripts.oracle_core_split_half_pr232 import PROGRAMS as HALF_PROGRAMS, SCOPE as HALF_SCOPE, verify as half_evidence
 from scripts.rtl_fixtures import load_lock
 from scripts.run_core_boot_pr203 import FIXTURE, ROOT, TOP
 from scripts.run_non_selection_literals_pr157 import load
@@ -50,7 +51,7 @@ from scripts.run_non_selection_literals_pr157 import load
 
 def execute(out, reports_root, *, byte_lanes=False, trap=False, irq=False, wfi=False, wfi_trap=False,
             id_events=False, minstret=False, division=False, divider_backpressure=False, divider_register=False,
-            divider_consumer=False, load_consumer=False, load_waw=False, load_register=False, branch_load=False, branch_store=False, memory_provenance=False, split_word=False):
+            divider_consumer=False, load_consumer=False, load_waw=False, load_register=False, branch_load=False, branch_store=False, memory_provenance=False, split_word=False, split_half=False):
     out = out.resolve()
     if "official_sources" in out.parts or any(
         out.is_relative_to((ROOT / entry["destination"]).resolve()) for entry in load_lock()
@@ -93,6 +94,8 @@ def execute(out, reports_root, *, byte_lanes=False, trap=False, irq=False, wfi=F
         scope = PROVENANCE_SCOPE
     if split_word:
         scope = SPLIT_SCOPE
+    if split_half:
+        scope = HALF_SCOPE
     summary = {"status": "failed", "scope": scope,
                "retirement_trace": "not_observed", "formal_proof": "not_performed", "cases": {}}
     try:
@@ -111,7 +114,7 @@ def execute(out, reports_root, *, byte_lanes=False, trap=False, irq=False, wfi=F
                                        (divider_consumer, CONSUMER_PROGRAMS), (load_consumer, LOAD_PROGRAMS),
                                        (load_waw or load_register, WAW_PROGRAMS), (branch_load, BRANCH_LOAD_PROGRAMS),
                                        (branch_store, BRANCH_STORE_PROGRAMS), (memory_provenance, PROVENANCE_PROGRAMS),
-                                       (split_word, SPLIT_PROGRAMS)):
+                                       (split_word, SPLIT_PROGRAMS), (split_half, HALF_PROGRAMS)):
             if selected:
                 programs = alternatives
         for name, words in programs.items():
@@ -152,8 +155,9 @@ def execute(out, reports_root, *, byte_lanes=False, trap=False, irq=False, wfi=F
                                     "+divider_operand", "+divider_regfile"))
                 if memory_provenance:
                     command.append("+trace_memory_ex")
-                if split_word:
-                    command.extend(("+byte_lanes", "+finish_addr=58", "+trace_memory_ex", "+divider_operand"))
+                if split_word or split_half:
+                    finish = "5c" if split_half else "58"
+                    command.extend(("+byte_lanes", f"+finish_addr={finish}", "+trace_memory_ex", "+divider_operand"))
                 masked = irq and name == "irq_globally_masked"
                 if irq:
                     command.append("+irq")
@@ -170,7 +174,9 @@ def execute(out, reports_root, *, byte_lanes=False, trap=False, irq=False, wfi=F
                 with transcript.open("w") as stream:
                     subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True, timeout=30)
                 log = transcript.read_text()
-                if split_word:
+                if split_half:
+                    evidence = half_evidence(log, name, words, stalled)
+                elif split_word:
                     evidence = split_evidence(log, name, words, stalled)
                 elif memory_provenance:
                     evidence = provenance_evidence(log, name, words, stalled)
@@ -244,10 +250,11 @@ if __name__ == "__main__":
     group.add_argument("--branch-store", action="store_true")
     group.add_argument("--memory-provenance", action="store_true")
     group.add_argument("--split-word", action="store_true")
+    group.add_argument("--split-half", action="store_true")
     args = parser.parse_args()
     execute(args.out, args.reports_root.resolve(), byte_lanes=args.byte_lanes, trap=args.trap, irq=args.irq,
             wfi=args.wfi, wfi_trap=args.wfi_trap, id_events=args.id_events, minstret=args.minstret,
             division=args.division, divider_backpressure=args.divider_backpressure, divider_register=args.divider_register,
             divider_consumer=args.divider_consumer, load_consumer=args.load_consumer, load_waw=args.load_waw,
             load_register=args.load_register, branch_load=args.branch_load, branch_store=args.branch_store,
-            memory_provenance=args.memory_provenance, split_word=args.split_word)
+            memory_provenance=args.memory_provenance, split_word=args.split_word, split_half=args.split_half)
