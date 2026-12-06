@@ -587,3 +587,7 @@ Le [contrat #235](lsu-split-load-formal-pr235.md) prouve par induction l'assembl
 ### Jalon #236 en brouillon
 
 Le [contrat #236](lsu-overlapped-load-formal-pr236.md) prouve l'assemblage à l'offset 3 en incluant le deuxième grant simultané à la première réponse. Les trois couvertures et le mutant ont cette coïncidence. Le compteur LSU vaut un de part et d'autre du front. Le rejeu sériel conserve ses verdicts. Rapports `/workspace/work/resume-audits/pr236-overlap-final/run-s_723xrc/summary.json` et `/workspace/work/resume-audits/pr236-serial-regression/run-wwtqp9u5/summary.json`. Suite Cloud 3 879 tests réussis, dix ignorés. CI et audit d'archives restent à constater. Reprendre par les offsets 1 et 2 de LW.
+
+### Jalon #237 en brouillon
+
+Le [contrat #237](lsu-split-assembly-offsets-pr237.md) prouve l'assemblage de LW à tous ses offsets fractionnés et conserve les deux profils demi-mot à l'offset 3. Cinq couvertures et un mutant sont relus. Rapports `/workspace/work/resume-audits/pr237-offsets-final/run-paq5_c21/summary.json`, `/workspace/work/resume-audits/pr237-overlap-regression/run-s0pzf9ls/summary.json` et `/workspace/work/resume-audits/pr237-serial-regression/run-mrwdzuuz/summary.json`. La suite donne 3 879 tests réussis et dix ignorés. Rejeu #234 réussi, CI et audit d'archives restent à constater. Reprendre par les effets OBI des stores fractionnés au front de chaque grant, puis par le périmètre des erreurs et le retrait.

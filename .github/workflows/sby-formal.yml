@@ -253,6 +253,8 @@ jobs:
         run: python -m scripts.run_lsu_split_formal_pr235 --out reports/pr235-formal
       - name: PR236 overlapping response and grant on the pinned LSU
         run: python -m scripts.run_lsu_split_formal_pr235 --out reports/pr236-formal --overlap
+      - name: PR237 symbolic offsets for split-load assembly
+        run: python -m scripts.run_lsu_split_formal_pr235 --out reports/pr237-formal --offsets
       - name: Upload formal reports, proof logs and traces (even on failure)
         if: always()
         uses: actions/upload-artifact@v4
@@ -346,6 +348,11 @@ jobs:
             reports/pr236-formal/**/console.log
             reports/pr236-formal/**/task.sby
             reports/pr236-formal/**/*.vcd
+            reports/pr237-formal/**/summary.json
+            reports/pr237-formal/**/*.sv
+            reports/pr237-formal/**/console.log
+            reports/pr237-formal/**/task.sby
+            reports/pr237-formal/**/*.vcd
             reports/pr140-formal/**
             reports/pr141-formal/**
             reports/pr142-formal/**
