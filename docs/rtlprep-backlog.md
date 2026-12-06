@@ -1298,3 +1298,5 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR228-PIPELINE-EXTERNAL-ISA-01 · P1** — le [contrat #228](core-pipeline-external-isa-pr228.md) rapproche les nouvelles images d'un moteur ISA externe en liant chaque profil matériel et en dédupliquant exactement les images. Il reste à observer les identités PC/mot au transfert et le retrait dans les cas de blocage et d'annulation.
 
 - [~] **PR229-CORE-ALIGNED-MEMORY-PROVENANCE-01 · P1** — le [contrat #229](core-memory-provenance-pr229.md) lie les admissions mémoire, le PC EX, les grants et les réponses OBI sous branche prise ou séquentielle. Comparer les transactions attribuées au couple PC/mot de l'oracle ISA externe. Les battements de désalignement, les erreurs et le retrait restent ouverts.
+
+- [~] **PR230-CORE-MEMORY-ISA-PROVENANCE-01 · P1** — le [contrat #230](core-memory-isa-pr230.md) confronte PC, mot et effet de chaque opération mémoire alignée à l'oracle externe. Poursuivre la composition des battements distincts d'un accès désaligné et le retrait matériel.
