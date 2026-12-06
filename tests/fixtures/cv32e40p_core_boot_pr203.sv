@@ -8,6 +8,7 @@ module cv32e40p_core_boot_pr203;
     integer cycle = 0, finish_cycle = -1, irq_cycle = -1;
     int divider_response_delay = 0, load_response_delay = 1, response_at = -1;
     bit trace_divider_wb, trace_divider_regfile, trace_divider_operand, trace_load_waw;
+    bit trace_memory_ex;
     string image;
     logic [31:0] rom [0:127];
     logic [31:0] ram [0:63];
@@ -144,6 +145,17 @@ module cv32e40p_core_boot_pr203;
                 $display("CPU_DONE %0d", cycle);
                 $finish;
             end
+        end
+    end
+
+    always @(posedge dut.clk) begin
+        if (reset_n && trace_memory_ex) begin
+            $display("CPU_MEM_EX %0d %08h %0d %0d %0d %0d %0d %0d %0d %0d %0d %0d %0d %08h %h %08h %08h",
+                     cycle, dut.pc_ex, dut.data_req_ex, dut.data_we_ex, dut.data_type_ex,
+                     dut.data_misaligned, dut.data_misaligned_ex, dut.ex_valid, dut.ex_ready,
+                     dut.load_store_unit_i.cnt_q, dut.load_store_unit_i.trans_valid,
+                     dut.load_store_unit_i.trans_ready, {data_req, data_grant, data_valid},
+                     data_addr, data_be, write_data, read_data);
         end
     end
 
@@ -305,6 +317,7 @@ module cv32e40p_core_boot_pr203;
         division_test = $test$plusargs("division");
         trace_divider_wb = $value$plusargs("divider_response_delay=%d", divider_response_delay);
         trace_divider_regfile = $test$plusargs("divider_regfile");
+        trace_memory_ex = $test$plusargs("trace_memory_ex");
         trace_divider_operand = $test$plusargs("divider_operand");
         trace_load_waw = $test$plusargs("trace_load_waw");
         void'($value$plusargs("load_response_delay=%d", load_response_delay));

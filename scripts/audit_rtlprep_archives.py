@@ -645,7 +645,7 @@ def audit_cpu(archive, pr, revision, official):
     from scripts.rtl_fixtures import load_lock
     facts = {}
     parent_data = None
-    for n in (203, 204, 205, 207, 208, 210, 211, 212, 213, 215, 218, 219, 221, 222, 224, 225, 226, 227):
+    for n in (203, 204, 205, 207, 208, 210, 211, 212, 213, 215, 218, 219, 221, 222, 224, 225, 226, 227, 229):
         if n > pr:
             break
         name = named(archive, f"pr{n}/", "/summary.json")
@@ -715,6 +715,11 @@ def audit_cpu(archive, pr, revision, official):
             assert (result["pr203_summary_sha256"], result["model_sha256"]) == parent_data
             assert result["scope"] == "bounded_whole_core_multicycle_div_rem"
             programs = division
+        elif n == 229:
+            from scripts.oracle_core_memory_provenance_pr229 import PROGRAMS as memory_provenance, SCOPE, verify as verify_provenance
+            assert (result["pr203_summary_sha256"], result["model_sha256"]) == parent_data
+            assert result["scope"] == SCOPE
+            programs = memory_provenance
         elif n == 227:
             from scripts.oracle_core_branch_store_pr227 import PROGRAMS as branch_store, SCOPE, verify as verify_branch_store
             assert (result["pr203_summary_sha256"], result["model_sha256"]) == parent_data
@@ -774,7 +779,15 @@ def audit_cpu(archive, pr, revision, official):
                 extra["data_transactions"] = transactions
             elif n == 205:
                 extra["data_transactions"] = interpret(words)
-            if n == 227:
+            if n == 229:
+                evidence = verify_provenance(transcript.decode(), program, words, mode == "stalled")
+                previous = facts["227" if program.startswith("branch_store_") else "226"][tag]
+                assert all(evidence[key] == value for key, value in previous.items())
+                pcs = [0x10C, 0x110, 0x120]
+                if tag.startswith("branch_store_fallthrough_"):
+                    pcs.insert(2, 0x118)
+                assert [row["pc"] for row in evidence["memory_records"]] == pcs
+            elif n == 227:
                 evidence = verify_branch_store(transcript.decode(), program, words, mode == "stalled")
                 taken = "_taken_" in tag
                 requests = evidence["side_store_requests"]
@@ -934,7 +947,7 @@ def main():
     if not __debug__:
         raise RuntimeError("Archive audit requires active assertions")
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("pr", type=int, choices=range(191, 229))
+    p.add_argument("pr", type=int, choices=range(191, 230))
     p.add_argument("head")
     p.add_argument("member", type=Path)
     p.add_argument("member_digest")

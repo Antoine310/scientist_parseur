@@ -1296,3 +1296,5 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR227-CORE-BRANCH-STORE-SUPPRESSION-01 · P1** — le [contrat #227](core-branch-store-pr227.md) rapproche la suppression à l'admission d'un store de l'absence de requête dans quatre trajectoires, avec quatre témoins positifs et une signature finale égale. Reprendre par l'attribution PC/mot des effets mémoire dès EX et par la comparaison ordonnée avec l'oracle ISA.
 
 - [~] **PR228-PIPELINE-EXTERNAL-ISA-01 · P1** — le [contrat #228](core-pipeline-external-isa-pr228.md) rapproche les nouvelles images d'un moteur ISA externe en liant chaque profil matériel et en dédupliquant exactement les images. Il reste à observer les identités PC/mot au transfert et le retrait dans les cas de blocage et d'annulation.
+
+- [~] **PR229-CORE-ALIGNED-MEMORY-PROVENANCE-01 · P1** — le [contrat #229](core-memory-provenance-pr229.md) lie les admissions mémoire, le PC EX, les grants et les réponses OBI sous branche prise ou séquentielle. Comparer les transactions attribuées au couple PC/mot de l'oracle ISA externe. Les battements de désalignement, les erreurs et le retrait restent ouverts.
