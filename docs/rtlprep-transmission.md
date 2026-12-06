@@ -575,3 +575,7 @@ Le [contrat #232](core-split-halfword-pr232.md) distingue l'offset impair 1 à b
 ### Jalon #233 en brouillon
 
 Le [contrat #233](lsu-byte-lanes-formal-pr233.md) prouve l'adresse, les voies et la rotation de données pour les phases valides du LSU et de son adaptateur OBI épinglés. Le contre-exemple du mutant retrouve un masque de première phase `8` contre le masque `1` du second battement. Rejeu avec matérialisation des sources `/workspace/work/resume-audits/pr233-formal-ci-entry/run-34g4ae6y/summary.json`. Huit tests ciblés et 3 875 tests Python réussissent, dix sont ignorés. CI et audit d'archives restent à constater. Reprendre par les latences dissymétriques des deux battements puis par l'origine de la valeur reconstituée.
+
+### Jalon #234 en brouillon
+
+Le [contrat #234](core-split-latency-pr234.md) observe huit trajectoires avec réponses `8/1` et `1/8`, 100 transactions et 482 fronts. Douze accès LW/LH/LHU réconcilient le premier mot conservé et la valeur WB finale. Rejeu Cloud `/workspace/work/resume-audits/pr234-latency-verified/run-9vt71w6q/summary.json`. La suite donne 3 879 tests réussis et dix ignorés, et les 140 essais précédents sont rejoués. CI et audit d'archives restent à constater. Reprendre par une preuve séquentielle sur le LSU isolé avec données symboliques et hypothèses écrites sur les deux réponses, puis revenir à la retraite et aux limites des erreurs mémoire.

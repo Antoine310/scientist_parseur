@@ -43,7 +43,7 @@ def enabled_word(value, enable):
 
 
 def verify_transcript(log, words, stalled, *, data_transactions=None, expected_fetch=None, rom_words=64,
-                      sleeping_cycles=(), data_response_delay=1, expect_data_wait=None, load_response_delay=None):
+                      sleeping_cycles=(), data_response_delay=1, expect_data_wait=None, load_response_delay=None, load_response_delays=None):
     events = defaultdict(list)
     hex_fields = {"IF_ACCEPT", "IF_RESPONSE", "IF_WAIT", "STORE", "DATA_WAIT",
                   "LOAD", "LOAD_WAIT", "LOAD_RESPONSE"}
@@ -75,12 +75,19 @@ def verify_transcript(log, words, stalled, *, data_transactions=None, expected_f
                   for tag in ("STORE", "LOAD") for cycle, addr, value, be in events[tag])
     expected = [("store", *item) for item in execute(words)] if data_transactions is None else data_transactions
     assert [row[1:] for row in data] == expected
+    explicit_load_delays = load_response_delays is not None or load_response_delay is not None
+    if load_response_delays is None:
+        load_response_delays = [1 if load_response_delay is None else load_response_delay] * len(events["LOAD"])
+    else:
+        assert load_response_delay is None and len(load_response_delays) == len(events["LOAD"])
+    assert all(delay >= 1 for delay in load_response_delays)
+    per_load = dict(zip((row[0] for row in events["LOAD"]), load_response_delays, strict=True))
     assert events["DATA_RESPONSE"] == [
-        (c + (load_response_delay if kind == "load" and load_response_delay is not None
+        (c + (per_load[c] if kind == "load" and explicit_load_delays
               else data_response_delay if index == 0 else 1),)
         for index, (c, kind, *_) in enumerate(data)
     ]
-    assert events["LOAD_RESPONSE"] == [(c + (1 if load_response_delay is None else load_response_delay), address, value)
+    assert events["LOAD_RESPONSE"] == [(c + per_load[c], address, value)
                                        for c, address, value, _ in events["LOAD"]]
     assert bool(events["IF_WAIT"]) == stalled
     if expect_data_wait is None:
