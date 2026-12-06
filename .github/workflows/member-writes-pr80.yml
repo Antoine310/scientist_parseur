@@ -1327,6 +1327,11 @@ jobs:
           python -m pytest -q tests/test_rvfi_compatibility_pr243.py
           python -m scripts.run_rvfi_compatibility_pr243 --out reports/pr243
 
+      - name: PR244 official RVFI monitor observations and ISA comparisons
+        run: |
+          python -m pytest -q tests/test_rvfi_observations_pr244.py
+          python -m scripts.run_rvfi_observations_pr244 --out reports/pr244 --reports-root reports
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1881,3 +1886,13 @@ jobs:
             reports/pr243/run-*/official_sources/bhv/insn_trace.sv
             reports/pr243/run-*/official_sources/bhv/pipe_freeze_trace.sv
             reports/pr243/run-*/official_sources/rtl/cv32e40p_top.sv
+            reports/pr244/**/summary.json
+            reports/pr244/run-*/*.log
+            reports/pr244/run-*/bench.sv
+            reports/pr244/run-*/official_sources/bhv/cv32e40p_rvfi.sv
+            reports/pr244/run-*/official_sources/bhv/cv32e40p_tb_wrapper.sv
+            reports/pr244/run-*/official_sources/bhv/include/cv32e40p_rvfi_pkg.sv
+            reports/pr244/run-*/official_sources/bhv/include/cv32e40p_tracer_pkg.sv
+            reports/pr244/run-*/official_sources/bhv/insn_trace.sv
+            reports/pr244/run-*/official_sources/bhv/pipe_freeze_trace.sv
+            reports/pr244/run-*/official_sources/rtl/cv32e40p_top.sv

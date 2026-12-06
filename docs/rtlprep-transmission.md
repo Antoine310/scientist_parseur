@@ -615,3 +615,7 @@ Le [contrat #242](core-split-load-minstret-pr242.md) relie huit trajectoires au 
 ### Jalon #243 en brouillon
 
 Le [contrat #243](official-rvfi-compatibility-pr243.md) réconcilie 232 entrées, 281 sorties, 159 liaisons et 354 diagnostics de ports manquants du wrapper RVFI officiel. Verilator 5.040 réussit l'analyse, mais la construction du C++ échoue au Cloud pour `__Vfork_2__sync`. Trace RVFI non exécutée. Rejeu Cloud `/workspace/work/resume-audits/pr243-final/run-izeldm8s/summary.json`. La suite donne 3 887 tests réussis et dix ignorés. CI et audit d'archives restent à constater. Reprendre par les connexions nécessaires d'un adaptateur observable et l'attribution d'une fin d'instruction distincte des compteurs ID.
+
+### Jalon #244 en brouillon
+
+Le [contrat #244](official-rvfi-observations-pr244.md) exécute le RVFI amont inchangé en désactivant le découpage du C++ généré. Les huit trajectoires donnent 136 lignes, dont 36 opérations mémoire. Le PC, le mot, l'ordre, le drapeau d'exception et les adresses concordent. Les masques de lecture et d'écriture sont inversés au regard de l'OBI et de l'ISA. Les champs données mémoire, prochain PC et cycle d'arrêt sont nuls dans ce corpus. Rejeu Cloud `/workspace/work/resume-audits/pr244-verified/run-w2c13fnb/summary.json`. La suite donne 3 889 réussites et dix ignorés. CI et audit d'archives restent à constater. Reprendre par l'attribution de provenance d'une trace candidate et par la distinction entre la présentation d'un paquet du moniteur et le retrait réel.
