@@ -595,3 +595,7 @@ Le [contrat #237](lsu-split-assembly-offsets-pr237.md) prouve l'assemblage de LW
 ### Jalon #238 en brouillon
 
 Le [contrat #238](core-split-store-visibility-pr238.md) vérifie la visibilité distincte des deux grants dans la RAM du banc sur douze trajectoires. Huit cas fractionnés donnent 64 fronts intermédiaires avec seul le premier mot modifié et quatre témoins à un seul grant. 134 transactions et 649 fronts sont recoupés. Rejeu Cloud `/workspace/work/resume-audits/pr238-store-verified/run-x0t_y_lb/summary.json`. La suite donne 3 880 tests réussis et dix ignorés. Rejeu des 148 essais hérités et audit d'archive locale réussis, CI et audit d'archives distants à constater. Reprendre par les réponses d'erreur sur le LSU et l'attribution de l'information d'erreur à une instruction, puis la retraite.
+
+### Jalon #239 en brouillon
+
+Le [contrat #239](lsu-error-boundary-pr239.md) vérifie les deux attaches à zéro du cœur épinglé et la qualification locale des diagnostics LSU/OBI sous SAT. Le mutant qui confond fil brut et réponse valide produit un contre-exemple. Rejeu Cloud `/workspace/work/resume-audits/pr239-errors-final/run-16ybwqjh/summary.json`, retour #233 `/workspace/work/resume-audits/pr239-lanes-regression/run-widtn47q/summary.json`. La suite donne 3 882 réussites et dix ignorés. CI et audit d'archives restent à constater. Reprendre par une exception accessible dans ce cœur épinglé, en distinguant code d'exception, prévention d'effets du chemin écarté et événement de retrait.

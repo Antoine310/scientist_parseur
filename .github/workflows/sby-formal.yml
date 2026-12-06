@@ -255,6 +255,10 @@ jobs:
         run: python -m scripts.run_lsu_split_formal_pr235 --out reports/pr236-formal --overlap
       - name: PR237 symbolic offsets for split-load assembly
         run: python -m scripts.run_lsu_split_formal_pr235 --out reports/pr237-formal --offsets
+      - name: PR239 OBI and PMP diagnostics at the official LSU boundary
+        run: |
+          python -m pytest -q tests/test_lsu_error_boundary_pr239.py
+          python -m scripts.run_lsu_byte_lanes_pr233 --out reports/pr239-formal --errors
       - name: Upload formal reports, proof logs and traces (even on failure)
         if: always()
         uses: actions/upload-artifact@v4
@@ -353,6 +357,9 @@ jobs:
             reports/pr237-formal/**/console.log
             reports/pr237-formal/**/task.sby
             reports/pr237-formal/**/*.vcd
+            reports/pr239-formal/run-*/*.sv
+            reports/pr239-formal/run-*/*.log
+            reports/pr239-formal/**/summary.json
             reports/pr140-formal/**
             reports/pr141-formal/**
             reports/pr142-formal/**

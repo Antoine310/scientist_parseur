@@ -203,18 +203,25 @@ def audit_forwarding_priority(archive, revision, official, *, formal):
     return evidence
 
 
-def audit_lsu_lanes(archive, revision, official):
+def audit_lsu_lanes(archive, revision, official, *, errors=False):
     from scripts.cv32e40p_pr63 import COMMIT, blob_bytes
     from scripts.oracle_lsu_byte_lanes_pr233 import witness
-    from scripts.run_lsu_byte_lanes_pr233 import PINS, SCOPE, TOP
+    from scripts.oracle_lsu_error_boundary_pr239 import core_boundary, witness as error_witness
+    from scripts.cv32e40p_pr65 import CORE_PINS
+    from scripts.run_lsu_byte_lanes_pr233 import CORE, ERROR_SCOPE, ERROR_TOP, PINS, SCOPE, TOP
 
-    name = named(archive, "pr233-formal/", "/summary.json")
+    name = named(archive, "pr239-formal/" if errors else "pr233-formal/", "/summary.json")
     directory = name.rsplit("/", 1)[0]
     result = obj(archive, name)
     assert result["status"] == "passed" and result["upstream_commit"] == COMMIT
-    assert result["scope"] == SCOPE and result["official_git_blobs"] == PINS
+    pins = {**PINS, **({CORE: CORE_PINS[CORE]} if errors else {})}
+    assert result["scope"] == (ERROR_SCOPE if errors else SCOPE) and result["official_git_blobs"] == pins
     assert result["parameters"] == {"PULP_OBI": 0, "TRANS_STABLE": 1} and result["reachability"] == "not_proven"
-    sources = {f"{TOP}.sv": source_bytes(revision, f"tests/fixtures/{TOP}.sv")}
+    top = ERROR_TOP if errors else TOP
+    sources = {f"{top}.sv": source_bytes(revision, f"tests/fixtures/{top}.sv")}
+    if errors:
+        core = (official / CORE).read_bytes()
+        assert blob_bytes(core) == pins[CORE] and result["core_boundary"] == core_boundary(core.decode())
     for key, blob in PINS.items():
         data = (official / key).read_bytes()
         assert blob_bytes(data) == blob
@@ -226,10 +233,12 @@ def audit_lsu_lanes(archive, revision, official):
         if file in sources:
             assert data == sources[file]
     proof, mutant = [archive.read(directory + "/" + file).decode() for file in ("proof.log", "mutant.log")]
-    assert "-G MUTATE_SECOND_MASK=0" in proof and "sat -verify -prove match 1" in proof
+    parameter = "MUTATE_RESPONSE_QUALIFICATION" if errors else "MUTATE_SECOND_MASK"
+    assert f"-G {parameter}=0" in proof and "sat -verify -prove match 1" in proof
     assert "SAT proof finished - no model found: SUCCESS!" in proof and result["proof"] == "unsat_mismatch"
-    assert "-G MUTATE_SECOND_MASK=1" in mutant and result["mutant"] == witness(mutant)
-    return {"proof": result["proof"], "mutant": result["mutant"]}
+    assert f"-G {parameter}=1" in mutant and result["mutant"] == (error_witness if errors else witness)(mutant)
+    return {"proof": result["proof"], "mutant": result["mutant"],
+            **({"core_boundary": result["core_boundary"]} if errors else {})}
 
 
 def audit_lsu_split(archive, revision, official, *, variant="serial"):
@@ -285,6 +294,9 @@ def audit_lsu_split(archive, revision, official, *, variant="serial"):
 
 
 def audit_formal(archive, pr, revision, official):
+    if pr >= 239:
+        return {"lsu_error_boundary": audit_lsu_lanes(archive, revision, official, errors=True),
+                "historical": audit_formal(archive, 238, revision, official)}
     if pr >= 237:
         return {"lsu_offsets": audit_lsu_split(archive, revision, official, variant="offsets"),
                 "historical": audit_formal(archive, 236, revision, official)}
@@ -1122,7 +1134,7 @@ def main():
     if not __debug__:
         raise RuntimeError("Archive audit requires active assertions")
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("pr", type=int, choices=range(191, 239))
+    p.add_argument("pr", type=int, choices=range(191, 240))
     p.add_argument("head")
     p.add_argument("member", type=Path)
     p.add_argument("member_digest")
