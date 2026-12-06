@@ -1191,11 +1191,34 @@ def audit_illegal_isa(archive, revision):
     return facts
 
 
+def audit_rvfi_compatibility(archive):
+    from scripts.cv32e40p_pr63 import COMMIT, blob_bytes
+    from scripts.oracle_rvfi_compatibility_pr243 import build_status, inventory, lint_warnings
+    from scripts.run_rvfi_compatibility_pr243 import EXTRAS, INTERFACE, SCOPE, WRAPPER
+
+    summary = named(archive, "pr243/", "/summary.json")
+    root = summary.rsplit("/", 1)[0]
+    result = obj(archive, summary)
+    assert result["status"] == "passed" and result["scope"] == SCOPE
+    assert result["upstream_commit"] == COMMIT and result["extra_git_blobs"] == EXTRAS
+    assert result["trace_status"] == "not_executed" and result["verilator"].startswith("Verilator 5.040 ")
+    raw = {name: archive.read(root + "/official_sources/" + name) for name in EXTRAS}
+    assert {name: blob_bytes(data) for name, data in raw.items()} == EXTRAS
+    ports = inventory(raw[INTERFACE].decode(), raw[WRAPPER].decode())
+    assert (ports["input_count"], ports["output_count"], len(ports["bindings"])) == (232, 281, 159)
+    assert len(ports["unbound_inputs"]) == 73 and ports == result["inventory"]
+    logs = {name: archive.read(root + "/" + name) for name in ("lint.log", "build.log")}
+    assert result["logs"] == {name: sha256(log).hexdigest() for name, log in logs.items()}
+    assert lint_warnings(logs["lint.log"].decode(), ports) == result["missing_pin_warnings"] == 354
+    assert build_status(logs["build.log"].decode(), result["build_returncode"]) == result["build_status"]
+    return {"unbound_inputs": ports["unbound_inputs"], "build_status": result["build_status"]}
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Archive audit requires active assertions")
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("pr", type=int, choices=range(191, 243))
+    p.add_argument("pr", type=int, choices=range(191, 244))
     p.add_argument("head")
     p.add_argument("member", type=Path)
     p.add_argument("member_digest")
@@ -1234,6 +1257,8 @@ def main():
                     facts["memory_isa"] = audit_memory_isa(z)
                 if a.pr >= 241:
                     facts["illegal_isa"] = audit_illegal_isa(z, a.head)
+                if a.pr >= 243:
+                    facts["rvfi_compatibility"] = audit_rvfi_compatibility(z)
     print(json.dumps(facts))
 
 

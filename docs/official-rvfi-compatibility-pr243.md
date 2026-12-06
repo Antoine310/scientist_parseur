@@ -1,0 +1,9 @@
+# Qualification du wrapper RVFI officiel sur l'environnement épinglé
+
+Le dépôt amont épinglé contient un moniteur `cv32e40p_rvfi` et le wrapper `cv32e40p_tb_wrapper` qui l'instancie sous `CV32E40P_RVFI`. La qualification ajoute les sept sources officielles nécessaires au manifeste de compilation local. Le dépôt amont et le RTL déjà validé restent épinglés. L'oracle compare les déclarations du moniteur aux connexions nommées du wrapper et recoupe les absences avec les diagnostics Verilator 5.040.
+
+Le moniteur expose 232 entrées et 281 sorties. Le wrapper établit 159 liaisons nommées. Les 354 mentions de broches manquantes correspondent à 73 entrées et 281 sorties. L'inventaire des entrées comprend notamment `instr_pmp_err_if_i`, `rf_re_id_i`, `sys_en_id_i` et `sys_mret_insn_id_i`. Les sorties accessibles en hiérarchie sont des ports non câblés par nom dans l'instance. Cette observation ne déduit pas la valeur dynamique d'une entrée non câblée.
+
+L'analyse Verilator avec `--lint-only --timing` termine avec succès et ses diagnostics. La construction `--binary --timing` échoue au Cloud dans le C++ généré pour le moniteur. La variable de synchronisation `__Vfork_2__sync` est déclarée dans une routine générée distincte de celles qui l'utilisent. Le verdict de la qualification conserve le code de sortie et le motif exact. Un échec différent échoue au contrôle. Une tentative séparée avec une adaptation du banc RTLPrep a reproduit la même erreur de construction. Aucune trace RVFI n'a été exécutée.
+
+Le prochain contrat doit recenser les entrées pertinentes et vérifier explicitement les liaisons d'un adaptateur RTLPrep, puis qualifier son simulateur. La trace d'un moniteur reste un objet à confronter à l'oracle ISA et aux effets observables avant toute revendication sur le retrait.
