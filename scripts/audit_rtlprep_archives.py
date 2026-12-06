@@ -1144,11 +1144,47 @@ def audit_memory_isa(archive):
     return facts
 
 
+def audit_illegal_isa(archive, revision):
+    from scripts.oracle_illegal_isa_pr241 import SCOPE, verify
+    from scripts.run_external_isa_pr214 import COMMIT, SOURCES
+
+    summary = named(archive, "pr241/", "/summary.json")
+    root = summary.rsplit("/", 1)[0]
+    result = obj(archive, summary)
+    assert result["status"] == "passed" and result["scope"] == SCOPE
+    assert result["external_commit"] == COMMIT and result["external_source_sha256"] == SOURCES
+    assert result["retirement_trace"] == "not_observed_in_rtl" and result["formal_proof"] == "not_performed"
+    assert result["adapter_sha256"] == sha256(source_bytes(revision, "tests/fixtures/mini_rv32_reference_pr214.c")).hexdigest()
+    assert result["build_log_sha256"] == sha256(archive.read(root + "/build.log")).hexdigest()
+    for path, digest in SOURCES.items():
+        assert sha256(archive.read(root + "/" + Path(path).name)).hexdigest() == digest
+    parent = named(archive, "pr240/", "/summary.json")
+    directory = parent.rsplit("/", 1)[0]
+    raw = archive.read(parent)
+    assert sha256(raw).hexdigest() == result["parent_sha256"]
+    cases = json.loads(raw)["cases"]
+    assert cases.keys() == result["cases"].keys() and len(cases) == 8
+    facts = {}
+    for name, case in cases.items():
+        proof = result["cases"][name]
+        program = archive.read(directory + "/" + case["program"])
+        digest = sha256(program).hexdigest()
+        assert case["program_sha256"] == proof["program_sha256"] == digest and proof["trace"] == digest + ".log"
+        trace = archive.read(root + "/" + proof["trace"])
+        assert sha256(trace).hexdigest() == proof["trace_sha256"]
+        facts[name] = verify(trace.decode(), [int(line, 16) for line in program.splitlines()], case)
+        assert all(proof[k] == value for k, value in facts[name].items())
+    assert len({c["trace"] for c in result["cases"].values()}) == 2
+    assert sum(len(c["memory_effects"]) for c in facts.values()) == 36
+    assert sum(len(c["exceptions"]) for c in facts.values()) == 4
+    return facts
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Archive audit requires active assertions")
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("pr", type=int, choices=range(191, 241))
+    p.add_argument("pr", type=int, choices=range(191, 242))
     p.add_argument("head")
     p.add_argument("member", type=Path)
     p.add_argument("member_digest")
@@ -1185,6 +1221,8 @@ def main():
                     facts["pipeline_isa"] = audit_pipeline_isa(z, a.head)
                 if a.pr >= 230:
                     facts["memory_isa"] = audit_memory_isa(z)
+                if a.pr >= 241:
+                    facts["illegal_isa"] = audit_illegal_isa(z, a.head)
     print(json.dumps(facts))
 
 
