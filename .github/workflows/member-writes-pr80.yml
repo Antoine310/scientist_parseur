@@ -1262,6 +1262,11 @@ jobs:
           python -m pytest -q tests/test_core_load_register_pr225.py
           python -m scripts.run_core_memory_pr204 --out reports/pr225 --reports-root reports --load-register
 
+      - name: PR226 branch redirect while a load is outstanding
+        run: |
+          python -m pytest -q tests/test_core_branch_load_pr226.py
+          python -m scripts.run_core_memory_pr204 --out reports/pr226 --reports-root reports --branch-load
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1770,3 +1775,6 @@ jobs:
             reports/pr225/**/summary.json
             reports/pr225/**/*.log
             reports/pr225/**/*.hex
+            reports/pr226/**/summary.json
+            reports/pr226/**/*.log
+            reports/pr226/**/*.hex
