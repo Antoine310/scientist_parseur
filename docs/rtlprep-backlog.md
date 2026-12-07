@@ -1202,3 +1202,7 @@ Le [contrat #163](non-selection-resize-pr163.md) établit trois élargissements 
 ## #180 — catalogue étendu aux gardes composées
 
 La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actualise le catalogue des admissions et des refus. Le rapprochement des écritures directes observées a sa provenance. La suite doit modéliser les conditions de chemin, les priorités d'écriture et les effets temporels, avec leurs propres preuves.
+
+## #181 — relations de structure entre paires de writers
+
+- [~] **PR181-WRITER-PAIR-SCOPE-01 · P1** — le [rapport #181](writer-pair-relations-pr181.md) établit les relations d'ascendance et l'ordre syntaxique conditionnel des paires observées. Les 202 paires ordonnées sont une population pour l'étude de co-exécution et des priorités. Les gardes, les écritures indirectes, les différents processus et les effets d'une activation à l'autre restent ouverts.
