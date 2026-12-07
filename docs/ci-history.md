@@ -315,3 +315,7 @@ Brouillon empilé sur `8f42130f1c5e175fceb0e311094bf99027b2d9c8`. Validation Clo
 | #161 `6c2709998c5c5c6b0393b677382193dece6ee7ab` | [47003254934](https://github.com/Antoine310/scientist_parseur/actions/runs/47003254934), `pull_request`, 1, 50/50 | 00:26:15 → 00:36:22, 607 s | 14 s | 00:26:36 → 00:36:15, 579 s | 2 825 s |
 
 Les commentaires [#160](https://github.com/Antoine310/scientist_parseur/pull/160#issuecomment-7363329869) et [#161](https://github.com/Antoine310/scientist_parseur/pull/161#issuecomment-7363400286) fixent les arbres, les parents du commit de test, les archives et leurs audits. Les mesures locales sont dans le [rapport de transmission](rtlprep-transmission.md).
+
+## PR168 — multiplexeurs à branches littérales
+
+CI `pull_request` [47147287428](https://github.com/Antoine310/scientist_parseur/actions/runs/47147287428), tentative 1, **50/50**, head `dc51412b58e19cd4a2cd7e8ea31dea4ba6496637`. Création le 3 décembre 2026 à 16:09:50 UTC, fin à 16:17:46 UTC, durée murale 476 s. Gate `unit-tests` 20 s, 3 611 réussis et 32 ignorés. Le job membre est le plus long, 16:10:18 → 16:17:39 UTC, 441 s. La durée cumulée des jobs est de 3 034 s. Local Cloud, 10 ciblés, rejeu, simulation et Yosys SAT réussis. La [certification](https://github.com/Antoine310/scientist_parseur/pull/168#issuecomment-7384636371) donne les SHA, les archives et l'audit indépendant. Le cycle post-fusion est à effectuer après fusion autorisée.
