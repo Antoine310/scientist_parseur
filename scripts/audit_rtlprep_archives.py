@@ -1,0 +1,516 @@
+"""Independently replay archived RTLPrep contracts from PR191 through PR205."""
+import argparse
+import json
+from pathlib import Path
+import re
+import subprocess
+from zipfile import ZipFile
+
+from hashlib import sha256
+from rtlprep.census_query import file_sha
+
+ROOT = Path(__file__).resolve().parents[1]
+FORMAL = {191: "writer_decode_dispatch_pr191", 192: "writer_decode_guards_formal_pr192",
+          193: "writer_decode_initial_formal_pr193", 194: "writer_decode_initial_formal_pr193",
+          195: "writer_decode_initial_formal_pr193", 196: "writer_local_last_formal_pr196",
+          200: "writer_flush_last_pr200", 201: "writer_flush_last_pr200"}
+STAGES = {191: (178, 190), 192: (178, 191), 193: (178, 191, 192), 194: (178, 190, 191, 192, 193),
+          195: (178,), 196: (178, 194, 195), 197: (195,), 198: (196, 197),
+          200: (178, 189, 194, 195), 201: (178, 194, 195, 197, 200)}
+
+
+def named(archive, prefix, suffix, contains=""):
+    p, = [name for name in archive.namelist()
+          if name.startswith(prefix) and name.endswith(suffix) and contains in name]
+    return p
+
+
+def obj(archive, name):
+    return json.loads(archive.read(name))
+
+
+def case(archive, pr, design):
+    path = named(archive, f"pr{pr}/", "/summary.json")
+    s = obj(archive, path)
+    assert s["status"] == "passed"
+    c = s["cases"][design]
+    raw = archive.read(path.rsplit("/", 1)[0] + "/" + c["detail_file"])
+    assert sha256(raw).hexdigest() == c["detail_sha256"]
+    return c, json.loads(raw)
+
+
+def source_bytes(revision, path):
+    return subprocess.check_output(["git", "show", f"{revision}:{path}"], cwd=ROOT)
+
+
+def audit_formal(archive, pr, revision, official):
+    if pr >= 202:
+        from scripts.cv32e40p_pr63 import COMMIT, blob_bytes
+        from scripts.oracle_controller_formal_pr199 import cover_transition
+        from scripts.oracle_controller_formal_pr202 import COVER_SCOPE, verify_mutant, verify_wiring
+        aligned = audit_formal(archive, 201, revision, official)
+        name = named(archive, "pr202-formal/", "/summary.json")
+        base = name.rsplit("/", 1)[0]
+        result = obj(archive, name)
+        assert result["status"] == "passed" and result["upstream_commit"] == COMMIT
+        assert result["scope"] == "pinned_controller_symbolic_binary_inputs"
+        assert result["cpu_reachability"] == "not_proven" and result["symbolic_bits"] == 301
+        assert result["assumptions"] == ["reset_asserted_initially", "clock_stable_when_reset_changes"]
+        pins = {"rtl/include/cv32e40p_pkg.sv": "319e790b62623d5daa0388cc92af1ce83aed61fc",
+                "rtl/cv32e40p_controller.sv": "d1c86d6c849e0cc4f41899f0db091866a1ed69ff"}
+        assert result["official_git_blobs"] == pins
+        property_code = source_bytes(revision, "tests/fixtures/controller_nba_events_pr202.sv")
+        combos = {(c, p) for c in (0, 1) for p in (0, 1)}
+        verified = {}
+        for key, profile in result["profiles"].items():
+            c, p, fpu = (profile["parameters"][k] for k in ("COREV_CLUSTER", "COREV_PULP", "FPU"))
+            combos.remove((c, p))
+            assert fpu == 0 and key == f"cluster{c}-pulp{p}"
+            root = base + "/" + key
+            probe_file, harness_file = "controller_nba_probe_pr202.sv", "controller_nba_harness_pr202.sv"
+            probe, harness = (archive.read(root + "/" + path) for path in (probe_file, harness_file))
+            assert harness.startswith(property_code + b"\n")
+            verify_wiring(result["input_widths"], c, p, probe.decode(), harness.decode())
+            expected = {probe_file: probe, harness_file: harness}
+            for path, digest in pins.items():
+                data = (official / path).read_bytes()
+                assert blob_bytes(data) == digest
+                expected[Path(path).name] = data
+            assert profile["tasks"].keys() == {"prove", "cover", "bmc"}
+            for mode, t in profile["tasks"].items():
+                folder = root + "/" + mode
+                verdict = "FAIL" if mode == "bmc" else "PASS"
+                assert t["mode"] == mode and t["sby_status"] == verdict
+                assert t["returncode"] == (2 if mode == "bmc" else 0)
+                assert t["status"] == ("expected_counterexample" if mode == "bmc" else "passed")
+                for file, data in expected.items():
+                    assert archive.read(folder + "/" + file) == data
+                    assert t["source_sha256"][file] == sha256(data).hexdigest()
+                log = archive.read(folder + "/console.log")
+                assert f"DONE ({verdict}, rc={t['returncode']})".encode() in log
+                compilation = archive.read(folder + "/work/model/design.log")
+                assert b"Warning: input port " not in compilation and b"is used but has no driver" not in compilation
+                if mode == "prove":
+                    assert b"successful proof by k-induction" in log and not t["traces"]
+                elif mode == "cover":
+                    transitions = {trace: cover_transition(archive.read(folder + "/" + trace).decode(), COVER_SCOPE)
+                                   for trace in t["traces"]}
+                    assert transitions == t["transitions"] and len(set(transitions.values())) == 3
+                else:
+                    trace, = t["traces"]
+                    assert verify_mutant(archive.read(folder + "/" + trace).decode()) == t["first_violation"]
+            verified[key] = {"proof": "k-induction", "cover": 3, "mutant": "FAIL_expected"}
+        assert not combos
+        return {"symbolic_profiles": verified, "historical": aligned}
+    if pr >= 200:
+        pinned = audit_formal(archive, 199, revision, official)
+    if pr == 199:
+        from scripts.cv32e40p_pr63 import COMMIT, blob_bytes
+        from scripts.oracle_controller_formal_pr199 import cover_transition, verify_counterexample, verify_profile
+        name = named(archive, "pr199-formal/", "/summary.json")
+        base = name.rsplit("/", 1)[0]
+        result = obj(archive, name)
+        assert result["status"] == "passed" and result["upstream_commit"] == COMMIT
+        assert result["scope"] == "pinned_controller_register_explicit_pin_profile"
+        assert result["cpu_reachability"] == "not_proven" and result["initial_assumption"] == "reset_asserted"
+        assert result["parameters"] == {"COREV_CLUSTER": 0, "COREV_PULP": 0, "FPU": 0}
+        assert result["official_git_blobs"] == {"rtl/include/cv32e40p_pkg.sv": "319e790b62623d5daa0388cc92af1ce83aed61fc",
+                                               "rtl/cv32e40p_controller.sv": "d1c86d6c849e0cc4f41899f0db091866a1ed69ff"}
+        expected = {}
+        for path, digest in result["official_git_blobs"].items():
+            fixture = Path(path).name
+            data = archive.read(base + "/prove/" + fixture)
+            assert blob_bytes(data) == digest and data == (official / path).read_bytes()
+            expected[fixture] = data
+        for fixture in ("controller_nba_probe_pr199.sv", "controller_nba_properties_pr199.sv"):
+            expected[fixture] = source_bytes(revision, "tests/fixtures/" + fixture)
+        assert verify_profile(expected["cv32e40p_controller.sv"].decode(),
+                              expected["controller_nba_probe_pr199.sv"].decode()) == result["profile"]
+        assert result["tasks"].keys() == {"prove", "cover", "bmc"}
+        for mode, t in result["tasks"].items():
+            folder = base + "/" + mode
+            verdict = "FAIL" if mode == "bmc" else "PASS"
+            assert t["mode"] == mode and t["sby_status"] == verdict
+            assert t["returncode"] == (2 if mode == "bmc" else 0)
+            assert t["status"] == ("expected_counterexample" if mode == "bmc" else "passed")
+            for file, data in expected.items():
+                assert archive.read(folder + "/" + file) == data
+                assert t["source_sha256"][file] == sha256(data).hexdigest()
+            log = archive.read(folder + "/console.log")
+            assert f"DONE ({verdict}, rc={t['returncode']})".encode() in log
+            compilation = archive.read(folder + "/work/model/design.log")
+            assert b"Warning: input port " not in compilation and b"is used but has no driver" not in compilation
+            if mode == "prove":
+                assert b"successful proof by k-induction" in log and not t["traces"]
+            elif mode == "cover":
+                transitions = {trace: cover_transition(archive.read(folder + "/" + trace).decode()) for trace in t["traces"]}
+                assert transitions == t["transitions"] and len(set(transitions.values())) == 3
+            else:
+                trace, = t["traces"]
+                verify_counterexample(archive.read(folder + "/" + trace).decode())
+        return {"proof": "k-induction", "covers": sorted(result["tasks"]["cover"]["transitions"].values()),
+                "mutant": "FAIL_expected", **result["profile"]}
+    if pr in (197, 198):
+        fixture = "controller_nba_formal_pr197.sv"
+        fixture_bytes = source_bytes(revision, "tests/fixtures/" + fixture)
+        name = named(archive, "pr197-formal/", "/summary.json")
+        base = name.rsplit("/", 1)[0]
+        result = obj(archive, name)
+        assert result["status"] == "passed" and result["scope"] == "asynchronous_reset_register_fixture"
+        assert result["tasks"].keys() == {"prove", "cover", "bmc"}
+        for mode, t in result["tasks"].items():
+            path = base + "/" + mode
+            expected = "FAIL" if mode == "bmc" else "PASS"
+            assert t["mode"] == mode and t["sby_status"] == expected
+            assert (t["returncode"] != 0) == (mode == "bmc")
+            assert t["status"] == ("expected_counterexample" if mode == "bmc" else "passed")
+            assert archive.read(path + "/" + fixture) == fixture_bytes
+            assert t["source_sha256"] == {fixture: sha256(fixture_bytes).hexdigest()}
+            assert f"DONE ({expected}, rc={t['returncode']})".encode() in archive.read(path + "/console.log")
+            assert len(t["traces"]) == int(mode != "prove")
+            for trace in t["traces"]:
+                vcd = archive.read(path + "/" + trace)
+                assert b"$enddefinitions" in vcd and b"\n#" in vcd
+        return {"proof": "PASS", "cover": "PASS", "mutant": "FAIL_expected"}
+    n = 193 if pr in (194, 195) else 200 if pr >= 200 else pr
+    name = named(archive, f"pr{n}-formal/", "/summary.json")
+    result = obj(archive, name)
+    text = archive.read(name.rsplit("/", 1)[0] + "/yosys.log")
+    assert result["status"] == "passed"
+    assert (result["good"], result["mutant"], result["select_i"]) == ("unsat", "sat", 1)
+    assert result["rtl_sha256"] == sha256(source_bytes(revision, f"tests/fixtures/{FORMAL[pr]}.sv")).hexdigest()
+    assert result["log_sha256"] == sha256(text).hexdigest()
+    assert re.findall(rb"SAT proof finished - ([^\n]+)", text) == [b"no model found: SUCCESS!", b"model found: FAIL!"]
+    assert re.search(rb"(?m)^\s*\\select_i\s+1\s+1\s+1\s*$", text)
+    facts = {"proof": "unsat", "mutant": "sat", "witness": 1}
+    if pr >= 200:
+        facts["pinned_controller_historical"] = pinned
+    return facts
+
+
+def audit_queries(queries, c, report, design):
+    expected = (78, 78, 38, 86, 2213, 0, 36, 42) if design == "core" else (0, 0, 0, 0)
+    assert queries["catalog_sha256"] == c["detail_sha256"]
+    for (q, response), total in zip(queries["responses"], expected, strict=True):
+        matched = []
+        for r in report["items"]:
+            if q.get("target", r["target"]) != r["target"]:
+                continue
+            if q.get("status", r["semantic_status"]) != r["semantic_status"]:
+                continue
+            if "guard_status" in q and q["guard_status"] != r.get("guard_evidence", {}).get("status"):
+                continue
+            if "ast_path" in q and q["ast_path"] not in (r["first_ast_path"], r["second_ast_path"]):
+                continue
+            matched.append(r)
+        start = q.get("offset", 0)
+        end = start + q.get("limit", 20)
+        assert matched[start:end] == response["items"] and len(matched) == total == response["total"]
+        assert response["next_offset"] == (end if end < total else None)
+        assert response["schema_version"] == 2 and not response["historical_graph_promoted"]
+        assert response["catalog_sha256"] == c["detail_sha256"] and response["input_sha256"] == c["input_sha256"]
+        assert response["referenced_detail_sha256"] == {
+            **c["semantic_detail_sha256"], **c["guard_detail_sha256"], "178": c["pr178_detail_sha256"],
+            "181": c["pr181_detail_sha256"], "187": c["pr187_detail_sha256"]}
+    return list(expected)
+
+
+def audit_member(archive, pr, revision, official):
+    from scripts.oracle_writer_decode_pairs_pr191 import projected_dispatch_counts, verify as verify191
+    from scripts.oracle_writer_decode_guards_pr192 import PROBES as probes192, verify as verify192
+    if pr >= 193:
+        from scripts.oracle_writer_decode_initial_pr193 import PROBES as probes193, verify as verify193
+    if pr == 194:
+        from scripts.oracle_writer_guard_catalog_pr194 import verify as verify194
+    elif pr == 195:
+        from scripts.oracle_writer_inventory_pr195 import verify as verify195
+    elif pr == 196:
+        from scripts.oracle_writer_last_decode_pr196 import verify as verify196, verify_rtl_correspondence
+    elif pr == 197:
+        from scripts.oracle_controller_nba_pr197 import EDGES, EVENT_ORDER, HOLDS, verify as verify197
+    elif pr == 198:
+        from scripts.oracle_writer_nba_pr198 import EXPECTED, READS, verify as verify198
+    elif pr == 200:
+        from scripts.oracle_writer_last_flush_pr200 import LINES, expected_matrix, statistics, verify_observations
+        from scripts.oracle_non_selection_literal_mux_pr168 import dereference
+    elif pr == 201:
+        from scripts.oracle_writer_nba_flush_pr201 import EXPECTED, verify as verify201
+        from scripts.oracle_writer_last_flush_pr200 import LABELS, STIMULI
+    facts = {}
+    main = named(archive, f"pr{pr}/", "/summary.json")
+    for design in ("core", "alu"):
+        c, report = case(archive, pr, design)
+        inputs = {}
+        for n in STAGES[pr]:
+            meta, value = case(archive, n, design)
+            assert c["input_sha256"] == meta["input_sha256"]
+            if pr == 194 and n >= 190:
+                assert c["guard_detail_sha256"][str(n)] == meta["detail_sha256"]
+            else:
+                assert c[f"pr{n}_detail_sha256"] == meta["detail_sha256"]
+            inputs[n] = value
+        for key, digest in c["input_sha256"].items():
+            raw = archive.read(named(archive, "pr80/", "/" + key, "/" + design + "/"))
+            assert sha256(raw).hexdigest() == digest
+            if key == "elaborated_ast.json":
+                ast = json.loads(raw)
+        if pr == 191:
+            facts[design] = verify191(design, ast, inputs[178], inputs[190], report)
+        elif pr == 192:
+            facts[design] = verify192(design, ast, inputs[178], inputs[191], report)
+        elif pr == 193:
+            facts[design] = verify193(design, ast, inputs[178], inputs[192], report)
+        elif pr == 194:
+            facts[design] = verify194(design, inputs[190], inputs[192], inputs[193], report)
+        elif pr == 195:
+            facts[design] = verify195(design, ast, inputs[178], report, official)
+        elif pr == 196:
+            if design == "core":
+                facts[design] = verify196(ast, inputs[178], report)
+            else:
+                assert not any([inputs[178]["targets"], inputs[194]["items"], inputs[195]["items"], report["items"]])
+                facts[design] = {"model_scenarios": 0, "last_writers": 0}
+        elif pr == 197:
+            facts[design] = verify197(design, ast, report, official)
+        elif pr == 198:
+            if design == "core":
+                sim = obj(archive, main)["simulation"]
+                log = archive.read(main.rsplit("/", 1)[0] + "/simulation.log")
+                assert sha256(log).hexdigest() == sim["simulation_log_sha256"] and sim["verilator"].startswith("Verilator 5.040 ")
+                assert sim["fixture_sha256"] == sha256(source_bytes(revision, "tests/fixtures/writer_case_probe_pr182.sv")).hexdigest()
+                assert sim["official_git_blobs"] == {"rtl/include/cv32e40p_pkg.sv": "319e790b62623d5daa0388cc92af1ce83aed61fc",
+                                                    "rtl/cv32e40p_controller.sv": "d1c86d6c849e0cc4f41899f0db091866a1ed69ff"}
+                samples = []
+                model = inputs[196]
+                register, = inputs[197]["items"]
+                prefix = model["target"].rsplit(".", 1)[0] + "."
+                lines = [line.split()[1:] for line in log.decode().splitlines() if line.startswith("WRITER_NBA ")]
+                for index, (line, reference) in enumerate(zip(lines, EXPECTED, strict=True)):
+                    sample, reset, pre_q, pre_d, post_q, bits = line
+                    assert int(sample) == index
+                    values = {prefix + signal: int(bit) for signal, bit in zip(READS, bits, strict=True)}
+                    samples.append(dict(sample=index, probe=reference[0], reset_n=int(reset), pre_q=int(pre_q),
+                                        pre_d=int(pre_d), post_q=int(post_q), readings=values))
+                    row = report["items"][index]
+                    scenario, = [r for r in model["items"] if r["probe"] == reference[0]]
+                    assert register["target"] == model["case_selector"] and register["sampled_source"] == model["target"]
+                    if row["status"] == "matched":
+                        assert row["modeled_final_writer_ast_path"] == scenario["trace"][-1]["ast_path"]
+                        assert row["sample_nba_ast_path"] == register["sample_assignment_ast_path"]
+                        assert values == scenario["values"]
+                    else:
+                        assert [k for k in values if values[k] != scenario["values"][k]] == row["different_signals"]
+                assert samples == sim["samples"]
+                facts[design] = verify198(ast, report, samples)
+            else:
+                assert inputs[196]["items"] == inputs[197]["items"] == report["items"] == []
+                facts[design] = {"matched": 0, "refused": 0}
+        elif pr == 200:
+            if design == "core":
+                stats = statistics(list(expected_matrix()))
+                assert inputs[189]["qualified"] == 16 and report["matrix"] == stats
+                assert report["selector_value"] == 9 and report["direct_writer_count"] == 10
+                assert report["new_historical_edges"] == 0 and not report["historical_graph_promoted"]
+                mapped = {r["ast_path"]: r["source"]["line"]
+                          for g in inputs[178]["targets"] for r in g["observed_direct_sites"]}
+                scope, = [r for r in inputs[195]["items"] if r["target"] == report["target"]]
+                matching_group, = [g for g in scope["case_writers"] if g["selector_values"] == [9]]
+                assert set(report["rhs_models"]) == set(scope["unguarded_prefix"] + matching_group["writers"])
+                assert sorted(mapped[p] for p in report["rhs_models"]) == list(LINES)
+                for p in report["rhs_models"]:
+                    assert dereference(ast, p)["source_line_start"] == mapped[p]
+                facts[design] = {k: v for k, v in stats.items() if k != "traces"}
+            else:
+                assert report["matrix"] == {"modeled": 0, "refused": 0, "last_writers": []}
+                facts[design] = report["matrix"]
+        elif pr == 201:
+            if design == "core":
+                sim = obj(archive, main)["simulation"]
+                log = archive.read(main.rsplit("/", 1)[0] + "/simulation.log")
+                assert sha256(log).hexdigest() == sim["simulation_log_sha256"] and sim["verilator"].startswith("Verilator 5.040 ")
+                assert sim["fixture_sha256"] == sha256(source_bytes(revision, "tests/fixtures/writer_case_probe_pr182.sv")).hexdigest()
+                assert sim["official_git_blobs"] == {"rtl/include/cv32e40p_pkg.sv": "319e790b62623d5daa0388cc92af1ce83aed61fc",
+                                                    "rtl/cv32e40p_controller.sv": "d1c86d6c849e0cc4f41899f0db091866a1ed69ff"}
+                samples = []
+                register, = inputs[197]["items"]
+                prefix = register["sampled_source"].rsplit(".", 1)[0] + "."
+                sections = re.split(rb"(?m)^FLUSH_NBA_BEGIN (\d+)\n", log)
+                assert len(sections) == 1 + 2 * len(EXPECTED)
+                for index, (tag, body) in enumerate(zip(sections[1::2], sections[2::2], strict=True)):
+                    ingress = [list(map(int, row.split())) for row in re.findall(rb"(?m)^FSM_EDGE ([0-9 ]+)$", body)]
+                    observed, = re.findall(rb"(?m)^FLUSH_NBA ([0-9 ]+)$", body)
+                    n, reset, q, d, next_q, labels, mask = map(int, observed.split())
+                    assert index == n == int(tag)
+                    values = {prefix + k: labels >> i & 1 for i, k in enumerate(LABELS)} | {
+                        prefix + k: mask >> i & 1 for i, k in enumerate(STIMULI)}
+                    samples.append(dict(sample=n, probe=EXPECTED[n][0], reset_n=reset, pre_q=q, pre_d=d, post_q=next_q,
+                                        labels=labels, control_mask=mask, ingress=ingress, readings=values))
+                    assert report["items"][n]["sample_nba_ast_path"] == register["sample_assignment_ast_path"]
+                assert samples == sim["samples"]
+                facts[design] = verify201(ast, samples, report, inputs[200])
+            else:
+                assert not report["items"] and inputs[200]["matrix"]["modeled"] == 0
+                facts[design] = {"matched": 0, "last_writers": []}
+        assert all(c[k] == v for k, v in facts[design].items())
+        if pr == 194:
+            q = obj(archive, named(archive, "pr194/", "/query-results.json"))
+            assert q["status"] == "passed" and q["queries"] == 12
+            facts[design]["queries"] = audit_queries(q["cases"][design], c, report, design)
+    if pr == 196:
+        ref = obj(archive, main)["rtl_correspondence"]
+        rows = {}
+        for n, label, expected in ((192, b"DECODE_GUARD", probes192), (193, b"DECODE_INITIAL", probes193)):
+            path = named(archive, f"pr{n}/", "/summary.json")
+            original = archive.read(path)
+            log = archive.read(path.rsplit("/", 1)[0] + "/simulation.log")
+            provenance = {"summary_sha256": sha256(original).hexdigest(), "log_sha256": sha256(log).hexdigest()}
+            assert ref["source_observations"][str(n)] == provenance
+            rows[n] = [tuple(map(int, row.split())) for row in re.findall(rb"(?m)^" + label + rb" ([0-9 ]+)$", log)]
+            assert tuple(rows[n]) == expected
+            assert rows[n] == [tuple(r) for r in json.loads(original)["simulation"]["readings"]]
+        assert ref["scope"] == "comparison_of_previous_final_values_only"
+        assert ref["comparisons"] == verify_rtl_correspondence(rows)
+        facts["compared_final_values"] = len(ref["comparisons"])
+    if pr == 200:
+        ref = obj(archive, main)["rtl_correspondence"]
+        path = named(archive, "pr189/", "/summary.json")
+        original = archive.read(path)
+        log = archive.read(path.rsplit("/", 1)[0] + "/simulation.log")
+        rows = [list(map(int, row.split())) for row in re.findall(rb"(?m)^FLUSH_WB ([0-9 ]+)$", log)]
+        assert sha256(original).hexdigest() == ref["summary_sha256"]
+        assert sha256(log).hexdigest() == ref["log_sha256"] == json.loads(original)["simulation"]["simulation_log_sha256"]
+        assert rows == json.loads(original)["simulation"]["readings"]
+        assert verify_observations(rows) == {k: ref[k] for k in ("stimuli", "scope")}
+        facts["compared_final_values"] = ref["stimuli"]
+    if pr in (191, 192, 193, 197):
+        log = archive.read(main.rsplit("/", 1)[0] + "/simulation.log")
+        sim = obj(archive, main)["simulation"]
+        assert sha256(log).hexdigest() == sim["simulation_log_sha256"] and sim["verilator"].startswith("Verilator 5.040 ")
+        if pr == 197:
+            samples = re.findall(rb"(?m)^FSM_(EDGE|HOLD) (\d+ \d+ \d+ \d+)$", log)
+            assert tuple(k.decode() for k, _ in samples) == EVENT_ORDER
+            for kind, expected, field, count in ((b"EDGE", EDGES, "edges", "clock_edges"),
+                                                (b"HOLD", HOLDS, "holds", "edge_free_observations")):
+                rows = [list(map(int, v.split())) for k, v in samples if k == kind]
+                assert rows == sim[field] == [list(v) for v in expected] and len(rows) == sim[count]
+                facts[count] = len(rows)
+            assert sim["fixture_sha256"] == sha256(source_bytes(revision, "tests/fixtures/writer_case_probe_pr182.sv")).hexdigest()
+            assert sim["official_git_blobs"] == {"rtl/include/cv32e40p_pkg.sv": "319e790b62623d5daa0388cc92af1ce83aed61fc",
+                                                "rtl/cv32e40p_controller.sv": "d1c86d6c849e0cc4f41899f0db091866a1ed69ff"}
+            return facts
+        tag = {191: b"COUNTS", 192: b"DECODE_GUARD", 193: b"DECODE_INITIAL"}[pr]
+        readings = [tuple(map(int, row.split())) for row in re.findall(rb"(?m)^" + tag + rb" ([0-9 ]+)$", log)]
+        if pr == 191:
+            expected = projected_dispatch_counts()
+            assert readings == [(i,j,expected[-2 if i==9 else i-1,j-1]) for i in range(10) for j in range(5)]
+            assert sim["admissible_valuations"] == 429 and sim["stimuli"] == 8192
+            assert sim["arm_counts"] == [list(v) for v in readings]
+        else:
+            assert tuple(readings) == (probes192 if pr == 192 else probes193)
+            assert sim["stimuli"] == sim["next_state_checks"] == 12
+            assert sim["readings"] == [list(v) for v in readings]
+            exact_fixture = subprocess.check_output(
+                ["git", "show", revision + ":tests/fixtures/writer_case_probe_pr182.sv"], cwd=ROOT)
+            assert sim["fixture_sha256"] == sha256(exact_fixture).hexdigest()
+            assert sim["official_git_blobs"] == {"rtl/include/cv32e40p_pkg.sv": "319e790b62623d5daa0388cc92af1ce83aed61fc",
+                                                "rtl/cv32e40p_controller.sv": "d1c86d6c849e0cc4f41899f0db091866a1ed69ff"}
+        facts["stimuli"] = sim["stimuli"]
+    return facts
+
+
+def audit_cpu(archive, pr, revision, official):
+    from scripts.cv32e40p_pr63 import COMMIT, EXTRA_BLOBS, blob_bytes
+    from scripts.cv32e40p_pr65 import CLOCK_GATE, CONFIG, CORE_PINS, MANIFEST, check_manifest
+    from scripts.oracle_core_boot_pr203 import NOP, PROGRAMS, verify_transcript
+    from scripts.rtl_fixtures import load_lock
+    facts = {}
+    parent_data = None
+    for n in range(203, pr + 1):
+        name = named(archive, f"pr{n}/", "/summary.json")
+        directory = name.rsplit("/", 1)[0]
+        raw = archive.read(name)
+        result = json.loads(raw)
+        assert result["status"] == "passed" and result["retirement_trace"] == "not_observed"
+        assert result["formal_proof"] == "not_performed"
+        if n == 203:
+            fixture = source_bytes(revision, "tests/fixtures/cv32e40p_core_boot_pr203.sv")
+            assert result["fixture_sha256"] == sha256(fixture).hexdigest()
+            entry, = [e for e in load_lock() if e["repository"] == "openhwfoundation/cv32e40p"]
+            assert result["upstream_commit"] == COMMIT == entry["commit"] and result["configuration"] == CONFIG
+            assert result["clock_gate_simulation_model"] == CLOCK_GATE and result["verilator"].startswith("Verilator 5.040 ")
+            manifest = (official / MANIFEST).read_text()
+            assert result["source_compile_order"] == check_manifest(manifest)
+            assert result["official_git_blobs"] == {**entry["blobs"], **EXTRA_BLOBS, **CORE_PINS}
+            for path, digest in result["official_git_blobs"].items():
+                assert blob_bytes((official / path).read_bytes()) == digest
+            build = archive.read(directory + "/build.log")
+            assert result["build_log_sha256"] == sha256(build).hexdigest()
+            from collections import Counter
+            warnings = Counter(x.decode() for x in re.findall(rb"(?m)^%Warning-([A-Z0-9_]+):", build))
+            assert warnings == result["warning_categories"] and not warnings["PINMISSING"]
+            parent_data = sha256(raw).hexdigest(), result.get("model_sha256")
+            programs = PROGRAMS
+        elif n == 204:
+            from scripts.oracle_core_memory_pr204 import PROGRAMS as memory, interpret
+            assert (result["pr203_summary_sha256"], result["model_sha256"]) == parent_data
+            programs = memory
+        elif n == 205:
+            from scripts.oracle_core_lanes_pr205 import PROGRAMS as lanes, interpret
+            assert (result["pr203_summary_sha256"], result["model_sha256"]) == parent_data
+            programs = lanes
+        else:
+            raise ValueError(f"unknown CPU experiment: {n}")
+        assert result["cases"].keys() == {f"{p}-{mode}" for p in programs for mode in ("direct", "stalled")}
+        for tag, case in result["cases"].items():
+            program, mode = tag.rsplit("-", 1)
+            padded = archive.read(directory + "/" + case["program"])
+            transcript = archive.read(directory + "/" + case["transcript"])
+            assert case["program_sha256"] == sha256(padded).hexdigest()
+            assert case["transcript_sha256"] == sha256(transcript).hexdigest()
+            words = programs[program]
+            assert [int(line, 16) for line in padded.splitlines()] == [*words, *([NOP] * (64 - len(words)))]
+            extra = {}
+            if n == 204:
+                transactions, branches = interpret(words)
+                assert case["reference_branches"] == branches
+                extra["data_transactions"] = transactions
+            elif n == 205:
+                extra["data_transactions"] = interpret(words)
+            evidence = verify_transcript(transcript.decode(), words, mode == "stalled", **extra)
+            assert all(case[k] == v for k, v in evidence.items())
+            facts[tag] = evidence
+    return facts
+
+
+def main():
+    if not __debug__:
+        raise RuntimeError("Archive audit requires active assertions")
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("pr", type=int, choices=range(191, 206))
+    p.add_argument("head")
+    p.add_argument("member", type=Path)
+    p.add_argument("member_digest")
+    p.add_argument("formal", type=Path)
+    p.add_argument("formal_digest")
+    p.add_argument("--official-source-root", type=Path)
+    a = p.parse_args()
+    if re.fullmatch(r"[a-f0-9]{40}", a.head) is None:
+        p.error("head must be a full Git commit SHA")
+    if a.pr >= 195 and a.official_source_root is None:
+        p.error("--official-source-root is required for PR195 and later")
+    facts = {}
+    for kind, blob, digest in (("member", a.member, a.member_digest), ("formal", a.formal, a.formal_digest)):
+        assert file_sha(blob) == digest.removeprefix("sha256:")
+        with ZipFile(blob) as z:
+            assert len(z.namelist()) == len(set(z.namelist())) and z.testzip() is None
+            if kind == "formal":
+                facts[kind] = audit_formal(z, a.pr, a.head, a.official_source_root)
+            else:
+                facts[kind] = audit_member(z, 198 if a.pr == 199 else min(a.pr, 201), a.head, a.official_source_root)
+                if a.pr >= 203:
+                    facts["cpu"] = audit_cpu(z, a.pr, a.head, a.official_source_root)
+    print(json.dumps(facts))
+
+
+if __name__ == "__main__":
+    main()
