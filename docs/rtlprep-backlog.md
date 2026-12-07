@@ -1224,3 +1224,5 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR189-WRITER-FLUSH-WB-DISPATCH-01 · P1** — le [contrat #189](writer-nested-case-pr189.md) qualifie les seize paires de FLUSH_WB. Le case interne porte l'hypothèse explicite d'au plus une étiquette vraie. Les 78 paires ouvertes du sous-inventaire sont maintenant dans DECODE. Les cas hors domaine, les corrélations entre contrôles et les preuves temporelles restent à étudier.
 
 - [~] **PR190-WRITER-PAIR-CATALOG-REFRESH-01 · P1** — le [catalogue #190](writer-pair-refresh-pr190.md) expose les seize nouveaux reçus de FLUSH_WB et le résidu exact de 78 paires DECODE. Les éditions antérieures restent consultables. La composition des contrôles imbriqués dans DECODE, la temporalité et les dettes A–K restent ouvertes.
+
+- [~] **PR191-WRITER-DECODE-DISPATCH-01 · P1** — le [contrat #191](writer-decode-dispatch-pr191.md) donne 34 incompatibilités conditionnelles dans la projection des deux dispatchs. La composition des autres gardes, la stabilité des entrées au cours d'une invocation réelle et le périmètre hors modèle restent à traiter.

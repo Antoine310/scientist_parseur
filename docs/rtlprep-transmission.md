@@ -339,3 +339,13 @@ Les certifications pré-fusion des heads corrigés de #182 à #184, ainsi que ce
 Le [rapport #190](writer-pair-refresh-pr190.md) réconcilie le catalogue #187 avec les seize qualifications de #189 et republie le résidu par les interfaces #188. Les 78 paires ouvertes se trouvent dans DECODE et leur empreinte vaut `d1c515f7e09a802dbf82d643cd3b7a00f67534d7d2b27b9c2347fa0ebcbce405`. Le catalogue doit rester lié au rapport de dispatch et à l'hypothèse commune d'au plus une étiquette vraie. Le rejeu `/workspace/work/resume-audits/pr190-final/run-xz9qdqzo/summary.json` confirme les effectifs et les huit requêtes. Dix-sept ciblés et 3 755 réussites, dix ignorés sur la suite Cloud. La CI et l'audit restent à constater.
 
 La [#187 certifiée](https://github.com/Antoine310/scientist_parseur/pull/187#issuecomment-7396580156) a 50/50 au run 47233025435, avec archives 15788346100 et 15787413965 auditées. Le catalogue des RHS reste à 2 434/2 594 cœur et 118/133 ALU. Aucun résultat de cette pile n'a été fusionné.
+
+## Préparation #191 — compatibilité des deux dispatchs de DECODE
+
+La branche part du head certifié de la [#190](https://github.com/Antoine310/scientist_parseur/pull/190#issuecomment-7396873239), `4c242341636343eadb841d05cc8e7f0e5ea27caf`. Le producteur relie deux instructions adjacentes, les sélecteurs, les étiquettes élaborées et cinq entrées communes à leurs ports. L'oracle source énumère 8 192 valuations binaires. Parmi les 60 paires du bloc commun, 34 sont incompatibles dans le modèle projeté et 26 restent ouvertes dans ce modèle. Les 18 autres paires restent hors de ce contrat. Les hypothèses portent sur la stabilité des valeurs d'entrée et au plus une étiquette vraie par case évalué. Le verdict ne porte pas sur l'exécution réelle ni sur l'atteignabilité CPU. Banc, preuve de fixture et CI à établir à ce jalon.
+
+## Jalon #191 — compatibilité conditionnelle de DECODE
+
+Le [contrat #191](writer-decode-dispatch-pr191.md) conserve les 78 paires du catalogue #190. Il rapporte 34 incompatibilités sous hypothèses, 26 paires compatibles avec la projection seule et 18 hors contrat. L'oracle compare les 60 décomptes par paire, empreinte `974d59cbbe89993e1689e68643280c9eba42fdea8528e549966945d43fafbe99`. Les cinq identités communes sont des ports d'entrée et la stabilité entre lectures reste une hypothèse explicite.
+
+Le rejeu Cloud `/workspace/work/resume-audits/pr191-final/run-3vfujsy1/summary.json` réussit. La fixture Verilator 5.040 vérifie 8 192 valuations et le tableau de 50 couples de bras. Le résultat Yosys SAT de fixture `/workspace/work/resume-audits/pr191-formal/run-107_6lhs/summary.json` concorde et détecte le mutant ecall. Huit ciblés et 3 759 réussites, dix ignorés en suite complète. CI et contre-audit à constater.
