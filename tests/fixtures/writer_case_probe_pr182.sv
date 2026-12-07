@@ -186,6 +186,23 @@ module writer_case_probe_pr182 #(parameter int CLUSTER = 0, PULP = 0);
              probe_id, probe_rst_n, old_q, sampled_d, dut.ctrl_fsm_cs, controls);
     probe_clk = 0;
   endtask
+  task automatic flush_nba_sample(input int probe_id);
+    logic [4:0] old_q, sampled_d;
+    logic [7:0] labels;
+    logic [5:0] controls;
+    #1ns;
+    old_q = dut.ctrl_fsm_cs;
+    sampled_d = dut.ctrl_fsm_ns;
+    labels = {dut.fencei_insn_i, dut.wfi_i, dut.csr_status_i, dut.dret_insn_i,
+              dut.uret_insn_i, dut.mret_insn_i, dut.ecall_insn_i, dut.ebrk_insn_i};
+    controls = {dut.debug_mode_q, dut.debug_single_step_i, dut.debug_req_pending,
+                dut.illegal_insn_q, dut.is_fetch_failed_i, dut.data_err_q};
+    probe_clk = 1;
+    #1ns;
+    $display("FLUSH_NBA %0d %0d %0d %0d %0d %0d %0d",
+             probe_id, probe_rst_n, old_q, sampled_d, dut.ctrl_fsm_cs, labels, controls);
+    probe_clk = 0;
+  endtask
   initial begin
     decoded_controls = '0;
     if ($value$plusargs("decoded_controls=%b", decoded_controls) && decoded_controls !== '0)
@@ -261,6 +278,55 @@ module writer_case_probe_pr182 #(parameter int CLUSTER = 0, PULP = 0);
         fetch_failed = probe_id == 3;
         decoded_controls[0] = probe_id == 4;
         writer_nba_sample(probe_id);
+      end
+      $finish;
+    end
+    if ($test$plusargs("flush_nba_probe")) begin
+      irq_wakeup = 0;
+      branch_taken = 0;
+      trigger = 0;
+      load_event = 0;
+      for (int probe_id = 0; probe_id < 11; probe_id++) begin
+        $display("FLUSH_NBA_BEGIN %0d", probe_id);
+        probe_rst_n = 0;
+        fetch = 0;
+        debug_req = 0;
+        illegal_input = 0;
+        data_err = 0;
+        fetch_failed = 0;
+        ex_valid = 0;
+        single_step = 0;
+        instr_valid = 0;
+        id_ready = 0;
+        decoded_controls = '0;
+        flush_dispatch = '0;
+        state_edge_sample();
+        probe_rst_n = 1;
+        fetch = 1;
+        state_edge_sample();
+        state_edge_sample();
+        state_edge_sample();
+        instr_valid = 1;
+        id_ready = 1;
+        data_err = probe_id == 0;
+        fetch_failed = probe_id == 1;
+        illegal_input = probe_id == 2;
+        single_step = probe_id inside {[2:4]};
+        decoded_controls[1] = probe_id == 3;
+        decoded_controls[0] = probe_id == 4;
+        flush_dispatch[2] = probe_id == 5;
+        flush_dispatch[3] = probe_id == 6;
+        flush_dispatch[4] = probe_id == 7;
+        flush_dispatch[6] = probe_id inside {[8:9]};
+        flush_dispatch[7] = probe_id == 10;
+        state_edge_sample();
+        if (probe_id >= 2) begin
+          ex_valid = 1;
+          state_edge_sample();
+        end
+        data_err = 0;
+        debug_req = probe_id == 8;
+        flush_nba_sample(probe_id);
       end
       $finish;
     end
