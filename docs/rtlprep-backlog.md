@@ -1166,3 +1166,7 @@ Le [contrat #163](non-selection-resize-pr163.md) établit trois élargissements 
 ## #171 — composition d'une comparaison et d'un choix local
 
 - [~] **PR171-COMPARED-MUX-SCOPE-01 · P1** — le [contrat #171](non-selection-compared-mux-pr171.md) combine les coordonnées de comparaison et les provenances des branches. Les gardes composées, multiplexeurs à branches calculées, X/Z et la faisabilité des gardes et priorités de writers restent ouverts.
+
+## #172 — compositions de prédicats comparés
+
+- [~] **PR172-COMPOSED-PREDICATE-SCOPE-01 · P1** — le [contrat #172](non-selection-predicate-pr172.md) compose les comparaisons binaires, les noms scalaires et les portes booléennes. Les conversions d'opérande en chaîne, les comparaisons d'ordre, les opérations quatre états et la faisabilité des gardes intersites restent ouverts.

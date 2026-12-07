@@ -61,10 +61,10 @@ def initializer(node, depth=0):
     return value
 
 
-def enum_table(enum):
+def enum_table(enum, *, max_width=MAX_ENUM_WIDTH):
     typ=enum.get("baseType")
     n=unsigned_width(typ)
-    require(typ.startswith("logic[") and n<=MAX_ENUM_WIDTH,"unsupported_enum_base")
+    require(typ.startswith("logic[") and n<=max_width,"unsupported_enum_base")
     members=enum.get("members")
     require(isinstance(members,list) and bool(members),"missing_enum_members")
     require(len(members)<=MAX_ENUM_VALUES,"enum_member_budget")
