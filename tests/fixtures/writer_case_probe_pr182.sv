@@ -8,6 +8,7 @@ module writer_case_probe_pr182 #(parameter int CLUSTER = 0, PULP = 0);
   // otherwise merge the two-state zero literals into overlapping case labels.
   logic [4:0] decoded_controls;
   logic irq_wakeup, branch_taken, fetch_failed, ex_valid;
+  logic trigger, load_event, ebreak_mode, debug_entry;
   logic fetch, debug_req, data_err, single_step, debug_mode, instr_valid, id_ready;
   cv32e40p_controller #(.COREV_CLUSTER(CLUSTER), .COREV_PULP(PULP), .FPU(0)) dut (
     .clk('0),
@@ -35,7 +36,7 @@ module writer_case_probe_pr182 #(parameter int CLUSTER = 0, PULP = 0);
     .data_req_ex_i('0),
     .data_we_ex_i('0),
     .data_misaligned_i('0),
-    .data_load_event_i('0),
+    .data_load_event_i(load_event),
     .data_err_i(data_err),
     .mult_multicycle_i('0),
     .apu_en_i('0),
@@ -54,7 +55,7 @@ module writer_case_probe_pr182 #(parameter int CLUSTER = 0, PULP = 0);
     .debug_single_step_i(single_step),
     .debug_ebreakm_i('0),
     .debug_ebreaku_i('0),
-    .trigger_match_i('0),
+    .trigger_match_i(trigger),
     .regfile_we_id_i('0),
     .regfile_alu_waddr_id_i('0),
     .regfile_we_ex_i('0),
@@ -113,6 +114,38 @@ module writer_case_probe_pr182 #(parameter int CLUSTER = 0, PULP = 0);
     if ($value$plusargs("decoded_controls=%b", decoded_controls) && decoded_controls !== '0)
       $fatal(1, "This probe requires zero decoded controls");
     force dut.ctrl_fsm_cs = cv32e40p_pkg::ctrl_state_e'(state);
+    trigger = 0;
+    load_event = 0;
+    if ($test$plusargs("composed_if_probe")) begin
+      state = 5'd13;
+      fetch = 0;
+      debug_req = 0;
+      single_step = 0;
+      instr_valid = 0;
+      id_ready = 0;
+      irq_wakeup = 0;
+      branch_taken = 0;
+      fetch_failed = 0;
+      ex_valid = 0;
+      force dut.debug_mode_q = debug_mode;
+      force dut.ebrk_force_debug_mode = ebreak_mode;
+      force dut.debug_req_entry_q = debug_entry;
+      for (int i = 0; i < 128; i++) begin
+        data_err = i[0];
+        debug_mode = i[1];
+        trigger = i[2];
+        ebreak_mode = i[3];
+        decoded_controls[1] = i[4];
+        load_event = i[5];
+        debug_entry = i[6];
+        #1ns;
+        $display("COMPOSED %0d %0d %0d %0d %0d %0d %0d %0d %0d %0d %0d",
+                 i, dut.ctrl_fsm_cs, dut.data_err_i, dut.debug_mode_q, dut.trigger_match_i,
+                 dut.ebrk_force_debug_mode, dut.ebrk_insn_i, dut.data_load_event_i,
+                 dut.debug_req_entry_q, dut.data_err_ack_o, dut.ctrl_fsm_ns);
+      end
+      $finish;
+    end
     irq_wakeup = 0;
     branch_taken = 0;
     fetch_failed = 0;
