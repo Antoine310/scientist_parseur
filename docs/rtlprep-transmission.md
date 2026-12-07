@@ -477,3 +477,9 @@ Le [contrat #210](core-wfi-wakeup-pr210.md) compare la source externe 11 autoris
 ## Jalon #211 — réveil WFI, trap et reprise sans ajuster mepc
 
 Le [contrat #211](core-wfi-irq-trap-pr211.md) compare à autorisation locale identique le masque global ouvert ou fermé. Les deux profils autorisés acquittent l'ID 11 au cycle suivant le réveil, écrivent `mcause=0x8000000b` et `mepc=0x12c`, puis reprennent via MRET sans modifier mepc. Les témoins se réveillent et produisent la même signature finale sans acquittement ni signatures du handler. Rejeu Cloud `/workspace/work/resume-audits/pr211/run-_zcvi1i2/summary.json` réussi, douze essais hérités revérifiés, deux tests ciblés et 3 818 réussites Python, dix ignorés. CI et contre-audit à constater. Reprendre par l'acquittement de sources concurrentes dans le profil machine, puis relier les observations à un oracle ISA externe et à une trace de retraite étudiée séparément.
+
+## Jalon #212 — événements de performance de l'étage ID
+
+Le [contrat #212](core-id-performance-events-pr212.md) confronte huit journaux Verilator sur 350 fronts gated. Les 110 événements admis, les deux exclusions qualifiées ECALL et les événements de branchement pris/non pris sont rapprochés aux signaux exacts du cœur. Rejeu Cloud `/workspace/work/resume-audits/pr212-final/run-kup9ezr5/summary.json` réussi, vingt-huit essais hérités revérifiés, deux tests ciblés et 3 820 réussites Python, dix ignorés. CI et contre-audit à constater. Reprendre par l'accumulation du CSR `minstret` avec et sans inhibition, avant de définir une trace architecturale indépendante.
+
+La [#207 est certifiée](https://github.com/Antoine310/scientist_parseur/pull/207#issuecomment-7407907448) sur `7fc4aa598881eeb1670a71ffcc67bcf7aaee8dcc`, run [47308315200](https://github.com/Antoine310/scientist_parseur/actions/runs/47308315200) à 50/50 et archives 15828990635 et 15828115597.

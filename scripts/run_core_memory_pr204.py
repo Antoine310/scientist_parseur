@@ -13,12 +13,13 @@ from scripts.oracle_core_trap_pr207 import PROGRAMS as TRAP_PROGRAMS, ROM_WORDS,
 from scripts.oracle_core_irq_pr208 import PROGRAMS as IRQ_PROGRAMS, verify as irq_evidence
 from scripts.oracle_core_wfi_pr210 import PROGRAMS as WFI_PROGRAMS, verify as wfi_evidence
 from scripts.oracle_core_wfi_trap_pr211 import PROGRAMS as WFI_TRAP_PROGRAMS, verify as wfi_trap_evidence
+from scripts.oracle_core_id_events_pr212 import PROGRAMS as ID_EVENT_PROGRAMS, verify as id_event_evidence
 from scripts.rtl_fixtures import load_lock
 from scripts.run_core_boot_pr203 import FIXTURE, ROOT, TOP
 from scripts.run_non_selection_literals_pr157 import load
 
 
-def execute(out, reports_root, *, byte_lanes=False, trap=False, irq=False, wfi=False, wfi_trap=False):
+def execute(out, reports_root, *, byte_lanes=False, trap=False, irq=False, wfi=False, wfi_trap=False, id_events=False):
     out = out.resolve()
     if "official_sources" in out.parts or any(
         out.is_relative_to((ROOT / entry["destination"]).resolve()) for entry in load_lock()
@@ -35,6 +36,8 @@ def execute(out, reports_root, *, byte_lanes=False, trap=False, irq=False, wfi=F
         scope = "bounded_whole_core_wfi_local_wake"
     if wfi_trap:
         scope = "bounded_whole_core_wfi_wake_trap_return"
+    if id_events:
+        scope = "bounded_whole_core_id_performance_event_sampling"
     summary = {"status": "failed", "scope": scope,
                "retirement_trace": "not_observed", "formal_proof": "not_performed", "cases": {}}
     try:
@@ -46,11 +49,13 @@ def execute(out, reports_root, *, byte_lanes=False, trap=False, irq=False, wfi=F
         summary.update(pr203_summary_sha256=file_sha(parent), model_sha256=previous["model_sha256"])
         programs = PROGRAMS
         for selected, alternatives in ((byte_lanes, LANE_PROGRAMS), (trap, TRAP_PROGRAMS),
-                                       (irq, IRQ_PROGRAMS), (wfi, WFI_PROGRAMS), (wfi_trap, WFI_TRAP_PROGRAMS)):
+                                       (irq, IRQ_PROGRAMS), (wfi, WFI_PROGRAMS), (wfi_trap, WFI_TRAP_PROGRAMS),
+                                       (id_events, ID_EVENT_PROGRAMS)):
             if selected:
                 programs = alternatives
-        rom_words = ROM_WORDS if trap or irq or wfi_trap else 64
         for name, words in programs.items():
+            extended_rom = trap or irq or wfi_trap or (id_events and name in TRAP_PROGRAMS)
+            rom_words = ROM_WORDS if extended_rom else 64
             image = run / f"{name}.hex"
             image.write_text("".join(f"{word:08x}\n" for word in (*words, *([NOP] * (rom_words - len(words))))))
             for stalled in (False, True):
@@ -59,8 +64,10 @@ def execute(out, reports_root, *, byte_lanes=False, trap=False, irq=False, wfi=F
                 command = [model, f"+image={image}", "+data_memory"] + (["+stall"] if stalled else [])
                 if byte_lanes:
                     command.extend(("+byte_lanes", "+finish_addr=58"))
-                if trap or irq or wfi_trap:
+                if extended_rom:
                     command.append("+trap_image")
+                if id_events:
+                    command.append("+id_events")
                 masked = irq and name == "irq_globally_masked"
                 if irq:
                     command.append("+irq")
@@ -77,7 +84,9 @@ def execute(out, reports_root, *, byte_lanes=False, trap=False, irq=False, wfi=F
                 with transcript.open("w") as stream:
                     subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True, timeout=30)
                 log = transcript.read_text()
-                if wfi_trap:
+                if id_events:
+                    evidence = id_event_evidence(log, name, words, stalled)
+                elif wfi_trap:
                     evidence = wfi_trap_evidence(log, words, stalled, masked)
                 elif wfi:
                     evidence = wfi_evidence(log, words, stalled, masked)
@@ -112,6 +121,7 @@ if __name__ == "__main__":
     group.add_argument("--irq", action="store_true")
     group.add_argument("--wfi", action="store_true")
     group.add_argument("--wfi-trap", action="store_true")
+    group.add_argument("--id-events", action="store_true")
     args = parser.parse_args()
     execute(args.out, args.reports_root.resolve(), byte_lanes=args.byte_lanes, trap=args.trap, irq=args.irq,
-            wfi=args.wfi, wfi_trap=args.wfi_trap)
+            wfi=args.wfi, wfi_trap=args.wfi_trap, id_events=args.id_events)
