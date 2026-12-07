@@ -8,10 +8,7 @@ TAIL = (0x30409073, 0x00100193, 0x00312623, 0x10500073, 0x01600193, 0x00312223, 
 PROGRAMS = {"wfi_local_enabled": SETUP + ENABLE + TAIL, "wfi_local_masked": SETUP + DISABLE + TAIL}
 
 
-def verify(log, words, stalled, masked):
-    profile = "wfi_local_masked" if masked else "wfi_local_enabled"
-    if words != PROGRAMS[profile]:
-        raise ValueError(f"unrecognized firmware for {profile}")
+def read_power(log):
     bus, power, drives = [], {}, []
     for line in log.splitlines():
         if line.startswith("CPU_IRQ_DRIVE "):
@@ -23,6 +20,14 @@ def verify(log, words, stalled, masked):
         elif not line.startswith("CPU_IRQ_SAMPLE "):
             bus.append(line)
     drive, = drives
+    return bus, power, drive
+
+
+def verify(log, words, stalled, masked):
+    profile = "wfi_local_masked" if masked else "wfi_local_enabled"
+    if words != PROGRAMS[profile]:
+        raise ValueError(f"unrecognized firmware for {profile}")
+    bus, power, drive = read_power(log)
     expected = [("store", 0x4C, 1, 15)]
     if not masked:
         expected.append(("store", 0x44, 22, 15))
