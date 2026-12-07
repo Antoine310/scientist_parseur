@@ -1158,3 +1158,7 @@ Le [contrat #163](non-selection-resize-pr163.md) établit trois élargissements 
 ## #169 — compositions booléennes scalaires
 
 - [~] **PR169-SCALAR-TREE-SCOPE-01 · P1** — le [contrat #169](non-selection-scalar-tree-pr169.md) traite 28 RHS scalaires du cœur. Sont ouverts les arbres vectoriels, les comparaisons comme feuilles, X/Z, les déductions de faisabilité, la priorité de writers et les effets temporels, avec les dettes préexistantes des axes B–F.
+
+## #170 — égalité et inégalité binaires directes
+
+- [~] **PR170-EQUALITY-SCOPE-01 · P1** — le [contrat #170](non-selection-equality-pr170.md) traite les noms exacts et constantes prouvées de même disposition binaire. Les comparaisons composées, de largeur ou signe mixtes, d'ordre et quatre états, ainsi que l'exécution et le devenir des affectations NBA restent ouverts.

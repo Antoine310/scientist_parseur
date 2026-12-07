@@ -871,6 +871,15 @@ jobs:
           test -f "${refs[0]}"
           python -m scripts.run_non_selection_scalar_tree_pr169 --out reports/pr169 --reference "${refs[0]}" --reports-root reports
 
+      - name: PR170 exact equality comparisons in the non-selection residual
+        run: |
+          set -euo pipefail
+          python -m pytest -q tests/test_non_selection_equality_pr170.py
+          refs=(reports/pr80/run-*/reference/run-*/diagnostics.result.json)
+          test "${#refs[@]}" -eq 1
+          test -f "${refs[0]}"
+          python -m scripts.run_non_selection_equality_pr170 --out reports/pr170 --reference "${refs[0]}" --reports-root reports
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1254,3 +1263,5 @@ jobs:
             reports/pr168/**/simulation/simulation_results.xml
             reports/pr169/**/*.json
             reports/pr169/**/simulation/simulation_results.xml
+            reports/pr170/**/*.json
+            reports/pr170/**/simulation/simulation_results.xml
