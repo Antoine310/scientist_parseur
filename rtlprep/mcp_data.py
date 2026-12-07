@@ -583,11 +583,12 @@ class ReadOnlyRtl:
                                            limit=limit, offset=offset)
 
     def writer_pairs(self, target: str | None = None, ast_path: str | None = None,
-                     status: str | None = None, limit: int = 20, offset: int = 0):
+                     status: str | None = None, limit: int = 20, offset: int = 0,
+                     guard_status: str | None = None):
         if self.writer_pair_catalog is None:
             raise ValueError("Catalogue des paires non configuré")
         return query_pair_catalog(self.writer_pair_catalog, target=target, ast_path=ast_path,
-                                  status=status, limit=limit, offset=offset)
+                                  status=status, limit=limit, offset=offset, guard_status=guard_status)
 
     def knowledge_frontier(self, mode: str, category: str, assignment_id: int | None = None,
                            target: str | None = None, outer_index: int | None = None,

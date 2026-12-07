@@ -28,7 +28,7 @@ async def protocol(catalog, index, checks, *, check_absent):
     args += ["--writer-pair-catalog", str(catalog)]
     async with Client(StdioServerParameters(command=sys.executable, args=args)) as client:
         tool = next(t for t in (await client.list_tools()).tools if t.name == TOOL)
-        assert set(tool.input_schema["properties"]) == {"target", "ast_path", "status", "limit", "offset"}
+        assert set(tool.input_schema["properties"]) == {"target", "ast_path", "status", "limit", "offset", "guard_status"}
         for query, answer in checks:
             got = await client.call_tool(TOOL, query)
             assert not got.is_error and got.structured_content == answer
@@ -49,6 +49,7 @@ def execute(out, summary_path, reference, *, core_open=94, core_qualified=22):
     summary = load(summary_path)
     assert summary["status"] == "passed"
     cases = {}
+    query_count = 0
     for design in ("core", "alu"):
         c = summary["cases"][design]
         p = summary_path.parent / c["detail_file"]
@@ -63,6 +64,10 @@ def execute(out, summary_path, reference, *, core_open=94, core_qualified=22):
             ({"status": "not_evaluated_for_this_syntax", "limit": 2}, 2213),
             ({"ast_path": "/design/members/not-observed"}, 0),
         ] if design == "core" else [({"limit": 2}, 0), ({"status": "unresolved"}, 0)]
+        if catalog["schema_version"] == 2:
+            queries += [({"status": "unresolved", "guard_status": "model_witness", "limit": 2}, 36 if design == "core" else 0),
+                        ({"guard_status": "incompatible_under_premises", "limit": 2}, 42 if design == "core" else 0)]
+        query_count += len(queries)
         checks = []
         for query, total in queries:
             result = query_pair_catalog(catalog, **query)
@@ -71,6 +76,8 @@ def execute(out, summary_path, reference, *, core_open=94, core_qualified=22):
                 if "target" in query and row["target"] != query["target"]:
                     continue
                 if "status" in query and row["semantic_status"] != query["status"]:
+                    continue
+                if "guard_status" in query and row.get("guard_evidence", {}).get("status") != query["guard_status"]:
                     continue
                 if "ast_path" in query and query["ast_path"] not in (row["first_ast_path"], row["second_ast_path"]):
                     continue
@@ -97,7 +104,7 @@ def execute(out, summary_path, reference, *, core_open=94, core_qualified=22):
     out.mkdir(parents=True, exist_ok=True)
     run = Path(tempfile.mkdtemp(prefix="run-", dir=out))
     path = run / "summary.json"
-    path.write_text(json.dumps({"status": "passed", "cases": cases, "queries": 8}, indent=2), encoding="utf-8")
+    path.write_text(json.dumps({"status": "passed", "cases": cases, "queries": query_count}, indent=2), encoding="utf-8")
     print(path)
     return path
 
