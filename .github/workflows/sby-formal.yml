@@ -203,6 +203,8 @@ jobs:
         run: python -m scripts.run_non_selection_predicate_pr172 --formal --out reports/pr172-formal
       - name: PR173 independent enum transfer fixture (Yosys SAT)
         run: python -m scripts.run_non_selection_enum_transfer_pr173 --formal --out reports/pr173-formal
+      - name: PR174 independent packed transfer fixture (Yosys SAT)
+        run: python -m scripts.run_non_selection_packed_transfer_pr174 --formal --out reports/pr174-formal
       - name: Upload formal reports, proof logs and traces (even on failure)
         if: always()
         uses: actions/upload-artifact@v4
@@ -263,6 +265,7 @@ jobs:
             reports/pr171-formal/**
             reports/pr172-formal/**
             reports/pr173-formal/**
+            reports/pr174-formal/**
             reports/pr140-formal/**
             reports/pr141-formal/**
             reports/pr142-formal/**
