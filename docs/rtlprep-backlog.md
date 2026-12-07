@@ -1256,3 +1256,5 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR205-CORE-BYTE-LANES-01 · P1** — le [contrat #205](core-byte-lanes-pr205.md) vérifie 52 transactions sur deux configurations de voies et deux profils OBI. Les charges signées et non signées sont rapprochées par écritures de signature. Poursuivre les autres voies, les accès désalignés, les exceptions et l'ISA indépendante étendue.
 
 - [~] **PR207-CORE-SYNCHRONOUS-TRAP-01 · P1** — le [contrat #207](core-synchronous-trap-pr207.md) raccorde une exception ECALL en mode M à ses signatures, au trajet du contrôleur et à la reprise via MRET. Les interruptions, les effets de privilège et le retrait architectural restent ouverts.
+
+- [~] **PR208-CORE-MACHINE-EXTERNAL-IRQ-01 · P1** — le [contrat #208](core-machine-external-irq-pr208.md) distingue entrée, pending, requête qualifiée et acquittement d'une source machine sur deux profils OBI. Garder la portée bornée du témoin masqué et étudier séparément la priorité et le réveil.

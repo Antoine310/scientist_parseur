@@ -461,3 +461,7 @@ Le [guide #206](audit-archives-pr206.md) et `scripts/audit_rtlprep_archives.py` 
 ## Jalon #207 — exception ECALL et reprise MRET
 
 Le [contrat #207](core-synchronous-trap-pr207.md) rapproche les signatures de `mcause`, `mepc` et de la reprise à `0x114` sur deux profils OBI. Le témoin NOP diffère d'un mot. Les transitions du contrôleur sont vérifiées sur les quatre essais. Les douze essais hérités #203–205 passent sur la même compilation. Rejeu Cloud `/workspace/work/resume-audits/pr207-trap-final/run-lc6ikada/summary.json` réussi. Trois tests ciblés et 3 810 réussites Python, dix ignorés. Le contre-audit portable inclut #207. CI et contre-audit de ce head à constater. Reprendre par l'expérimentation des interruptions M-mode en distinguant impulsion, source pending, acquittement et vectorisation.
+
+## Jalon #208 — interruption machine externe et masque global
+
+Le [contrat #208](core-machine-external-irq-pr208.md) observe deux acquittements d'identifiant 11 sur profils direct et en attente et deux fenêtres masquées avec pending sans requête qualifiée. Les chemins autorisés écrivent `mcause=0x8000000b`, `mepc=0x128` et la signature après reprise à `0x12c`. Rejeu Cloud `/workspace/work/resume-audits/pr208-final/run-nvgmt20_/summary.json` réussi. Trois tests ciblés et 3 813 réussites Python, dix ignorés. Les seize essais hérités passent. CI et contre-audit à constater. Reprendre par les relations de qualification et de priorité dans le vrai module d'interruptions, puis par le réveil WFI du cœur.

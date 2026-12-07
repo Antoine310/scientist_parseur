@@ -1,4 +1,4 @@
-"""Independently replay archived RTLPrep contracts from PR191 through PR207."""
+"""Independently replay archived RTLPrep contracts from PR191 through PR208."""
 import argparse
 import json
 from pathlib import Path
@@ -425,7 +425,7 @@ def audit_cpu(archive, pr, revision, official):
     from scripts.rtl_fixtures import load_lock
     facts = {}
     parent_data = None
-    for n in (203, 204, 205, 207):
+    for n in (203, 204, 205, 207, 208):
         if n > pr:
             break
         name = named(archive, f"pr{n}/", "/summary.json")
@@ -465,6 +465,11 @@ def audit_cpu(archive, pr, revision, official):
             assert (result["pr203_summary_sha256"], result["model_sha256"]) == parent_data
             assert result["scope"] == "bounded_whole_core_m_mode_ecall_and_mret"
             programs = traps
+        elif n == 208:
+            from scripts.oracle_core_irq_pr208 import PROGRAMS as interrupts, verify as verify_irq
+            assert (result["pr203_summary_sha256"], result["model_sha256"]) == parent_data
+            assert result["scope"] == "bounded_whole_core_machine_external_irq"
+            programs = interrupts
         assert result["cases"].keys() == {f"{p}-{mode}" for p in programs for mode in ("direct", "stalled")}
         for tag, case in result["cases"].items():
             program, mode = tag.rsplit("-", 1)
@@ -473,7 +478,7 @@ def audit_cpu(archive, pr, revision, official):
             assert case["program_sha256"] == sha256(padded).hexdigest()
             assert case["transcript_sha256"] == sha256(transcript).hexdigest()
             words = programs[program]
-            rom_words = ROM_WORDS if n == 207 else 64
+            rom_words = ROM_WORDS if n >= 207 else 64
             assert [int(line, 16) for line in padded.splitlines()] == [*words, *([NOP] * (rom_words - len(words)))]
             extra = {}
             if n == 204:
@@ -482,7 +487,9 @@ def audit_cpu(archive, pr, revision, official):
                 extra["data_transactions"] = transactions
             elif n == 205:
                 extra["data_transactions"] = interpret(words)
-            if n == 207:
+            if n == 208:
+                evidence = verify_irq(transcript.decode(), words, mode == "stalled", program == "irq_globally_masked")
+            elif n == 207:
                 evidence = verify(transcript.decode(), words, mode == "stalled")
             else:
                 evidence = verify_transcript(transcript.decode(), words, mode == "stalled", **extra)
@@ -495,7 +502,7 @@ def main():
     if not __debug__:
         raise RuntimeError("Archive audit requires active assertions")
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("pr", type=int, choices=range(191, 208))
+    p.add_argument("pr", type=int, choices=range(191, 209))
     p.add_argument("head")
     p.add_argument("member", type=Path)
     p.add_argument("member_digest")

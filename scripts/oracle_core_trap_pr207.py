@@ -3,6 +3,7 @@ from scripts.oracle_core_boot_pr203 import BOOT, NOP, signed, verify_transcript
 
 HANDLER = 0x200
 MTVEC, MEPC, MCAUSE = 0x305, 0x341, 0x342
+MSTATUS, MIE = 0x300, 0x304
 ECALL, MRET, TERMINAL_JAL = 0x00000073, 0x30200073, 0x0000006F
 ROM_WORDS = 128
 
@@ -23,22 +24,35 @@ def image(trap_instruction):
 PROGRAMS = {"ecall": image(ECALL), "nop_control": image(NOP)}
 
 
-def interpret(words):
+def interpret(words, *, irq_at=None, terminal_pc=BOOT + 4 * (len(SETUP) + len(FINISH))):
     registers = [0] * 32
     csrs = {MTVEC: HANDLER, MEPC: 0, MCAUSE: 0}
+    if irq_at is not None:
+        csrs.update({MSTATUS: 0, MIE: 0})
     stores, exceptions, returns, modeled_pcs, controller_tail = [], [], [], set(), []
-    pc, in_handler = BOOT, False
+    pc, in_handler, irq_seen = BOOT, False, False
     for _ in range(64):
         index, offset = divmod(pc - BOOT, 4)
         if offset or not 0 <= index < len(words):
             raise ValueError(f"PC outside trap fixture: {pc:#x}")
         word = words[index]
         modeled_pcs.add(pc)
+        if pc == irq_at and not irq_seen:
+            irq_seen = True
+            if csrs[MSTATUS] & 8 and csrs[MIE] & 0x800:
+                csrs[MEPC], csrs[MCAUSE] = pc, 0x8000000B
+                csrs[MSTATUS] &= ~8
+                pc = csrs[MTVEC]
+                exceptions.append({"pc": csrs[MEPC], "cause": csrs[MCAUSE], "handler": pc})
+                in_handler = True
+                continue
         opcode, funct3 = word & 127, word >> 12 & 7
         rd, a, b = word >> 7 & 31, word >> 15 & 31, word >> 20 & 31
         next_pc = pc + 4
         if (opcode, funct3) == (0x13, 0):
             registers[rd] = (registers[a] + signed(word >> 20, 12)) & 0xFFFFFFFF
+        elif opcode == 0x37 and irq_at is not None:
+            registers[rd] = word & 0xFFFFF000
         elif (opcode, funct3) == (0x23, 2):
             address = (registers[a] + signed((word >> 25 << 5) | rd, 12)) & 0xFFFFFFFF
             if address % 4 or address >= 256:
@@ -55,17 +69,29 @@ def interpret(words):
             returns.append({"handler_pc": pc, "resume_pc": next_pc})
             controller_tail.extend(RETURN)
             in_handler = False
-        elif opcode == 0x73 and word >> 20 in csrs and (funct3 == 1 or (funct3 == 2 and a == 0)):
-            # The pinned decoder marks each of these three CSR types as a status access.
-            controller_tail.extend(FLUSH)
+            if irq_at is not None:
+                csrs[MSTATUS] |= 8
+        elif opcode == 0x73 and word >> 20 in csrs and (
+            funct3 == 1 or (funct3 == 2 and (a == 0 or word >> 20 == MSTATUS))
+        ):
             csr = word >> 20
+            # MIE is exempt from the controller's status-CSR flush.
+            if csr != MIE:
+                controller_tail.extend(FLUSH)
             previous = registers[a]
             registers[rd] = csrs[csr]
             if funct3 == 1:
-                if csr not in (MTVEC, MEPC) or previous % 4 or (csr == MTVEC and previous != HANDLER):
+                if csr == MIE and previous == 0x800:
+                    csrs[csr] = previous
+                elif csr in (MTVEC, MEPC) and previous % 4 == 0 and (csr != MTVEC or previous == HANDLER):
+                    csrs[csr] = previous
+                else:
                     raise ValueError("CSR write outside restricted trap profile")
-                csrs[csr] = previous
-        elif word == TERMINAL_JAL and pc == BOOT + 4 * (len(SETUP) + len(FINISH)) and not in_handler:
+            elif csr == MSTATUS:
+                if previous not in (0, 8):
+                    raise ValueError("mstatus write outside IRQ fixture")
+                csrs[csr] |= previous
+        elif word == TERMINAL_JAL and pc == terminal_pc and not in_handler:
             return {"stores": stores, "exceptions": exceptions, "returns": returns, "modeled_pcs": modeled_pcs,
                     "controller_tail": controller_tail}
         else:

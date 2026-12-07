@@ -5,13 +5,16 @@ module cv32e40p_core_boot_pr203;
     logic clk = 0, reset_n = 0, fetch = 0;
     logic stalled, use_data_memory, use_byte_lanes, trap_image, data_waited = 0, terminal_store = 0;
     logic [31:0] terminal_address;
-    integer cycle = 0, finish_cycle = -1;
+    integer cycle = 0, finish_cycle = -1, irq_cycle = -1;
     string image;
     logic [31:0] rom [0:127];
     logic [31:0] ram [0:63];
     wire instr_req, data_req, data_we;
     wire [31:0] instr_addr, data_addr, write_data;
     wire [3:0] data_be;
+    logic irq_test, irq_masked, irq_line = 0;
+    wire irq_ack;
+    wire [4:0] irq_id;
     logic instr_valid = 0, data_valid = 0;
     logic [31:0] instr_data, instr_pending_addr;
     logic [31:0] read_data, data_pending_addr;
@@ -31,7 +34,7 @@ module cv32e40p_core_boot_pr203;
         .data_wdata_o(write_data), .data_rdata_i(read_data),
         .apu_gnt_i(1'b0), .apu_rvalid_i(1'b0), .apu_result_i(32'b0), .apu_flags_i('0),
         .apu_busy_o(), .apu_req_o(), .apu_operands_o(), .apu_op_o(), .apu_flags_o(),
-        .irq_i(32'b0), .irq_ack_o(), .irq_id_o(), .debug_req_i(1'b0),
+        .irq_i(irq_line ? 32'h800 : 32'b0), .irq_ack_o(irq_ack), .irq_id_o(irq_id), .debug_req_i(1'b0),
         .debug_havereset_o(), .debug_running_o(), .debug_halted_o(),
         .fetch_enable_i(fetch), .core_sleep_o()
     );
@@ -48,6 +51,22 @@ module cv32e40p_core_boot_pr203;
             instr_valid <= instr_req && instr_grant;
             data_valid <= data_req && data_grant;
             data_waited <= data_req && !data_grant;
+            if (irq_test) begin
+                if (cycle == irq_cycle) begin
+                    irq_line <= 1;
+                    $display("CPU_IRQ_DRIVE %0d", cycle + 1);
+                end
+                if (irq_line || irq_ack)
+                    $display("CPU_IRQ_SAMPLE %0d %0d %0d %0d %0d %0d", cycle, irq_line,
+                             dut.id_stage_i.int_controller_i.irq_q[11], dut.id_stage_i.irq_req_ctrl,
+                             irq_ack, irq_id);
+                if (irq_ack)
+                    irq_line <= 0;
+                if (irq_masked && irq_cycle >= 0 && cycle == irq_cycle + 21) begin
+                    $display("CPU_DONE %0d", cycle);
+                    $finish;
+                end
+            end
             if (!fetch && (instr_req || data_req))
                 $fatal(1, "Request before fetch is enabled");
             if (instr_valid)
@@ -76,6 +95,8 @@ module cv32e40p_core_boot_pr203;
                 data_pending_write <= data_we;
                 terminal_store <= data_we && (!use_data_memory || data_addr == terminal_address);
                 if (data_we) begin
+                    if (irq_test && data_addr == 32'h4c)
+                        irq_cycle <= cycle + 12;
                     for (int lane = 0; lane < 4; lane++)
                         if (data_be[lane])
                             ram[data_addr[7:2]][lane * 8 +: 8] <= write_data[lane * 8 +: 8];
@@ -123,6 +144,8 @@ module cv32e40p_core_boot_pr203;
         use_data_memory = $test$plusargs("data_memory");
         use_byte_lanes = $test$plusargs("byte_lanes");
         trap_image = $test$plusargs("trap_image");
+        irq_test = $test$plusargs("irq");
+        irq_masked = $test$plusargs("irq_masked");
         if (!$value$plusargs("finish_addr=%h", terminal_address))
             terminal_address = 32'h44;
         repeat (3) @(negedge clk);
