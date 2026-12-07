@@ -19,7 +19,7 @@ from scripts.run_priority_pr47 import simulate
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def execute(out, reference, reports_root, *, pr, stem, audit, verify, vectors, checks):
+def execute(out, reference, reports_root, *, pr, stem, audit, verify, vectors, checks, prior_contracts=None):
     out = out.resolve()
     if "official_sources" in out.parts or any(
         out.is_relative_to((ROOT / entry["destination"]).resolve()) for entry in load_lock()
@@ -30,6 +30,7 @@ def execute(out, reference, reports_root, *, pr, stem, audit, verify, vectors, c
     top = f"non_selection_{stem}_pr{pr}"
     fixture = ROOT / "tests" / "fixtures" / f"{top}.sv"
     summary = {"status": "failed", "cases": {}}
+    prior = tuple(range(157, pr) if prior_contracts is None else prior_contracts)
 
     def case(name, folder):
         hashes = {key: file_sha(folder / key) for key in INPUTS}
@@ -42,12 +43,12 @@ def execute(out, reference, reports_root, *, pr, stem, audit, verify, vectors, c
         else:
             inventory, lineage["156"] = sibling_case(reports_root, 156, name, hashes)
             reports = {}
-            for number in range(157, pr):
+            for number in prior:
                 key = str(number)
                 detail, lineage[key] = sibling_case(reports_root, number, name, hashes)
                 reports[key] = detail["fills"] if number == 160 else detail
             rows = reconcile(inventory, reports)["items"]
-            previous, = (reports_root / f"pr{pr - 1}").glob("run-*/summary.json")
+            previous, = (reports_root / f"pr{prior[-1]}").glob("run-*/summary.json")
             assert residual(rows) == load(previous)["cases"][name]["remaining"]
         report = audit(ast, index, rows)
         detail = run / f"{name}.non-selection-{stem.replace('_', '-')}.json"
@@ -82,7 +83,7 @@ def execute(out, reference, reports_root, *, pr, stem, audit, verify, vectors, c
     return path
 
 
-def main(*, pr, stem, audit, verify, vectors, checks):
+def main(*, pr, stem, audit, verify, vectors, checks, prior_contracts=None):
     parser = argparse.ArgumentParser(description=f"Replay and verify non-selection contract #{pr}")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--reference", type=Path)
@@ -96,4 +97,4 @@ def main(*, pr, stem, audit, verify, vectors, checks):
         if args.reference is None or args.reports_root is None:
             parser.error("--reference and --reports-root are required for replay")
         execute(args.out, args.reference, args.reports_root, pr=pr, stem=stem,
-                audit=audit, verify=verify, vectors=vectors, checks=checks)
+                audit=audit, verify=verify, vectors=vectors, checks=checks, prior_contracts=prior_contracts)

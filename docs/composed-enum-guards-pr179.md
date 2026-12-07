@@ -1,0 +1,7 @@
+# PR179 — Gardes booléennes composées et choix enum
+
+Le contrat associe une table binaire de garde à deux membres de la définition enum exacte de la cible. La garde est un arbre scalaire à feuilles nommées, borné à neuf entrées sous type `logic`. Les branches ont leur pointeur de déclaration et leur codage. Chaque masque d'entrée donne la valeur locale du RHS. Le contrat porte sur les affectations bloquantes continues ou dans `AlwaysComb`.
+
+Les deux derniers sites directs de `ctrl_fsm_ns` relevés comme ouverts par la #178 sont admis. La ligne 627 sélectionne `DECODE` ou `DECODE_HWLOOP` avec deux entrées. La ligne 1004 sélectionne `DBG_FLUSH` ou `IRQ_FLUSH_ELW` avec trois entrées. L'oracle indépendant fixe les 12 valuations à partir des bitsets et des définitions d'enum archivées. Le résidu est de 160 sites cœur et 15 ALU. Les 70 sites directs observés de `ctrl_fsm_ns` ont désormais une admission locale dans l'union des contrats. L'exécution des gardes, les priorités, les écritures indirectes et les transitions au cycle restent à établir.
+
+Les suites ciblées #169 et #179 donnent 13 réussites. La suite locale après extraction de la table booléenne commune passe 3 706 tests avec 10 ignorés. La fixture réussit 16 observations sur huit vecteurs et la preuve Yosys SAT, avec un témoin du mutant. Le contrôle NBA reste en refus. Les rapports #176 à #178 sont des consommateurs et ne sont pas interprétés comme des admissions. Le catalogue #176 conserve son périmètre versionné #157 à #175.
