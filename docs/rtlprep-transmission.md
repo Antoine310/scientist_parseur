@@ -309,3 +309,7 @@ La [#186](https://github.com/Antoine310/scientist_parseur/pull/186) est publiée
 ## Jalon #187 — catalogue auditable des preuves de paires
 
 Le [catalogue #187](writer-pair-catalog-pr187.md) lie les 2 415 paires syntaxiques au registre des 202 ordres conditionnels. Il réconcilie les populations de #182 à #186, garde les refus et cite les preuves terminales. Les 94 paires ouvertes ont l'empreinte `22aa654850633e99df82a7a02ae7606625abd7e69024c047c0e78185f34beb8f`. Le rejeu `/workspace/work/resume-audits/pr187/run-ujo1s4b6/summary.json` et dix tests ciblés réussissent. CI et audit à constater. Les candidats pour le prochain jalon sont la consultation MCP du catalogue de preuves et la composition des contrôles imbriqués dans FLUSH_WB et DECODE. Le catalogue des RHS reste à 2 434/2 594 cœur et 118/133 ALU.
+
+## Jalon #188 — consultation des preuves de paires pour les agents
+
+Le [contrat #188](writer-pair-query-pr188.md) expose `rtl_writer_pair_catalog` via MCP stdio et `writer-pair-catalog` en CLI. Le fichier est lié à son résumé par SHA-256 et les artefacts éventuellement configurés doivent correspondre. Les réponses transportent la provenance et les limites scientifiques. Huit requêtes concordent entre balayage indépendant, API, CLI et véritable protocole MCP. Le rejeu est `/workspace/work/resume-audits/pr188/run-x7df4o6c/summary.json`. Douze tests ciblés et 3 750 tests de la suite Cloud ont réussi, avec dix ignorés. CI et contre-audit à constater.

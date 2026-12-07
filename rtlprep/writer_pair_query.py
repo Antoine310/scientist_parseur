@@ -1,0 +1,116 @@
+"""Bounded read-only view over an explicitly selected writer-pair catalogue."""
+from collections import Counter
+from copy import deepcopy
+from pathlib import Path
+
+from .census_query import INPUTS, MAX_REPORT_BYTES, _compact_bytes, _load
+from .knowledge_query import MAX_PAGE, MAX_RESPONSE_BYTES, nat, pointer, sha, string
+from .writer_pair_catalog import ORDERED, STAGES
+from .writer_pair_relations import MAX_PAIRS
+
+
+STATUSES = ("not_evaluated_for_this_syntax", "qualified_local", "excluded_exact_elaboration", "unresolved")
+RELATIONS = {ORDERED: True, "different_branches_of_same_construct": True,
+             "different_process": False, "syntax_order_unresolved": False}
+
+
+def require(ok, reason):
+    if not ok:
+        raise ValueError("writer-pair catalog: " + reason)
+
+
+def validate_receipts(row, ordered):
+    link = row["syntax_receipt"]
+    require(isinstance(link, dict) and set(link) == {"contract", "target_index", "pair_index"}
+            and type(link["contract"]) is int and link["contract"] == 181 and nat(link["target_index"]) and nat(link["pair_index"]),
+            "invalid syntax receipt")
+    status = row["semantic_status"]
+    receipts = row["semantic_receipts"]
+    require(isinstance(receipts, list), "invalid semantic receipts")
+    if not ordered:
+        require(status == STATUSES[0] and not receipts, "non-ordered pair has semantic receipts")
+        return
+    require(1 <= len(receipts) <= len(STAGES) and status in STATUSES[1:], "invalid ordered pair status")
+    for number, item in zip(STAGES, receipts):
+        require(isinstance(item, dict) and type(item.get("contract")) is int and item["contract"] == number and nat(item.get("item_index")),
+                "invalid semantic receipt")
+        if item.get("status") == "unresolved":
+            require(set(item) == {"contract", "item_index", "status", "reason"} and string(item["reason"], 1024),
+                    "invalid unresolved receipt")
+        else:
+            require(item is receipts[-1] and set(item) == {"contract", "item_index", "status"}
+                    and item.get("status") == (STATUSES[2] if number == 184 else STATUSES[1]),
+                    "invalid terminal receipt")
+    require(receipts[-1]["status"] == status and (status != "unresolved" or len(receipts) == len(STAGES)),
+            "semantic status disagreement")
+
+
+def load_pair_catalog(path):
+    path = Path(path)
+    report, digest = _load(path, MAX_REPORT_BYTES)
+    summary, _ = _load(path.with_name("summary.json"), MAX_REPORT_BYTES)
+    require(summary.get("status") == "passed" and isinstance(summary.get("cases"), dict),
+            "missing adjacent passing summary")
+    entries = [r for r in summary["cases"].values() if isinstance(r, dict) and r.get("detail_file") == path.name]
+    require(len(entries) == 1 and entries[0].get("detail_sha256") == digest, "catalogue bytes differ from summary")
+    entry = entries[0]
+    hashes, lineage = entry.get("input_sha256"), entry.get("semantic_detail_sha256")
+    require(isinstance(hashes, dict) and set(hashes) == set(INPUTS) and all(sha(v) for v in hashes.values()),
+            "invalid input hashes")
+    require(isinstance(lineage, dict) and set(lineage) == set(map(str, STAGES))
+            and all(sha(v) for v in (*lineage.values(), entry.get("pr178_detail_sha256"), entry.get("pr181_detail_sha256"))),
+            "invalid report provenance")
+    require(type(report.get("schema_version")) is int and report["schema_version"] == 1
+            and report.get("scope") == "observed_writer_pair_evidence_catalog"
+            and report.get("historical_graph_promoted") is False
+            and type(report.get("new_historical_edges")) is int and report["new_historical_edges"] == 0
+            and all(report.get(k) == "not_proven" for k in ("cpu_reachability", "priority", "timing")),
+            "unsupported scope or claims")
+    rows = report.get("items")
+    require(isinstance(rows, list) and len(rows) <= MAX_PAIRS, "invalid pair population")
+    seen, counts = set(), Counter()
+    seen_citations = set()
+    for row in rows:
+        require(isinstance(row, dict) and set(row) == {
+            "target", "first_ast_path", "second_ast_path", "relation", "evidence_ast_path",
+            "semantic_status", "syntax_receipt", "semantic_receipts"}, "invalid pair record")
+        target, first, second = (row[k] for k in ("target", "first_ast_path", "second_ast_path"))
+        require(string(target, 1024) and pointer(first) and pointer(second) and first < second,
+                "invalid pair target or pointer")
+        require((target, first, second) not in seen, "duplicate pair")
+        seen.add((target, first, second))
+        relation, evidence = row["relation"], row["evidence_ast_path"]
+        require(isinstance(relation, str) and relation in RELATIONS
+                and (pointer(evidence) if RELATIONS[relation] else evidence is None), "invalid relation evidence")
+        require(relation != ORDERED or evidence in (first, second), "invalid ordered first site")
+        validate_receipts(row, relation == ORDERED)
+        citation = row["syntax_receipt"]
+        position = citation["target_index"], citation["pair_index"]
+        require(position not in seen_citations, "duplicate syntax receipt")
+        seen_citations.add(position)
+        counts[row["semantic_status"]] += 1
+    require(type(report.get("pair_count")) is int and type(entry.get("pair_count")) is int
+            and report["pair_count"] == entry["pair_count"] == len(rows)
+            and report.get("semantic_counts") == entry.get("semantic_counts") == counts,
+            "catalogue count disagreement")
+    return {**report, "catalog_sha256": digest, "input_sha256": hashes,
+            "referenced_detail_sha256": {"178": entry["pr178_detail_sha256"], "181": entry["pr181_detail_sha256"], **lineage}}
+
+
+def query_pair_catalog(catalog, *, target=None, ast_path=None, status=None, limit=20, offset=0):
+    require(target is None or string(target, 1024), "invalid target")
+    require(ast_path is None or pointer(ast_path), "invalid AST pointer")
+    require(status is None or status in STATUSES, "invalid status")
+    require(type(limit) is int and 1 <= limit <= MAX_PAGE and nat(offset), "invalid page")
+    matched = [r for r in catalog["items"] if (target is None or target == r["target"])
+               and (ast_path is None or ast_path in (r["first_ast_path"], r["second_ast_path"]))
+               and (status is None or status == r["semantic_status"])]
+    page = deepcopy(matched[offset:offset + limit])
+    answer = {k: deepcopy(catalog[k]) for k in ("schema_version", "scope", "catalog_sha256",
+              "input_sha256", "referenced_detail_sha256", "cpu_reachability", "priority", "timing",
+              "historical_graph_promoted")}
+    answer.update(items=page, total=len(matched), limit=limit, offset=offset,
+                  next_offset=offset + len(page) if offset + len(page) < len(matched) else None,
+                  source_freshness="not_checked")
+    require(len(_compact_bytes(answer)) <= MAX_RESPONSE_BYTES, "page byte budget; reduce limit")
+    return answer
