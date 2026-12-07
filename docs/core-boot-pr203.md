@@ -1,0 +1,11 @@
+# Premier banc de démarrage du cœur CV32E40P et signature mémoire
+
+Le banc compile les sources officielles du cœur #65 sous la configuration entière de référence, avec le modèle amont de porte d'horloge de simulation. Le manifeste amont, les 28 fichiers compilés et leurs 29 empreintes Git sont réconciliés. Le wrapper monte une ROM à `0x100`, fournit des réponses OBI à un cycle et collecte les transactions de données. Le deuxième profil introduit des attentes déterministes sur les deux bus.
+
+Deux programmes RV32I de cinq mots diffèrent seulement par le premier `ADDI`. Ils additionnent une constante positive à −3, écrivent un mot à l'adresse `0x40`, puis bouclent avec `JAL x0,0`. L'oracle Python indépendant décode `ADDI`, `ADD`, `SW` et le saut terminal. Il calcule la signature et compare les données, l'adresse, les quatre octets activés, les acceptations et les réponses du banc. Le second programme doit changer la valeur écrite de 4 à 5. Les tests négatifs déforment le journal et vérifient le refus des réponses, signatures ou valeurs D/Q incohérentes.
+
+Les quatre essais Verilator 5.040 concordent. Les profils directs terminent à l'indice de cycle 27, les profils en attente à 38. Chacun de ces derniers observe 23 attentes instruction et une attente données. Le contrôleur intégré suit `RESET → BOOT_SET → FIRST_FETCH → DECODE`, avec 20 fronts observés en profil direct et 31 en profil en attente. Un fetch spéculatif accepté reste en vol à l'arrêt du banc en profil direct. Les requêtes d'instruction et l'écriture OBI sont des observations de bus. Elles ne constituent pas une trace de retrait des instructions.
+
+Le journal de compilation conserve les catégories `CASEINCOMPLETE`, `COMBDLY`, `TIMESCALEMOD`, `UNOPTFLAT`, `WIDTHEXPAND` et `WIDTHTRUNC`. Le wrapper utilise la porte d'horloge de simulation officielle. Son premier essai déclarait implicitement onze sorties inutilisées. Elles sont maintenant ouvertes explicitement. Les premiers accès lus, les branchements conditionnels, les interruptions, la retraite architecturale, l'oracle ISA étendu et le formel CPU restent ouverts.
+
+Trois tests locaux ciblés réussis. L'archive conserve les images mémoire, les journaux et leurs empreintes.
