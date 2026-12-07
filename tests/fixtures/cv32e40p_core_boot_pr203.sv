@@ -3,11 +3,11 @@ module cv32e40p_core_boot_pr203;
     timeprecision 1ps;
     localparam logic [31:0] BOOT = 32'h100;
     logic clk = 0, reset_n = 0, fetch = 0;
-    logic stalled, use_data_memory, use_byte_lanes, data_waited = 0, terminal_store = 0;
+    logic stalled, use_data_memory, use_byte_lanes, trap_image, data_waited = 0, terminal_store = 0;
     logic [31:0] terminal_address;
     integer cycle = 0, finish_cycle = -1;
     string image;
-    logic [31:0] rom [0:63];
+    logic [31:0] rom [0:127];
     logic [31:0] ram [0:63];
     wire instr_req, data_req, data_we;
     wire [31:0] instr_addr, data_addr, write_data;
@@ -55,11 +55,13 @@ module cv32e40p_core_boot_pr203;
             if (instr_req && !instr_grant)
                 $display("CPU_IF_WAIT %0d %08h", cycle, instr_addr);
             if (instr_req && instr_grant) begin
-                if (instr_addr < BOOT || instr_addr >= BOOT + 256 || instr_addr[1:0] != 0)
+                logic [6:0] index;
+                if (instr_addr < BOOT || instr_addr >= BOOT + (trap_image ? 512 : 256) || instr_addr[1:0] != 0)
                     $fatal(1, "Instruction address out of fixture memory: %08h", instr_addr);
+                index = 7'((instr_addr - BOOT) >> 2);
                 instr_pending_addr <= instr_addr;
-                instr_data <= rom[instr_addr[7:2]];
-                $display("CPU_IF_ACCEPT %0d %08h %08h", cycle, instr_addr, rom[instr_addr[7:2]]);
+                instr_data <= rom[index];
+                $display("CPU_IF_ACCEPT %0d %08h %08h", cycle, instr_addr, rom[index]);
             end
             if (data_req && !data_grant) begin
                 if (data_we)
@@ -120,6 +122,7 @@ module cv32e40p_core_boot_pr203;
         stalled = $test$plusargs("stall");
         use_data_memory = $test$plusargs("data_memory");
         use_byte_lanes = $test$plusargs("byte_lanes");
+        trap_image = $test$plusargs("trap_image");
         if (!$value$plusargs("finish_addr=%h", terminal_address))
             terminal_address = 32'h44;
         repeat (3) @(negedge clk);

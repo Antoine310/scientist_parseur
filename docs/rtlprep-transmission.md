@@ -448,3 +448,16 @@ La [#201 est certifiée](https://github.com/Antoine310/scientist_parseur/pull/20
 ## Jalon #206 — reprise du contre-audit depuis le dépôt
 
 Le [guide #206](audit-archives-pr206.md) et `scripts/audit_rtlprep_archives.py` rendent portables les contre-audits #191–205 employés pour les certificats. Le rejeu a réussi avec les ZIP réels des #191, #194, #197, #200 et #202. La [#202 est certifiée](https://github.com/Antoine310/scientist_parseur/pull/202#issuecomment-7402581318), run [47273951740](https://github.com/Antoine310/scientist_parseur/actions/runs/47273951740) à 50/50, head `095489ed306006d270bcfc3fa48d29c283a2cefa`, archives 15811894314 et 15812182435. Les verdicts et contre-audits des runs #203–205 sont à suivre à leurs heads exacts. La prochaine expérience CPU doit distinguer le flux de fetch spéculatif, le détour vers le handler et la reprise observée après une exception.
+
+## Certifications #203 à #206
+
+| PR | Run à 50/50 | Archives scientifique et formelle | Commentaire permanent |
+| --- | --- | --- | --- |
+| #203 | [47274478732](https://github.com/Antoine310/scientist_parseur/actions/runs/47274478732) | 15812009972, 15812628611 | [7407570114](https://github.com/Antoine310/scientist_parseur/pull/203#issuecomment-7407570114) |
+| #204 | [47274861048](https://github.com/Antoine310/scientist_parseur/actions/runs/47274861048) | 15813910303, 15812788541 | [7407570666](https://github.com/Antoine310/scientist_parseur/pull/204#issuecomment-7407570666) |
+| #205 | [47275368318](https://github.com/Antoine310/scientist_parseur/actions/runs/47275368318) | 15813947144, 15813291313 | [7407571321](https://github.com/Antoine310/scientist_parseur/pull/205#issuecomment-7407571321) |
+| #206 | [47275610333](https://github.com/Antoine310/scientist_parseur/actions/runs/47275610333) | 15813975999, 15812344575 | [7407571797](https://github.com/Antoine310/scientist_parseur/pull/206#issuecomment-7407571797) |
+
+## Jalon #207 — exception ECALL et reprise MRET
+
+Le [contrat #207](core-synchronous-trap-pr207.md) rapproche les signatures de `mcause`, `mepc` et de la reprise à `0x114` sur deux profils OBI. Le témoin NOP diffère d'un mot. Les transitions du contrôleur sont vérifiées sur les quatre essais. Les douze essais hérités #203–205 passent sur la même compilation. Rejeu Cloud `/workspace/work/resume-audits/pr207-trap-final/run-lc6ikada/summary.json` réussi. Trois tests ciblés et 3 810 réussites Python, dix ignorés. Le contre-audit portable inclut #207. CI et contre-audit de ce head à constater. Reprendre par l'expérimentation des interruptions M-mode en distinguant impulsion, source pending, acquittement et vectorisation.
