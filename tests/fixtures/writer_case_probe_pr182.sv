@@ -7,6 +7,7 @@ module writer_case_probe_pr182 #(parameter int CLUSTER = 0, PULP = 0);
   // Keep the five inputs distinct at elaboration. Verilator 5.040 can
   // otherwise merge the two-state zero literals into overlapping case labels.
   logic [4:0] decoded_controls;
+  logic illegal_input;
   logic irq_wakeup, branch_taken, fetch_failed, ex_valid;
   logic trigger, load_event, ebreak_mode, debug_entry;
   logic data_error_latched, illegal_latched;
@@ -18,7 +19,7 @@ module writer_case_probe_pr182 #(parameter int CLUSTER = 0, PULP = 0);
     .rst_n('0),
     .fetch_enable_i(fetch),
     .is_fetch_failed_i(fetch_failed),
-    .illegal_insn_i('0),
+    .illegal_insn_i(illegal_input),
     .ecall_insn_i(decoded_controls[0]),
     .mret_insn_i(flush_dispatch[2]),
     .uret_insn_i(flush_dispatch[3]),
@@ -130,12 +131,55 @@ module writer_case_probe_pr182 #(parameter int CLUSTER = 0, PULP = 0);
              dut.fencei_insn_i ? 3 : dut.mret_insn_i ? 2 : dut.ecall_insn_i ? 1 : 0,
              dut.ctrl_fsm_ns, dut.data_err_ack_o);
   endtask
+  task automatic initial_decode_sample(input logic illegal, event_load, input logic [1:0] instruction,
+                                       input logic mode, ready, step);
+    illegal_input = illegal;
+    load_event = event_load;
+    decoded_controls[0] = instruction == 1;
+    decoded_controls[1] = instruction == 2;
+    flush_dispatch[5] = instruction == 3;
+    debug_mode = mode;
+    id_ready = ready;
+    single_step = step;
+    #1ns;
+    $display("DECODE_INITIAL %0d %0d %0d %0d %0d %0d %0d %0d",
+             dut.illegal_insn_i, dut.data_load_event_i,
+             dut.csr_status_i ? 3 : dut.ebrk_insn_i ? 2 : dut.ecall_insn_i ? 1 : 0,
+             dut.debug_mode_q, dut.id_ready_i, dut.debug_single_step_i, dut.ctrl_fsm_ns, dut.illegal_insn_n);
+  endtask
   initial begin
     decoded_controls = '0;
     if ($value$plusargs("decoded_controls=%b", decoded_controls) && decoded_controls !== '0)
       $fatal(1, "This probe requires zero decoded controls");
     force dut.ctrl_fsm_cs = cv32e40p_pkg::ctrl_state_e'(state);
     flush_dispatch = '0;
+    illegal_input = 0;
+    if ($test$plusargs("decode_initial_probe")) begin
+      state = 5'd5;
+      fetch = 0;
+      data_err = 0;
+      branch_taken = 0;
+      fetch_failed = 0;
+      instr_valid = 1;
+      debug_req = 0;
+      trigger = 0;
+      irq_wakeup = 0;
+      ex_valid = 0;
+      force dut.debug_mode_q = debug_mode;
+      initial_decode_sample(1,0,0,0,0,1);
+      initial_decode_sample(1,0,1,0,1,0);
+      initial_decode_sample(1,0,1,0,1,1);
+      initial_decode_sample(0,0,2,0,1,0);
+      initial_decode_sample(0,0,2,0,1,1);
+      initial_decode_sample(0,0,2,1,1,1);
+      initial_decode_sample(0,0,3,0,0,1);
+      initial_decode_sample(0,0,3,0,1,0);
+      initial_decode_sample(0,0,3,0,1,1);
+      initial_decode_sample(0,1,0,0,0,1);
+      initial_decode_sample(0,1,0,0,1,0);
+      initial_decode_sample(0,1,0,0,1,1);
+      $finish;
+    end
     if ($test$plusargs("decode_guard_probe")) begin
       state = 5'd5;
       fetch = 0;
