@@ -505,3 +505,9 @@ Les [#211](https://github.com/Antoine310/scientist_parseur/pull/211#issuecomment
 ## Jalon #216 — provenance des cas dans le JSON d'audit
 
 Le [guide du rejeu](audit-archives-pr206.md#provenance-par-expérience-à-partir-de-216) conserve maintenant le numéro de l'expérience et le nom du cas. Huit étiquettes réutilisées dans #212 écrasaient la sérialisation des résultats #204 et #207 malgré le rejeu de leurs comparaisons. L'archive locale assemblée de #215 produit 44 entrées CPU avec le correctif, dont les variations entre campagnes, et conserve huit rapprochements ISA initiaux et deux du diviseur. Ce changement porte sur la provenance de sortie. CI et contre-audit à constater.
+
+## Jalon #217 — contre-pression du diviseur isolé
+
+La reprise part du head certifié #216. [Rapport complet de la campagne précédente](https://github.com/Antoine310/scientist_parseur/blob/662bdc0ee612df0452ed07f92c1f358febce5659/docs/rtlprep-transmission.md)
+
+Le [contrat #217](divider-backpressure-pr217.md) observe quatre transferts, 149 fronts échantillonnés et 17 cycles d'attente en FINISH. La preuve locale SBY/Z3 réussit, avec deux témoins et un contre-exemple de mutant. Source officielle du diviseur sous blob `a7449e01cf1c566838d6e3478c83f34cf66fe892`. Rejeux Cloud `/workspace/work/resume-audits/pr217-0/run-7nnxygiz/summary.json` et `/workspace/work/resume-audits/pr217-formal-final/run-lw6r4khs/summary.json`. Deux tests ciblés réussis. CI et archives à constater. Reprendre par l'expérience de contre-pression intégrée, en distinguant retard de réponse OBI, émission en EX et transfert en FINISH.

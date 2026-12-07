@@ -1,4 +1,4 @@
-"""Independently replay archived RTLPrep contracts from PR191 through PR216."""
+"""Independently replay archived RTLPrep contracts from PR191 through PR217."""
 import argparse
 import json
 from pathlib import Path
@@ -43,7 +43,68 @@ def source_bytes(revision, path):
     return subprocess.check_output(["git", "show", f"{revision}:{path}"], cwd=ROOT)
 
 
+def audit_divider(archive, revision, official, *, formal):
+    from scripts.cv32e40p_pr63 import COMMIT, blob_bytes
+    from scripts.oracle_divider_backpressure_pr217 import FORMAL_TOP, formal_witness, replay
+
+    relative = "rtl/cv32e40p_alu_div.sv"
+    pin = "a7449e01cf1c566838d6e3478c83f34cf66fe892"
+    rtl = (official / relative).read_bytes()
+    assert blob_bytes(rtl) == pin
+    name = named(archive, "pr217-formal/" if formal else "pr217/", "/summary.json")
+    root = name.rsplit("/", 1)[0]
+    report = obj(archive, name)
+    assert report["status"] == "passed" and report["upstream_commit"] == COMMIT
+    assert report["scope"] == "standalone_divider_output_backpressure"
+    assert report["official_git_blobs"] == {relative: pin}
+    assert report["parameters"] == {"C_WIDTH": 32, "C_LOG_WIDTH": 6}
+    if not formal:
+        sim = report["simulation"]
+        log = archive.read(root + "/simulation.log")
+        bench = source_bytes(revision, "tests/fixtures/divider_backpressure_pr217.sv")
+        assert sim["bench_sha256"] == sha256(bench).hexdigest()
+        assert sim["simulation_log_sha256"] == sha256(log).hexdigest()
+        assert sim["build_log_sha256"] == sha256(archive.read(root + "/build.log")).hexdigest()
+        assert sim["verilator"].startswith("Verilator 5.040 ")
+        evidence = replay(log.decode())
+        assert all(sim[key] == value for key, value in evidence.items())
+        return evidence
+
+    assert report["assumptions"] == ["reset_asserted_initially", "clock_stable_when_reset_changes"]
+    expected = {Path(relative).name: rtl}
+    for stem in ("divider_backpressure_probe_pr217", FORMAL_TOP):
+        expected[stem + ".sv"] = source_bytes(revision, "tests/fixtures/" + stem + ".sv")
+    assert report["tasks"].keys() == {"prove", "cover", "bmc"}
+    evidence = {}
+    for mode, record in report["tasks"].items():
+        folder = root + "/" + mode
+        negative = mode == "bmc"
+        status, code = ("FAIL", 2) if negative else ("PASS", 0)
+        assert record["mode"] == mode and record["sby_status"] == status and record["returncode"] == code
+        assert record["status"] == ("expected_counterexample" if negative else "passed")
+        for file, data in expected.items():
+            assert archive.read(folder + "/" + file) == data
+            assert record["source_sha256"][file] == sha256(data).hexdigest()
+        log = archive.read(folder + "/console.log")
+        assert f"DONE ({status}, rc={code})".encode() in log
+        if mode == "prove":
+            assert b"successful proof by k-induction" in log and not record["traces"]
+            evidence[mode] = "k-induction"
+        else:
+            witnesses = {trace: formal_witness(archive.read(folder + "/" + trace).decode(), negative)
+                         for trace in record["traces"]}
+            assert witnesses == record["witnesses"]
+            expected_labels = {"mutant_drops_valid"} if negative else {
+                "transfer_to_idle", "hold_nonzero_result_while_input_changes"}
+            assert len(witnesses) == len(expected_labels) and set(witnesses.values()) == expected_labels
+            evidence[mode] = witnesses
+    return evidence
+
+
 def audit_formal(archive, pr, revision, official):
+    if pr >= 217:
+        return {"divider": audit_divider(archive, revision, official, formal=True),
+                "historical": audit_formal(archive, 216, revision, official)}
     if pr >= 209:
         from scripts.cv32e40p_pr63 import COMMIT, blob_bytes
         from scripts.oracle_controller_irq_pr209 import cover_case, mutant_case, source_oracle
@@ -634,7 +695,7 @@ def main():
     if not __debug__:
         raise RuntimeError("Archive audit requires active assertions")
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("pr", type=int, choices=range(191, 217))
+    p.add_argument("pr", type=int, choices=range(191, 218))
     p.add_argument("head")
     p.add_argument("member", type=Path)
     p.add_argument("member_digest")
@@ -661,6 +722,8 @@ def main():
                     facts["external_isa"] = audit_external_isa(z, a.head)
                 if a.pr >= 215:
                     facts["division_isa"] = audit_external_isa(z, a.head, division=True)
+                if a.pr >= 217:
+                    facts["divider"] = audit_divider(z, a.head, a.official_source_root, formal=False)
     print(json.dumps(facts))
 
 
