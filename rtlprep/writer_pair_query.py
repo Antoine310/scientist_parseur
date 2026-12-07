@@ -5,7 +5,7 @@ from pathlib import Path
 
 from .census_query import INPUTS, MAX_REPORT_BYTES, _compact_bytes, _load
 from .knowledge_query import MAX_PAGE, MAX_RESPONSE_BYTES, nat, pointer, sha, string
-from .writer_pair_catalog import ORDERED, STAGES
+from .writer_pair_catalog import NESTED_STAGE, ORDERED, STAGES
 from .writer_pair_relations import MAX_PAIRS
 
 
@@ -19,7 +19,7 @@ def require(ok, reason):
         raise ValueError("writer-pair catalog: " + reason)
 
 
-def validate_receipts(row, ordered):
+def validate_receipts(row, ordered, stages):
     link = row["syntax_receipt"]
     require(isinstance(link, dict) and set(link) == {"contract", "target_index", "pair_index"}
             and type(link["contract"]) is int and link["contract"] == 181 and nat(link["target_index"]) and nat(link["pair_index"]),
@@ -30,8 +30,8 @@ def validate_receipts(row, ordered):
     if not ordered:
         require(status == STATUSES[0] and not receipts, "non-ordered pair has semantic receipts")
         return
-    require(1 <= len(receipts) <= len(STAGES) and status in STATUSES[1:], "invalid ordered pair status")
-    for number, item in zip(STAGES, receipts):
+    require(1 <= len(receipts) <= len(stages) and status in STATUSES[1:], "invalid ordered pair status")
+    for number, item in zip(stages, receipts):
         require(isinstance(item, dict) and type(item.get("contract")) is int and item["contract"] == number and nat(item.get("item_index")),
                 "invalid semantic receipt")
         if item.get("status") == "unresolved":
@@ -41,7 +41,7 @@ def validate_receipts(row, ordered):
             require(item is receipts[-1] and set(item) == {"contract", "item_index", "status"}
                     and item.get("status") == (STATUSES[2] if number == 184 else STATUSES[1]),
                     "invalid terminal receipt")
-    require(receipts[-1]["status"] == status and (status != "unresolved" or len(receipts) == len(STAGES)),
+    require(receipts[-1]["status"] == status and (status != "unresolved" or len(receipts) == len(stages)),
             "semantic status disagreement")
 
 
@@ -57,8 +57,12 @@ def load_pair_catalog(path):
     hashes, lineage = entry.get("input_sha256"), entry.get("semantic_detail_sha256")
     require(isinstance(hashes, dict) and set(hashes) == set(INPUTS) and all(sha(v) for v in hashes.values()),
             "invalid input hashes")
-    require(isinstance(lineage, dict) and set(lineage) == set(map(str, STAGES))
-            and all(sha(v) for v in (*lineage.values(), entry.get("pr178_detail_sha256"), entry.get("pr181_detail_sha256"))),
+    require(isinstance(lineage, dict), "invalid report provenance")
+    stages = (*STAGES, NESTED_STAGE) if str(NESTED_STAGE) in lineage else tuple(STAGES)
+    references = {"178": entry.get("pr178_detail_sha256"), "181": entry.get("pr181_detail_sha256")}
+    if NESTED_STAGE in stages:
+        references["187"] = entry.get("pr187_detail_sha256")
+    require(set(lineage) == set(map(str, stages)) and all(sha(v) for v in (*lineage.values(), *references.values())),
             "invalid report provenance")
     require(type(report.get("schema_version")) is int and report["schema_version"] == 1
             and report.get("scope") == "observed_writer_pair_evidence_catalog"
@@ -83,7 +87,7 @@ def load_pair_catalog(path):
         require(isinstance(relation, str) and relation in RELATIONS
                 and (pointer(evidence) if RELATIONS[relation] else evidence is None), "invalid relation evidence")
         require(relation != ORDERED or evidence in (first, second), "invalid ordered first site")
-        validate_receipts(row, relation == ORDERED)
+        validate_receipts(row, relation == ORDERED, stages)
         citation = row["syntax_receipt"]
         position = citation["target_index"], citation["pair_index"]
         require(position not in seen_citations, "duplicate syntax receipt")
@@ -94,7 +98,7 @@ def load_pair_catalog(path):
             and report.get("semantic_counts") == entry.get("semantic_counts") == counts,
             "catalogue count disagreement")
     return {**report, "catalog_sha256": digest, "input_sha256": hashes,
-            "referenced_detail_sha256": {"178": entry["pr178_detail_sha256"], "181": entry["pr181_detail_sha256"], **lineage}}
+            "referenced_detail_sha256": {**references, **lineage}}
 
 
 def query_pair_catalog(catalog, *, target=None, ast_path=None, status=None, limit=20, offset=0):
