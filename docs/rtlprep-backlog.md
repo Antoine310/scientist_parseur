@@ -1186,3 +1186,7 @@ Le [contrat #163](non-selection-resize-pr163.md) établit trois élargissements 
 ## #176 — consolidation des rapports sans sélection
 
 - [~] **PR176-LOCAL-CATALOG-01 · P1** — le [catalogue](non-selection-catalog-pr176.md) relie les faits aux reçus et aux empreintes des rapports #156–175. Restent les vues de consultation bornées, les autres familles non caractérisées, les priorités et les relations dynamiques et temporelles des axes C–H.
+
+## #177 — lecture du catalogue par CLI et MCP
+
+- [~] **PR177-LOCAL-CATALOG-QUERY-01 · P1** — le [canal #177](non-selection-query-pr177.md) expose les reçus du catalogue #176. L'accès aux modèles natifs, la composition de preuves entre sites, la temporalité et l'évaluation comparative sur agents restent à établir.
