@@ -1150,3 +1150,7 @@ Le [contrat #162](non-selection-encoding-pr162.md) caractérise 96 sites du déc
 ## #163 — largeur des affectations directes
 
 Le [contrat #163](non-selection-resize-pr163.md) établit trois élargissements cœur et garde onze refus. Les changements de largeur ou de signe en chaîne, les bornes multidimensionnelles et les cibles non nommées restent ouverts, ainsi que les deux localparams du CSR, la composition de gardes et les axes D–K.
+
+## #168 — multiplexeurs à branches littérales
+
+- [~] **PR168-LITERAL-MUX-SCOPE-01 · P1** — le [contrat #168](non-selection-literal-mux-pr168.md) traite les types `logic` binaires à garde nommée, sur le résidu exact de #167. Cinq refus cœur de typage restent attachés à leur occurrence. Les gardes composées, types enum et agrégats, précédences d'écriture, NBA et quatre états restent à traiter avec les dettes des #164–167 et les axes A–K.
