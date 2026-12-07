@@ -22,11 +22,7 @@ EXPECTED = {
 }
 
 
-def verify(log, name, words, stalled):
-    if words != PROGRAMS[name]:
-        raise ValueError(f"unrecognized firmware for {name}")
-    expected = EXPECTED[name]
-    operations = [("store", 0x40 + 4 * i, result, 15) for i, (_, result) in enumerate(expected)]
+def parse_packets(log):
     bus, samples, packets = [], [], []
     packet = None
     for line in log.splitlines():
@@ -57,7 +53,17 @@ def verify(log, name, words, stalled):
         else:
             assert output_valid and following == 2
             packet["backpressure_cycles"] += 1
-    assert packet is None and tuple((p["operation"], p["result"]) for p in packets) == expected
+    assert packet is None
+    return bus, samples, packets
+
+
+def verify(log, name, words, stalled):
+    if words != PROGRAMS[name]:
+        raise ValueError(f"unrecognized firmware for {name}")
+    expected = EXPECTED[name]
+    operations = [("store", 0x40 + 4 * i, result, 15) for i, (_, result) in enumerate(expected)]
+    bus, samples, packets = parse_packets(log)
+    assert tuple((p["operation"], p["result"]) for p in packets) == expected
     evidence = verify_transcript("\n".join(bus), words, stalled, data_transactions=operations)
     edges = {int(line.split()[1]) for line in bus if line.startswith("CPU_STATE ")}
     assert all(r[0] in edges for r in samples)
