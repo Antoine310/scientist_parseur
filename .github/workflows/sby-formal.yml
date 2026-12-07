@@ -243,6 +243,8 @@ jobs:
         run: python -m scripts.run_divider_backpressure_pr217 --out reports/pr217-formal --formal
       - name: PR220 pinned register file priority, zero and bank isolation
         run: python -m scripts.run_register_file_pr220 --out reports/pr220-formal --formal
+      - name: PR223 controller forwarding selector priority and mutant
+        run: python -m scripts.run_forwarding_priority_pr223 --out reports/pr223-formal --formal
       - name: Upload formal reports, proof logs and traces (even on failure)
         if: always()
         uses: actions/upload-artifact@v4
@@ -320,6 +322,9 @@ jobs:
             reports/pr209-formal/**
             reports/pr217-formal/**
             reports/pr220-formal/**
+            reports/pr223-formal/run-*/*.sv
+            reports/pr223-formal/run-*/*.log
+            reports/pr223-formal/**/summary.json
             reports/pr140-formal/**
             reports/pr141-formal/**
             reports/pr142-formal/**

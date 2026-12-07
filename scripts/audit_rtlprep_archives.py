@@ -158,7 +158,55 @@ def audit_register_file(archive, revision, official, *, formal):
     return facts
 
 
+def audit_forwarding_priority(archive, revision, official, *, formal):
+    from scripts.cv32e40p_pr63 import COMMIT, EXTRA_BLOBS, PKG, blob_bytes
+    from scripts.oracle_forwarding_priority_pr223 import PINS, replay
+    from scripts.oracle_writer_inventory_pr195 import CONTROLLER
+    from scripts.rtl_fixtures import load_lock
+    from scripts.run_controller_formal_pr202 import input_widths
+    from scripts.run_forwarding_priority_pr223 import BENCH, PROBE, SCOPE, TOP, generate, output_ports, witness
+
+    name = named(archive, "pr223-formal/" if formal else "pr223/", "/summary.json")
+    directory = name.rsplit("/", 1)[0]
+    report = obj(archive, name)
+    assert report["status"] == "passed" and report["scope"] == SCOPE and report["upstream_commit"] == COMMIT
+    entry, = [e for e in load_lock() if e["repository"] == "openhwfoundation/cv32e40p"]
+    pins = {PKG: entry["blobs"][PKG], CONTROLLER: EXTRA_BLOBS[CONTROLLER]}
+    assert report["official_git_blobs"] == pins and report["inputs"] == list(PINS)
+    assert report["parameters"] == {"COREV_CLUSTER": 0, "COREV_PULP": 0, "FPU": 0}
+    expected = {}
+    for key, blob in pins.items():
+        rtl = (official / key).read_bytes()
+        assert blob_bytes(rtl) == blob
+        expected[Path(key).name] = rtl
+    controller = expected[Path(CONTROLLER).name].decode()
+    expected[PROBE + ".sv"] = generate(input_widths(controller), output_ports(controller)).encode()
+    top = TOP if formal else BENCH
+    expected[top + ".sv"] = source_bytes(revision, f"tests/fixtures/{top}.sv")
+    assert report["files"].keys() == expected.keys() | ({"proof.log", "mutant.log"} if formal else {"simulation.log", "build.log"})
+    for file, digest in report["files"].items():
+        raw = archive.read(directory + "/" + file)
+        assert sha256(raw).hexdigest() == digest
+        if file in expected:
+            assert raw == expected[file]
+    if formal:
+        log = archive.read(directory + "/proof.log")
+        assert b"SAT proof finished - no model found: SUCCESS!" in log and b"-prove match 1" in log
+        found = witness(archive.read(directory + "/mutant.log").decode())
+        assert report["proof"] == "unsat_mismatch" and report["mutant"] == found
+        return {"proof": report["proof"], "mutant": found}
+    log = archive.read(directory + "/simulation.log")
+    evidence = replay(log.decode())
+    assert report["simulation"]["verilator"].startswith("Verilator 5.040 ")
+    assert all(report["simulation"][key] == value for key, value in evidence.items())
+    assert evidence["valuations"] == 1024 and evidence["valuations_changed_by_priority_mutant"] == 97
+    return evidence
+
+
 def audit_formal(archive, pr, revision, official):
+    if pr >= 223:
+        return {"forwarding": audit_forwarding_priority(archive, revision, official, formal=True),
+                "historical": audit_formal(archive, 222, revision, official)}
     if pr >= 220:
         return {"register_file": audit_register_file(archive, revision, official, formal=True),
                 "historical": audit_formal(archive, 219, revision, official)}
@@ -803,7 +851,7 @@ def main():
     if not __debug__:
         raise RuntimeError("Archive audit requires active assertions")
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("pr", type=int, choices=range(191, 223))
+    p.add_argument("pr", type=int, choices=range(191, 224))
     p.add_argument("head")
     p.add_argument("member", type=Path)
     p.add_argument("member_digest")
@@ -834,6 +882,8 @@ def main():
                     facts["divider"] = audit_divider(z, a.head, a.official_source_root, formal=False)
                 if a.pr >= 220:
                     facts["register_file"] = audit_register_file(z, a.head, a.official_source_root, formal=False)
+                if a.pr >= 223:
+                    facts["forwarding"] = audit_forwarding_priority(z, a.head, a.official_source_root, formal=False)
     print(json.dumps(facts))
 
 
