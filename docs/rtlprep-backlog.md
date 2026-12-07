@@ -1212,3 +1212,5 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR183-WRITER-NESTED-IF-01 · P1** — le [contrat #183](writer-nested-if-pr183.md) ajoute sept paires avec un if scalaire au point de contrôle. Il conserve 187 obligations. Le cas du paramètre d'instance `COREV_CLUSTER` et les compositions de plusieurs contrôles restent à vérifier.
 
 - [~] **PR184-WRITER-INSTANCE-PARAMETER-01 · P1** — le [contrat #184](writer-parameter-guards-pr184.md) explique l'exclusion de 86 paires dans l'élaboration exacte. Il préserve 101 obligations. Une autre instanciation demande une nouvelle résolution, et une simulation dirigée ne tranche que les observations effectivement faites.
+
+- [~] **PR185-WRITER-SCALAR-CHAIN-01 · P1** — le [contrat #185](writer-if-chains-pr185.md) établit cinq chemins sous deux ou trois lectures scalaires successives. Parmi les 96 paires ouvertes, deux représentent des gardes composées de DBG_FLUSH. Les autres se concentrent dans DECODE et FLUSH_WB. Les corrélations entre points de lecture, priorités et états atteignables restent à prouver.
