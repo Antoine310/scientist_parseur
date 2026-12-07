@@ -1270,3 +1270,5 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR213-CORE-MINSTRET-COUNTER-01 · P1** — le [contrat #213](core-minstret-counter-pr213.md) relie les impulsions ID au compteur et au masque d'inhibition, et distingue valeur lue et présentations ultérieures du CSR. Poursuivre les écritures concurrentes du compteur, les événements multi-cycles et la trace architecturale.
 
 - [~] **PR214-CORE-EXTERNAL-ISA-REFERENCE-01 · P1** — le [contrat #214](core-external-isa-reference-pr214.md) ajoute une référence ISA externe à huit images. Les résultats WFI, interruptions et compteurs restent dans leurs contrats. Étendre l'ISA et vérifier la retraite réelle avant une mesure de conformité du cœur.
+
+- [~] **PR215-CORE-MULTICYCLE-DIVISION-01 · P1** — le [contrat #215](core-multicycle-division-pr215.md) vérifie les valeurs RV32M et la durée observée de DIVIDE sur vingt transferts. Poursuivre la contre-pression à la sortie et la retraite architecturale.

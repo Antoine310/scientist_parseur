@@ -1,4 +1,4 @@
-"""Independently replay archived RTLPrep contracts from PR191 through PR214."""
+"""Independently replay archived RTLPrep contracts from PR191 through PR215."""
 import argparse
 import json
 from pathlib import Path
@@ -476,7 +476,7 @@ def audit_cpu(archive, pr, revision, official):
     from scripts.rtl_fixtures import load_lock
     facts = {}
     parent_data = None
-    for n in (203, 204, 205, 207, 208, 210, 211, 212, 213):
+    for n in (203, 204, 205, 207, 208, 210, 211, 212, 213, 215):
         if n > pr:
             break
         name = named(archive, f"pr{n}/", "/summary.json")
@@ -541,6 +541,11 @@ def audit_cpu(archive, pr, revision, official):
             assert (result["pr203_summary_sha256"], result["model_sha256"]) == parent_data
             assert result["scope"] == "bounded_whole_core_minstret_count_and_inhibit"
             programs = counter
+        elif n == 215:
+            from scripts.oracle_core_division_pr215 import PROGRAMS as division, verify as verify_division
+            assert (result["pr203_summary_sha256"], result["model_sha256"]) == parent_data
+            assert result["scope"] == "bounded_whole_core_multicycle_div_rem"
+            programs = division
         assert result["cases"].keys() == {f"{p}-{mode}" for p in programs for mode in ("direct", "stalled")}
         for tag, case in result["cases"].items():
             program, mode = tag.rsplit("-", 1)
@@ -558,7 +563,9 @@ def audit_cpu(archive, pr, revision, official):
                 extra["data_transactions"] = transactions
             elif n == 205:
                 extra["data_transactions"] = interpret(words)
-            if n == 213:
+            if n == 215:
+                evidence = verify_division(transcript.decode(), program, words, mode == "stalled")
+            elif n == 213:
                 evidence = verify_counter(transcript.decode(), program, words, mode == "stalled")
             elif n == 212:
                 evidence = verify_id_events(transcript.decode(), program, words, mode == "stalled")
@@ -578,11 +585,11 @@ def audit_cpu(archive, pr, revision, official):
     return facts
 
 
-def audit_external_isa(archive, revision):
+def audit_external_isa(archive, revision, *, division=False):
     from scripts.oracle_external_isa_pr214 import reconcile
     from scripts.run_external_isa_pr214 import CAMPAIGNS, COMMIT, SOURCES
 
-    name = named(archive, "pr214/", "/summary.json")
+    name = named(archive, "pr215-isa/" if division else "pr214/", "/summary.json")
     root = name.rsplit("/", 1)[0]
     result = obj(archive, name)
     assert result["status"] == "passed" and result["external_commit"] == COMMIT
@@ -595,12 +602,13 @@ def audit_external_isa(archive, revision):
     for path, digest in SOURCES.items():
         assert sha256(archive.read(root + "/" + Path(path).name)).hexdigest() == digest
     reports = {}
-    for n in CAMPAIGNS:
+    campaigns = (215,) if division else CAMPAIGNS
+    for n in campaigns:
         path = named(archive, f"pr{n}/", "/summary.json")
         raw = archive.read(path)
         assert sha256(raw).hexdigest() == result["parents"][str(n)]
         reports[n] = (path.rsplit("/", 1)[0], json.loads(raw)["cases"])
-    expected_cases = {(n, name.rsplit("-", 1)[0]) for n in CAMPAIGNS[:-1] for name in reports[n][1]}
+    expected_cases = {(n, name.rsplit("-", 1)[0]) for n in campaigns if n != 212 for name in reports[n][1]}
     assert expected_cases == {(r["rtl_stage"], name) for name, r in result["cases"].items()}
     facts = {}
     for name, case in result["cases"].items():
@@ -625,7 +633,7 @@ def main():
     if not __debug__:
         raise RuntimeError("Archive audit requires active assertions")
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("pr", type=int, choices=range(191, 215))
+    p.add_argument("pr", type=int, choices=range(191, 216))
     p.add_argument("head")
     p.add_argument("member", type=Path)
     p.add_argument("member_digest")
@@ -650,6 +658,8 @@ def main():
                     facts["cpu"] = audit_cpu(z, a.pr, a.head, a.official_source_root)
                 if a.pr >= 214:
                     facts["external_isa"] = audit_external_isa(z, a.head)
+                if a.pr >= 215:
+                    facts["division_isa"] = audit_external_isa(z, a.head, division=True)
     print(json.dumps(facts))
 
 

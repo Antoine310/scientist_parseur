@@ -38,7 +38,7 @@ def pinned_sources(directory, source_root):
             raise ValueError(f"ISA source differs from pin: {target.name}")
 
 
-def execute(out, reports_root, source_root):
+def execute(out, reports_root, source_root, *, division=False):
     out = out.resolve()
     if "official_sources" in out.parts or any(
         out.is_relative_to((ROOT / entry["destination"]).resolve()) for entry in load_lock()
@@ -59,13 +59,14 @@ def execute(out, reports_root, source_root):
                            check=True, timeout=30)
         summary["build_log_sha256"] = file_sha(run / "build.log")
         parents = {}
-        for n in CAMPAIGNS:
+        campaigns = (215,) if division else CAMPAIGNS
+        for n in campaigns:
             path, = (reports_root / f"pr{n}").glob("run-*/summary.json")
             report = load(path)
             assert report["status"] == "passed"
             parents[n] = path.parent, report["cases"]
             summary["parents"][str(n)] = file_sha(path)
-        for n in CAMPAIGNS[:-1]:
+        for n in campaigns if division else campaigns[:-1]:
             folder, parent = parents[n]
             names = sorted({case.rsplit("-", 1)[0] for case in parent})
             for name in names:
@@ -97,5 +98,6 @@ if __name__ == "__main__":
     for arg in ("out", "reports-root"):
         parser.add_argument("--" + arg, required=True, type=Path)
     parser.add_argument("--external-source", type=Path)
+    parser.add_argument("--division", action="store_true")
     args = parser.parse_args()
-    execute(args.out, args.reports_root, args.external_source)
+    execute(args.out, args.reports_root, args.external_source, division=args.division)
