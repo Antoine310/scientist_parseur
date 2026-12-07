@@ -101,7 +101,67 @@ def audit_divider(archive, revision, official, *, formal):
     return evidence
 
 
+def audit_register_file(archive, revision, official, *, formal):
+    from scripts.cv32e40p_pr63 import COMMIT, blob_bytes
+    from scripts.oracle_register_file_pr220 import COVERS, MODES, MUTANT, PROBE, PROFILES, TOP, replay, witness
+    from scripts.run_register_file_pr220 import ASSUMPTIONS, PIN, RTL, SCOPE, SIM
+    from scripts.run_reset_formal_pr48 import config
+
+    rtl = (official / RTL).read_bytes()
+    assert blob_bytes(rtl) == PIN
+    name = named(archive, "pr220-formal/" if formal else "pr220/", "/summary.json")
+    root = name.rsplit("/", 1)[0]
+    result = obj(archive, name)
+    assert result["status"] == "passed" and result["scope"] == SCOPE
+    assert result["upstream_commit"] == COMMIT and result["official_git_blobs"] == {RTL: PIN}
+    assert result["parameters"] == [{"ADDR_WIDTH": 6, "DATA_WIDTH": 32, "FPU": fpu, "ZFINX": zfinx}
+                                    for fpu, zfinx in PROFILES]
+    if not formal:
+        sim = result["simulation"]
+        expected = {stem + ".sv": sha256(source_bytes(revision, f"tests/fixtures/{stem}.sv")).hexdigest()
+                    for stem in (PROBE, SIM)}
+        assert sim["fixture_sha256"] == expected and sim["verilator"].startswith("Verilator 5.040 ")
+        for stem in ("simulation", "build"):
+            assert sim[stem + "_log_sha256"] == sha256(archive.read(f"{root}/{stem}.log")).hexdigest()
+        evidence = replay(archive.read(root + "/simulation.log").decode())
+        assert all(sim[key] == value for key, value in evidence.items())
+        return evidence
+    assert result["assumptions"] == ASSUMPTIONS and result["tasks"].keys() == set(MODES)
+    files = {Path(RTL).name: rtl, **{stem + ".sv": source_bytes(revision, f"tests/fixtures/{stem}.sv")
+                                    for stem in (PROBE, TOP)}}
+    facts = {}
+    for mode, record in result["tasks"].items():
+        directory = root + "/" + mode
+        assert record["source_sha256"].keys() == files.keys()
+        for file, contents in files.items():
+            assert archive.read(directory + "/" + file) == contents
+            assert record["source_sha256"][file] == sha256(contents).hexdigest()
+        task_text = archive.read(directory + "/task.sby").decode()
+        neg = mode == "bmc"
+        top = TOP + ("_mutant" if neg else "")
+        options = {"depth": 4, "engine": "bitwuzla"} if mode == "prove" else {}
+        assert any(task_text == config(mode, list(files), top, plugin=plugin, slang_top=PROBE, **options)
+                   for plugin in (False, True))
+        verdict, code = ("FAIL", 2) if neg else ("PASS", 0)
+        assert (record["mode"], record["sby_status"], record["returncode"]) == (mode, verdict, code)
+        assert record["status"] == ("expected_counterexample" if neg else "passed")
+        log = archive.read(directory + "/console.log")
+        assert f"DONE ({verdict}, rc={code})".encode() in log
+        if mode == "prove":
+            assert b"successful proof by k-induction" in log and b"Solver: bitwuzla" in log and not record["traces"]
+            facts[mode] = "k-induction"
+        else:
+            checked = {p: witness(archive.read(directory + "/" + p).decode(), neg) for p in record["traces"]}
+            assert record["witnesses"] == checked
+            assert set(checked.values()) == ({MUTANT} if neg else COVERS) and len(checked) == (1 if neg else 3)
+            facts[mode] = checked
+    return facts
+
+
 def audit_formal(archive, pr, revision, official):
+    if pr >= 220:
+        return {"register_file": audit_register_file(archive, revision, official, formal=True),
+                "historical": audit_formal(archive, 219, revision, official)}
     if pr >= 217:
         return {"divider": audit_divider(archive, revision, official, formal=True),
                 "historical": audit_formal(archive, 216, revision, official)}
@@ -718,7 +778,7 @@ def main():
     if not __debug__:
         raise RuntimeError("Archive audit requires active assertions")
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("pr", type=int, choices=range(191, 220))
+    p.add_argument("pr", type=int, choices=range(191, 221))
     p.add_argument("head")
     p.add_argument("member", type=Path)
     p.add_argument("member_digest")
@@ -747,6 +807,8 @@ def main():
                     facts["division_isa"] = audit_external_isa(z, a.head, division=True)
                 if a.pr >= 217:
                     facts["divider"] = audit_divider(z, a.head, a.official_source_root, formal=False)
+                if a.pr >= 220:
+                    facts["register_file"] = audit_register_file(z, a.head, a.official_source_root, formal=False)
     print(json.dumps(facts))
 
 
