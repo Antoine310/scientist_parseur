@@ -43,7 +43,7 @@ def enabled_word(value, enable):
 
 
 def verify_transcript(log, words, stalled, *, data_transactions=None, expected_fetch=None, rom_words=64,
-                      sleeping_cycles=(), data_response_delay=1):
+                      sleeping_cycles=(), data_response_delay=1, expect_data_wait=None):
     events = defaultdict(list)
     hex_fields = {"IF_ACCEPT", "IF_RESPONSE", "IF_WAIT", "STORE", "DATA_WAIT",
                   "LOAD", "LOAD_WAIT", "LOAD_RESPONSE"}
@@ -78,7 +78,10 @@ def verify_transcript(log, words, stalled, *, data_transactions=None, expected_f
     assert events["DATA_RESPONSE"] == [(c + (data_response_delay if index == 0 else 1),)
                                        for index, (c, *_) in enumerate(data)]
     assert events["LOAD_RESPONSE"] == [(c + 1, address, value) for c, address, value, _ in events["LOAD"]]
-    assert bool(events["IF_WAIT"]) == bool(events["DATA_WAIT"] or events["LOAD_WAIT"]) == stalled
+    assert bool(events["IF_WAIT"]) == stalled
+    if expect_data_wait is None:
+        expect_data_wait = stalled
+    assert bool(events["DATA_WAIT"] or events["LOAD_WAIT"]) == expect_data_wait
     for waiting, granted in (("IF_WAIT", "IF_ACCEPT"), ("DATA_WAIT", "STORE"), ("LOAD_WAIT", "LOAD")):
         grants = {c: fields for c, *fields in events[granted]}
         waits = {c: fields for c, *fields in events[waiting]}
