@@ -34,7 +34,7 @@ def verify_observations(log):
             "next_state_checks": len(expected), "readings": readings}
 
 
-def simulate(run, official, *, arguments=(), verify_log=verify_observations):
+def simulate(run, official, *, arguments=(), parameters=(), verify_log=verify_observations):
     entry, = [e for e in load_lock() if e["repository"] == "openhwfoundation/cv32e40p"]
     assert entry["commit"] == COMMIT
     pins = {PKG: entry["blobs"][PKG], CONTROLLER: EXTRA_BLOBS[CONTROLLER]}
@@ -44,6 +44,7 @@ def simulate(run, official, *, arguments=(), verify_log=verify_observations):
     model = "writer_case_probe_pr182"
     command = ["verilator", "--binary", "--timing", "-Wno-PINMISSING", "-Wno-MULTIDRIVEN", "-Wno-TIMESCALEMOD",
                "--top-module", model, "--Mdir", str(run / "model"),
+               *(f"-G{name}={value}" for name, value in parameters),
                str(official / PKG), str(official / CONTROLLER), str(FIXTURE)]
     with (run / "build.log").open("w") as out:
         subprocess.run(command, stdout=out, stderr=subprocess.STDOUT, check=True, timeout=180)
