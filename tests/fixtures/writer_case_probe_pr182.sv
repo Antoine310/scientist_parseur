@@ -9,6 +9,8 @@ module writer_case_probe_pr182 #(parameter int CLUSTER = 0, PULP = 0);
   logic [4:0] decoded_controls;
   logic irq_wakeup, branch_taken, fetch_failed, ex_valid;
   logic trigger, load_event, ebreak_mode, debug_entry;
+  logic data_error_latched, illegal_latched;
+  logic [7:2] flush_dispatch;
   logic fetch, debug_req, data_err, single_step, debug_mode, instr_valid, id_ready;
   cv32e40p_controller #(.COREV_CLUSTER(CLUSTER), .COREV_PULP(PULP), .FPU(0)) dut (
     .clk('0),
@@ -18,16 +20,16 @@ module writer_case_probe_pr182 #(parameter int CLUSTER = 0, PULP = 0);
     .is_fetch_failed_i(fetch_failed),
     .illegal_insn_i('0),
     .ecall_insn_i(decoded_controls[0]),
-    .mret_insn_i('0),
-    .uret_insn_i('0),
-    .dret_insn_i('0),
+    .mret_insn_i(flush_dispatch[2]),
+    .uret_insn_i(flush_dispatch[3]),
+    .dret_insn_i(flush_dispatch[4]),
     .mret_dec_i(decoded_controls[2]),
     .uret_dec_i(decoded_controls[3]),
     .dret_dec_i(decoded_controls[4]),
-    .wfi_i('0),
+    .wfi_i(flush_dispatch[6]),
     .ebrk_insn_i(decoded_controls[1]),
-    .fencei_insn_i('0),
-    .csr_status_i('0),
+    .fencei_insn_i(flush_dispatch[7]),
+    .csr_status_i(flush_dispatch[5]),
     .instr_valid_i(instr_valid),
     .pc_id_i('0),
     .hwlp_start_addr_i('0),
@@ -114,6 +116,44 @@ module writer_case_probe_pr182 #(parameter int CLUSTER = 0, PULP = 0);
     if ($value$plusargs("decoded_controls=%b", decoded_controls) && decoded_controls !== '0)
       $fatal(1, "This probe requires zero decoded controls");
     force dut.ctrl_fsm_cs = cv32e40p_pkg::ctrl_state_e'(state);
+    flush_dispatch = '0;
+    if ($test$plusargs("flush_wb_probe")) begin
+      state = 5'd9;
+      fetch = 0;
+      data_err = 0;
+      trigger = 0;
+      load_event = 0;
+      instr_valid = 0;
+      id_ready = 0;
+      irq_wakeup = 0;
+      branch_taken = 0;
+      ex_valid = 0;
+      force dut.debug_mode_q = debug_mode;
+      force dut.data_err_q = data_error_latched;
+      force dut.illegal_insn_q = illegal_latched;
+      for (int label_index = 0; label_index < 9; label_index++) begin
+        logic [7:0] pattern;
+        pattern = label_index == 0 ? 8'b0 : 8'(1 << (label_index - 1));
+        decoded_controls[1] = pattern[0];
+        decoded_controls[0] = pattern[1];
+        flush_dispatch = pattern[7:2];
+        for (int i = 0; i < 64; i++) begin
+          data_error_latched = i[0];
+          fetch_failed = i[1];
+          illegal_latched = i[2];
+          debug_req = i[3];
+          single_step = i[4];
+          debug_mode = i[5];
+          #1ns;
+          $display("FLUSH_WB %0d %0d %0d %0d %0d %0d %0d %0d %0d %0d",
+                   {dut.fencei_insn_i, dut.wfi_i, dut.csr_status_i, dut.dret_insn_i,
+                    dut.uret_insn_i, dut.mret_insn_i, dut.ecall_insn_i, dut.ebrk_insn_i},
+                   i, dut.ctrl_fsm_cs, dut.data_err_q, dut.is_fetch_failed_i, dut.illegal_insn_q,
+                   dut.debug_req_pending, dut.debug_single_step_i, dut.debug_mode_q, dut.ctrl_fsm_ns);
+        end
+      end
+      $finish;
+    end
     trigger = 0;
     load_event = 0;
     if ($test$plusargs("composed_if_probe")) begin
