@@ -51,6 +51,7 @@ def execute(out, official):
             subprocess.run(command, cwd=ROOT, stdout=stream, stderr=subprocess.STDOUT, check=True, timeout=180)
         warnings = Counter(re.findall(r"(?m)^%Warning-([A-Z0-9_]+):", build.read_text()))
         assert not warnings["PINMISSING"]
+        summary["model_sha256"] = file_sha(run / "model" / f"V{TOP}")
         summary["build_log_sha256"] = file_sha(build)
         summary["warning_categories"] = dict(sorted(warnings.items()))
         for name, words in PROGRAMS.items():

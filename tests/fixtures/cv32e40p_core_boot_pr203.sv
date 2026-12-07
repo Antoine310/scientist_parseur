@@ -3,15 +3,18 @@ module cv32e40p_core_boot_pr203;
     timeprecision 1ps;
     localparam logic [31:0] BOOT = 32'h100;
     logic clk = 0, reset_n = 0, fetch = 0;
-    logic stalled, data_waited = 0;
+    logic stalled, use_data_memory, data_waited = 0, terminal_store = 0;
     integer cycle = 0, finish_cycle = -1;
     string image;
     logic [31:0] rom [0:63];
+    logic [31:0] ram [0:63];
     wire instr_req, data_req, data_we;
     wire [31:0] instr_addr, data_addr, write_data;
     wire [3:0] data_be;
     logic instr_valid = 0, data_valid = 0;
     logic [31:0] instr_data, instr_pending_addr;
+    logic [31:0] read_data, data_pending_addr;
+    logic data_pending_write;
     wire instr_grant = fetch && (!stalled || cycle % 4 == 1);
     wire data_grant = !stalled || data_waited;
 
@@ -24,7 +27,7 @@ module cv32e40p_core_boot_pr203;
         .instr_addr_o(instr_addr), .instr_rdata_i(instr_data),
         .data_req_o(data_req), .data_gnt_i(data_grant), .data_rvalid_i(data_valid),
         .data_we_o(data_we), .data_be_o(data_be), .data_addr_o(data_addr),
-        .data_wdata_o(write_data), .data_rdata_i(32'b0),
+        .data_wdata_o(write_data), .data_rdata_i(read_data),
         .apu_gnt_i(1'b0), .apu_rvalid_i(1'b0), .apu_result_i(32'b0), .apu_flags_i('0),
         .apu_busy_o(), .apu_req_o(), .apu_operands_o(), .apu_op_o(), .apu_flags_o(),
         .irq_i(32'b0), .irq_ack_o(), .irq_id_o(), .debug_req_i(1'b0),
@@ -57,16 +60,34 @@ module cv32e40p_core_boot_pr203;
                 instr_data <= rom[instr_addr[7:2]];
                 $display("CPU_IF_ACCEPT %0d %08h %08h", cycle, instr_addr, rom[instr_addr[7:2]]);
             end
-            if (data_req && !data_grant)
-                $display("CPU_DATA_WAIT %0d %08h %08h %h", cycle, data_addr, write_data, data_be);
+            if (data_req && !data_grant) begin
+                if (data_we)
+                    $display("CPU_DATA_WAIT %0d %08h %08h %h", cycle, data_addr, write_data, data_be);
+                else
+                    $display("CPU_LOAD_WAIT %0d %08h %h", cycle, data_addr, data_be);
+            end
             if (data_req && data_grant) begin
-                if (!data_we)
-                    $fatal(1, "Unexpected read in write-signature program");
-                $display("CPU_STORE %0d %08h %08h %h", cycle, data_addr, write_data, data_be);
+                if (data_addr >= 256 || data_addr[1:0] != 0 || data_be != 4'hf)
+                    $fatal(1, "Unsupported data access in word-memory fixture");
+                data_pending_addr <= data_addr;
+                data_pending_write <= data_we;
+                terminal_store <= data_we && (!use_data_memory || data_addr == 32'h44);
+                if (data_we) begin
+                    ram[data_addr[7:2]] <= write_data;
+                    $display("CPU_STORE %0d %08h %08h %h", cycle, data_addr, write_data, data_be);
+                end else begin
+                    if (!use_data_memory)
+                        $fatal(1, "Unexpected read in write-signature program");
+                    read_data <= ram[data_addr[7:2]];
+                    $display("CPU_LOAD %0d %08h %08h %h", cycle, data_addr, ram[data_addr[7:2]], data_be);
+                end
             end
             if (data_valid) begin
                 $display("CPU_DATA_RESPONSE %0d", cycle);
-                finish_cycle <= cycle + 12;
+                if (!data_pending_write)
+                    $display("CPU_LOAD_RESPONSE %0d %08h %08h", cycle, data_pending_addr, read_data);
+                if (terminal_store)
+                    finish_cycle <= cycle + 12;
             end
             if (finish_cycle == cycle) begin
                 $display("CPU_DONE %0d", cycle);
@@ -91,7 +112,10 @@ module cv32e40p_core_boot_pr203;
         if (!$value$plusargs("image=%s", image))
             $fatal(1, "Missing program image");
         $readmemh(image, rom);
+        foreach (ram[index]) ram[index] = '0;
+        read_data = '0;
         stalled = $test$plusargs("stall");
+        use_data_memory = $test$plusargs("data_memory");
         repeat (3) @(negedge clk);
         reset_n = 1;
         $display("CPU_RESET_RELEASE %0d", cycle);
