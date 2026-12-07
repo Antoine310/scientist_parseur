@@ -19,7 +19,7 @@ PREFIX_KINDS = {
 }
 
 
-def check_prefix(statements):
+def check_prefix(statements, *, additional_kinds=()):
     """Refuse intervening constructs that can transfer control or suspend execution."""
     stack = list(statements)
     seen = 0
@@ -31,7 +31,7 @@ def check_prefix(statements):
             stack.extend(x for x in node if isinstance(x, (dict, list)))
         elif isinstance(node, dict):
             kind = node.get("kind")
-            require(kind is None or kind in PREFIX_KINDS, "unsupported_writer_case_prefix")
+            require(kind is None or kind in PREFIX_KINDS or kind in additional_kinds, "unsupported_writer_case_prefix")
             if kind == "Block":
                 require(node.get("blockKind") == "Sequential", "unsupported_writer_case_prefix")
             elif kind == "Assignment":
