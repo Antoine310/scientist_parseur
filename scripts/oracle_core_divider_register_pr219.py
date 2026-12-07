@@ -5,7 +5,7 @@ SCOPE = "bounded_whole_core_divider_register_provenance"
 DIV_ID = [0x110, 0x0220C1B3, 3]
 
 
-def verify(log, name, words, stalled):
+def parse_registers(log):
     bus, issued, writes, edges = [], [], [], []
     for line in log.splitlines():
         if line.startswith("CPU_DIV_ID "):
@@ -19,6 +19,11 @@ def verify(log, name, words, stalled):
             bus.append(line)
             if line.startswith("CPU_STATE "):
                 edges.append(int(line.split()[1]))
+    return bus, issued, writes, edges
+
+
+def verify(log, name, words, stalled):
+    bus, issued, writes, edges = parse_registers(log)
     evidence = verify_bus("\n".join(bus), name, words, stalled)
     packet = evidence["divider_packet"]
     start, transfer = packet["start_cycle"], packet["transfer_cycle"]
