@@ -660,3 +660,14 @@ plafonds de tokens. 37 tests locaux ciblés réussis. L'échange MCP réel et
 le score sur contrôles synthétiques passent. Campagne avec un modèle et
 lot indépendant tenu secret encore à exécuter. Le relevé du protocole et
 les questions de calibrage sont versionnés pour reprise.
+
+## Jalon hors processeur
+
+Le [contrat AXI-Stream](axis-register-queue-proof.md) réutilise le corpus
+`verilog-axis` épinglé et prouve la sûreté ordonnée de `axis_register`
+en mode skid 16 bits avec champs annexes actifs. La preuve PDR passe,
+trois objectifs de couverture et un contre-exemple de l'oracle perturbé
+sont rejoués par un second oracle Python sur les ports. L'induction SMTBMC
+initiale restait `UNKNOWN`. Écrivains et analyse structurelle historiques
+inchangés. Le job formel existant doit publier les reçus de CI. L'ingestion
+MCP de ce bloc reste à faire après vérification de leur provenance exacte.
