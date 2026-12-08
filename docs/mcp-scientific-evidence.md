@@ -70,3 +70,34 @@ cmp /tmp/rtl-evidence.json evidence/main244.json
 Les archives originales ont des durées de rétention propres à GitHub Actions.
 Le catalogue contient leurs empreintes et les références des fichiers pour
 permettre le contrôle à partir de copies conservées.
+
+## Vérification hors ligne des citations
+
+`verify-evidence` prend un catalogue et les ZIP originaux explicitement
+associés à leurs identifiants. Il recalcule les empreintes des archives et
+des rapports, contrôle le CRC des membres consultés et résout les pointeurs
+JSON. Le résultat `locator_verified` qualifie la référence dans les
+octets fournis. Le contrôle scientifique du lien entre un résultat et son
+oracle reste à la charge de l'audit propre au corpus.
+
+```sh
+python -m rtlprep verify-evidence evidence/main244.json \
+  --archive 16158971016=member.zip --archive 16156534078=formal.zip \
+  --archive 16158526294=cva6.zip
+python -m rtlprep verify-evidence evidence/cva6-decoder-heldout.json \
+  --archive 16156594245=decoder.zip
+```
+
+Le [contrat AXI-Stream](axis-register-queue-proof.md) fournit deux reçus
+supplémentaires dans `evidence/axis-register-pr247.json`. Ils identifient
+la preuve PDR et les trois témoins du registre skid dans le
+[run 48056500037](https://github.com/Antoine310/scientist_parseur/actions/runs/48056500037).
+Le job formel est réussi et le résumé CI est identique au rejeu Cloud.
+Les VCD sont validés lors de la production du catalogue par un rejeu Python
+des transactions de ports.
+
+```sh
+python -m rtlprep verify-evidence evidence/axis-register-pr247.json \
+  --archive 16165579568=axis-formal.zip
+python -m rtlprep mcp --evidence-catalog evidence/axis-register-pr247.json
+```

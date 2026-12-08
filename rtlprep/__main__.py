@@ -98,6 +98,9 @@ def main() -> int:
     ev.add_argument("--item-id")
     ev.add_argument("--limit", type=int, default=20)
     ev.add_argument("--offset", type=int, default=0)
+    verify_ev = sub.add_parser("verify-evidence", help="contrôler les références d'un catalogue hors ligne")
+    verify_ev.add_argument("catalog", type=Path)
+    verify_ev.add_argument("--archive", metavar="ARTIFACT_ID=PATH", action="append", default=[])
     kf = sub.add_parser("knowledge-frontier", help="frontières locales et pistes structurelles séparées")
     kf.add_argument("snapshot", type=Path)
     kf.add_argument("--mode", required=True, choices=("strict","exploratory"))
@@ -236,6 +239,15 @@ def main() -> int:
             from .evidence_catalog import load_catalog, query_catalog
             result = query_catalog(load_catalog(args.catalog), design=args.design, kind=args.kind,
                                    item_id=args.item_id, limit=args.limit, offset=args.offset)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return 0
+        if args.cmd == "verify-evidence":
+            from zipfile import BadZipFile
+            from .evidence_verify import archive_args, verify_catalog
+            try:
+                result = verify_catalog(args.catalog, archive_args(args.archive))
+            except BadZipFile as exc:
+                raise ValueError("Archive ZIP invalide") from exc
             print(json.dumps(result, ensure_ascii=False, indent=2))
             return 0
         if args.cmd == "writer-pair-catalog":
