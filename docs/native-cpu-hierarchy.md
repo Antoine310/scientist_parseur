@@ -19,7 +19,7 @@ dépendance, ni la temporalité.
 
 ```sh
 python -m pip install -e '.[hierarchy]'
-python -m rtlprep hierarchy /tmp/rtlprep-cva6-filelist/design.json --out /tmp/rtl-hierarchy
+python -m rtlprep hierarchy /tmp/rtlprep-cva6-elaboration/cv64a6_imafdc_sv39/design.json --out /tmp/rtl-hierarchy
 ```
 
 L'extra facultatif utilise pyslang 12.1.0 et nanobind-backend 1.0.0 sous
