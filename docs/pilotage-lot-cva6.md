@@ -203,3 +203,22 @@ includes transitifs et le pipeline historique sur le graphe CVA6
 restent ouverts. `CVA6-CORE-BUDGET-01` est partiellement traitée pour
 les identités et interfaces. Les dettes de performance, B1/C1/D1,
 le scénario E2 et les autres critères de la revue A–K restent ouverts.
+
+## Contrat préalable du premier scénario E2
+
+E2/D1/F1, `FUT-CVA6-01`, `PR65-PATH-01` et
+`FUT-EVIDENCE-BRIDGE-01`. Le premier transfert vise les deux programmes
+RV32I de #203, dont les instructions de calcul et store ont les mêmes
+effets sur les 32 bits bas dans le domaine testé en RV64. Le benchmark
+réutilise l'oracle des octets de signature et sépare l'adaptateur AXI
+CVA6 du banc OBI historique. Le dialogue de mémoire est borné et
+échantillonné aux ports. La trace d'instructions et les effets vus sur
+le bus restent distincts du retrait architectural.
+
+Réussite si le top officiel RV64 produit, après reset, les signatures
+distinctes prévues par l'oracle, avec requêtes et réponses AXI
+réconciliées. Une attente non résolue, une adresse ou transaction hors
+domaine et une signature perturbée doivent rester des refus explicites.
+Contrôle au SHA exact, sources épinglées, CI complète et aucune promotion
+vers un résultat d'exécution exhaustif. Les deux erreurs RV32 et les
+limites AST de la #256 restent suivies.
