@@ -733,3 +733,12 @@ vérifié 600 vecteurs, une preuve SBY positive et le contre-exemple de
 l'oracle inversé. Les sorties de charge utile sur zéro restent hors
 contrat et leurs observations sont archivées. L'index et le graphe
 historiques conservent leur périmètre. CI et contre-audit à constater.
+
+## Jalon de simulation du récepteur UART
+
+Le [banc wbuart32](wbuart32-receiver-observations.md) a exécuté 6 549
+échantillons sur deux profils 8N1. Les quatre octets valides par profil,
+les défauts de stop et le break sont vérifiés. Les traces montrent aussi
+un strobe tardif après stop erroné et au relâchement du break. L'hypothèse
+initiale de suppression n'est pas retenue. L'archive doit préserver les
+deux flux de stimuli et d'échantillons. CI et contre-audit à constater.
