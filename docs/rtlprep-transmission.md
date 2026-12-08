@@ -716,3 +716,11 @@ les questions courtes et typées de la comparaison des sources. Le Qwen
 local de #249 obtient 3/8 et une réponse non soutenue sur un inconnu.
 Le reçu brut et le score sont versionnés. Critère exploratoire fixé avant
 exécution, 7/8 et abstentions exactes. Modèle non qualifié sur ce lot.
+
+## Jalon de notation appariée
+
+La [notation](agent-paired-campaign.md) distingue faits accessibles dans
+le RTL commun, données d'archives et inconnus. Les erreurs d'exécution
+restent au dénominateur. Les écarts appariés sont calculés par question et
+répétition. Tests sur contrôles synthétiques, sans nouvelle estimation
+d'effet MCP. Le premier modèle reste sous le seuil du contrôle de capacité.
