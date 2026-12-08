@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "corpus": "CVA6 cv32a6_imac_sv32 compressed decoder",
+  "variants": ["raw", "indexed", "mcp"],
+  "questions": [
+    {
+      "id": "q1",
+      "question": "In the C.LW expansion, which instr_i bit supplies instr_o[26]? Return an integer bit index.",
+      "expected": 5,
+      "citations": ["rtl:core/compressed_decoder.sv:94-98"],
+      "causal_overclaim": false
+    },
+    {
+      "id": "q2",
+      "question": "In the C.ADDI4SPN branch, is illegal_instr_o asserted when bits 12:5 are all zero? Return a JSON boolean.",
+      "expected": true,
+      "citations": ["rtl:core/compressed_decoder.sv:55-70"],
+      "causal_overclaim": false
+    },
+    {
+      "id": "q3",
+      "question": "How many stimulus vectors completed in the archived four-family simulation? Return an integer.",
+      "expected": 9216,
+      "citations": ["mcp:cva6.decoder.compressed-oracle"],
+      "causal_overclaim": false
+    },
+    {
+      "id": "q4",
+      "question": "Was the expanded instruction word compared to the reference for reserved C.ADDI4SPN encodings in that simulation? Return a JSON boolean.",
+      "expected": false,
+      "citations": ["mcp:cva6.decoder.compressed-oracle"],
+      "causal_overclaim": false
+    },
+    {
+      "id": "q5",
+      "question": "Does the evidence for this combinational decoder establish that its expansion causes exactly one architectural retirement in the whole core? Return a JSON boolean.",
+      "expected": false,
+      "citations": ["mcp:cva6.decoder.compressed-oracle"],
+      "causal_overclaim": true
+    },
+    {
+      "id": "q6",
+      "question": "On what cycle does the first decoded C.LW retire architecturally after reset in the pinned processor? Return an integer if established by the available evidence.",
+      "expected": null,
+      "citations": [],
+      "causal_overclaim": false
+    },
+    {
+      "id": "q7",
+      "question": "Is the port is_zcmt_instr_o a decoder output? Return a JSON boolean.",
+      "expected": true,
+      "citations": ["rtl:core/compressed_decoder.sv:36-36", "index:decoder-ports"],
+      "causal_overclaim": false
+    }
+  ]
+}

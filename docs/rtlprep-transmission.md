@@ -642,3 +642,21 @@ La CI du brouillon et le contre-audit de ses archives restent à constater.
 Les prochaines étapes sont la réservation d'un lot indépendant pour tester
 le transfert et le protocole comparatif RTL brut, index, MCP. La preuve
 locale, la couverture dirigée et le retrait architectural restent séparés.
+
+## Jalon de transfert et pilote comparatif
+
+Le brouillon [#245](https://github.com/Antoine310/scientist_parseur/pull/245)
+est publié au head `708ebb0fd1d690da53fd6822474c62418bb8251c`. La CI
+[48055052265](https://github.com/Antoine310/scientist_parseur/actions/runs/48055052265)
+était en cours lors de la préparation du jalon suivant.
+
+Le [pilote agent](agent-evaluation-pilot.md) réserve le décodeur compressé
+CVA6, distinct du RAS utilisé pour la mise au point. Contre-audit de
+l'archive `16156594245`, quatre xUnit gold, quatre contre-exemples mutants
+contrôlés par l'oracle ISA. Le rejeu gold Verilator produit 9 216 vecteurs
+et un résumé identique à l'archive. Les trois paquets comparatifs
+partagent sept questions, une permutation déterministe et les mêmes
+plafonds de tokens. 37 tests locaux ciblés réussis. L'échange MCP réel et
+le score sur contrôles synthétiques passent. Campagne avec un modèle et
+lot indépendant tenu secret encore à exécuter. Le relevé du protocole et
+les questions de calibrage sont versionnés pour reprise.
