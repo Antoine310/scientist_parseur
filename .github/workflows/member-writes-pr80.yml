@@ -1322,6 +1322,11 @@ jobs:
           python -m pytest -q tests/test_core_counter_memory_pr242.py
           python -m scripts.run_core_memory_pr204 --out reports/pr242 --reports-root reports --counter-memory
 
+      - name: PR243 official RVFI bindings and pinned compiler outcome
+        run: |
+          python -m pytest -q tests/test_rvfi_compatibility_pr243.py
+          python -m scripts.run_rvfi_compatibility_pr243 --out reports/pr243
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1867,3 +1872,12 @@ jobs:
             reports/pr242/**/summary.json
             reports/pr242/**/*.log
             reports/pr242/**/*.hex
+            reports/pr243/**/summary.json
+            reports/pr243/run-*/*.log
+            reports/pr243/run-*/official_sources/bhv/cv32e40p_rvfi.sv
+            reports/pr243/run-*/official_sources/bhv/cv32e40p_tb_wrapper.sv
+            reports/pr243/run-*/official_sources/bhv/include/cv32e40p_rvfi_pkg.sv
+            reports/pr243/run-*/official_sources/bhv/include/cv32e40p_tracer_pkg.sv
+            reports/pr243/run-*/official_sources/bhv/insn_trace.sv
+            reports/pr243/run-*/official_sources/bhv/pipe_freeze_trace.sv
+            reports/pr243/run-*/official_sources/rtl/cv32e40p_top.sv

@@ -611,3 +611,7 @@ Le [contrat #241](core-illegal-external-isa-pr241.md) confronte deux images exte
 ### Jalon #242 en brouillon
 
 Le [contrat #242](core-split-load-minstret-pr242.md) relie huit trajectoires au compteur `minstret`. Le load fractionné produit un incrément neuf à onze fronts avant sa dernière réponse lorsque le compteur est activé. Les quatre témoins gardent l'événement ID et un delta de zéro sous inhibition. Rejeu Cloud `/workspace/work/resume-audits/pr242-counter-verified/run-xkh95pyj/summary.json`, retour #213 `/workspace/work/resume-audits/pr242-counter-regression/run-_8f6dgow/summary.json`. La suite donne 3 885 réussites et dix ignorés. CI et audit d'archives restent à constater. Reprendre par les événements matériels de fin d'instruction, avec une file d'attribution qui traite distinctement les opérations en vol et celles annulées.
+
+### Jalon #243 en brouillon
+
+Le [contrat #243](official-rvfi-compatibility-pr243.md) réconcilie 232 entrées, 281 sorties, 159 liaisons et 354 diagnostics de ports manquants du wrapper RVFI officiel. Verilator 5.040 réussit l'analyse, mais la construction du C++ échoue au Cloud pour `__Vfork_2__sync`. Trace RVFI non exécutée. Rejeu Cloud `/workspace/work/resume-audits/pr243-final/run-izeldm8s/summary.json`. La suite donne 3 887 tests réussis et dix ignorés. CI et audit d'archives restent à constater. Reprendre par les connexions nécessaires d'un adaptateur observable et l'attribution d'une fin d'instruction distincte des compteurs ID.
