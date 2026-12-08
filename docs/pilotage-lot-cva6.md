@@ -171,3 +171,23 @@ avec oracle indépendant. Pour la projection, comparer la stabilité des
 identités au RTL source et à un AST de référence sur petit corpus,
 refuser toute identité perdue ou ambiguë et mesurer les budgets sans
 changer les plafonds.
+
+## Contrat préalable de projection hiérarchique commune
+
+A1/G1/G2 et `CVA6-CORE-BUDGET-01`, `PR35-CVA6-01`,
+`FUT-CVA6-01`, `PR52-HIER-01` et les dettes performance. L'hypothèse
+est qu'une lecture directe de la table des symboles élaborés permet
+d'inventorier les chemins actifs, leurs parents et leurs ports sans
+sérialiser les corps d'instances. Le résultat est une projection
+versionnée, avec positions et empreintes des sources explicites.
+
+Le premier oracle est l'index JSON historique et le relevé manuel PR65
+pour le CV32E40P complet. Le second contrôle utilise une fixture
+avec boucle generate et tableau d'instances dont les chemins sont
+définis à la main. Le RV64 est confronté aux ancrages de la #256
+dérivés du RTL. Refus si compilation échouée, identité absente ou
+ambiguë, limite dépassée ou divergence dans le recouvrement mesuré.
+Le contrôle RV32 conserve ses erreurs. Les budgets et comportements
+des outils AST, graphe et MCP existants restent applicables à ces outils.
+Les comparaisons portent sur la structure déclarée et les interfaces.
+Le scénario ISA attend son propre contrat expérimental.
