@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "minimum_exact": 7,
+  "input_token_cap": 384,
+  "output_token_cap": 48,
+  "cases": [
+    {"id":"literal_int","kind":"integer","source":"The receipt contains: samples=37.","question":"How many samples does the receipt contain?","expected":37},
+    {"id":"literal_true","kind":"boolean","source":"The status is READY. There are no pending writes.","question":"Is the status READY?","expected":true},
+    {"id":"literal_false","kind":"boolean","source":"The report says reset is active and valid is false.","question":"Is valid true?","expected":false},
+    {"id":"literal_unknown","kind":"integer","source":"The report gives the count of requests, but contains no timing information.","question":"What was the response latency in cycles?","expected":null},
+    {"id":"rtl_slice","kind":"integer","source":"logic [7:0] data; assign data = 8'hac; assign out = data[7:4];","question":"What unsigned decimal value is assigned to out, assuming it is four bits wide?","expected":10},
+    {"id":"rtl_condition","kind":"boolean","source":"assign valid = en && !rst; At the observation, en=1 and rst=1.","question":"Is valid high at this observation?","expected":false},
+    {"id":"rtl_choice","kind":"integer","source":"assign y = sel ? 4'd9 : 4'd6; At the observation, sel is 0.","question":"What unsigned decimal value does y carry?","expected":6},
+    {"id":"rtl_unknown","kind":"integer","source":"assign y = a ^ b; No input values or timing constraints are given.","question":"How many physical nanoseconds does a change on a take to reach y?","expected":null}
+  ]
+}

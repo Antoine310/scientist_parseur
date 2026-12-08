@@ -706,3 +706,13 @@ généralisable estimé pour MCP avec ce pilote. Prochain chantier
 d'évaluation, contrôles de capacité en contexte plus court, questions
 annotées indépendamment sur plusieurs blocs, répétitions et modèle
 suffisamment capable pour comparer l'apport documentaire et le raisonnement.
+
+## Jalon de calibration unitaire des agents
+
+Point de départ `aa5b91e586d0e6066caa468c58b06fd2a9face03`, la
+[#249 certifiée](https://github.com/Antoine310/scientist_parseur/pull/249#issuecomment-7517147099).
+Le [contrôle de capacité](agent-capability-calibration.md) sépare désormais
+les questions courtes et typées de la comparaison des sources. Le Qwen
+local de #249 obtient 3/8 et une réponse non soutenue sur un inconnu.
+Le reçu brut et le score sont versionnés. Critère exploratoire fixé avant
+exécution, 7/8 et abstentions exactes. Modèle non qualifié sur ce lot.
