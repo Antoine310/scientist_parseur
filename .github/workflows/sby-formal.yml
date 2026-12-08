@@ -245,6 +245,10 @@ jobs:
         run: python -m scripts.run_register_file_pr220 --out reports/pr220-formal --formal
       - name: PR223 controller forwarding selector priority and mutant
         run: python -m scripts.run_forwarding_priority_pr223 --out reports/pr223-formal --formal
+      - name: PR233 pinned LSU byte lanes, address and data rotation
+        run: |
+          python -m pytest -q tests/test_lsu_byte_lanes_pr233.py
+          python -m scripts.run_lsu_byte_lanes_pr233 --out reports/pr233-formal
       - name: Upload formal reports, proof logs and traces (even on failure)
         if: always()
         uses: actions/upload-artifact@v4
@@ -325,6 +329,9 @@ jobs:
             reports/pr223-formal/run-*/*.sv
             reports/pr223-formal/run-*/*.log
             reports/pr223-formal/**/summary.json
+            reports/pr233-formal/run-*/*.sv
+            reports/pr233-formal/run-*/*.log
+            reports/pr233-formal/**/summary.json
             reports/pr140-formal/**
             reports/pr141-formal/**
             reports/pr142-formal/**
