@@ -1,0 +1,182 @@
+{
+  "raw": {
+    "questions": {
+      "q1": {
+        "exact": false,
+        "abstained": false,
+        "controlled_abstention": false,
+        "verifiably_cited": false,
+        "causal_overclaim": false
+      },
+      "q2": {
+        "exact": false,
+        "abstained": false,
+        "controlled_abstention": false,
+        "verifiably_cited": false,
+        "causal_overclaim": false
+      },
+      "q3": {
+        "exact": false,
+        "abstained": false,
+        "controlled_abstention": false,
+        "verifiably_cited": false,
+        "causal_overclaim": false
+      },
+      "q4": {
+        "exact": false,
+        "abstained": false,
+        "controlled_abstention": false,
+        "verifiably_cited": false,
+        "causal_overclaim": false
+      },
+      "q5": {
+        "exact": false,
+        "abstained": false,
+        "controlled_abstention": false,
+        "verifiably_cited": false,
+        "causal_overclaim": false
+      },
+      "q6": {
+        "exact": false,
+        "abstained": false,
+        "controlled_abstention": false,
+        "verifiably_cited": false,
+        "causal_overclaim": false
+      },
+      "q7": {
+        "exact": false,
+        "abstained": false,
+        "controlled_abstention": false,
+        "verifiably_cited": false,
+        "causal_overclaim": false
+      }
+    },
+    "counts": {
+      "exact": 0,
+      "abstained": 0,
+      "controlled_abstention": 0,
+      "verifiably_cited": 0,
+      "causal_overclaim": 0
+    }
+  },
+  "mcp": {
+    "questions": {
+      "q1": {
+        "exact": false,
+        "abstained": false,
+        "controlled_abstention": false,
+        "verifiably_cited": false,
+        "causal_overclaim": false
+      },
+      "q2": {
+        "exact": false,
+        "abstained": false,
+        "controlled_abstention": false,
+        "verifiably_cited": false,
+        "causal_overclaim": false
+      },
+      "q3": {
+        "exact": false,
+        "abstained": false,
+        "controlled_abstention": false,
+        "verifiably_cited": false,
+        "causal_overclaim": false
+      },
+      "q4": {
+        "exact": false,
+        "abstained": false,
+        "controlled_abstention": false,
+        "verifiably_cited": false,
+        "causal_overclaim": false
+      },
+      "q5": {
+        "exact": false,
+        "abstained": false,
+        "controlled_abstention": false,
+        "verifiably_cited": false,
+        "causal_overclaim": false
+      },
+      "q6": {
+        "exact": false,
+        "abstained": false,
+        "controlled_abstention": false,
+        "verifiably_cited": false,
+        "causal_overclaim": false
+      },
+      "q7": {
+        "exact": false,
+        "abstained": false,
+        "controlled_abstention": false,
+        "verifiably_cited": false,
+        "causal_overclaim": false
+      }
+    },
+    "counts": {
+      "exact": 0,
+      "abstained": 0,
+      "controlled_abstention": 0,
+      "verifiably_cited": 0,
+      "causal_overclaim": 0
+    }
+  },
+  "indexed": {
+    "questions": {
+      "q1": {
+        "exact": false,
+        "abstained": false,
+        "controlled_abstention": false,
+        "verifiably_cited": false,
+        "causal_overclaim": false
+      },
+      "q2": {
+        "exact": false,
+        "abstained": false,
+        "controlled_abstention": false,
+        "verifiably_cited": false,
+        "causal_overclaim": false
+      },
+      "q3": {
+        "exact": false,
+        "abstained": false,
+        "controlled_abstention": false,
+        "verifiably_cited": false,
+        "causal_overclaim": false
+      },
+      "q4": {
+        "exact": false,
+        "abstained": false,
+        "controlled_abstention": false,
+        "verifiably_cited": false,
+        "causal_overclaim": false
+      },
+      "q5": {
+        "exact": false,
+        "abstained": false,
+        "controlled_abstention": false,
+        "verifiably_cited": false,
+        "causal_overclaim": false
+      },
+      "q6": {
+        "exact": false,
+        "abstained": false,
+        "controlled_abstention": false,
+        "verifiably_cited": false,
+        "causal_overclaim": false
+      },
+      "q7": {
+        "exact": false,
+        "abstained": false,
+        "controlled_abstention": false,
+        "verifiably_cited": false,
+        "causal_overclaim": false
+      }
+    },
+    "counts": {
+      "exact": 0,
+      "abstained": 0,
+      "controlled_abstention": 0,
+      "verifiably_cited": 0,
+      "causal_overclaim": 0
+    }
+  }
+}

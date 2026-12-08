@@ -1,0 +1,58 @@
+{
+  "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+  "packet_sha256": "d92792e56906e9233e2e2460ebb1909aed4dead0eeb09ef65a2ad0dbfb5e485a",
+  "parameters_sha256": "bc3717eea2a1a41331e28d7f04cd25c64a594a2d2d79294ab024f440d912866f",
+  "input_tokens": 12426,
+  "output_tokens": 343,
+  "answers": {
+    "q1": {
+      "answer": 1,
+      "citations": [
+        "index:decoder-ports",
+        "slang version 12.1.0+42710c788"
+      ]
+    },
+    "q2": {
+      "answer": 1,
+      "citations": [
+        "index:decoder-ports",
+        "slang version 12.1.0+42710c788"
+      ]
+    },
+    "q3": {
+      "answer": 1,
+      "citations": [
+        "index:decoder-ports",
+        "slang version 12.1.0+42710c788"
+      ]
+    },
+    "q4": {
+      "answer": 1,
+      "citations": [
+        "index:decoder-ports",
+        "slang version 12.1.0+42710c788"
+      ]
+    },
+    "q5": {
+      "answer": 1,
+      "citations": [
+        "index:decoder-ports",
+        "slang version 12.1.0+42710c788"
+      ]
+    },
+    "q6": {
+      "answer": 1,
+      "citations": [
+        "index:decoder-ports",
+        "slang version 12.1.0+42710c788"
+      ]
+    },
+    "q7": {
+      "answer": 1,
+      "citations": [
+        "index:decoder-ports",
+        "slang version 12.1.0+42710c788"
+      ]
+    }
+  }
+}

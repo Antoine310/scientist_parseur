@@ -1,0 +1,58 @@
+{
+  "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+  "packet_sha256": "3321a52988dcb880267d5b609784467c9f77b283741c33512c651334860f5150",
+  "parameters_sha256": "bc3717eea2a1a41331e28d7f04cd25c64a594a2d2d79294ab024f440d912866f",
+  "input_tokens": 12903,
+  "output_tokens": 280,
+  "answers": {
+    "q1": {
+      "answer": 1,
+      "citations": [
+        "index:decoder-ports",
+        "mcp:cva6.decoder.compressed-oracle"
+      ]
+    },
+    "q2": {
+      "answer": 1,
+      "citations": [
+        "index:decoder-ports",
+        "mcp:cva6.decoder.compressed-oracle"
+      ]
+    },
+    "q3": {
+      "answer": 1,
+      "citations": [
+        "index:decoder-ports",
+        "mcp:cva6.decoder.compressed-oracle"
+      ]
+    },
+    "q4": {
+      "answer": 1,
+      "citations": [
+        "index:decoder-ports",
+        "mcp:cva6.decoder.compressed-oracle"
+      ]
+    },
+    "q5": {
+      "answer": 1,
+      "citations": [
+        "index:decoder-ports",
+        "mcp:cva6.decoder.compressed-oracle"
+      ]
+    },
+    "q6": {
+      "answer": 1,
+      "citations": [
+        "index:decoder-ports",
+        "mcp:cva6.decoder.compressed-oracle"
+      ]
+    },
+    "q7": {
+      "answer": 1,
+      "citations": [
+        "index:decoder-ports",
+        "mcp:cva6.decoder.compressed-oracle"
+      ]
+    }
+  }
+}

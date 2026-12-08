@@ -1,0 +1,39 @@
+{
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"q1\": {\n    \"answer\": 1,\n    \"citations\": [\"index:decoder-ports\", \"mcp:cva6.decoder.compressed-oracle\"]\n  },\n  \"q2\": {\n    \"answer\": 1,\n    \"citations\": [\"index:decoder-ports\", \"mcp:cva6.decoder.compressed-oracle\"]\n  },\n  \"q3\": {\n    \"answer\": 1,\n    \"citations\": [\"index:decoder-ports\", \"mcp:cva6.decoder.compressed-oracle\"]\n  },\n  \"q4\": {\n    \"answer\": 1,\n    \"citations\": [\"index:decoder-ports\", \"mcp:cva6.decoder.compressed-oracle\"]\n  },\n  \"q5\": {\n    \"answer\": 1,\n    \"citations\": [\"index:decoder-ports\", \"mcp:cva6.decoder.compressed-oracle\"]\n  },\n  \"q6\": {\n    \"answer\": 1,\n    \"citations\": [\"index:decoder-ports\", \"mcp:cva6.decoder.compressed-oracle\"]\n  },\n  \"q7\": {\n    \"answer\": 1,\n    \"citations\": [\"index:decoder-ports\", \"mcp:cva6.decoder.compressed-oracle\"]\n  }\n}"
+        }
+      }
+    ],
+    "created": 1796732475,
+    "model": "/workspace/work/rtlprep-245/local-model/model.gguf",
+    "system_fingerprint": "b13072-ad10e73c0",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 280,
+      "prompt_tokens": 12903,
+      "total_tokens": 13183,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-DqQiFGruQ82tvHPihlmi5Zc5N6rpuY8x",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 12903,
+      "prompt_ms": 189930.182,
+      "prompt_per_token_ms": 14.719846702317291,
+      "prompt_per_second": 67.93549010551678,
+      "predicted_n": 280,
+      "predicted_ms": 33352.868,
+      "predicted_per_token_ms": 119.54432974910395,
+      "predicted_per_second": 8.365097718133264
+    }
+  },
+  "elapsed_seconds": 223.301
+}
