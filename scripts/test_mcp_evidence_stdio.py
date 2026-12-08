@@ -1,0 +1,31 @@
+"""Verify opt-in scientific evidence via the official MCP stdio protocol."""
+import asyncio
+from pathlib import Path
+import sys
+
+
+async def run():
+    from mcp import Client, StdioServerParameters
+
+    catalog = Path("evidence/main244.json").resolve()
+    params = StdioServerParameters(command=sys.executable, args=[
+        "-m", "rtlprep", "mcp", "--evidence-catalog", str(catalog),
+    ])
+    async with Client(params) as client:
+        caps = await client.call_tool("rtl_capabilities", {})
+        assert not caps.is_error and caps.structured_content["evidence_catalog_available"]
+        masks = await client.call_tool("rtl_evidence_catalog", {"item_id": "cv32e40p.rvfi.memory-masks"})
+        assert not masks.is_error
+        row, = masks.structured_content["items"]
+        assert row["verdict"] == "discrepant" and row["metrics"]["inversions"] == 36
+        ras = await client.call_tool("rtl_evidence_catalog", {"design": "CVA6", "kind": "formal_proof"})
+        assert not ras.is_error
+        row, = ras.structured_content["items"]
+        assert row["verdict"] == "proved" and row["provenance"]["pointer"] == "/tasks/ras_prove"
+        missing = await client.call_tool("rtl_evidence_catalog", {"design": "CVA6", "item_id": "cv32e40p.rvfi.memory-masks"})
+        assert not missing.is_error and missing.structured_content["total"] == 0
+        print("MCP_EVIDENCE_STDIO_PASSED")
+
+
+if __name__ == "__main__":
+    asyncio.run(run())

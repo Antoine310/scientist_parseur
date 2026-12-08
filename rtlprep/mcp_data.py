@@ -26,6 +26,7 @@ from .omission_knowledge import load_catalog, query_catalog
 from .non_selection_query import load_catalog as load_non_selection_catalog
 from .non_selection_query import query_catalog as query_non_selection_catalog
 from .writer_pair_query import load_pair_catalog, query_pair_catalog
+from .evidence_catalog import load_catalog as load_evidence_catalog, query_catalog as query_evidence_catalog
 from .census_query import _load as _load_with_digest
 from .member_query import (MAX_GRAPH_BYTES as MEMBER_GRAPH_BYTES, member_summary,
                            query_members)
@@ -91,9 +92,11 @@ class ReadOnlyRtl:
                  census_file: Path | None = None, knowledge_file: Path | None = None,
                  omission_knowledge_file: Path | None = None,
                  non_selection_catalog_file: Path | None = None,
-                 writer_pair_catalog_file: Path | None = None) -> None:
-        if not any((index_file, graph_file, reports_dir, census_file, knowledge_file, omission_knowledge_file, non_selection_catalog_file, writer_pair_catalog_file)):
-            raise ValueError("Fournir --index, --graph, --reports-dir, --selection-census, --knowledge --omission-knowledge --non-selection-catalog ou --writer-pair-catalog")
+                 writer_pair_catalog_file: Path | None = None,
+                 evidence_catalog_file: Path | None = None) -> None:
+        if not any((index_file, graph_file, reports_dir, census_file, knowledge_file, omission_knowledge_file,
+                    non_selection_catalog_file, writer_pair_catalog_file, evidence_catalog_file)):
+            raise ValueError("Fournir --index, --graph, --reports-dir, --selection-census, --knowledge --omission-knowledge --non-selection-catalog ou --writer-pair-catalog ou --evidence-catalog")
         artifact_hashes = {}
         if index_file is not None and any(x is not None for x in
                                           (omission_knowledge_file, non_selection_catalog_file, writer_pair_catalog_file)):
@@ -172,6 +175,8 @@ class ReadOnlyRtl:
                           self.non_selection_catalog):
                 if other is not None and other["input_sha256"] != expected:
                     raise ValueError("Catalogue des paires : rapport d'une autre élaboration")
+        self.evidence_catalog = (load_evidence_catalog(evidence_catalog_file)
+                                 if evidence_catalog_file is not None else None)
         self.design = load_design(manifest_file) if manifest_file is not None else None
         # The same top is not sufficient to establish the same RTL revision.
         # Missing fingerprints remain explicitly unverifiable (older fixtures).
@@ -213,6 +218,7 @@ class ReadOnlyRtl:
             "selection_census_available": self.selection_census_report is not None,
             "selection_census_versions": [1,2] if self.selection_census_report is not None else [],
             "non_selection_catalog_available": self.non_selection_catalog is not None,
+            "evidence_catalog_available": self.evidence_catalog is not None,
             "writer_pair_catalog_available": self.writer_pair_catalog is not None,
             "knowledge_available": self.knowledge_report is not None,
             "knowledge_frontier_modes": ["strict","exploratory"] if self.knowledge_report is not None else [],
@@ -581,6 +587,13 @@ class ReadOnlyRtl:
         return query_non_selection_catalog(self.non_selection_catalog, ast_path=ast_path, instance=instance,
                                            status=status, admitted_by=admitted_by, refused_by=refused_by,
                                            limit=limit, offset=offset)
+
+    def evidence_items(self, *, design: str | None = None, kind: str | None = None,
+                       item_id: str | None = None, limit: int = 20, offset: int = 0):
+        if self.evidence_catalog is None:
+            raise ValueError("Catalogue de résultats non configuré")
+        return query_evidence_catalog(self.evidence_catalog, design=design, kind=kind,
+                                      item_id=item_id, limit=limit, offset=offset)
 
     def writer_pairs(self, target: str | None = None, ast_path: str | None = None,
                      status: str | None = None, limit: int = 20, offset: int = 0,
