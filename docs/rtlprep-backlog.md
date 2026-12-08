@@ -1302,3 +1302,5 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR230-CORE-MEMORY-ISA-PROVENANCE-01 · P1** — le [contrat #230](core-memory-isa-pr230.md) confronte PC, mot et effet de chaque opération mémoire alignée à l'oracle externe. Poursuivre la composition des battements distincts d'un accès désaligné et le retrait matériel.
 
 - [~] **PR231-CORE-SPLIT-WORD-BEATS-01 · P1** — le [contrat #231](core-split-word-pr231.md) vérifie les quatre offsets, les masques, la provenance PC et le résultat des accès LW/SW. Ajouter les demi-mots et l'extension de signe, puis étudier les délais propres à chaque battement et les limites en cas d'erreur.
+
+- [~] **PR232-CORE-SPLIT-HALF-SIGN-01 · P1** — le [contrat #232](core-split-halfword-pr232.md) vérifie SH, LH et LHU avec deux signes et quatre offsets. L'occurrence à l'offset 1 reste sur un battement. Poursuivre par le formel de génération des voies sur le LSU officiel et les délais de réponse dissymétriques.

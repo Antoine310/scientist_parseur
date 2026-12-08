@@ -645,7 +645,7 @@ def audit_cpu(archive, pr, revision, official):
     from scripts.rtl_fixtures import load_lock
     facts = {}
     parent_data = None
-    for n in (203, 204, 205, 207, 208, 210, 211, 212, 213, 215, 218, 219, 221, 222, 224, 225, 226, 227, 229, 231):
+    for n in (203, 204, 205, 207, 208, 210, 211, 212, 213, 215, 218, 219, 221, 222, 224, 225, 226, 227, 229, 231, 232):
         if n > pr:
             break
         name = named(archive, f"pr{n}/", "/summary.json")
@@ -715,6 +715,11 @@ def audit_cpu(archive, pr, revision, official):
             assert (result["pr203_summary_sha256"], result["model_sha256"]) == parent_data
             assert result["scope"] == "bounded_whole_core_multicycle_div_rem"
             programs = division
+        elif n == 232:
+            from scripts.oracle_core_split_half_pr232 import PROGRAMS as half, SCOPE, verify as verify_half
+            assert (result["pr203_summary_sha256"], result["model_sha256"]) == parent_data
+            assert result["scope"] == SCOPE
+            programs = half
         elif n == 231:
             from scripts.oracle_core_split_word_pr231 import PROGRAMS as split, SCOPE, verify as verify_split
             assert (result["pr203_summary_sha256"], result["model_sha256"]) == parent_data
@@ -784,7 +789,15 @@ def audit_cpu(archive, pr, revision, official):
                 extra["data_transactions"] = transactions
             elif n == 205:
                 extra["data_transactions"] = interpret(words)
-            if n == 231:
+            if n == 232:
+                evidence = verify_half(transcript.decode(), program, words, mode == "stalled")
+                offset = int(program[-1])
+                masks = [8, 1] if offset == 3 else [3 << offset]
+                expected = [0xFFFF80E5, 0x80E5] if "_negative_" in program else [0x4FE5, 0x4FE5]
+                assert [a["pc"] for a in evidence["split_accesses"]] == [0x118, 0x11C, 0x120]
+                assert [[b["lanes"] for b in a["beats"]] for a in evidence["split_accesses"]] == [masks] * 3
+                assert [r[1] for r in evidence["store_signature"][-4:-2]] == expected
+            elif n == 231:
                 evidence = verify_split(transcript.decode(), program, words, mode == "stalled")
                 offset = int(program[-1])
                 masks = ([15 ^ ((1 << offset) - 1), (1 << offset) - 1] if offset else [15])
@@ -991,7 +1004,7 @@ def main():
     if not __debug__:
         raise RuntimeError("Archive audit requires active assertions")
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("pr", type=int, choices=range(191, 232))
+    p.add_argument("pr", type=int, choices=range(191, 233))
     p.add_argument("head")
     p.add_argument("member", type=Path)
     p.add_argument("member_digest")

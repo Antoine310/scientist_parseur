@@ -12,36 +12,36 @@ PROGRAMS = {
 }
 
 
+def byte_access(ram, operations, address, width, value=None):
+    groups = {}
+    for i in range(width):
+        at = address + i
+        groups.setdefault(at & ~3, []).append((i, at & 3))
+    result = int.from_bytes(ram[address:address + width], "little")
+    for index, (base, lanes) in enumerate(groups.items()):
+        bus_address = address if index == 0 else base
+        enable = sum(1 << lane for _, lane in lanes)
+        if value is not None:
+            for i, lane in lanes:
+                ram[base + lane] = (value >> (8 * i)) & 255
+            data = sum(ram[base + lane] << (8 * lane) for _, lane in lanes)
+            operations.append(("store", bus_address, data, enable))
+        else:
+            operations.append(("load", bus_address, int.from_bytes(ram[base:base + 4], "little"), enable))
+    return result
+
+
 def reference(offset):
     ram = bytearray(256)
     operations = []
-
-    def access(address, value=None):
-        groups = {}
-        for i in range(4):
-            at = address + i
-            groups.setdefault(at & ~3, []).append((i, at & 3))
-        result = int.from_bytes(ram[address:address + 4], "little")
-        for index, (base, lanes) in enumerate(groups.items()):
-            bus_address = address if index == 0 else base
-            enable = sum(1 << lane for _, lane in lanes)
-            if value is not None:
-                for i, lane in lanes:
-                    ram[base + lane] = (value >> (8 * i)) & 255
-                data = sum(ram[base + lane] << (8 * lane) for _, lane in lanes)
-                operations.append(("store", bus_address, data, enable))
-            else:
-                operations.append(("load", bus_address, int.from_bytes(ram[base:base + 4], "little"), enable))
-        return result
-
     for address in (0x40, 0x44):
-        access(address, 0xFFFFFFFF)
-    access(0x40 + offset, 0x12345678)
-    read_word = access(0x40 + offset)
+        byte_access(ram, operations, address, 4, 0xFFFFFFFF)
+    byte_access(ram, operations, 0x40 + offset, 4, 0x12345678)
+    read_word = byte_access(ram, operations, 0x40 + offset, 4)
     assert read_word == 0x12345678
-    low, high = access(0x40), access(0x44)
+    low, high = [byte_access(ram, operations, address, 4) for address in (0x40, 0x44)]
     for address, value in zip((0x50, 0x54, 0x58), (read_word, low, high), strict=True):
-        access(address, value)
+        byte_access(ram, operations, address, 4, value)
     return operations
 
 
@@ -49,13 +49,17 @@ def verify(log, name, words, stalled):
     if words != PROGRAMS[name]:
         raise ValueError(f"unrecognized firmware for {name}")
     offset = int(name[-1])
+    beats = 2 if offset else 1
+    return verify_footprint(log, words, stalled, offset, reference(offset),
+                            ((6, 2), (7, 2 + beats)), beats, memory_size=0)
+
+
+def verify_footprint(log, words, stalled, offset, operations, scopes, beats, *, memory_size):
     lines, operands = parse_operands(log)
     bus, samples = parse("\n".join(lines))
-    operations = reference(offset)
     evidence = verify_transcript("\n".join(bus), words, stalled, data_transactions=operations)
     done, = [int(line.split()[1]) for line in bus if line.startswith("CPU_DONE ")]
     assert [s.cycle for s in samples] == [int(line.split()[1]) for line in bus if line.startswith("CPU_STATE ")] + [done]
-    beats = 2 if offset else 1
     assert [s.cycle for s in samples if s.bus & 6 == 6] == [int(line.split()[1]) for line in bus
                                                           if line.startswith(("CPU_STORE ", "CPU_LOAD "))]
     assert [s.cycle for s in samples if s.bus & 1] == [int(line.split()[1]) for line in bus
@@ -69,7 +73,8 @@ def verify(log, name, words, stalled):
     assert outstanding == 0
     by_cycle = {s.cycle: s for s in samples}
     scoped = []
-    for idx, write in ((6, 1), (7, 0)):
+    for idx, start in scopes:
+        write = int(words[idx] & 127 == 0x23)
         pc = BOOT + 4 * idx
         issue, = [r for r in operands if r[1] == pc]
         cycle, _, word = issue[:3]
@@ -80,13 +85,12 @@ def verify(log, name, words, stalled):
         assert len(accepted) == beats and edges[-1] == accepted[-1]
         phase = 0
         for s in edges:
-            assert s.write == write and s.size == 0
-            assert (s.misaligned, s.misaligned_ex) == ((1 - phase, phase) if offset else (0, 0))
+            assert s.write == write and s.size == memory_size
+            assert (s.misaligned, s.misaligned_ex) == ((1 - phase, phase) if beats == 2 else (0, 0))
             assert bool(s.ex_valid and s.ex_ready) == (s.bus & 6 == 6)
             phase += int(s.bus & 6 == 6)
         records = []
         for i, row in enumerate(accepted):
-            start = 2 if write else 2 + beats
             kind, address, data, enable = operations[start + i]
             assert (row.address, row.lanes) == (address, enable)
             next_edge = by_cycle[row.cycle + 1]
