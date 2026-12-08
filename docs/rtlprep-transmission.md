@@ -555,3 +555,7 @@ Le [contrat #227](core-branch-store-pr227.md) réconcilie huit trajectoires. Le 
 ### Jalon #228 en brouillon
 
 Le [contrat #228](core-pipeline-external-isa-pr228.md) confronte 11 images uniques au moteur indépendant épinglé #214. Les 99 pas et 31 opérations de mémoire externes rapprochent 56 profils de bus et 52 traces d'admission, en gardant les empreintes des huit campagnes parentes. Deux tests ciblés et 3 857 tests Python réussissent, dix sont ignorés. Rejeu `/workspace/work/resume-audits/pr228-isa/run-pidfkw72/summary.json`. CI et audit d'archives restent à constater. Reprendre par une trace matérielle PC/mot attribuant l'effet mémoire au transfert EX/LSU, puis par les événements annulés et le retrait.
+
+### Jalon #229 en brouillon
+
+Le [contrat #229](core-memory-provenance-pr229.md) attribue 52 transactions à leur couple PC/mot sur les seize trajectoires #226–227. Le banc compte 869 échantillons EX et 56 fronts d'attente cumulés. Au cycle 47 du témoin direct retardé, la réponse du load à `0x110` coïncide avec le grant du store de `0x118`, qui reçoit sa réponse au cycle 48. Rejeu Cloud `/workspace/work/resume-audits/pr229-memory-final/run-05x808yv/summary.json`. La suite Python donne 3 858 réussites et dix ignorés. CI et audit d'archives restent à constater. Reprendre par l'attribution des opérations de l'oracle ISA externe à leurs PC/mots, puis par la séparation des battements LSU d'un même accès désaligné.
