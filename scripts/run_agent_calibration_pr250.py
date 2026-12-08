@@ -62,7 +62,8 @@ def summarize(spec, completions):
     }
 
 
-def run(model, out, *, port=19331, model_name=MODEL, weights_sha256=MODEL_SHA256):
+def run(model, out, *, port=19331, model_name=MODEL, weights_sha256=MODEL_SHA256,
+        disable_thinking=False):
     require(file_sha(model) == weights_sha256, "model weight file SHA256")
     props = call(port, "props")
     require(Path(props["model_path"]).resolve() == model.resolve(), "server model path")
@@ -72,16 +73,18 @@ def run(model, out, *, port=19331, model_name=MODEL, weights_sha256=MODEL_SHA256
     random.Random(250).shuffle(order)
     completions = {}
     for case in order:
+        template = {"chat_template_kwargs": {"enable_thinking": False}} if disable_thinking else {}
         completions[case["id"]] = call(port, "v1/chat/completions", {
             "model": props["model_alias"],
             "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt(case)}],
-            **options(case["kind"], spec["output_token_cap"]),
+            **options(case["kind"], spec["output_token_cap"]), **template,
         })
     result = summarize(spec, completions)
     dump(out, {
         "model": model_name, "weights_sha256": weights_sha256, "runtime": props["build_info"],
         "context": props["default_generation_settings"]["n_ctx"], "spec_sha256": file_sha(SPEC),
-        "order": [case["id"] for case in order], "completions": completions, "result": result,
+        "order": [case["id"] for case in order], "disable_thinking": disable_thinking,
+        "completions": completions, "result": result,
     })
     return result
 
@@ -93,9 +96,10 @@ def main():
     parser.add_argument("--model-name", default=MODEL)
     parser.add_argument("--weights-sha256", default=MODEL_SHA256)
     parser.add_argument("--port", type=int, default=19331)
+    parser.add_argument("--disable-thinking", action="store_true")
     args = parser.parse_args()
     print(json.dumps(run(args.model, args.out, port=args.port, model_name=args.model_name,
-                         weights_sha256=args.weights_sha256), indent=2))
+                         weights_sha256=args.weights_sha256, disable_thinking=args.disable_thinking), indent=2))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "priority-encoder.extremal-selection",
+      "subject": {
+        "design": "verilog-axis",
+        "component": "priority_encoder",
+        "repository": "alexforencich/verilog-axis",
+        "revision": "48ff7a7e2ef782cf778d47910cf85835c64b1bce"
+      },
+      "kind": "formal_proof",
+      "verdict": "proved",
+      "claim": "The selected active index is extremal, with matching one-hot payload and correct validity.",
+      "scope": "Width 2, 3, 5 or 8, both LSB-first and MSB-first.",
+      "assumptions": [
+        "Binary combinational inputs."
+      ],
+      "limits": [
+        "Payload on a zero input is outside the contract."
+      ],
+      "metrics": {
+        "configurations": 8
+      },
+      "provenance": {
+        "run_id": 48064460726,
+        "artifact_id": 16169287114,
+        "revision": "fd4d5482f9e8b14f9f37c9c9dd03d482e4b8bfaa",
+        "archive_sha256": "6cac573296db3d3dace75c6c2517aa3e3da090dfba333652f714876809580567",
+        "repository": "Antoine310/scientist_parseur",
+        "report": "pr252-encoder/summary.json",
+        "report_sha256": "a6e9a68e2c2feff76da65dde471919581f5cb5e876078926b8b9fcc595cd9995",
+        "pointer": "/formal/prove"
+      }
+    },
+    {
+      "id": "priority-encoder.input-sweep",
+      "subject": {
+        "design": "verilog-axis",
+        "component": "priority_encoder",
+        "repository": "alexforencich/verilog-axis",
+        "revision": "48ff7a7e2ef782cf778d47910cf85835c64b1bce"
+      },
+      "kind": "simulation_observation",
+      "verdict": "observed",
+      "claim": "All enumerated vectors agreed with the independent min/max and valid oracle.",
+      "scope": "Complete enumeration for the eight configured instances.",
+      "assumptions": [
+        "Settled simulation of binary inputs."
+      ],
+      "limits": [
+        "Payload on a zero input is outside the contract."
+      ],
+      "metrics": {
+        "vectors": 600
+      },
+      "provenance": {
+        "run_id": 48064460726,
+        "artifact_id": 16169287114,
+        "revision": "fd4d5482f9e8b14f9f37c9c9dd03d482e4b8bfaa",
+        "archive_sha256": "6cac573296db3d3dace75c6c2517aa3e3da090dfba333652f714876809580567",
+        "repository": "Antoine310/scientist_parseur",
+        "report": "pr252-encoder/summary.json",
+        "report_sha256": "a6e9a68e2c2feff76da65dde471919581f5cb5e876078926b8b9fcc595cd9995",
+        "pointer": "/simulation"
+      }
+    },
+    {
+      "id": "rxuart.directed-8n1",
+      "subject": {
+        "design": "wbuart32",
+        "component": "rxuart",
+        "repository": "ZipCPU/wbuart32",
+        "revision": "f43a6b83c3a70fb2ac0696a45c5545b233fb860b"
+      },
+      "kind": "simulation_observation",
+      "verdict": "observed",
+      "claim": "Valid frames decoded the expected octets, including after the error and break windows.",
+      "scope": "Directed pinned rxuart 8N1 with 16 and 31 cycles per bit.",
+      "assumptions": [
+        "Initial reset and high idle window."
+      ],
+      "limits": [
+        "Two profiles of 8N1 frames only."
+      ],
+      "metrics": {
+        "samples": 6549,
+        "profiles": 2
+      },
+      "provenance": {
+        "run_id": 48064460726,
+        "artifact_id": 16169287114,
+        "revision": "fd4d5482f9e8b14f9f37c9c9dd03d482e4b8bfaa",
+        "archive_sha256": "6cac573296db3d3dace75c6c2517aa3e3da090dfba333652f714876809580567",
+        "repository": "Antoine310/scientist_parseur",
+        "report": "pr253-uart/summary.json",
+        "report_sha256": "94a05546f0f0b6b21ad04410448c298d522fa749e5659f45feb654676de275f1",
+        "pointer": "/profiles"
+      }
+    },
+    {
+      "id": "rxuart.error-recovery-strobes",
+      "subject": {
+        "design": "wbuart32",
+        "component": "rxuart",
+        "repository": "ZipCPU/wbuart32",
+        "revision": "f43a6b83c3a70fb2ac0696a45c5545b233fb860b"
+      },
+      "kind": "simulation_observation",
+      "verdict": "observed",
+      "claim": "A delayed output strobe was observed after the bad stop and after release of a held-low break.",
+      "scope": "The two directed bad-stop and break trajectories in the pinned 8N1 bench.",
+      "assumptions": [
+        "Initial reset and exactly the archived wire schedules."
+      ],
+      "limits": [
+        "An observation at the ports. Internal causation and other formats remain open."
+      ],
+      "metrics": {
+        "profiles_with_both_strobes": 2
+      },
+      "provenance": {
+        "run_id": 48064460726,
+        "artifact_id": 16169287114,
+        "revision": "fd4d5482f9e8b14f9f37c9c9dd03d482e4b8bfaa",
+        "archive_sha256": "6cac573296db3d3dace75c6c2517aa3e3da090dfba333652f714876809580567",
+        "repository": "Antoine310/scientist_parseur",
+        "report": "pr253-uart/summary.json",
+        "report_sha256": "94a05546f0f0b6b21ad04410448c298d522fa749e5659f45feb654676de275f1",
+        "pointer": "/profiles"
+      }
+    }
+  ]
+}

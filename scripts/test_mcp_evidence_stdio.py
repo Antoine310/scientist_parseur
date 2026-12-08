@@ -27,6 +27,8 @@ async def run():
     for file, design, item_id, verdict in (
         ("cva6-decoder-heldout.json", "CVA6", "cva6.decoder.compressed-oracle", "observed"),
         ("axis-register-pr247.json", "verilog-axis", "verilog-axis.axis-register.skid-queue-safety", "proved"),
+        ("external-rtl-pr253.json", "verilog-axis", "priority-encoder.extremal-selection", "proved"),
+        ("external-rtl-pr253.json", "wbuart32", "rxuart.error-recovery-strobes", "observed"),
     ):
         params = StdioServerParameters(command=sys.executable, args=[
             "-m", "rtlprep", "mcp", "--evidence-catalog", str(catalog.with_name(file)),
