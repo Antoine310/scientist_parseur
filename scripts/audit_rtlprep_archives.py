@@ -738,7 +738,7 @@ def audit_cpu(archive, pr, revision, official):
     from scripts.rtl_fixtures import load_lock
     facts = {}
     parent_data = None
-    for n in (203, 204, 205, 207, 208, 210, 211, 212, 213, 215, 218, 219, 221, 222, 224, 225, 226, 227, 229, 231, 232, 234):
+    for n in (203, 204, 205, 207, 208, 210, 211, 212, 213, 215, 218, 219, 221, 222, 224, 225, 226, 227, 229, 231, 232, 234, 238):
         if n > pr:
             break
         name = named(archive, f"pr{n}/", "/summary.json")
@@ -808,6 +808,11 @@ def audit_cpu(archive, pr, revision, official):
             assert (result["pr203_summary_sha256"], result["model_sha256"]) == parent_data
             assert result["scope"] == "bounded_whole_core_multicycle_div_rem"
             programs = division
+        elif n == 238:
+            from scripts.oracle_core_split_store_pr238 import PROGRAMS as visible_store, SCOPE, verify as verify_store
+            assert (result["pr203_summary_sha256"], result["model_sha256"]) == parent_data
+            assert result["scope"] == SCOPE
+            programs = visible_store
         elif n == 234:
             from scripts.oracle_core_split_latency_pr234 import PROGRAMS as latency, SCOPE, verify as verify_latency
             assert (result["pr203_summary_sha256"], result["model_sha256"]) == parent_data
@@ -887,7 +892,15 @@ def audit_cpu(archive, pr, revision, official):
                 extra["data_transactions"] = transactions
             elif n == 205:
                 extra["data_transactions"] = interpret(words)
-            if n == 234:
+            if n == 238:
+                evidence = verify_store(transcript.decode(), program, words, mode == "stalled")
+                offset = int(program[-1])
+                split = (offset != 0 if "_word_" in program else offset == 3)
+                assert evidence["intermediate_fronts"] == (8 if split else 0)
+                assert (evidence["intermediate"] is not None) == split
+                access, = evidence["split_accesses"]
+                assert access["pc"] == 0x118 and len(access["beats"]) == 1 + int(split)
+            elif n == 234:
                 evidence = verify_latency(transcript.decode(), program, words, mode == "stalled")
                 pair = [8, 1] if program.endswith("_first") else [1, 8]
                 expected = [0x12345678] if "_word_" in program else [0xFFFF80E5, 0x80E5]
@@ -1109,7 +1122,7 @@ def main():
     if not __debug__:
         raise RuntimeError("Archive audit requires active assertions")
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("pr", type=int, choices=range(191, 238))
+    p.add_argument("pr", type=int, choices=range(191, 239))
     p.add_argument("head")
     p.add_argument("member", type=Path)
     p.add_argument("member_digest")

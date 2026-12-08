@@ -591,3 +591,7 @@ Le [contrat #236](lsu-overlapped-load-formal-pr236.md) prouve l'assemblage à l'
 ### Jalon #237 en brouillon
 
 Le [contrat #237](lsu-split-assembly-offsets-pr237.md) prouve l'assemblage de LW à tous ses offsets fractionnés et conserve les deux profils demi-mot à l'offset 3. Cinq couvertures et un mutant sont relus. Rapports `/workspace/work/resume-audits/pr237-offsets-final/run-paq5_c21/summary.json`, `/workspace/work/resume-audits/pr237-overlap-regression/run-s0pzf9ls/summary.json` et `/workspace/work/resume-audits/pr237-serial-regression/run-mrwdzuuz/summary.json`. La suite donne 3 879 tests réussis et dix ignorés. Rejeu #234 réussi, CI et audit d'archives restent à constater. Reprendre par les effets OBI des stores fractionnés au front de chaque grant, puis par le périmètre des erreurs et le retrait.
+
+### Jalon #238 en brouillon
+
+Le [contrat #238](core-split-store-visibility-pr238.md) vérifie la visibilité distincte des deux grants dans la RAM du banc sur douze trajectoires. Huit cas fractionnés donnent 64 fronts intermédiaires avec seul le premier mot modifié et quatre témoins à un seul grant. 134 transactions et 649 fronts sont recoupés. Rejeu Cloud `/workspace/work/resume-audits/pr238-store-verified/run-x0t_y_lb/summary.json`. La suite donne 3 880 tests réussis et dix ignorés. Rejeu des 148 essais hérités et audit d'archive locale réussis, CI et audit d'archives distants à constater. Reprendre par les réponses d'erreur sur le LSU et l'attribution de l'information d'erreur à une instruction, puis la retraite.
