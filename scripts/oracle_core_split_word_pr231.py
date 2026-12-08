@@ -54,10 +54,11 @@ def verify(log, name, words, stalled):
                             ((6, 2), (7, 2 + beats)), beats, memory_size=0)
 
 
-def verify_footprint(log, words, stalled, offset, operations, scopes, beats, *, memory_size):
+def verify_footprint(log, words, stalled, offset, operations, scopes, beats, *, memory_size, load_response_delays=None, expect_data_wait=None):
     lines, operands = parse_operands(log)
     bus, samples = parse("\n".join(lines))
-    evidence = verify_transcript("\n".join(bus), words, stalled, data_transactions=operations)
+    evidence = verify_transcript("\n".join(bus), words, stalled, data_transactions=operations,
+                                 load_response_delays=load_response_delays, expect_data_wait=expect_data_wait)
     done, = [int(line.split()[1]) for line in bus if line.startswith("CPU_DONE ")]
     assert [s.cycle for s in samples] == [int(line.split()[1]) for line in bus if line.startswith("CPU_STATE ")] + [done]
     assert [s.cycle for s in samples if s.bus & 6 == 6] == [int(line.split()[1]) for line in bus
@@ -72,6 +73,8 @@ def verify_footprint(log, words, stalled, offset, operations, scopes, beats, *, 
         outstanding += int(grant) - int(response)
     assert outstanding == 0
     by_cycle = {s.cycle: s for s in samples}
+    delays = iter([1] * sum(op[0] == "load" for op in operations) if load_response_delays is None else load_response_delays)
+    response_delays = [next(delays) if op[0] == "load" else 1 for op in operations]
     scoped = []
     for idx, start in scopes:
         write = int(words[idx] & 127 == 0x23)
@@ -93,13 +96,13 @@ def verify_footprint(log, words, stalled, offset, operations, scopes, beats, *, 
         for i, row in enumerate(accepted):
             kind, address, data, enable = operations[start + i]
             assert (row.address, row.lanes) == (address, enable)
-            next_edge = by_cycle[row.cycle + 1]
+            next_edge = by_cycle[row.cycle + response_delays[start + i]]
             assert next_edge.bus & 1
             if write:
                 assert enabled_word(row.write_data, row.lanes) == data
             else:
                 assert next_edge.read_data == data
             records.append({"address": address, "lanes": enable, "grant_cycle": row.cycle,
-                            "response_cycle": row.cycle + 1, "kind": kind, "data": data})
+                            "response_cycle": next_edge.cycle, "kind": kind, "data": data})
         scoped.append({"pc": pc, "word": word, "id_cycle": cycle, "beats": records})
     return {**evidence, "offset": offset, "split_accesses": scoped, "ex_samples": [list(s) for s in samples]}

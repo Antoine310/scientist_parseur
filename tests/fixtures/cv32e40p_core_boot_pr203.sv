@@ -8,6 +8,7 @@ module cv32e40p_core_boot_pr203;
     integer cycle = 0, finish_cycle = -1, irq_cycle = -1;
     int divider_response_delay = 0, load_response_delay = 1, response_at = -1;
     bit trace_divider_wb, trace_divider_regfile, trace_divider_operand, trace_load_waw;
+    int split_first_load_delay = 0, split_second_load_delay = 0;
     bit trace_memory_ex;
     string image;
     logic [31:0] rom [0:127];
@@ -124,10 +125,16 @@ module cv32e40p_core_boot_pr203;
                             ram[data_addr[7:2]][lane * 8 +: 8] <= write_data[lane * 8 +: 8];
                     $display("CPU_STORE %0d %08h %08h %h", cycle, data_addr, write_data, data_be);
                 end else begin
+                    int latency;
                     if (!use_data_memory)
                         $fatal(1, "Unexpected read in write-signature program");
-                    if (load_response_delay > 1) begin
-                        response_at <= cycle + load_response_delay - 1;
+                    latency = load_response_delay;
+                    if (split_first_load_delay > 0 && dut.data_misaligned)
+                        latency = split_first_load_delay;
+                    if (split_second_load_delay > 0 && dut.data_misaligned_ex)
+                        latency = split_second_load_delay;
+                    if (latency > 1) begin
+                        response_at <= cycle + latency - 1;
                         data_valid <= 0;
                     end
                     read_data <= ram[data_addr[7:2]];
@@ -145,6 +152,16 @@ module cv32e40p_core_boot_pr203;
                 $display("CPU_DONE %0d", cycle);
                 $finish;
             end
+        end
+    end
+
+    always @(posedge dut.clk) begin
+        if (reset_n && trace_memory_ex && (split_first_load_delay > 0 || split_second_load_delay > 0)) begin
+            $display("CPU_MEM_DATA %0d %08h %08h %0d %0d %0d %0d %0d %08h", cycle,
+                     dut.load_store_unit_i.rdata_q, dut.lsu_rdata, dut.load_store_unit_i.data_type_q,
+                     dut.load_store_unit_i.rdata_offset_q, dut.load_store_unit_i.data_sign_ext_q,
+                     dut.ex_stage_i.regfile_we_wb_o, dut.ex_stage_i.regfile_waddr_wb_o,
+                     dut.ex_stage_i.regfile_wdata_wb_o);
         end
     end
 
@@ -321,6 +338,8 @@ module cv32e40p_core_boot_pr203;
         trace_divider_operand = $test$plusargs("divider_operand");
         trace_load_waw = $test$plusargs("trace_load_waw");
         void'($value$plusargs("load_response_delay=%d", load_response_delay));
+        void'($value$plusargs("split_first_load_delay=%d", split_first_load_delay));
+        void'($value$plusargs("split_second_load_delay=%d", split_second_load_delay));
         if (minstret_test) begin
             reset_n = 1;
             #1ns;
