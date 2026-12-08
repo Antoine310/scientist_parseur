@@ -1318,3 +1318,5 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR238-CORE-SPLIT-STORE-VISIBILITY-01 · P1** — le [contrat #238](core-split-store-visibility-pr238.md) vérifie séparément les deux modifications de la RAM du banc et le délai entre les deux grants. Poursuivre les erreurs entre battements et la séparation entre effets observés et garanties d'atomicité de la plateforme.
 
 - [~] **PR239-LSU-ERROR-BOUNDARY-01 · P1** — le [contrat #239](lsu-error-boundary-pr239.md) distingue les deux entrées d'erreur attachées à zéro dans le cœur épinglé et les fils de diagnostic locaux sous valuation symbolique. Poursuivre les exceptions accessibles dans cette configuration et leurs causes avant de composer une trace architecturale.
+
+- [~] **PR240-CORE-ILLEGAL-OLDER-LOAD-01 · P1** — le [contrat #240](core-illegal-after-load-pr240.md) lie un opcode réservé au flush, au maintien du load plus ancien et à l'absence de requête du store plus jeune dans quatre cas. Poursuivre la comparaison des effets avec un oracle ISA supportant l'exception illégale et la reprise MRET.
