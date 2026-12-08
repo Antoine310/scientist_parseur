@@ -943,11 +943,43 @@ def audit_pipeline_isa(archive, revision):
     return facts
 
 
+def audit_memory_isa(archive):
+    from scripts.oracle_memory_isa_pr230 import SCOPE, verify
+
+    result = obj(archive, named(archive, "pr230/", "/summary.json"))
+    assert result["status"] == "passed" and result["scope"] == SCOPE
+    assert result["retirement_trace"] == "not_observed_in_rtl" and result["formal_proof"] == "not_performed"
+    parents = {}
+    assert result["parents"].keys() == {"228", "229"}
+    for number in (228, 229):
+        name = named(archive, f"pr{number}/", "/summary.json")
+        raw = archive.read(name)
+        assert sha256(raw).hexdigest() == result["parents"][str(number)]
+        parents[number] = name.rsplit("/", 1)[0], json.loads(raw)["cases"]
+    isa_directory, isa = parents[228]
+    rtl_directory, rtl = parents[229]
+    assert result["cases"].keys() == rtl.keys() and len(rtl) == 16
+    facts = {}
+    for tag, case in rtl.items():
+        digest = case["program_sha256"]
+        ref = isa[digest]
+        parent = 227 if tag.startswith("branch_store_") else 226
+        assert [parent, tag] in ref["rtl_references"]
+        program = archive.read(rtl_directory + "/" + case["program"])
+        trace = archive.read(isa_directory + "/" + ref["trace"])
+        assert sha256(program).hexdigest() == digest and sha256(trace).hexdigest() == ref["trace_sha256"]
+        effects = verify(trace.decode(), [int(line, 16) for line in program.splitlines()], case["memory_records"])
+        assert result["cases"][tag] == {"program_sha256": digest, "trace_sha256": ref["trace_sha256"], "effects": effects}
+        facts[tag] = effects
+    assert sum(map(len, facts.values())) == 52
+    return facts
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Archive audit requires active assertions")
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("pr", type=int, choices=range(191, 230))
+    p.add_argument("pr", type=int, choices=range(191, 231))
     p.add_argument("head")
     p.add_argument("member", type=Path)
     p.add_argument("member_digest")
@@ -982,6 +1014,8 @@ def main():
                     facts["forwarding"] = audit_forwarding_priority(z, a.head, a.official_source_root, formal=False)
                 if a.pr >= 228:
                     facts["pipeline_isa"] = audit_pipeline_isa(z, a.head)
+                if a.pr >= 230:
+                    facts["memory_isa"] = audit_memory_isa(z)
     print(json.dumps(facts))
 
 

@@ -1282,6 +1282,11 @@ jobs:
           python -m pytest -q tests/test_core_memory_provenance_pr229.py
           python -m scripts.run_core_memory_pr204 --out reports/pr229 --reports-root reports --memory-provenance
 
+      - name: PR230 ordered comparison of ISA and RTL memory effects by PC and word
+        run: |
+          python -m pytest -q tests/test_memory_isa_pr230.py
+          python -m scripts.run_memory_isa_pr230 --out reports/pr230 --reports-root reports
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1804,3 +1809,4 @@ jobs:
             reports/pr229/**/summary.json
             reports/pr229/**/*.log
             reports/pr229/**/*.hex
+            reports/pr230/**/summary.json
