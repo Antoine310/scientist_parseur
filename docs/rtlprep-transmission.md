@@ -583,3 +583,7 @@ Le [contrat #234](core-split-latency-pr234.md) observe huit trajectoires avec r�
 ### Jalon #235 en brouillon
 
 Le [contrat #235](lsu-split-load-formal-pr235.md) prouve par induction l'assemblage sériel à l'offset 3 sur le LSU et l'adaptateur OBI épinglés. Trois témoins de couverture et un contre-exemple du moniteur mutant sont relus aux ports du module officiel. Rejeu avec matérialisation des sources `/workspace/work/resume-audits/pr235-formal-final/run-eqinc9yg/summary.json`. La suite donne 3 879 tests réussis et dix ignorés. CI et audit d'archives restent à constater. Reprendre par le cas de grant simultané à la première réponse, puis par la trace des événements architecturaux et ses limites.
+
+### Jalon #236 en brouillon
+
+Le [contrat #236](lsu-overlapped-load-formal-pr236.md) prouve l'assemblage à l'offset 3 en incluant le deuxième grant simultané à la première réponse. Les trois couvertures et le mutant ont cette coïncidence. Le compteur LSU vaut un de part et d'autre du front. Le rejeu sériel conserve ses verdicts. Rapports `/workspace/work/resume-audits/pr236-overlap-final/run-s_723xrc/summary.json` et `/workspace/work/resume-audits/pr236-serial-regression/run-wwtqp9u5/summary.json`. Suite Cloud 3 879 tests réussis, dix ignorés. CI et audit d'archives restent à constater. Reprendre par les offsets 1 et 2 de LW.

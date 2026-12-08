@@ -1,15 +1,16 @@
-module lsu_split_formal_pr235 #(parameter MUTATE_FIRST_BYTE = 0)(
-    input wire clk, rst_n, advance,
+module lsu_split_formal_pr235 #(parameter MUTATE_FIRST_BYTE = 0, ALLOW_OVERLAP = 0)(
+    input wire clk, rst_n, advance, join_beat,
     input wire [31:0] noise
 );
     localparam FIRST_GRANT = 3'd0, FIRST_RESPONSE = 3'd1, SECOND_GRANT = 3'd2, SECOND_RESPONSE = 3'd3, FINISH = 3'd4;
     (* anyconst *) reg [31:0] first_word, second_word;
     (* anyconst *) reg [1:0] profile;
     reg [2:0] phase;
-    reg waited;
+    reg waited, overlapped;
     wire req = phase <= SECOND_GRANT;
     wire second = phase == FIRST_RESPONSE || phase == SECOND_GRANT;
-    wire grant = advance && (phase == FIRST_GRANT || phase == SECOND_GRANT);
+    wire simultaneous = ALLOW_OVERLAP && join_beat && phase == FIRST_RESPONSE && advance;
+    wire grant = advance && (phase == FIRST_GRANT || phase == SECOND_GRANT || simultaneous);
     wire response = advance && (phase == FIRST_RESPONSE || phase == SECOND_RESPONSE);
     wire [31:0] rdata = response ? (phase == FIRST_RESPONSE ? first_word : second_word) : noise;
     wire [1:0] size = profile == 0 ? 2'd0 : 2'd1;
@@ -33,9 +34,12 @@ module lsu_split_formal_pr235 #(parameter MUTATE_FIRST_BYTE = 0)(
         if (!rst_n) begin
             phase <= FIRST_GRANT;
             waited <= 0;
+            overlapped <= 0;
         end else begin
             if (phase < FINISH && advance)
-                phase <= phase + 1'b1;
+                phase <= simultaneous ? SECOND_RESPONSE : phase + 1'b1;
+            if (simultaneous)
+                overlapped <= 1;
             if (phase == SECOND_RESPONSE && !advance)
                 waited <= 1;
         end
@@ -60,14 +64,29 @@ module lsu_split_formal_pr235 #(parameter MUTATE_FIRST_BYTE = 0)(
                 assert(buffered == first_word);
             if (phase == SECOND_RESPONSE && response) begin
                 assert(lsu_value == expected);
-                cover(profile == 0 && waited && lsu_value != 0);
-                cover(profile == 1 && waited && half[15]);
-                cover(profile == 2 && waited && half[15]);
+                cover(profile == 0 && waited && lsu_value != 0 && (!ALLOW_OVERLAP || overlapped));
+                cover(profile == 1 && waited && half[15] && (!ALLOW_OVERLAP || overlapped));
+                cover(profile == 2 && waited && half[15] && (!ALLOW_OVERLAP || overlapped));
             end
         end
     end
 endmodule
 
 module lsu_split_formal_pr235_mutant(input wire clk, rst_n, advance, input wire [31:0] noise);
-    lsu_split_formal_pr235 #(1) altered(.clk(clk), .rst_n(rst_n), .advance(advance), .noise(noise));
+    lsu_split_formal_pr235 #(1) altered(.clk(clk), .rst_n(rst_n), .advance(advance), .join_beat(1'b0), .noise(noise));
+endmodule
+
+module lsu_split_formal_pr235_overlap #(parameter MUTATE_FIRST_BYTE = 0)(
+    input wire clk, rst_n, advance, join_beat,
+    input wire [31:0] noise
+);
+    lsu_split_formal_pr235 #(MUTATE_FIRST_BYTE, 1) properties(
+        .clk(clk), .rst_n(rst_n), .advance(advance), .join_beat(join_beat), .noise(noise)
+    );
+endmodule
+
+module lsu_split_formal_pr235_overlap_mutant(input wire clk, rst_n, advance, input wire [31:0] noise);
+    lsu_split_formal_pr235_overlap #(1) altered(
+        .clk(clk), .rst_n(rst_n), .advance(advance), .join_beat(1'b1), .noise(noise)
+    );
 endmodule

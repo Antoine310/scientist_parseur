@@ -232,20 +232,20 @@ def audit_lsu_lanes(archive, revision, official):
     return {"proof": result["proof"], "mutant": result["mutant"]}
 
 
-def audit_lsu_split(archive, revision, official):
+def audit_lsu_split(archive, revision, official, *, overlap=False):
     from scripts.cv32e40p_pr63 import COMMIT, blob_bytes
     from scripts.oracle_lsu_split_formal_pr235 import LABELS, MUTANT, PROBE, TOP, witness
     from scripts.run_lsu_byte_lanes_pr233 import PINS
-    from scripts.run_lsu_split_formal_pr235 import ASSUMPTIONS, DEPTH, PROFILES, SCOPE
+    from scripts.run_lsu_split_formal_pr235 import ASSUMPTIONS, DEPTH, OVERLAP_ASSUMPTIONS, OVERLAP_SCOPE, PROFILES, SCOPE
     from scripts.run_reset_formal_pr48 import config
 
-    name = named(archive, "pr235-formal/", "/summary.json")
+    name = named(archive, "pr236-formal/" if overlap else "pr235-formal/", "/summary.json")
     root = name.rsplit("/", 1)[0]
     result = obj(archive, name)
     assert result["status"] == "passed" and result["upstream_commit"] == COMMIT
-    assert result["scope"] == SCOPE and result["official_git_blobs"] == PINS
+    assert result["scope"] == (OVERLAP_SCOPE if overlap else SCOPE) and result["official_git_blobs"] == PINS
     assert result["parameters"] == {"PULP_OBI": 0, "TRANS_STABLE": 1}
-    assert result["profiles"] == PROFILES and result["assumptions"] == ASSUMPTIONS
+    assert result["profiles"] == PROFILES and result["assumptions"] == (OVERLAP_ASSUMPTIONS if overlap else ASSUMPTIONS)
     files = {}
     for key, blob in PINS.items():
         raw = (official / key).read_bytes()
@@ -258,7 +258,7 @@ def audit_lsu_split(archive, revision, official):
     for mode, record in result["tasks"].items():
         directory = root + "/" + mode
         negative = mode == "bmc"
-        top = TOP + ("_mutant" if negative else "")
+        top = TOP + ("_overlap" if overlap else "") + ("_mutant" if negative else "")
         assert record["source_sha256"].keys() == files.keys()
         for label, raw in files.items():
             assert archive.read(directory + "/" + label) == raw
@@ -275,7 +275,7 @@ def audit_lsu_split(archive, revision, official):
             assert b"successful proof by k-induction" in log and not record["traces"]
             facts[mode] = "k-induction"
         else:
-            traces = {path: witness(archive.read(directory + "/" + path).decode(), negative) for path in record["traces"]}
+            traces = {path: witness(archive.read(directory + "/" + path).decode(), negative, overlap=overlap) for path in record["traces"]}
             assert record["witnesses"] == traces and len(traces) == (1 if negative else len(LABELS))
             assert {r["label"] for r in traces.values()} == ({MUTANT} if negative else set(LABELS))
             facts[mode] = traces
@@ -283,6 +283,9 @@ def audit_lsu_split(archive, revision, official):
 
 
 def audit_formal(archive, pr, revision, official):
+    if pr >= 236:
+        return {"lsu_overlap": audit_lsu_split(archive, revision, official, overlap=True),
+                "historical": audit_formal(archive, 235, revision, official)}
     if pr >= 235:
         return {"lsu_split": audit_lsu_split(archive, revision, official),
                 "historical": audit_formal(archive, 234, revision, official)}
@@ -1101,7 +1104,7 @@ def main():
     if not __debug__:
         raise RuntimeError("Archive audit requires active assertions")
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("pr", type=int, choices=range(191, 236))
+    p.add_argument("pr", type=int, choices=range(191, 237))
     p.add_argument("head")
     p.add_argument("member", type=Path)
     p.add_argument("member_digest")
