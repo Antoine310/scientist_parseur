@@ -774,3 +774,16 @@ déclarés et deux listes. Le contrôle négatif garde l'absence de manifeste
 si la configuration manque. L'élaboration et les includes transitifs
 restent ouverts. La prochaine étape est l'élaboration effective du top
 CVA6 avec oracle de hiérarchie. CI du nouveau brouillon à constater.
+
+## Reprise après l'élaboration native CVA6
+
+La [comparaison stricte](cva6-core-native-elaboration.md) conserve les deux
+erreurs RV32. Le top officiel RV64 `cv64a6_imafdc_sv39` passe dans slang
+12.1 et 11 points d'ancrage sont confirmés. Un export de six corps dépasse
+le budget AST de 256 Mio. Le runner coupe la production au premier octet
+au-delà de la limite. Index et graphe complets ouverts. Aucune preuve
+fonctionnelle ni trace CPU CVA6 produite par ce lot.
+
+La [revue du lot](pilotage-lot-cva6.md) donne l'écart de séquence,
+les nouveaux IDs de dette et les prochains contrats. Les drafts de ce
+lot gardent leurs résultats de CI et audits en commentaires GitHub.

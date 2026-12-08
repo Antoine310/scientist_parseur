@@ -128,6 +128,21 @@ jobs:
           path: |
             reports/cva6-core-filelist/design.json
             reports/cva6-core-filelist/core-filelist.result.json
+      - name: Compare strict RV32 and RV64 native core elaborations
+        run: |
+          python -m scripts.check_cva6_core_elaboration --source-root upstream_cva6_core --out reports/cva6-core-elaboration
+      - name: Upload native elaboration diagnostics, anchors and budget refusal
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-cva6-core-elaboration
+          if-no-files-found: error
+          path: |
+            reports/cva6-core-elaboration/core-elaboration.result.json
+            reports/cva6-core-elaboration/anchors.json.fragment
+            reports/cva6-core-elaboration/*/diagnostics.json
+            reports/cva6-core-elaboration/*/elaboration.*.log
+            reports/cva6-core-elaboration/*/design.json
+            reports/cva6-core-elaboration/bounded-ast.stderr.log
       - name: Upload exact CVA6 analysis and limitations
         if: always()
         uses: actions/upload-artifact@v4
