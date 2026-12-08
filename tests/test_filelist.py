@@ -191,3 +191,55 @@ def test_cli_real_without_eda_and_readable_with_existing_loader(tmp_path):
     again = subprocess.run(call, capture_output=True, text=True, cwd=ROOT)
     assert again.returncode == 2
     assert "ajouter --force" in again.stderr
+
+
+def test_explicit_variables_in_source_include_and_nested_paths(tmp_path, monkeypatch):
+    base, entry = project(tmp_path)
+    entry.write_text(
+        "+incdir+${ROOT}/rtl/include\n"
+        "-F${ROOT}/lists/packages.f\n"
+        "${ROOT}/rtl/${TOPFILE}.sv\n"
+        "+define+UNCHANGED=$ENV\n"
+    )
+    monkeypatch.setenv("TOPFILE", "pkg")
+    out = tmp_path / "manifest.json"
+    write_manifest(entry, root=base, top="chip_top", output=out,
+                   path_vars={"TOPFILE": "top", "ROOT": str(base)})
+    design = load_design(out)
+    assert [p.name for p in design.sources] == ["pkg.sv", "top.sv"]
+    assert design.defines == ("UNCHANGED=$ENV",)
+    receipt = json.loads(out.read_text())["filelist_import"]
+    assert receipt["path_variables"] == {
+        "ROOT": {"value": ".", "base": "source_root"},
+        "TOPFILE": {"value": "top", "base": "literal"},
+    }
+    assert [item["path"] for item in receipt["filelists"]] == ["compile.f", "lists/packages.f"]
+
+
+@pytest.mark.parametrize(("path", "value", "error"), [
+    ("${MISSING}/top.sv", "rtl", "liaison de chemin absente"),
+    ("$RTL/top.sv", "rtl", "expansion de shell"),
+    ("${RTL}/top.sv", "../elsewhere", "sort de --root"),
+    ("${RTL}/top.sv", "${OTHER}", "Liaison de chemin non prise"),
+    ("${RTL}/top.sv", "rtl/*", "Liaison de chemin non prise"),
+])
+def test_variable_expansion_fails_without_manifest(tmp_path, monkeypatch, path, value, error):
+    base, entry = project(tmp_path)
+    entry.write_text(path + "\n")
+    monkeypatch.setenv("MISSING", str(base / "rtl"))
+    out = tmp_path / "manifest.json"
+    with pytest.raises(FilelistError, match=error):
+        write_manifest(entry, root=base, top="chip_top", output=out, path_vars={"RTL": value})
+    assert not out.exists()
+
+
+def test_explicit_path_variables_cli_and_duplicate_refusal(tmp_path):
+    base, entry = project(tmp_path)
+    entry.write_text("rtl/${NAME}.sv\n")
+    out = tmp_path / "manifest.json"
+    command = [sys.executable, "-m", "rtlprep", "import-filelist", str(entry),
+               "--root", str(base), "--top", "chip_top", "--out", str(out), "--path-var", "NAME=top"]
+    failed = subprocess.run([*command, "--path-var", "NAME=pkg"], cwd=ROOT, capture_output=True, text=True)
+    assert failed.returncode == 2 and "non unique" in failed.stderr and not out.exists()
+    subprocess.run(command, cwd=ROOT, check=True, capture_output=True)
+    assert load_design(out).sources == ((base / "rtl/top.sv").resolve(),)

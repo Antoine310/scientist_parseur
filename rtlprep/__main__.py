@@ -26,6 +26,8 @@ def main() -> int:
     imp.add_argument("--root", type=Path, required=True,
                      help="racine de confiance limitant toutes les sources et includes")
     imp.add_argument("--top", required=True, help="module top explicite")
+    imp.add_argument("--path-var", action="append", default=[], metavar="NAME=VALUE",
+                     help="lie explicitement un marqueur de chemin ${NAME} (répétable)")
     imp.add_argument("--out", type=Path, required=True,
                      help="chemin de sortie du manifeste JSON")
     imp.add_argument("--force", action="store_true",
@@ -175,10 +177,10 @@ def main() -> int:
             p.exit(2, f"Erreur MCP : {exc}\\n")
     if args.cmd == "import-filelist":
         try:
-            from .filelist import write_manifest
+            from .filelist import path_variable_bindings, write_manifest
             result = write_manifest(
                 args.filelist, root=args.root, top=args.top,
-                output=args.out, overwrite=args.force,
+                output=args.out, overwrite=args.force, path_vars=path_variable_bindings(args.path_var),
             )
             print(json.dumps(result, ensure_ascii=False, indent=2))
             return 0

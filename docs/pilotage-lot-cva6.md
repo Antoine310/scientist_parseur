@@ -115,3 +115,14 @@ satisfont pas les critères multi-CPU de G1–G3. Les recherches
 Ce plan indicatif fixe quatre contrats. Son ordre pourra être révisé
 après un refus reproductible. Les jalons Ibex et OpenTitan suivent le
 socle commun. La calibration LLM est un chantier distinct de G1.
+
+## Résultat du premier jalon
+
+Le [rapport d'import](cva6-core-filelist-import.md) clôt le seul contrat
+des entrées explicites pour cette configuration. Le Cloud a vérifié
+225 fichiers et 225 occurrences source, sept répertoires include, deux
+listes, zéro macro et quatre révisions Git liées. Le contrôle négatif
+refuse `TARGET_CFG` absent sans créer de manifeste. Le périmètre A1,
+`PR27-IMPORT-01` et `PR50-PIN-01` progresse partiellement. Les includes
+transitifs, les types d'interface et l'élaboration restent ouverts pour
+G1, `PR35-CVA6-01` et `FUT-CVA6-01`. Aucun axe n'est clôturé.
