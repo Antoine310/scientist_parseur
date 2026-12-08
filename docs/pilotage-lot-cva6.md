@@ -222,3 +222,44 @@ domaine et une signature perturbée doivent rester des refus explicites.
 Contrôle au SHA exact, sources épinglées, CI complète et aucune promotion
 vers un résultat d'exécution exhaustif. Les deux erreurs RV32 et les
 limites AST de la #256 restent suivies.
+
+## Revue du lot hiérarchie active et premiers effets CPU
+
+La [projection commune](native-cpu-hierarchy.md) et les
+[signatures communes](cva6-shared-architectural-signature.md) couvrent
+deux configurations CPU épinglées. Les comparaisons portent sur des
+instances et ports ainsi que deux stores dirigés, avec des oracles
+distincts. Les deux contrôles négatifs de signature ont refusé un octet
+perturbé dans chaque copie de journal. L'index de signaux et le graphe
+complets de CVA6 restent ouverts.
+
+| Axe | État après le lot | Suite |
+| --- | --- | --- |
+| A | Projection bornée et manifests épinglés pour les essais. | A1 partiel, includes transitifs |
+| B | Contrats historiques conservés. | B1 ouvert, familles bloquantes CVA6 |
+| C | Nouveaux reçus de hiérarchie et de simulation. | C1 ouvert, jointure exacte des vues |
+| D | Chronologie de deux stores observée aux interfaces. | D1 ouvert, priorités et retrait |
+| E | Deux signatures communes observées sur deux cœurs. | E2 partiel, latence, loads et branche |
+| F | Trace et oracles rapprochés, témoins négatifs. | F1 ouvert, liens aux preuves |
+| G | Deux cœurs comparables sur des champs bornés. | G1/G2 partiels, G3–G5 ouverts |
+| H | Commande locale de projection. | H1 ouvert, consultation sûre et provenance |
+| I | Calibrations antérieures conservées. | I1 pilote, I2 ouvert |
+| J | Contrats locaux historiques préservés. | J1 ouvert, IP défensive OpenTitan |
+| K | Reproduction documentée sur configurations épinglées. | K1 en cours, K2 ouvert |
+
+Les deux PR du lot traitent une partie de `CVA6-CORE-BUDGET-01` et
+de `FUT-CVA6-01`. Aucun axe ni dette transverse n'est clôturé.
+Les prochaines PR indicatives sont :
+
+1. **E2/D1** Étendre le dialogue AXI au load et à une attente dirigée.
+   Garder le programme et la signature dans le domaine d'un oracle ISA
+   commun, réconcilier la totalité des beats et refuser signature ou
+   chronologie incohérente. `PR65-PATH-01`, `FUT-CVA6-01`.
+2. **B1/G2/C1** Mesurer une famille sémantique commune, sur un corpus
+   annoté et gelé avant analyse. Publier refus et dénominateurs par
+   configuration, avec identités et provenance croisées.
+   `CVA6-CORE-BUDGET-01`, `PR52-HIER-01`.
+3. **A1/G3** Importer une configuration officielle d'Ibex avec source
+   et version vérifiées, comparaison stricte du top et refus
+   documentés. Le même protocole précède OpenTitan.
+   `PR27-IMPORT-01`, `PR50-PIN-01`, `FUT-OT-01`.

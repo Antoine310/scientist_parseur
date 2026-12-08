@@ -797,3 +797,14 @@ accord complet sur ces champs, et 404 instances et 4 121 ports sur
 CVA6 RV64. Sept ancrages sont vérifiés sur le RV64, avec rejeu
 déterministe. Le RV32 demeure refusé. Les preuves et graphes CVA6
 complets restent ouverts. CI et certification à constater.
+
+## Deux signatures architecturales partagées
+
+Le [banc CVA6](cva6-shared-architectural-signature.md) réutilise les deux
+programmes de #203. Verilator 5.040 et l'adaptateur AXI observent deux
+signatures distinctes au même emplacement que l'oracle ISA et le banc
+OBI historique. Deux requêtes et quatre beats de lecture par image.
+Les contrôles négatifs refusent l'octet falsifié dans chaque copie de
+journal. La portée est l'effet mémoire dirigé. Le retrait, les loads,
+les variantes de latence et la branche restent ouverts. La revue A–K
+et les trois prochains travaux figurent dans le journal de pilotage.
