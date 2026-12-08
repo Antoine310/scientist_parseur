@@ -191,3 +191,15 @@ Le contrôle RV32 conserve ses erreurs. Les budgets et comportements
 des outils AST, graphe et MCP existants restent applicables à ces outils.
 Les comparaisons portent sur la structure déclarée et les interfaces.
 Le scénario ISA attend son propre contrat expérimental.
+
+### Résultat de la projection commune
+
+L'[inventaire natif](native-cpu-hierarchy.md) réconcilie 24 instances et
+822 déclarations de ports avec PR65 sur CV32E40P. Le RV64 expose 404
+instances et 4 121 déclarations de ports sous 1,6 Mo de sortie. Sept
+ancrages sources sont rapprochés. Le RV32 reste refusé. G1/G2
+progressent sur la hiérarchie active. A1 reste partiel car les
+includes transitifs et le pipeline historique sur le graphe CVA6
+restent ouverts. `CVA6-CORE-BUDGET-01` est partiellement traitée pour
+les identités et interfaces. Les dettes de performance, B1/C1/D1,
+le scénario E2 et les autres critères de la revue A–K restent ouverts.
