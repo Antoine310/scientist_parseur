@@ -13,6 +13,15 @@ from scripts.run_external_isa_pr214 import COMMIT, FIXTURE, SOURCES, pinned_sour
 from scripts.run_non_selection_literals_pr157 import load
 
 
+def build_reference(run):
+    compiler = subprocess.check_output(["cc", "--version"], text=True).splitlines()[0]
+    with (run / "build.log").open("w") as stream:
+        subprocess.run(["cc", "-std=gnu11", "-O2", "-Wall", "-Wextra", "-iquote", str(run), str(FIXTURE),
+                        "-o", str(run / "reference")], stdout=stream, stderr=subprocess.STDOUT,
+                       check=True, timeout=30)
+    return {"compiler": compiler, "build_log_sha256": file_sha(run / "build.log")}
+
+
 def execute(out, reports_root, source_root):
     if "official_sources" in out.parts or any(out.is_relative_to((ROOT / entry["destination"]).resolve())
                                               for entry in load_lock()):
@@ -24,12 +33,7 @@ def execute(out, reports_root, source_root):
                "formal_proof": "not_performed", "parents": {}, "cases": {}}
     try:
         pinned_sources(run, source_root)
-        summary["compiler"] = subprocess.check_output(["cc", "--version"], text=True).splitlines()[0]
-        with (run / "build.log").open("w") as stream:
-            subprocess.run(["cc", "-std=gnu11", "-O2", "-Wall", "-Wextra", "-iquote", str(run), str(FIXTURE),
-                            "-o", str(run / "reference")], stdout=stream, stderr=subprocess.STDOUT,
-                           check=True, timeout=30)
-        summary["build_log_sha256"] = file_sha(run / "build.log")
+        summary.update(build_reference(run))
         reports, directories = {}, {}
         for n in CAMPAIGNS:
             path, = (reports_root / f"pr{n}").glob("run-*/summary.json")

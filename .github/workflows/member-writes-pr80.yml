@@ -1312,6 +1312,11 @@ jobs:
           python -m pytest -q tests/test_core_illegal_pr240.py
           python -m scripts.run_core_memory_pr204 --out reports/pr240 --reports-root reports --illegal-load
 
+      - name: PR241 illegal trap with ISA memory effects by instruction
+        run: |
+          python -m pytest -q tests/test_illegal_isa_pr241.py
+          python -m scripts.run_illegal_isa_pr241 --out reports/pr241 --reports-root reports
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1850,3 +1855,7 @@ jobs:
             reports/pr240/**/summary.json
             reports/pr240/**/*.log
             reports/pr240/**/*.hex
+            reports/pr241/**/summary.json
+            reports/pr241/**/*.log
+            reports/pr241/**/mini-rv32ima.h
+            reports/pr241/**/LICENSE

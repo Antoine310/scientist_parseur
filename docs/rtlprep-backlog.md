@@ -1320,3 +1320,5 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR239-LSU-ERROR-BOUNDARY-01 · P1** — le [contrat #239](lsu-error-boundary-pr239.md) distingue les deux entrées d'erreur attachées à zéro dans le cœur épinglé et les fils de diagnostic locaux sous valuation symbolique. Poursuivre les exceptions accessibles dans cette configuration et leurs causes avant de composer une trace architecturale.
 
 - [~] **PR240-CORE-ILLEGAL-OLDER-LOAD-01 · P1** — le [contrat #240](core-illegal-after-load-pr240.md) lie un opcode réservé au flush, au maintien du load plus ancien et à l'absence de requête du store plus jeune dans quatre cas. Poursuivre la comparaison des effets avec un oracle ISA supportant l'exception illégale et la reprise MRET.
+
+- [~] **PR241-CORE-ILLEGAL-ISA-PROVENANCE-01 · P1** — le [contrat #241](core-illegal-external-isa-pr241.md) rapproche les PC/mots, la cause, la reprise et les effets mémoire des huit trajectoires de l'ISA indépendante. Poursuivre les traces d'engagement temporel et de retrait sous blocage, sans utiliser directement un compteur ID comme oracle de retraite.

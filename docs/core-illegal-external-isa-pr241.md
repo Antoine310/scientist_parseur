@@ -1,0 +1,7 @@
+# Référence ISA indépendante de l'exception illégale et de la reprise
+
+Le moteur `mini-rv32ima` épinglé à `84858f58cb41899705e2ff2d6ee3b2d5c0795bfe` exécute les deux images #240 avec l'adaptateur inchangé. Les octets de chaque image et leurs SHA-256 déterminent le partage de l'exécution externe pour les quatre profils de bus et de délai. Les 28 pas obtenus sur les deux images sont confrontés aux couples PC/mot de l'étage ID. Pour l'instruction réservée, le rapprochement exige le drapeau illégal sur le cœur et l'absence de l'événement `minstret` observé à ce point.
+
+L'adaptateur reçoit le code `3` via `MINIRV32_POSTEXEC`; le moteur écrit `trap - 1` dans `mcause`. Le seul nouveau code accepté concerne le mot réservé `0x00002063`. Le chemin attendu va de `0x118` à `0x200` et MRET reprend à `0x120`. Le moteur ne produit aucun effet mémoire pour l'instruction illégale ou le store écarté. Les callbacks sont attribués au pas ISA suivant comme dans #230 et comparés par PC, mot, sens, adresse, valeur et voies. Les huit trajectoires réconcilient 36 effets mémoire et quatre exceptions. Les quatre témoins NOP conservent le store intermédiaire.
+
+La référence, l'adaptateur et les rapports parents sont reliés par leurs empreintes. L'alignement des événements ID et des pas ISA documente ce flot. Les dates de retrait, les changements d'état internes invisibles aux signatures et les priorités entre exceptions et interruptions restent à mesurer.

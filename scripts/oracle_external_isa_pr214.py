@@ -2,7 +2,8 @@
 from scripts.oracle_core_boot_pr203 import BOOT
 
 
-def parse_trace(log, words):
+def parse_trace(log, words, *, trapped_instructions=None):
+    trap_codes = {0x73: 12} if trapped_instructions is None else trapped_instructions
     instructions, transactions = [], []
     for line in log.splitlines():
         event, *fields = line.split()
@@ -11,7 +12,7 @@ def parse_trace(log, words):
             index, offset = divmod(pc - BOOT, 4)
             assert not offset and 0 <= index < len(words) and words[index] == word
             assert not instructions or instructions[-1][2] == pc
-            assert trap == 0 or (word == 0x73 and trap == 12)
+            assert trap == 0 or trap_codes.get(word) == trap
             instructions.append([pc, word, next_pc, trap])
         elif event in ("REF_LOAD", "REF_STORE"):
             addr, width, value = int(fields[0], 16), int(fields[1]), int(fields[2], 16)

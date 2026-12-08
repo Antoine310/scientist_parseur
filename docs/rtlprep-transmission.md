@@ -603,3 +603,7 @@ Le [contrat #239](lsu-error-boundary-pr239.md) vérifie les deux attaches à zé
 ### Jalon #240 en brouillon
 
 Le [contrat #240](core-illegal-after-load-pr240.md) vérifie huit trajectoires avec opcode réservé ou NOP et load de un ou 32 fronts. Dans le profil direct retardé, l'exception est signalée au cycle 19, le load répond au cycle 51, et le handler est recherché au cycle 53. Cause 2, `mepc=0x118`, reprise `0x120` et quatre témoins positifs de store plus jeune. Rejeu Cloud `/workspace/work/resume-audits/pr240-illegal-final/run-dbsd_40d/summary.json`. La suite donne 3 883 tests réussis et dix ignorés. CI et audit d'archives restent à constater. Reprendre par l'oracle ISA de l'exception et l'attribution des événements et effets aux instructions conservées ou annulées.
+
+### Jalon #241 en brouillon
+
+Le [contrat #241](core-illegal-external-isa-pr241.md) confronte deux images externes, 28 pas ISA, huit trajectoires et 36 effets mémoire issus de #240. L'instruction illégale est attribuée au PC `0x118`, sa cause vaut 2 et MRET reprend à `0x120`. Rejeu Cloud `/workspace/work/resume-audits/pr241-isa-final/run-spv43jf0/summary.json`, retour #228 `/workspace/work/resume-audits/pr241-pipeline-isa-regression/run-dzzsersl/summary.json`. La suite donne 3 884 tests réussis et dix ignorés. CI et audit d'archives restent à constater. Reprendre par les événements architecturaux matériels observables et la comparaison de la retraite avec le moteur ISA sans déduire le retrait d'une observation ID.
