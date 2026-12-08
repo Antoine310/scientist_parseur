@@ -1,0 +1,73 @@
+module lsu_split_formal_pr235 #(parameter MUTATE_FIRST_BYTE = 0)(
+    input wire clk, rst_n, advance,
+    input wire [31:0] noise
+);
+    localparam FIRST_GRANT = 3'd0, FIRST_RESPONSE = 3'd1, SECOND_GRANT = 3'd2, SECOND_RESPONSE = 3'd3, FINISH = 3'd4;
+    (* anyconst *) reg [31:0] first_word, second_word;
+    (* anyconst *) reg [1:0] profile;
+    reg [2:0] phase;
+    reg waited;
+    wire req = phase <= SECOND_GRANT;
+    wire second = phase == FIRST_RESPONSE || phase == SECOND_GRANT;
+    wire grant = advance && (phase == FIRST_GRANT || phase == SECOND_GRANT);
+    wire response = advance && (phase == FIRST_RESPONSE || phase == SECOND_RESPONSE);
+    wire [31:0] rdata = response ? (phase == FIRST_RESPONSE ? first_word : second_word) : noise;
+    wire [1:0] size = profile == 0 ? 2'd0 : 2'd1;
+    wire [1:0] sign_extension = profile == 2 ? 2'd0 : 2'd1;
+    wire obi_req;
+    wire [31:0] lsu_value, buffered;
+    wire [1:0] pending, saved_size, saved_offset, saved_sign;
+    wire saved_store;
+    lsu_split_probe_pr235 dut(
+        .clk(clk), .rst_n(rst_n), .req(req), .second(second), .grant(grant), .response(response),
+        .size(size), .sign_extension(sign_extension), .rdata(rdata), .obi_req(obi_req),
+        .lsu_value(lsu_value), .buffered(buffered), .pending(pending),
+        .saved_size(saved_size), .saved_offset(saved_offset), .saved_sign(saved_sign), .saved_store(saved_store)
+    );
+
+    wire [7:0] low = MUTATE_FIRST_BYTE ? second_word[31:24] : first_word[31:24];
+    wire [15:0] half = {second_word[7:0], low};
+    wire [31:0] expected = profile == 0 ? {second_word[23:0], low} :
+                            profile == 1 ? {{16{half[15]}}, half} : {16'b0, half};
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            phase <= FIRST_GRANT;
+            waited <= 0;
+        end else begin
+            if (phase < FINISH && advance)
+                phase <= phase + 1'b1;
+            if (phase == SECOND_RESPONSE && !advance)
+                waited <= 1;
+        end
+    end
+
+    reg previous = 0;
+    initial assume(!rst_n);
+    always @($global_clock) begin
+        previous <= 1;
+        assume(profile < 3);
+        if (previous && rst_n != $past(rst_n))
+            assume(clk == $past(clk));
+        if (previous && rst_n) begin
+            assert(phase <= FINISH);
+            assert(pending == ((phase == FIRST_RESPONSE || phase == SECOND_RESPONSE) ? 2'd1 : 2'd0));
+            if (phase != FIRST_GRANT) begin
+                assert(saved_size == size && saved_offset == 3 && saved_sign == sign_extension && !saved_store);
+            end
+            if (grant)
+                assert(obi_req);
+            if (phase == SECOND_GRANT || phase == SECOND_RESPONSE)
+                assert(buffered == first_word);
+            if (phase == SECOND_RESPONSE && response) begin
+                assert(lsu_value == expected);
+                cover(profile == 0 && waited && lsu_value != 0);
+                cover(profile == 1 && waited && half[15]);
+                cover(profile == 2 && waited && half[15]);
+            end
+        end
+    end
+endmodule
+
+module lsu_split_formal_pr235_mutant(input wire clk, rst_n, advance, input wire [31:0] noise);
+    lsu_split_formal_pr235 #(1) altered(.clk(clk), .rst_n(rst_n), .advance(advance), .noise(noise));
+endmodule

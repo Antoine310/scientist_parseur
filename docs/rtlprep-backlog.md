@@ -1308,3 +1308,5 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR233-LSU-OBI-BYTE-LANES-FORMAL-01 · P1** — le [contrat #233](lsu-byte-lanes-formal-pr233.md) prouve l'égalité locale des champs de transaction avec le modèle d'octets. Il reste à observer les réponses différées de chaque battement et à établir la composition de la donnée sur plusieurs fronts.
 
 - [~] **PR234-CORE-SPLIT-LATENCY-ASSEMBLY-01 · P1** — le [contrat #234](core-split-latency-pr234.md) vérifie la capture et la conservation du premier mot sous délais asymétriques, puis la donnée finale LSU/WB. Poursuivre la preuve séquentielle du LSU, les effets physiques du premier battement et l'attribution d'une erreur mémoire.
+
+- [~] **PR235-LSU-SPLIT-ASSEMBLY-FORMAL-01 · P1** — le [contrat #235](lsu-split-load-formal-pr235.md) prouve l'assemblage LW/LH/LHU à l'offset 3 avec deux réponses arbitraires en données et en délai sous protocole local sériel. Poursuivre les grants concurrents avec une réponse, la provenance des erreurs et le retrait architectural.
