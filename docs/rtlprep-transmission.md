@@ -724,3 +724,12 @@ le RTL commun, données d'archives et inconnus. Les erreurs d'exécution
 restent au dénominateur. Les écarts appariés sont calculés par question et
 répétition. Tests sur contrôles synthétiques, sans nouvelle estimation
 d'effet MCP. Le premier modèle reste sous le seuil du contrôle de capacité.
+
+## Jalon du codeur de priorité
+
+Le [contrat](priority-encoder-contract.md) couvre huit configurations du
+codeur verilog-axis épinglé, quatre largeurs et deux ordres. Le Cloud a
+vérifié 600 vecteurs, une preuve SBY positive et le contre-exemple de
+l'oracle inversé. Les sorties de charge utile sur zéro restent hors
+contrat et leurs observations sont archivées. L'index et le graphe
+historiques conservent leur périmètre. CI et contre-audit à constater.
