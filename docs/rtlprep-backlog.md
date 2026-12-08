@@ -1326,3 +1326,5 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR242-MINSTRET-SPLIT-LOAD-TIMING-01 · P1** — le [contrat #242](core-split-load-minstret-pr242.md) relie l'événement du load fractionné à une variation de compteur dès le début de l'accès, plusieurs fronts avant la dernière réponse. Poursuivre les événements matériels de fin d'instruction, les annulations et l'attribution du retrait.
 
 - [~] **PR243-OFFICIAL-RVFI-COMPATIBILITY-01 · P1** — le [contrat #243](official-rvfi-compatibility-pr243.md) vérifie les ports du wrapper amont et enregistre le blocage de compilation du C++ du moniteur. Reprendre par la qualification d'un adaptateur aux signaux observables du cœur, sans substituer la seule valeur du compteur à la retraite.
+
+- [~] **PR244-OFFICIAL-RVFI-OBSERVATIONS-01 · P1** — le [contrat #244](official-rvfi-observations-pr244.md) exécute le moniteur officiel avec la génération C++ non découpée et recoupe les champs séparément. Poursuivre une trace candidate qui rende le prochain PC, les champs mémoire et le front de fin observables avec leur provenance, puis la qualifier contre l'ISA.

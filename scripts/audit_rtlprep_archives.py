@@ -1214,11 +1214,54 @@ def audit_rvfi_compatibility(archive):
     return {"unbound_inputs": ports["unbound_inputs"], "build_status": result["build_status"]}
 
 
+def audit_rvfi_observations(archive, revision):
+    from scripts.cv32e40p_pr63 import COMMIT, blob_bytes
+    from scripts.oracle_core_illegal_pr240 import PROGRAMS
+    from scripts.oracle_rvfi_observations_pr244 import SCOPE, bench_source, unbound_reads, verify
+    from scripts.run_rvfi_compatibility_pr243 import EXTRAS, INTERFACE, WRAPPER
+    from scripts.run_rvfi_observations_pr244 import FLAGS
+
+    summary = named(archive, "pr244/", "/summary.json")
+    root = summary.rsplit("/", 1)[0]
+    result = obj(archive, summary)
+    assert result["status"] == "passed" and result["scope"] == SCOPE
+    assert result["upstream_commit"] == COMMIT and result["extra_git_blobs"] == EXTRAS
+    assert result["retirement_trace"] == "not_established" and result["flags"] == FLAGS
+    raw = {name: archive.read(root + "/official_sources/" + name) for name in EXTRAS}
+    assert {name: blob_bytes(data) for name, data in raw.items()} == EXTRAS
+    assert result["unbound_inputs_referenced_in_body"] == unbound_reads(raw[INTERFACE].decode(), raw[WRAPPER].decode()) == []
+    fixture = source_bytes(revision, "tests/fixtures/cv32e40p_core_boot_pr203.sv")
+    monitor = source_bytes(revision, "tests/fixtures/rvfi_observer_pr244.svh")
+    assert (result["fixture_sha256"], result["monitor_sha256"]) == (sha256(fixture).hexdigest(), sha256(monitor).hexdigest())
+    bench = archive.read(root + "/bench.sv")
+    assert result["bench_sha256"] == sha256(bench).hexdigest() and bench == bench_source(fixture.decode(), monitor.decode()).encode()
+    assert result["build_log_sha256"] == sha256(archive.read(root + "/build.log")).hexdigest()
+    assert result["verilator"].startswith("Verilator 5.040 ")
+    parents = {}
+    for number in (240, 241):
+        name = named(archive, f"pr{number}/", "/summary.json")
+        raw = archive.read(name)
+        assert result["parents"][str(number)] == sha256(raw).hexdigest()
+        parents[number] = json.loads(raw)["cases"]
+    assert result["cases"].keys() == parents[240].keys() == parents[241].keys() and len(result["cases"]) == 8
+    facts = {}
+    for tag, case in result["cases"].items():
+        log = archive.read(root + "/" + tag + ".log")
+        assert sha256(log).hexdigest() == case["trace_sha256"]
+        name, mode = tag.rsplit("-", 1)
+        facts[tag] = verify(log.decode(), name, PROGRAMS[name], mode == "stalled", parents[241][tag])
+        assert all(case[k] == v for k, v in facts[tag].items())
+        assert all(parents[240][tag][k] == v for k, v in facts[tag]["verified_rtl"].items())
+    assert sum(len(c["memory_field_observations"]) for c in facts.values()) == 36
+    assert all(r["memory_data"] == [0, 0] for c in facts.values() for r in c["memory_field_observations"])
+    return facts
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Archive audit requires active assertions")
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("pr", type=int, choices=range(191, 244))
+    p.add_argument("pr", type=int, choices=range(191, 245))
     p.add_argument("head")
     p.add_argument("member", type=Path)
     p.add_argument("member_digest")
@@ -1259,6 +1302,8 @@ def main():
                     facts["illegal_isa"] = audit_illegal_isa(z, a.head)
                 if a.pr >= 243:
                     facts["rvfi_compatibility"] = audit_rvfi_compatibility(z)
+                if a.pr >= 244:
+                    facts["rvfi_observations"] = audit_rvfi_observations(z, a.head)
     print(json.dumps(facts))
 
 
