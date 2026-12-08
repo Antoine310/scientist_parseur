@@ -1,0 +1,7 @@
+# Preuve locale de l'assemblage à tous les offsets fractionnés du mot
+
+Le banc #236 rend symbolique l'offset de l'adresse dans le premier mot aligné. Les profils LW admettent les offsets 1, 2 et 3. Les profils LH et LHU admettent l'offset 3, seul demi-mot qui traverse la frontière dans ce contrat. Les deux mots de réponse et les attentes restent symboliques. Le banc permet le grant du deuxième battement au même front que la première réponse. Les deux modes historiques à l'offset 3 gardent leurs sélecteurs et leurs portées.
+
+La référence forme la suite des huit octets de réponse dans leur ordre d'adresse, puis prend les quatre octets du mot ou les deux octets du demi-mot. Le LSU et l'adaptateur OBI restent les sources officielles sous blobs `f9c4db4a85974ae6801b8525b194458e6f9fccad` et `b44fbeba123f5228a3cf3620dd81b5c0923a6c1f`. SBY/Z3 prouve les invariants de contrôle et l'assemblage par induction. Cinq témoins couvrent les trois offsets de LW ainsi que LH et LHU. Le contre-audit relit l'adresse à l'entrée RTL, la capture du premier mot, le grant et la réponse simultanés et les données de sortie. Il recalcule la sélection des octets indépendamment du moniteur. Le mutant substitue le second mot au premier et SBY produit un contre-exemple.
+
+Les simulations #231–234 couvrent séparément les trajectoires intégrées. Les réponses d'erreur, les propriétés d'atomicité et de visibilité des stores fractionnés, et la trace de retrait restent ouvertes.

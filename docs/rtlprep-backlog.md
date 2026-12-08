@@ -1312,3 +1312,5 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR235-LSU-SPLIT-ASSEMBLY-FORMAL-01 · P1** — le [contrat #235](lsu-split-load-formal-pr235.md) prouve l'assemblage LW/LH/LHU à l'offset 3 avec deux réponses arbitraires en données et en délai sous protocole local sériel. Poursuivre les grants concurrents avec une réponse, la provenance des erreurs et le retrait architectural.
 
 - [~] **PR236-LSU-SPLIT-OVERLAP-FORMAL-01 · P1** — le [contrat #236](lsu-overlapped-load-formal-pr236.md) couvre formellement le grant du deuxième battement au front de la première réponse et réconcilie le compteur et la donnée. Procéder aux autres offsets du load mot et aux conséquences d'une annulation ou d'une erreur.
+
+- [~] **PR237-LSU-SPLIT-WORD-OFFSETS-FORMAL-01 · P1** — le [contrat #237](lsu-split-assembly-offsets-pr237.md) couvre les offsets 1, 2 et 3 de LW ainsi que LH/LHU à l'offset 3. Continuer par la visibilité des effets de store avant et après chaque battement, puis reprendre les erreurs et la retraite architecturale.

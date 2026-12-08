@@ -9,10 +9,10 @@ LATENCY = {"first": (8, 1), "second": (1, 8)}
 PROGRAMS = {f"split_{kind}_{phase}": words for kind, words in IMAGES.items() for phase in LATENCY}
 
 
-def assembled_value(first, second, width, extend):
-    """Reassemble an offset-three load from two little-endian response words."""
-    payload = first.to_bytes(4, "little")[3:] + second.to_bytes(4, "little")[:width - 1]
-    return int.from_bytes(payload, "little", signed=extend) & 0xFFFFFFFF
+def assembled_value(first, second, width, extend, *, offset=3):
+    """Reassemble a load from two little-endian response words."""
+    bytes_in_order = first.to_bytes(4, "little") + second.to_bytes(4, "little")
+    return int.from_bytes(bytes_in_order[offset:offset + width], "little", signed=extend) & 0xFFFFFFFF
 
 
 def verify(log, name, words, stalled):
