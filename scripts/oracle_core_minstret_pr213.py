@@ -10,6 +10,13 @@ def counter_step(previous, inhibit, event):
     return (previous + int(bool(event) and not inhibit)) & 0xFFFFFFFFFFFFFFFF
 
 
+def parse_sample(line):
+    _, cycle, inhibit, after_inhibit, event, before, after, addr, write, read, valid = line.split()
+    cycle, inhibit, after_inhibit, event, write, valid = map(int, (cycle, inhibit, after_inhibit, event, write, valid))
+    before, after, addr, read = (int(value, 16) for value in (before, after, addr, read))
+    return [cycle, inhibit, after_inhibit, event, before, after, addr, write, read, valid]
+
+
 def verify(log, name, words, stalled):
     if words != PROGRAMS[name]:
         raise ValueError(f"unrecognized firmware for {name}")
@@ -18,9 +25,7 @@ def verify(log, name, words, stalled):
         if not line.startswith("CPU_MINSTRET "):
             bus.append(line)
             continue
-        _, cycle, inhibit, after_inhibit, event, before, after, addr, write, read, valid = line.split()
-        cycle, inhibit, after_inhibit, event, write, valid = map(int, (cycle, inhibit, after_inhibit, event, write, valid))
-        before, after, addr, read = (int(value, 16) for value in (before, after, addr, read))
+        cycle, inhibit, after_inhibit, event, before, after, addr, write, read, valid = parse_sample(line)
         assert {inhibit, after_inhibit, event, write, valid} <= {0, 1}
         assert after == counter_step(before, inhibit, event)
         assert not (write and addr in (0xB02, 0xB82))

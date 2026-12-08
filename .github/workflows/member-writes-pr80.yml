@@ -1317,6 +1317,11 @@ jobs:
           python -m pytest -q tests/test_illegal_isa_pr241.py
           python -m scripts.run_illegal_isa_pr241 --out reports/pr241 --reports-root reports
 
+      - name: PR242 qualified ID counter event and delayed split load response
+        run: |
+          python -m pytest -q tests/test_core_counter_memory_pr242.py
+          python -m scripts.run_core_memory_pr204 --out reports/pr242 --reports-root reports --counter-memory
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1859,3 +1864,6 @@ jobs:
             reports/pr241/**/*.log
             reports/pr241/**/mini-rv32ima.h
             reports/pr241/**/LICENSE
+            reports/pr242/**/summary.json
+            reports/pr242/**/*.log
+            reports/pr242/**/*.hex
