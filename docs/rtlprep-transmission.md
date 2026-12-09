@@ -1141,3 +1141,13 @@ complet. Quinze affirmations portent sur une information
 indisponible. Les barèmes historiques sont conservés.
 Les deux tests ciblés et le diagnostic Cloud réussissent.
 CI et audit du nouveau brouillon à consigner.
+
+## 9 décembre 2026 — paquets factoriels I1 (#284)
+
+Huit nouvelles questions publiques et 32 paquets ont été gelés.
+Le contrôle Cloud vérifie l'orthogonalité de l'enum de citations
+et de la consigne de portée. Les faits, les distracteurs,
+l'ordre et les questions sont identiques dans les quatre
+modalités. Les 18 occurrences de fiches gardent leur provenance
+dans les reçus de préparation. L'oracle reste à part. CI et
+audit à consigner. Le prochain jalon exécute les 32 essais.

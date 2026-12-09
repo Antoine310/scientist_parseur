@@ -192,6 +192,16 @@ jobs:
           name: rtlprep-citation-diagnostics
           if-no-files-found: error
           path: reports/citation-diagnostics.json
+      - name: Prepare the controlled citation and abstention packets
+        run: |
+          python -m pytest -q tests/test_citation_abstention_packets.py
+          python -m scripts.prepare_citation_abstention_pilot --out reports/citation-abstention-packets
+      - name: Preserve the factorial packets and provenance bindings
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-citation-abstention-packets
+          if-no-files-found: error
+          path: reports/citation-abstention-packets/
       - name: Upload reports if integration fails
         if: failure()
         uses: actions/upload-artifact@v4
