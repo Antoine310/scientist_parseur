@@ -882,3 +882,12 @@ incluant des directives imbriquées. Le profil CV32E40P n'a ouvert
 aucun header. Le cas de fixture imbriqué, la branche inactive et le
 refus par empreinte altérée sont contrôlés par pytest. L'empreinte du
 graphe historique conserve son contrat. CI et audit à consigner.
+
+## 9 décembre 2026 — deux signatures ISA sur Ibex (#266)
+
+Verilator 5.040 reproduit les images #203 sur `ibex_core` et la
+banque de registres FF officielle. Deux signatures de 4 et 5 à
+`0x40`, deux refus de signature mutée et 22 associations
+d'instructions entre grant et réponse. Les preuves historiques
+restent intactes. CI et audit à consigner. La prochaine extension
+porte sur le load aligné et les deux délais de réponse #204.

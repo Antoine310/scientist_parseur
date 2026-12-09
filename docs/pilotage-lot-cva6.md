@@ -406,3 +406,15 @@ déclarées. Le nouveau reçu reste distinct de l'index et du graphe.
 
 Les essais visent le mode RV32I sans activation CHERIoT ni RVFI.
 L'évaluation finale des agents et le corpus réservé restent ouverts.
+
+### Signatures communes sur Ibex
+
+Le banc Verilator relie `ibex_core` à la banque de registres FF
+officielle du même commit. Le programme entre à `0x80` sur ce
+cœur. Les deux images #203 sont identiques aux images utilisées sur
+CV32E40P et CVA6. Les deux exécutions Cloud observent 11 requêtes et
+11 réponses d'instruction, puis les valeurs 4 et 5 à `0x40` avec
+les quatre octets activés. La réponse data arrive au cycle 10.
+Chaque octet terminal perturbé est refusé. Les cycles n'ont de sens
+que dans le banc de chaque cœur. L'instrumentation vise les
+interfaces et ne qualifie pas le retrait.
