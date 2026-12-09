@@ -862,3 +862,13 @@ propre à la liste historique. Le reçu d'inventaire des entrées
 directes est indépendant de l'élaboration. CI et audit à consigner
 dans la PR. Le prochain jalon résout les primitives exigées pour la
 configuration native RV32 par défaut d'`ibex_core`.
+
+## 9 décembre 2026 — Ibex RV32 natif strict (#264)
+
+Deux projections Cloud déterministes de la configuration par défaut
+d'`ibex_core` sur Slang 12.1.0. 32 instances, 813 ports et dix ancres
+contre le RTL épinglé. Le retrait d'`ibex_pkg.sv` est refusé avec un
+diagnostic de paquet inconnu. Le premier essai, qui retirait
+`prim_mubi_pkg.sv`, compile toujours et reste consigné comme une
+limite de la notion de dépendance. CI et audit à consigner. La suite
+vise la provenance des includes ouverts par le compilateur.

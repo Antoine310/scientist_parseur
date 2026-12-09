@@ -35,6 +35,6 @@ def verify(snapshot, root):
         if (actual is None or (actual["parent"], actual["module"], actual["source"]["line"])
                 != ("ibex_core", module, line) or Path(actual["source"]["file"]) != root / TOP_FILE):
             raise ValueError(f"Ibex direct child does not match its pinned source: {child}")
-    if any("gen_cheriot" in name for name in instances):
-        raise ValueError("An active CHERIoT instance escaped the declared default scope")
+    if "= BaseIsaRV32I," not in (root / TOP_FILE).read_text().splitlines()[17]:
+        raise ValueError("Pinned Ibex base ISA default changed")
     return {"anchored_ports": len(PORTS), "anchored_direct_children": len(CHILDREN)}
