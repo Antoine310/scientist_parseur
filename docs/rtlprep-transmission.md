@@ -872,3 +872,13 @@ diagnostic de paquet inconnu. Le premier essai, qui retirait
 `prim_mubi_pkg.sv`, compile toujours et reste consigné comme une
 limite de la notion de dépendance. CI et audit à consigner. La suite
 vise la provenance des includes ouverts par le compilateur.
+
+## 9 décembre 2026 — provenance des includes natifs (#265)
+
+Le Cloud rapproche les tampons Slang des blobs Git et des directives
+originales sur trois profils. CVA6 RV64 donne 20 ouvertures sur sept
+headers. Ibex donne 71 ouvertures à 26 sites sur cinq headers,
+incluant des directives imbriquées. Le profil CV32E40P n'a ouvert
+aucun header. Le cas de fixture imbriqué, la branche inactive et le
+refus par empreinte altérée sont contrôlés par pytest. L'empreinte du
+graphe historique conserve son contrat. CI et audit à consigner.

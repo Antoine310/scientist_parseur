@@ -102,3 +102,24 @@ endmodule
     assert "input_bindings" not in project(design)
     with pytest.raises(ValueError, match="Unresolved input bindings"):
         project(design, input_bindings=(("top.child", "absent"),))
+
+
+def test_native_include_buffers_distinguish_nested_and_inactive_paths(tmp_path):
+    from scripts.check_cpu_include_provenance import verify
+    from scripts.rtl_fixtures import blob_sha
+
+    manifest = fixture(tmp_path, '`include "first.svh"\nmodule top; endmodule\n')
+    (tmp_path / "first.svh").write_text(
+        '`include "second.svh"\n`ifdef INACTIVE\n`include "missing.svh"\n`endif\n'
+    )
+    (tmp_path / "second.svh").write_text("// nested\n")
+    design = load_design(manifest)
+    assert "include_buffers" not in project(design)
+    rows = project(design, include_buffers=True)["include_buffers"]
+    tree = {name: ("blob", blob_sha(tmp_path / name)) for name in
+            ("circuit.sv", "first.svh", "second.svh")}
+    result = verify(rows, tmp_path, tree, (("first.svh", 1, "second.svh"),))
+    assert (result["opens"], result["sites"], result["headers"]) == (2, 2, 2)
+    rows[0]["sha256"] = "0" * 64
+    with pytest.raises(ValueError, match="buffer digest"):
+        verify(rows, tmp_path, tree, ())
