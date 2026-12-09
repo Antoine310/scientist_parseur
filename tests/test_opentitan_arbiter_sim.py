@@ -19,3 +19,13 @@ def test_fixed_arbiter_distinguishes_validity_and_grant():
 def test_invalid_payload_only_qualifies_when_valid():
     with pytest.raises(ValueError, match="selected index or payload"):
         verify(TRACE.replace("1 2 1 02", "1 2 1 03"), VECTORS, 3)
+
+
+@pytest.mark.parametrize("n", [3, 5, 8])
+def test_ppc_reference_retains_a_blocked_selection_and_wraps(n):
+    from scripts.oracle_opentitan_ppc_sim import choices, vectors
+
+    result = list(choices(vectors(n), n))
+    assert result[:5] == [None, None, n - 1, n - 1, n - 1]
+    assert result[5:5 + n + 2] == [*range(n), 0, 1]
+    assert result[-6:] == [None, n - 1, 0, 0, n - 1, None]
