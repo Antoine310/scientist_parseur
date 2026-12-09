@@ -130,8 +130,8 @@ jobs:
           name: rtlprep-evidence-selection-mcp
           if-no-files-found: error
           path: reports/evidence-selection-mcp.json
-      - name: Reconcile recorded local model calibration receipts
-        run: python -m scripts.check_paired_evidence_run --out reports/evidence-model-pilot.json
+      - name: Reconcile recorded calibration and paired model trials
+        run: python -m scripts.check_paired_evidence_run --packets reports/evidence-tasks/packets --out reports/evidence-model-pilot.json
       - name: Preserve the eligibility gate and paired model audit
         uses: actions/upload-artifact@v4
         with:

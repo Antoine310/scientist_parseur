@@ -1,0 +1,177 @@
+{
+  "scope": "public_paired_development_run",
+  "configuration": {
+    "revision": "f74adce6aa16316c625447af059dbebe4983757c",
+    "weights_sha256": "724fb256bec1ff062b2f65e4569e871ad2e95ab2a3989723d1769c54294730b7",
+    "runtime": "b13072-ad10e73c0",
+    "context": 8192,
+    "options": {
+      "temperature": 0.0,
+      "seed": 279,
+      "max_tokens": 128,
+      "cache_prompt": false
+    },
+    "response_formats": [
+      {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "answer",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "answer": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "citations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 3
+              }
+            },
+            "required": [
+              "answer",
+              "citations"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "answer",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "answer": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "citations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 3
+              }
+            },
+            "required": [
+              "answer",
+              "citations"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  },
+  "calibration_sha256": "34fd89135728f148849d52f7687841d4d8d1696d80c246c3d08d7fa90f6046d6",
+  "packet_receipt_sha256": "22f64234ac3283e4b48d88ac096187dad156c41f80c0032336b5c54bd81d60c1",
+  "order": [
+    [
+      "three_core_agreement",
+      "grouped_text"
+    ],
+    [
+      "encoder_zero_payload",
+      "grouped_json"
+    ],
+    [
+      "cv32_retirement_cycle",
+      "flat"
+    ],
+    [
+      "cv32_retirement_cycle",
+      "grouped_text"
+    ],
+    [
+      "ibex_word_difference",
+      "grouped_json"
+    ],
+    [
+      "ibex_cva6_internal_timing",
+      "grouped_text"
+    ],
+    [
+      "cva6_wait",
+      "flat"
+    ],
+    [
+      "encoder_proof",
+      "flat"
+    ],
+    [
+      "three_core_agreement",
+      "flat"
+    ],
+    [
+      "encoder_zero_payload",
+      "grouped_text"
+    ],
+    [
+      "encoder_zero_payload",
+      "flat"
+    ],
+    [
+      "three_core_agreement",
+      "grouped_json"
+    ],
+    [
+      "ibex_word_difference",
+      "flat"
+    ],
+    [
+      "ibex_cva6_internal_timing",
+      "grouped_json"
+    ],
+    [
+      "encoder_proof",
+      "grouped_text"
+    ],
+    [
+      "total_loads",
+      "flat"
+    ],
+    [
+      "cva6_wait",
+      "grouped_text"
+    ],
+    [
+      "total_loads",
+      "grouped_json"
+    ],
+    [
+      "encoder_proof",
+      "grouped_json"
+    ],
+    [
+      "ibex_word_difference",
+      "grouped_text"
+    ],
+    [
+      "ibex_cva6_internal_timing",
+      "flat"
+    ],
+    [
+      "cva6_wait",
+      "grouped_json"
+    ],
+    [
+      "total_loads",
+      "grouped_text"
+    ],
+    [
+      "cv32_retirement_cycle",
+      "grouped_json"
+    ]
+  ]
+}

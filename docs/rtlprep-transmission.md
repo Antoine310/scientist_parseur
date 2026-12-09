@@ -1068,3 +1068,18 @@ a démarré sur le 3B, avec un paquet par essai et cache désactivé.
 À ce jalon, le score des 24 essais et le contre-audit complet
 restent en cours. Le corpus public sert au développement et ne
 permet pas une conclusion sur du matériel inédit.
+
+### Résultat enregistré du pilote #279
+
+Les 24 sorties brutes du 3B et les deux calibrations sont
+versionnées. Les trois vues donnent 4/8, 3/8 et 3/8 réponses
+exactes, et 2/8, 1/8 et 0/8 réponses exactes avec toutes leurs
+citations. Le modèle donne une réponse aux trois questions
+insuffisamment étayées dans chaque vue. Les tokens d'entrée
+effectifs sont 30 370, 16 176 et 17 598. Le pilote étaye une
+économie d'entrée pour les deux vues factorisées sur ce
+corpus. L'incertitude hors corpus et l'abstention restent
+ouvertes. Les neuf PR précédentes de ce lot sont certifiées
+pré-fusion. Le dernier commit #279 attend la CI et le
+contre-audit. La [revue A–K](pilotage-representation-opentitan.md#revue-ak-après-les-dix-brouillons)
+conserve tous les axes et leurs dettes.

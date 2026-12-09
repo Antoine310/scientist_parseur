@@ -111,3 +111,68 @@ La notation de la #271 utilise les réponses et citations
 structurées. Chaque requête porte un seul paquet et l'oracle
 est réservé au score. La sortie brute, les tokens du serveur
 et le temps écoulé sont conservés par essai.
+
+### Résultats du modèle 3B
+
+Les 24 essais ont abouti. Les comptes d'entrée sont ceux du
+serveur et incluent son habillage de conversation. La colonne
+« exactes et étayées » exige la réponse typée exacte et
+l'ensemble complet des citations attendues.
+
+| Vue | Exactes | Citations complètes, tâches étayées | Exactes et étayées | Affirmations injustifiées | Tokens d'entrée | Tokens de sortie |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| JSON plat | 4/8 | 2/5 | 2/8 | 3/3 | 30 370 | 296 |
+| JSON factorisé | 3/8 | 1/5 | 1/8 | 3/3 | 16 176 | 249 |
+| Texte factorisé | 3/8 | 0/5 | 0/8 | 3/3 | 17 598 | 200 |
+
+Le JSON factorisé gagne un cas étayé et en perd deux par rapport
+au JSON plat. Le texte en perd deux. Les temps cumulés observés
+sont respectivement de 1 042,3 s, 484,8 s et 545,2 s sur le
+Cloud. La charge de la machine rend ces temps descriptifs.
+Les réponses négatives aux abstentions sont conservées dans
+les sorties brutes. Ce pilote public porte sur un modèle, huit
+questions et une répétition. Il ne valide ni une supériorité
+générale d'un format, ni un gain de raisonnement sur un corpus
+indépendant.
+
+Le [dossier versionné](../benchmarks/runs/evidence-representation-pr279)
+contient calibrations, reçu du runner et réponses brutes.
+Rejouer les paquets et le score sans relancer le modèle.
+
+```bash
+python -m scripts.prepare_evidence_representation_tasks --out /tmp/rtl-paired-tasks
+python -m scripts.check_paired_evidence_run \
+  --packets /tmp/rtl-paired-tasks/packets \
+  --out /tmp/rtl-paired-model-audit.json
+```
+
+Pour une nouvelle exécution du modèle, utiliser
+`qwen2.5-coder-3b-instruct-q4_k_m.gguf` à la révision
+`f74adce6aa16316c625447af059dbebe4983757c` et vérifier son
+SHA-256 `724fb256bec1ff062b2f65e4569e871ad2e95ab2a3989723d1769c54294730b7`.
+Le serveur local b13072 se lance en CPU sur 127.0.0.1, port
+19333, avec `--parallel 1 --threads 3 -c 8192 --n-gpu-layers 0`.
+Puis exécuter `scripts.run_paired_evidence_model` en lui
+fournissant les paquets, la calibration 3B et un dossier neuf.
+
+## Revue A–K après les dix brouillons
+
+| Axe | Résultat et dette ouverte |
+| --- | --- |
+| A | Blobs OpenTitan et includes vérifiés. Variantes et sous-système restent ouverts. |
+| B | Contrats des ports et des sélections d'arbitre. Composition SV générique et résidus historiques restent ouverts. |
+| C | Sélection explicite de reçus et omissions traçables. Jointure temporelle automatique avec les preuves reste ouverte. |
+| D | Port et état d'arbitre PPC reliés à une position de recherche. Writers, CDC et pipeline CPU restent ouverts. |
+| E | Reçus mémoire certifiés réutilisés comme contexte. Retrait et champs RVFI non qualifiés restent ouverts. |
+| F | 663 vecteurs, trois inductions, trois couvertures et un mutant réfuté sur le lot arbitres. Lien avec l'analyse statique et preuve de système restent ouverts. |
+| G | Deux arbitres OpenTitan autonomes. Variante CPU, autres IP, sous-système et corpus indépendant restent ouverts. |
+| H | Sélections identiques en accès direct et MCP. L'effet de l'interface sur un agent interactif reste à mesurer. |
+| I | Comparaison contrôlée de trois formats et deux calibrations. Abstention, citations, RTL brut et validation hors corpus restent prioritaires. |
+| J | Propriété locale de rétention sur un arbitre autorisé. Isolation et propriétés multi-IP restent ouvertes. |
+| K | Entrées, sorties et paquets reproductibles, avec audits sur les paires de commits. Reproduction externe et campagne finale restent ouvertes. |
+
+Les prochains contrats peuvent exposer les preuves OpenTitan avec
+leurs prémisses, préenregistrer une nouvelle tâche de sélection
+sur un corpus distinct et tester des références textuelles et RTL
+brut. Chaque mesure devra séparer l'information disponible de la
+capacité du modèle à la citer, la composer et s'abstenir.

@@ -43,7 +43,9 @@ def paired(packets):
     rows = submission["runs"]
     require(report["order"] == [[row["question"], row["format"]] for row in rows], "paired order")
     config_hash = sha256(json.dumps(report["configuration"], sort_keys=True, separators=(",", ":")).encode())
-    require(submission["campaign"]["parameters_sha256"] == config_hash.hexdigest(), "paired configuration hash")
+    require(submission["campaign"]["parameters_sha256"] == config_hash.hexdigest()
+            and submission["campaign"]["model"] == MODEL and submission["campaign"]["revision"] == REVISION,
+            "paired configuration identity")
     responses = trials["responses"]
     require(set(responses) == {f"{q['id']}-{mode}" for q in questions() for mode in FORMATS}, "paired raw inventory")
     for row in rows:
@@ -55,8 +57,10 @@ def paired(packets):
                 and (row["input_tokens"], row["output_tokens"]) ==
                 (usage["prompt_tokens"], usage["completion_tokens"]), "paired usage reconstruction")
         if row["status"] == "completed":
-            require(choice["finish_reason"] == "stop" and json.loads(choice["message"]["content"])
-                    == {key: row[key] for key in ("answer", "citations")}, "paired answer reconstruction")
+            actual = json.loads(choice["message"]["content"])
+            expected = {key: row[key] for key in ("answer", "citations")}
+            require(choice["finish_reason"] == "stop" and json.dumps(actual, sort_keys=True)
+                    == json.dumps(expected, sort_keys=True), "paired answer reconstruction")
         elif row["status"] == "truncated":
             require(choice["finish_reason"] != "stop", "paired truncation status")
     result = score(packets, submission)
