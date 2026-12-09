@@ -91,3 +91,23 @@ muté qui n'avance plus après le grant échoue en BMC. Les
 entrées sont binaires. La preuve reste locale à l'arbitre.
 L'équité du système, le traitement des X/Z et les autres
 paramétrages restent ouverts.
+
+## Pilote de consommation des vues par un modèle calibré
+
+Le seuil et les huit contrôles reprennent la #250. Il faut
+au moins 7/8 et aucune affirmation sur une information
+indisponible. Qwen2.5 Coder 1,5B Q4_K_M obtient 6/8 avec
+une affirmation insuffisamment étayée. Le modèle 3B Q4_K_M
+obtient 8/8, avec les réponses des deux calibrations conservées.
+Les deux exécutions utilisent llama.cpp b13072 sur CPU, trois
+threads, un slot et un contexte de 8 192 tokens.
+
+Le seul modèle qualifié prend les 24 paquets publics de la
+#270. Le runner mélange l'ordre des couples format-question
+avec la graine 279. Les paramètres sont fixes et la réutilisation
+du cache de prompt est désactivée. Le plafond de score est
+de 6 000 tokens d'entrée et 128 tokens de sortie par essai.
+La notation de la #271 utilise les réponses et citations
+structurées. Chaque requête porte un seul paquet et l'oracle
+est réservé au score. La sortie brute, les tokens du serveur
+et le temps écoulé sont conservés par essai.

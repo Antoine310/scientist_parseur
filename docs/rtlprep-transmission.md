@@ -1058,3 +1058,13 @@ sur le masque et les ports du véritable PPC, après le reset
 initial échantillonné. La donnée garde la portée des cycles
 avec sélection valide. CI et audit à consigner. La fin de lot
 revient à l'évaluation appariée du corpus I1.
+
+## 9 décembre 2026 — pilote LLM calibré et publication intermédiaire (#279)
+
+Les deux calibrations Cloud sont conservées. Qwen2.5 Coder
+1,5B obtient 6/8 avec une affirmation injustifiée. La version
+3B obtient 8/8 et franchit le seuil prédéfini. Le runner apparié
+a démarré sur le 3B, avec un paquet par essai et cache désactivé.
+À ce jalon, le score des 24 essais et le contre-audit complet
+restent en cours. Le corpus public sert au développement et ne
+permet pas une conclusion sur du matériel inédit.
