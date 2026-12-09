@@ -842,3 +842,13 @@ avec trois cycles libres entre beats. La fenêtre se termine au cycle
 délai déclaré incompatible avec le journal. CI et audit à consigner
 dans la PR. Le prochain lot compare des liaisons de ports fondées sur
 les sources épinglées de CV32E40P et CVA6.
+
+## 9 décembre 2026 — jointure exacte de liaisons de ports (#262)
+
+Le backend natif produit un reçu ciblé sur 16 ports dans les mêmes
+configurations CV32E40P et CVA6 que la #257. Les annotations gelées
+retrouvent six liaisons et deux refus par cœur sur le Cloud, avec
+provenance d'usage et de déclaration. Le mode historique du projecteur
+est préservé. Le reçu est séparé du graphe et l'audit de son archive CI
+reste à consigner. Le prochain volet prépare l'import explicite
+d'Ibex sur un périmètre épinglé.

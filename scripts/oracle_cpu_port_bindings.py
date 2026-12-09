@@ -24,3 +24,35 @@ CVA6 = (
     ("ex_stage_i", "clk_i", 1005, "clk_i", 324),
     ("ex_stage_i", "rst_ni", 1006, "rst_ni", 326),
 )
+
+
+def verify(rows, root, top, relative, anchors):
+    from pathlib import Path
+    import re
+
+    file = root / relative
+    lines = file.read_text().splitlines()
+    actual = {(row["instance"], row["port"]): row for row in rows}
+    keys = {(f"{top}.{child}", port) for child, port, *_ in anchors}
+    if set(actual) != keys or len(actual) != len(rows):
+        raise ValueError(f"{top} binding population differs from the predeclared anchors")
+
+    def verify_location(location, number, name):
+        if (location is None or Path(location["file"]) != file or location["line"] != number
+                or re.search(rf"\b{re.escape(name)}\b", lines[number - 1]) is None):
+            raise ValueError(f"Binding provenance mismatch at {relative}:{number}")
+
+    for child, port, use_line, expected, declaration in anchors:
+        row = actual[(f"{top}.{child}", port)]
+        status = "bound" if declaration is not None else expected
+        if row["status"] != status:
+            raise ValueError(f"Binding class mismatch at {child}.{port}")
+        verify_location(row["use"], use_line, port)
+        if declaration is not None:
+            if row["parent_symbol"] != f"{top}.{expected}":
+                raise ValueError(f"Bound parent symbol changed at {child}.{port}")
+            verify_location(row["declaration"], declaration, expected)
+        elif {"parent_symbol", "declaration"} & row.keys():
+            raise ValueError(f"Refusal carries a binding at {child}.{port}")
+    return {"anchors": len(rows), "bound": sum(row["status"] == "bound" for row in rows),
+            "refused": sum(row["status"] != "bound" for row in rows)}

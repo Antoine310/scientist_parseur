@@ -81,3 +81,24 @@ def test_member_budget_refuses_instead_of_truncating(tmp_path, monkeypatch):
     monkeypatch.setattr("rtlprep.native_hierarchy.MAX_INSTANCES", 1)
     with pytest.raises(ValueError, match="instance_identity_count_budget"):
         project(load_design(design))
+
+
+def test_selected_input_bindings_preserve_refusals_and_parent_identity(tmp_path):
+    design = load_design(fixture(tmp_path, """module leaf(input logic a, b, output logic y); endmodule
+module top(input logic a);
+  wire local_name;
+  leaf child(.a, .b(~a), .y(local_name));
+endmodule
+"""))
+    targets = tuple(("top.child", port) for port in ("a", "b", "y"))
+    data = project(design, input_bindings=targets)
+    direct, expression, output = data["input_bindings"]
+    assert direct["parent_symbol"] == "top.a"
+    assert direct["use"]["line"] == 4 and direct["declaration"]["line"] == 2
+    assert [row["status"] for row in (direct, expression, output)] == [
+        "bound", "not_simple_name", "not_input"
+    ]
+    assert "parent_symbol" not in expression and "parent_symbol" not in output
+    assert "input_bindings" not in project(design)
+    with pytest.raises(ValueError, match="Unresolved input bindings"):
+        project(design, input_bindings=(("top.child", "absent"),))

@@ -160,6 +160,7 @@ jobs:
           python -m pip install -e '.[dev,hierarchy]'
           python -m pytest -q tests/test_native_hierarchy.py
           python -m scripts.check_native_cpu_hierarchy --cva6 upstream_cva6_core --cv32 upstream_cv32e40p_hierarchy --out reports/native-cpu-hierarchy
+          python -m scripts.check_cpu_port_bindings --manifests reports/native-cpu-hierarchy --cva6 upstream_cva6_core --cv32 upstream_cv32e40p_hierarchy --output reports/native-cpu-hierarchy/port-bindings.json
       - name: Preserve the CPU hierarchy comparison
         uses: actions/upload-artifact@v4
         with:
@@ -167,6 +168,7 @@ jobs:
           if-no-files-found: error
           path: |
             reports/native-cpu-hierarchy/comparison.json
+            reports/native-cpu-hierarchy/port-bindings.json
             reports/native-cpu-hierarchy/*/rtl_hierarchy.json
             reports/native-cpu-hierarchy/cv32e40p-historical/rtl_index.json
             reports/native-cpu-hierarchy/*/measurement.json
