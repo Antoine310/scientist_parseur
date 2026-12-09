@@ -1,12 +1,29 @@
 # RTLPrep — Feuille de route de pilotage A–K, après PR244
 
-Version 1.0 — 8 décembre 2026. Proposition de pilotage à valider par Antoine.
+Version 1.1 — 9 décembre 2026. Clarification de la finalité ; bilan et jalons de la version 1.0 du 8 décembre conservés.
 
 ## 0. Objet et règles de lecture
 
 Ce document complète, sans remplacer, la [roadmap historique](roadmap.md), la [roadmap après PR95](roadmap-after-pr95.md), la [roadmap A–K après PR125](roadmap-after-pr125.md), le [backlog](rtlprep-backlog.md), la [transmission](rtlprep-transmission.md) et l'[historique CI](ci-history.md). Les identifiants de dette, contrats, limites et priorités historiques restent valides. Une priorité nouvelle ne déclassera pas silencieusement une dette P0/P1/P2/P3. Toute évolution de périmètre doit être motivée et approuvée. Le backlog reste le registre exhaustif : les exemples de dettes ci-dessous ne sont pas une liste fermée.
 
 Objectif doctoral : construire un moteur déterministe, générique et reproductible de compréhension du RTL, produisant des connaissances vérifiables pour les agents IA, notamment en cybersécurité matérielle. L'IA consomme les résultats ; elle ne remplace ni l'analyseur, ni l'oracle, ni les preuves. Le graphe est une vue de la connaissance, pas nécessairement son unique représentation. Pas d'IR ou de refonte sans bénéfice mesuré.
+
+### 0.1. Finalité scientifique — clarification du 9 décembre 2026
+
+**RTLPrep vise à transformer le code RTL original en représentations de l'information matérielle potentiellement plus efficaces pour les LLM que la lecture directe du code source.** Le RTL reste la référence de vérité et le point de retour pour toute vérification. Il n'est pas nécessairement la représentation la plus adaptée aux tâches de compréhension et de raisonnement d'un modèle de langage.
+
+La contribution centrale à étudier est donc la préparation et la représentation des connaissances matérielles pour les agents, et non le seul développement d'un analyseur, d'un simulateur, d'un catalogue de preuves ou d'un serveur MCP. Les analyses déterministes, l'élaboration, les simulations, les preuves formelles et la généralisation servent à produire et valider des informations fiables, transférables et utiles. MCP est un canal de consultation, pas une preuve d'efficacité ni une représentation imposée.
+
+- Préserver les identités, types, largeurs, hiérarchie, dépendances, expressions, gardes, priorités, états et relations temporelles, configurations, sources, hypothèses et limites selon les contrats disponibles. Ne jamais présenter une abstraction partielle comme une sémantique complète.
+- Étudier plusieurs vues produites automatiquement à partir des mêmes sources et faits : code ciblé, index/AST, relations typées ou graphe, expressions normalisées, règles de transition, JSON structuré, vues textuelles compactes et combinaisons hybrides. La représentation interne et la sérialisation présentée au LLM peuvent être différentes. Ne pas imposer une nouvelle IR, une refonte ou un format unique sans mesurer leur intérêt.
+- Sélectionner à la demande les informations pertinentes, permettre la navigation vers les détails et le RTL original ; rendre la troncature, les omissions et les incertitudes explicites. Éviter la simple multiplication des données ou des reçus sans utilité démontrée.
+- Évaluer séparément la fidélité de la représentation, la couverture des faits pertinents, les erreurs d'identité/sémantique, la capacité de composition, la taille et le coût de production du contexte ; puis l'effet sur les réponses des LLM (exactitude, raisonnement causal, citations, abstention, hallucinations, tokens, appels d'outils, latence et coût total). Inclure les petits designs pour lesquels une représentation enrichie peut coûter davantage que le RTL brut.
+- Isoler expérimentalement l'apport du contenu, de sa structuration, de la sélection du contexte, des preuves et de l'accès MCP : à contenu équivalent, comparer différents formats ; à format comparable, comparer les familles de faits ; à informations et budgets documentés, comparer consultation directe et MCP. Garder la recherche textuelle et le RTL brut comme références pertinentes. Réserver les réponses de l'oracle humain ou ISA à la notation indépendante, sauf condition documentaire explicitement séparée.
+- Pilotes de représentation et de consommation LLM possibles dès maintenant, notamment sur les connaissances disponibles et les tâches interprocesseurs. Ne pas attendre la complétude universelle du moteur pour tester l'utilité d'une vue ; ne pas confondre ces pilotes avec une campagne finale sur corpus indépendant gelé.
+
+**Hypothèse à tester :** une représentation structurée, sémantiquement explicite et vérifiable du RTL peut améliorer la compréhension et le raisonnement des LLM sur du matériel inconnu, éventuellement avec moins de contexte ou de ressources. Ce bénéfice n'est pas acquis ; les résultats négatifs sont conservés.
+
+Implication pour le pilotage : pour chaque prochain lot, expliciter en quoi le travail améliore la fidélité, la généricité, la disponibilité, la sélection ou l'efficacité mesurable des représentations destinées aux agents. Les axes A–K, les dettes historiques, les validations CPU, CVA6/Ibex/OpenTitan et les critères de sortie restent inchangés. Cette clarification ne demande ni d'interrompre une PR en cours, ni de modifier les heads déjà publiés, ni de rejouer les validations acquises.
 
 **Référence intégrée :** main `9a67b7fb15938e166bfd4dec3f7850fe34236bf7`, arbre `531677ce8ad158132815a0bb45b4b181d4e0cefc` ; [certificat de clôture PR244](https://github.com/Antoine310/scientist_parseur/pull/244#issuecomment-7515792085), 77/77 PR168–244 et 9/9 lots clôturés, CI finale 48037252921. Ce nombre mesure l'intégration de contrats, pas l'avancement global de la thèse.
 
