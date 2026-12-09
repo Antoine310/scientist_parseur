@@ -1129,3 +1129,15 @@ consigne les limites et la méthode de reproduction. La #280
 est certifiée après relance du job dont l'installation Verilator
 avait échoué. La #281 est certifiée sur son premier run. Le
 dernier commit #282 attend son audit CI.
+
+## 9 décembre 2026 — clôture du lot OpenTitan et diagnostic (#283)
+
+La [#282 est certifiée](https://github.com/Antoine310/scientist_parseur/pull/282#issuecomment-7563790554)
+sur `71c6dfe24415487ae6847f1c75112fcfae8a18b6`, CI 50/50.
+Le [lot I1 suivant](pilotage-citations-abstention.md) commence
+par reclassifier 45 sorties archivées. Les 22 références non
+résolues y côtoient 19 réponses exactes privées de support
+complet. Quinze affirmations portent sur une information
+indisponible. Les barèmes historiques sont conservés.
+Les deux tests ciblés et le diagnostic Cloud réussissent.
+CI et audit du nouveau brouillon à consigner.

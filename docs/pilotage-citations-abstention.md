@@ -24,3 +24,18 @@ Aucun modèle n'est relancé pour ce diagnostic.
 Le prochain pilote public ne règle pas les prompts du corpus
 final. Les axes A–K, les preuves antérieures et les dettes
 hors lot restent référencés dans le journal précédent.
+
+## Diagnostic des 45 sorties
+
+| Lot | Citations présentes | Citations non résolues | Réponses exactes sur tâche étayable sans support complet | Affirmations sans information |
+| --- | ---: | ---: | ---: | ---: |
+| #279 | 14 | 11 | 7 | 9 |
+| #282 | 7 | 11 | 12 | 6 |
+
+Les références non résolues de la #279 sont onze ID absents.
+Dans la #282, quatre ID présents ont été décorés, six
+localisateurs sont mal formés et une ligne manque. Les sept
+citations présentes de la #282 ne suffisent à aucune réponse
+exacte avec support complet. Le diagnostic préserve donc une
+distinction entre pouvoir sélectionner une référence valide
+et pouvoir citer tous les faits pertinents.
