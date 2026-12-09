@@ -418,3 +418,16 @@ les quatre octets activés. La réponse data arrive au cycle 10.
 Chaque octet terminal perturbé est refusé. Les cycles n'ont de sens
 que dans le banc de chaque cœur. L'instrumentation vise les
 interfaces et ne qualifie pas le retrait.
+
+### Attente de lecture sur trois cœurs
+
+Les deux images #204 sont rejouées sur Ibex avec une fenêtre de
+256 octets initialement nulle. L'écriture par octets précède le load
+aligné. Les quatre exécutions donnent les mêmes effets mémoire que
+l'interpréteur ISA, CV32E40P et CVA6. La requête de lecture au cycle
+9 reçoit `0xfffffff9` au cycle 10 ou 41. Sur Ibex, le dernier
+store est acquitté aux cycles 20 et 51 sur la branche prise, 20
+et 47 sur la branche non prise. Il écrit respectivement 17 et 115
+à `0x44`. Les contrôles négatifs ciblent le contenu du load, son
+délai et la signature terminale. Le délai mesure la réponse du banc
+dans la configuration dirigée. L'effet sur le retrait reste ouvert.

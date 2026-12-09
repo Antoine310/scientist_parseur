@@ -225,8 +225,8 @@ jobs:
           OBJCACHE: ''
           MAKEFLAGS: 'CFG_LDFLAGS_VERILATED='
         run: |
-          python -m pytest -q tests/test_ibex_boot_signature.py
-          python -m scripts.run_ibex_boot_signature --source-root upstream_ibex --out reports/ibex-boot-signature
+          python -m pytest -q tests/test_ibex_boot_signature.py tests/test_ibex_data_delay.py
+          python -m scripts.run_ibex_boot_signature --source-root upstream_ibex --out reports/ibex-boot-signature --data-delay
       - name: Preserve the Ibex boot transcript and compiler diagnostics
         uses: actions/upload-artifact@v4
         with:
