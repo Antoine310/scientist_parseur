@@ -20,7 +20,7 @@ FLAGS = ("--binary", "--timing", "-Wno-fatal", "-j", "2", "--output-split", "150
          "--output-split-cfuncs", "500")
 
 
-def run(source, out):
+def run(source, out, *, extra_profiles=None):
     if out.exists() or out.is_relative_to(source):
         raise ValueError("Use a new output directory outside the official RTL checkout")
     inventory = expected_inventory(source, CONFIG64)
@@ -40,12 +40,17 @@ def run(source, out):
                         *common_verilator_args(load_design(manifest))[2:], str(BENCH)],
                        stdout=stream, stderr=subprocess.STDOUT, timeout=420, check=True)
     cases = {}
-    for scenario, words in PROGRAMS.items():
+    profiles = {name: (words, (), verify) for name, words in PROGRAMS.items()}
+    for name, profile in (extra_profiles or {}).items():
+        if name in profiles:
+            raise ValueError(f"Duplicate architectural profile: {name}")
+        profiles[name] = profile
+    for scenario, (words, arguments, verifier) in profiles.items():
         program = out / f"{scenario}.hex"
         program.write_bytes(image(words))
         working = out / "simulation" / scenario
         working.mkdir(parents=True)
-        trace = subprocess.run([str(build / "core_boot"), f"+image={program}"],
+        trace = subprocess.run([str(build / "core_boot"), f"+image={program}", *arguments],
                                cwd=working, capture_output=True, timeout=30)
         (out / f"{scenario}.log").write_bytes(trace.stdout)
         (out / f"{scenario}.stderr.log").write_bytes(trace.stderr)
@@ -53,8 +58,8 @@ def run(source, out):
         cases[scenario] = {
             "program_sha256": sha256(program.read_bytes()).hexdigest(),
             "trace_sha256": sha256(trace.stdout).hexdigest(),
-            **verify(trace.stdout.decode(), words),
-            "negative_control": check_mutated_write(trace.stdout.decode(), words),
+            **verifier(trace.stdout.decode(), words),
+            "negative_control": check_mutated_write(trace.stdout.decode(), words, verifier),
         }
     if expected_inventory(source, CONFIG64) != inventory:
         raise ValueError("Official source changed during the experiment")
@@ -74,8 +79,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-root", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--axi-memory", action="store_true", help="replay the pinned #204 data-latency profiles")
     args = parser.parse_args()
-    print(json.dumps(run(args.source_root.resolve(), args.out.resolve()), indent=2))
+    from scripts.oracle_cva6_axi_memory import profiles
+    print(json.dumps(run(args.source_root.resolve(), args.out.resolve(),
+                         extra_profiles=profiles() if args.axi_memory else None), indent=2))
 
 
 if __name__ == "__main__":

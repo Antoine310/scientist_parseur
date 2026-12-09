@@ -282,3 +282,25 @@ Ce lot avance les fiches suivantes avant de choisir le suivant.
 L'ampleur des essais est bornée à une configuration épinglée et des
 programmes dirigés. Chaque lot préserve les 50 jobs, contrôle les
 SHA exacts et consigne les écarts avant d'engager le suivant.
+
+### Load externe et délai dirigé
+
+La fenêtre mémoire AXI commence à 0, sur 256 octets initialement nuls.
+Le banc ne modifie les octets qu'à la collecte de AW et W, d'après le
+masque. Un load de quatre octets observe le beat de huit octets de cette
+fenêtre. L'oracle reconstruit chacun des octets indépendamment du banc
+avec les programmes et l'interpréteur ISA de la #204. Il vérifie aussi
+l'association AR/R, l'identifiant de réponse B et le respect des masques.
+
+| Chemin | Délai AR → R | Cycle R | Store final | Cycle B |
+| --- | ---: | ---: | ---: | ---: |
+| Pris | 1 | 280 | 17 | 297 |
+| Pris | 32 | 311 | 17 | 328 |
+| Non pris | 1 | 280 | 115 | 293 |
+| Non pris | 32 | 311 | 115 | 324 |
+
+Le rejeu Cloud sur Verilator 5.040 a aussi reproduit les deux cas #203.
+Les six perturbations de l'octet échantillonné sont refusées. Ces
+observations portent sur les interfaces mémoire et les signatures
+dirigées. Le retrait, les accès désalignés AXI et la preuve de progression
+du pipeline restent ouverts.

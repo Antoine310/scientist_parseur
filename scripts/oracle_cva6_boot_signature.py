@@ -17,10 +17,11 @@ def require(condition, reason):
         raise ValueError(f"CVA6 boot: {reason}")
 
 
-def verify(log, words):
+def read_events(log, words, *, admit_data=False):
     events = defaultdict(list)
     active = None
     read_program_bytes = set()
+    data_reads = []
     last_cycle = -1
     rom = [int(line, 16) for line in image(words).splitlines()]
     for line in log.splitlines():
@@ -43,24 +44,34 @@ def verify(log, words):
             require(burst == 1 or span & (span - 1) == 0, "invalid wrap burst")
             base = addr // span * span if burst == 2 else addr
             addresses = [base + (addr - base + (i << size)) % span for i in range(length + 1)]
-            active = (cycle, ident, iter(addresses), length + 1)
+            active = (cycle, ident, iter(addresses), length + 1, size, length)
         elif name == "R":
             require(active is not None, "unsolicited read response")
-            requested, ident, addresses, remaining = active
+            requested, ident, addresses, remaining, size, length = active
             addr, actual_id, data, last = values
             require(cycle > requested and addr == next(addresses)
                     and actual_id == ident and last == int(remaining == 1), "read response association")
             aligned = addr & ~7
-            require(BOOT <= aligned < BOOT + ROM_WORDS * 4, "read outside the declared boot ROM")
-            index = (aligned - BOOT) // 4
-            require(data == (rom[index] | rom[index + 1] << 32), "read response image")
-            read_program_bytes.update(range(aligned, aligned + 8))
-            active = None if remaining == 1 else (requested, ident, addresses, remaining - 1)
+            if admit_data and aligned < 256:
+                require(length == 0 and size == 2, "data read outside the single-word contract")
+                data_reads.append((requested, cycle, addr, data))
+            else:
+                require(BOOT <= aligned < BOOT + ROM_WORDS * 4, "read outside the declared boot ROM")
+                index = (aligned - BOOT) // 4
+                require(data == (rom[index] | rom[index + 1] << 32), "read response image")
+                read_program_bytes.update(range(aligned, aligned + 8))
+            active = None if remaining == 1 else (requested, ident, addresses, remaining - 1, size, length)
 
-    require(len(events["DONE"]) == 1 and len(events["AW"]) == len(events["W"]) == len(events["B"]) == 1,
-            "exactly one completed store and a terminal observation required")
+    require(len(events["DONE"]) == 1, "unique terminal observation required")
     require(active is None and events["AR"] and events["AR"][0][1] == BOOT, "boot entry or unfinished read burst")
     require(set(range(BOOT, BOOT + 4 * len(words))) <= read_program_bytes, "program read coverage")
+    return events, data_reads
+
+
+def verify(log, words):
+    events, _ = read_events(log, words)
+    require(len(events["AW"]) == len(events["W"]) == len(events["B"]) == 1,
+            "exactly one completed store required")
     aw_cycle, addr, ident, length, size = events["AW"][0]
     w_cycle, payload, mask, last = events["W"][0]
     b_cycle, actual_id = events["B"][0]
@@ -86,14 +97,14 @@ def verify(log, words):
     }
 
 
-def check_mutated_write(log, words):
+def check_mutated_write(log, words, verifier=verify):
     rows = log.splitlines()
-    index, = [i for i, row in enumerate(rows) if row.startswith("BOOT_W ")]
+    index = max(i for i, row in enumerate(rows) if row.startswith("BOOT_W "))
     tag, cycle, payload, mask, last = rows[index].split()
     first_lane = (int(mask, 16) & -int(mask, 16)).bit_length() - 1
     rows[index] = f"{tag} {cycle} {int(payload, 16) ^ (1 << (8 * first_lane)):016x} {mask} {last}"
     try:
-        verify("\n".join(rows), words)
+        verifier("\n".join(rows), words)
     except ValueError as exc:
         require("signature bytes" in str(exc), "negative control failed outside the signature test")
         return "sampled_write_byte_perturbation_refused"
