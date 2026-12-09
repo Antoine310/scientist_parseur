@@ -395,3 +395,14 @@ Le zéro CV32E40P décrit cette exécution de compilation et son
 manifeste. Les macros ou variantes non exécutées restent hors
 périmètre. L'empreinte historique conserve son contrat sur les sources
 déclarées. Le nouveau reçu reste distinct de l'index et du graphe.
+
+## Contrats préalables du lot Ibex dynamique
+
+| Axe et dette | Hypothèse et oracle | Critère de sortie |
+| --- | --- | --- |
+| E2/G3, `PR65-PATH-01`, `FUT-CVA6-01` | `ibex_core` RV32I et sa banque officielle FF reproduisent les images #203. L'interpréteur ISA est indépendant de la simulation. Les adresses de fetch suivent l'entrée Ibex à `0x80`. | Deux signatures et associations grant/rvalid vérifiées. Perturbation d'un octet d'écriture refusée. |
+| E2/D1, `PR65-PATH-01` | Les images #204 conservent leurs effets mémoire sur trois cœurs à deux délais dirigés. La trace d'Ibex sera comparée à l'oracle ISA #204. | Rapprocher tous les loads et stores et refuser un mauvais délai ou contenu. |
+| C1/H1, `FUT-EVIDENCE-BRIDGE-01` | Un reçu commun peut exposer les effets réconciliés des trois profils et leurs limites à travers une requête MCP. | Qualifier les types de preuve, la provenance, les refus et les hypothèses, sans dériver le retrait. |
+
+Les essais visent le mode RV32I sans activation CHERIoT ni RVFI.
+L'évaluation finale des agents et le corpus réservé restent ouverts.
