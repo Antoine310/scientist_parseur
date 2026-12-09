@@ -914,3 +914,15 @@ avec les trois archives GitHub et la certification complète sont
 à consigner par commentaire permanent. Les brouillons #259–268
 restent empilés. La revue A–K du lot et les prochaines étapes sont
 dans [le journal de pilotage](pilotage-lot-cva6.md#revue-après-le-lot-259268).
+
+### Catalogue et recette d'archive publiés
+
+Les dix pointeurs sont vérifiés sur les trois vrais ZIP GitHub.
+Les vérifications portent sur 30 effets mémoire et les rapports
+retrouvés par leurs empreintes exactes. Catalogue candidat
+`evidence/shared-cpu-memory-pr268.json`, SHA-256
+`80c7d70f2465e4a22d5c1b19956e2be41bc4c9ae0205970f90c01766007f9df9`.
+La suite Cloud au jalon #268 a exécuté 3 957 tests, avec dix
+ignorés. Les requêtes stdio du catalogue candidat sont exercées
+pour les trois designs. Les CI des heads successifs et leurs
+certifications sont consignées dans les PR.

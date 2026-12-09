@@ -35,6 +35,14 @@ python -m scripts.build_cpu_memory_catalog \
 python -m rtlprep mcp --evidence-catalog cpu-memory-catalog.json
 ```
 
+Le [catalogue candidat](../evidence/shared-cpu-memory-pr268.json)
+et sa [description des sources](../evidence/shared-cpu-memory-pr268-sources.json)
+sont livrés dans le dépôt. La reproductibilité a été contrôlée sur
+les ZIP GitHub 16235956643, 16234967848 et 16236371857.
+L'empreinte du catalogue est
+`80c7d70f2465e4a22d5c1b19956e2be41bc4c9ae0205970f90c01766007f9df9`.
+Les certifications établissent ensuite l'état précis des branches.
+
 La requête `rtl_evidence_catalog` avec `design="Ibex"` et
 `kind="trace_field_comparison"` renvoie les quatre reçus Ibex.
 Chaque item décrit le profil, son oracle, la portée, les
