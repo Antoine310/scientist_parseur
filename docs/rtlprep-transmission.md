@@ -998,3 +998,16 @@ Une sélection qui dépasse le budget d'octets est refusée en
 entier. Deux tests et le rejeu Cloud réussissent. CI et audit à
 consigner. Le prochain jalon rapproche ces sélections de la
 consultation MCP en stdio.
+
+## 9 décembre 2026 — parité directe et MCP (#274)
+
+Les huit sélections directes rejoignent les mêmes 38 reçus
+via le serveur MCP réel en stdio. Le rejeu Cloud effectue 20
+appels utiles par pages de deux et deux requêtes absentes
+de contrôle. L'empreinte du catalogue, les identités, les
+valeurs et les continuations sont vérifiées. Trois tests
+refusent une source différente, une page tronquée et une
+continuation qui n'avance pas. Le gain de l'interface pour
+un modèle reste à mesurer. CI et audit à consigner. Le lot
+passe au transfert OpenTitan des contrats structurels et
+temporels sur deux arbitres.
