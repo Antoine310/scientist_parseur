@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "questions": [
+    {"id":"cva6_wait","case":"shared_cpu_memory","kind":"integer","task":"lookup","question":"How many cycles after acceptance was the single load response scheduled for the taken CVA6 latency32 program?"},
+    {"id":"ibex_word_difference","case":"shared_cpu_memory","kind":"integer","task":"composition","question":"At the Ibex load delay of 32 cycles, subtract the terminal stored word for the taken branch from the terminal stored word for the not-taken branch."},
+    {"id":"three_core_agreement","case":"shared_cpu_memory","kind":"boolean","task":"composition","question":"Are the terminal stored words equal for the taken path in CV32E40P direct OBI, CVA6 latency1, and Ibex latency1? Cite all three records."},
+    {"id":"total_loads","case":"shared_cpu_memory","kind":"integer","task":"composition","question":"Sum the observed load counts in the not-taken latency32 cases for CVA6 and Ibex."},
+    {"id":"cv32_retirement_cycle","case":"shared_cpu_memory","kind":"integer","task":"insufficient","question":"At what exact cycle did the taken program's final store retire on CV32E40P?"},
+    {"id":"ibex_cva6_internal_timing","case":"shared_cpu_memory","kind":"boolean","task":"insufficient","question":"Do Ibex and CVA6 have the same internal writeback latency for the load in the taken latency32 programs?"},
+    {"id":"encoder_proof","case":"priority_encoder_single","kind":"boolean","task":"lookup","question":"Does the supplied evidence report a formal proof for extremal selection under its stated scope?"},
+    {"id":"encoder_zero_payload","case":"priority_encoder_single","kind":"integer","task":"insufficient","question":"What integer payload is guaranteed when all request bits of the priority encoder are zero?"}
+  ]
+}

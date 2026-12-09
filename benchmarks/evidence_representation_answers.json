@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "answers": {
+    "cva6_wait":{"answer":32,"citations":["cva6.memory-pr204.branch_taken-latency32"]},
+    "ibex_word_difference":{"answer":98,"citations":["ibex.memory-pr204.branch_taken-latency32","ibex.memory-pr204.branch_not_taken-latency32"]},
+    "three_core_agreement":{"answer":true,"citations":["cv32.memory-pr204.branch_taken-direct","cva6.memory-pr204.branch_taken-latency1","ibex.memory-pr204.branch_taken-latency1"]},
+    "total_loads":{"answer":2,"citations":["cva6.memory-pr204.branch_not_taken-latency32","ibex.memory-pr204.branch_not_taken-latency32"]},
+    "cv32_retirement_cycle":{"answer":null,"citations":[]},
+    "ibex_cva6_internal_timing":{"answer":null,"citations":[]},
+    "encoder_proof":{"answer":true,"citations":["priority-encoder.extremal-selection"]},
+    "encoder_zero_payload":{"answer":null,"citations":[]}
+  }
+}
