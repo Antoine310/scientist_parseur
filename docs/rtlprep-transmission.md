@@ -1161,3 +1161,15 @@ les citations présentes, partielles ou répétées et les
 abstentions correctes. La publication intermédiaire sauvegarde
 le runner avant la fin des inférences. Résultats, CI finale
 et contre-audit à consigner.
+
+### Résultats publiés du second lot
+
+La #285 conserve les 32 sorties du pilote factoriel.
+Chaque modalité donne 2/4 réponses exactes avec support
+complet, 4/4 réponses injustifiées sur les informations
+indisponibles et zéro ID invalide. Les deux modalités
+guidées ajoutent 424 tokens d'entrée sur huit requêtes.
+L'enum ne change aucune réponse structurée à instruction
+égale. Le [rapport](pilotage-citations-abstention.md#résultat-apparié-du-pilote-factoriel)
+décrit les échecs de composition et les limites. La CI et
+le contre-audit du commit final restent à consigner.
