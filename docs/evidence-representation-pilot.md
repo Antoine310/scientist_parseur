@@ -45,3 +45,42 @@ existant. Les 50 jobs restent en place. Aucun appel de modèle,
 score d'exactitude, coût tokenisé ou résultat du corpus final
 n'entre dans ce contrat. Ce jalon laisse ouvertes les comparaisons
 avec le RTL brut, la recherche textuelle et l'accès MCP.
+
+## Résultats Cloud
+
+Les trois vues reconstruisent chaque reçu et produisent la même
+empreinte d'information pour la population fixée. Les 10 reçus
+mémoire utilisent trois sujets, trois sources d'archive, cinq
+listes d'hypothèses et une liste de limites. Chaque fiche garde son
+identifiant, le verdict, les métriques et le pointeur exact.
+
+| Population | JSON plat | JSON factorisé | Texte factorisé |
+| --- | ---: | ---: | ---: |
+| Mémoire multi-cœurs, 10 reçus | 13 795 | 8 120 | 8 416 |
+| Encodeur de priorité, 1 reçu | 971 | 1 038 | 1 124 |
+
+Les tailles sont en octets UTF-8. La factorisation économise 5 675
+octets sur le premier cas. Sur le reçu unique, les références
+ajoutent 67 octets en JSON. Le texte ajoute respectivement 296
+et 86 octets au JSON factorisé. Les deux effets observés portent
+sur la taille de l'entrée. L'exactitude des réponses des modèles
+et leur consommation de tokens restent à mesurer.
+
+Le contrôle négatif refuse une référence hors table, une
+permutation de sources, une hypothèse altérée et un champ omis.
+Le cas de lecture d'une chaîne multiligne vérifie l'échappement
+des délimiteurs. Exécuter le pilote depuis le dépôt.
+
+```bash
+python -m scripts.run_evidence_representation_pilot --out /tmp/rtl-representation-pilot
+```
+
+Le rapport conserve les identifiants sélectionnés, la taille et
+l'empreinte de chaque contexte. L'évaluation appariée peut
+reprendre les vues exactes en sélectionnant les mêmes faits et
+questions. Elle devra réserver à la notation les réponses
+d'oracle aux questions qui exigent un raisonnement, documenter
+le tokenizer, le modèle et ses paramètres, puis comparer les
+réponses à budget fixé. Le pilote reste un corpus de
+développement. La comparaison au RTL brut et au corpus final
+indépendant garde son propre contrat.

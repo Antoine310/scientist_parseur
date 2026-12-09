@@ -926,3 +926,27 @@ La suite Cloud au jalon #268 a exécuté 3 957 tests, avec dix
 ignorés. Les requêtes stdio du catalogue candidat sont exercées
 pour les trois designs. Les CI des heads successifs et leurs
 certifications sont consignées dans les PR.
+
+## 9 décembre 2026 — clarification v1.1 et pilote de représentation (#269)
+
+La [feuille de route v1.1](roadmap-pilotage-2026-12-08.md#01-finalité-scientifique--clarification-du-9-décembre-2026)
+reprend intégralement le commit mainteneur
+`4d9f95997ea5ee225b2579ed0aacc5fbd797abfa`. La section 0.1
+explicite l'hypothèse centrale. RTLPrep transforme le RTL en
+représentations dont l'efficacité pour les LLM doit être mesurée.
+L'analyse, la simulation et les preuves servent à produire et
+valider les faits représentés. Les ajouts du dernier lot sont
+préservés dans le journal de pilotage et la transmission.
+
+Le [pilote I1/C1](evidence-representation-pilot.md) part de la
+[#268 certifiée](https://github.com/Antoine310/scientist_parseur/pull/268#issuecomment-7536990795)
+sur `c5930ffab9cb1c37fc5462d0e9da5259b568c743`. Trois
+représentations reconstruisent les mêmes faits sur un catalogue
+mémoire multi-cœurs et un reçu formel d'une petite IP. Le Cloud
+donne 13 795, 8 120 et 8 416 octets pour le premier cas, puis
+971, 1 038 et 1 124 octets pour le second. Les quatre contrôles
+négatifs sont refusés. Les 23 tests ciblés passent. Le pilote
+mesure les octets et la fidélité, sans campagne de modèle.
+La CI du nouveau brouillon et le contre-audit de son archive
+seront consignés dans la PR. Les autres axes A–K, les preuves
+acquises, les refus et les dettes restent au registre.
