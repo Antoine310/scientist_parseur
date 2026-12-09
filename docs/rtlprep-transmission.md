@@ -1047,3 +1047,14 @@ sont rejoués dans la même campagne. Les six mutations de
 grant sont refusées. Cinq tests ciblés passent. CI et audit à
 consigner. La suite formalise la relation entre le masque
 physique et la position de recherche.
+
+## 9 décembre 2026 — induction locale sur le PPC (#278)
+
+Trois preuves inductives et trois couvertures SBY/Bitwuzla
+passent sur les profils N=3, 5 et 8. Le contrôle négatif ne
+fait plus avancer le curseur de référence après le grant.
+Le BMC le réfute et conserve une trace VCD. Le contrat porte
+sur le masque et les ports du véritable PPC, après le reset
+initial échantillonné. La donnée garde la portée des cycles
+avec sélection valide. CI et audit à consigner. La fin de lot
+revient à l'évaluation appariée du corpus I1.

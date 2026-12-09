@@ -68,3 +68,26 @@ retrait de `prim_leading_one_ppc` est refusé avec diagnostic
 et sans projection. La portée est structurelle. Le protocole
 de grant et les relations temporelles sont à confronter aux
 oracles dynamiques et formels des prochains jalons.
+
+## Relations temporelles de l'arbitre OpenTitan
+
+Le modèle de référence conserve une position de recherche.
+Un grant la fait avancer après le candidat, modulo N. Une
+sélection bloquée conserve la position du candidat. Une
+absence de requêtes conserve la position précédente.
+L'expérimentation confronte ces règles à l'interface et
+décrit leurs limites pour une future représentation temporelle.
+
+La preuve de la #278 utilise SBY, Yosys/Slang et Bitwuzla.
+Elle fixe N à 3, 5 ou 8 et DW à 8. La seule prémisse de
+trajectoire est le reset au premier front échantillonné.
+L'induction lie la position de recherche au masque interne.
+Elle vérifie validité, grant, index et payload sur sélection,
+ainsi que la rétention conditionnelle quand le candidat
+précédemment bloqué maintient sa requête. Le témoin de chaque
+profil fait apparaître une requête d'indice 0 pendant le
+blocage et montre l'acceptation du candidat retenu. Un modèle
+muté qui n'avance plus après le grant échoue en BMC. Les
+entrées sont binaires. La preuve reste locale à l'arbitre.
+L'équité du système, le traitement des X/Z et les autres
+paramétrages restent ouverts.
