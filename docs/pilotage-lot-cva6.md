@@ -347,3 +347,16 @@ particulier, le `clk` de `cv32e40p_core.if_stage_i` est le signal
 `clk_i` du parent. L'analyse de la génération du signal, des délais
 et de la propagation des resets demeure à établir, tout comme
 l'ensemble des ports en dehors des 16 couples.
+
+### Premier inventaire Ibex à révision épinglée
+
+Le jalon G3 compare les déclarations CAPI officielles d'Ibex
+`ibex_pkg`, `ibex_icache` et `ibex_core` sur
+`743aa1ac58a274d569e91814fc1b53e54ff804dd`. Les sources et l'ordre
+des dépendances directes sont réconciliés avec les annotations
+préenregistrées et les blobs Git. Le Cloud vérifie 24 sources CAPI,
+dont huit absentes de l'ancien `rtl/ibex_core.f`. La liste historique
+a 17 sources, dont une seule absente de CAPI, le fichier de banque de
+registres externe au top `ibex_core`. Le reçu garde les deux listes
+entières. Les dépendances des primitives, les includes et la
+configuration effective restent à établir par l'élaboration suivante.

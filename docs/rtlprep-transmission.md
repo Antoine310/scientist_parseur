@@ -852,3 +852,13 @@ provenance d'usage et de déclaration. Le mode historique du projecteur
 est préservé. Le reçu est séparé du graphe et l'audit de son archive CI
 reste à consigner. Le prochain volet prépare l'import explicite
 d'Ibex sur un périmètre épinglé.
+
+## 9 décembre 2026 — inventaire officiel Ibex (#263)
+
+Le corpus Ibex est épinglé à `743aa1ac58a274d569e91814fc1b53e54ff804dd`.
+Le Cloud vérifie 24 sources ordonnées dans trois fichiers CAPI et
+17 entrées dans `ibex_core.f`, avec huit sources propres à CAPI et une
+propre à la liste historique. Le reçu d'inventaire des entrées
+directes est indépendant de l'élaboration. CI et audit à consigner
+dans la PR. Le prochain jalon résout les primitives exigées pour la
+configuration native RV32 par défaut d'`ibex_core`.
