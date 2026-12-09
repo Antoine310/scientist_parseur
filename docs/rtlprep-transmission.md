@@ -962,3 +962,16 @@ Le corrigé et la classe de notation sont réservés au score. Deux
 tests vérifient l'appariement et le refus d'une vue altérée. La CI
 et le contre-audit restent à consigner. Le prochain contrat fixe
 la notation et la vérification des métadonnées des soumissions.
+
+## 9 décembre 2026 — notation appariée (#271)
+
+Le score exige les 24 essais associés aux empreintes des paquets
+et à une même déclaration de modèle, révision, paramètres et
+budgets. Il distingue exactitude typée, citations complètes,
+abstention, affirmation insuffisamment étayée et essais
+interrompus. Quatre tests synthétiques Cloud vérifient ces
+distinctions et les refus. Les métadonnées sont des déclarations
+du runner et les temps ou tokens mesurés devront être vérifiés
+avec ses transcriptions. Aucun score de modèle n'est revendiqué.
+CI et audit à consigner. La suite mesure la tokenisation des
+paquets réels et conserve l'écart avec les tailles en octets.
