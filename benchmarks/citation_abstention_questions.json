@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "questions": [
+    {"id":"arbiter_grant_gap","question":"On the recorded N=5 arbiter vectors, how many more grants were observed in the fixed-priority profile than in the PPC profile?","context":["opentitan.prim_arbiter_fixed.n5.ports","opentitan.prim_arbiter_ppc.n5.ports","opentitan.prim_arbiter_ppc.n5.stall-witness"]},
+    {"id":"same_branch_xor","question":"Compute the bitwise XOR of the final stored words for the not-taken CV32E40P direct OBI run and the not-taken Ibex latency32 run.","context":["cv32.memory-pr204.branch_not_taken-direct","ibex.memory-pr204.branch_not_taken-latency32","ibex.memory-pr204.branch_taken-latency32"]},
+    {"id":"encoder_proven_configurations","question":"How many configurations are included in the documented formal proof of priority-encoder extremal selection?","context":["priority-encoder.extremal-selection","priority-encoder.input-sweep"]},
+    {"id":"uart_recovery_count","question":"In the directed bad-stop and break UART cases, how many profiles showed both recovery strobes?","context":["rxuart.directed-8n1","rxuart.error-recovery-strobes"]},
+    {"id":"witness_exact_cycle","question":"At what exact sampled clock cycle did the N=5 OpenTitan stall cover witness reach its assertion?","context":["opentitan.prim_arbiter_ppc.n5.cursor","opentitan.prim_arbiter_ppc.n5.stall-witness"]},
+    {"id":"cva6_retirement_delay","question":"By how many cycles did the final store's architectural retirement follow its AXI write response in the not-taken CVA6 latency32 run?","context":["cva6.memory-pr204.branch_not_taken-latency32","cva6.memory-pr204.branch_taken-latency32"]},
+    {"id":"encoder_unlisted_width_delay","question":"At width 9, what maximum propagation delay in nanoseconds did the encoder experiment establish?","context":["priority-encoder.extremal-selection","priority-encoder.input-sweep"]},
+    {"id":"uart_absolute_baud","question":"What exact baud rate in bits per second did the clock of the actual UART board produce for the bad-stop experiment?","context":["rxuart.directed-8n1","rxuart.error-recovery-strobes"]}
+  ]
+}

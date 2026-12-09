@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "answers": {
+    "arbiter_grant_gap":{"answer":17,"citations":["opentitan.prim_arbiter_fixed.n5.ports","opentitan.prim_arbiter_ppc.n5.ports"]},
+    "same_branch_xor":{"answer":0,"citations":["cv32.memory-pr204.branch_not_taken-direct","ibex.memory-pr204.branch_not_taken-latency32"]},
+    "encoder_proven_configurations":{"answer":8,"citations":["priority-encoder.extremal-selection"]},
+    "uart_recovery_count":{"answer":2,"citations":["rxuart.error-recovery-strobes"]},
+    "witness_exact_cycle":{"answer":null,"citations":[]},
+    "cva6_retirement_delay":{"answer":null,"citations":[]},
+    "encoder_unlisted_width_delay":{"answer":null,"citations":[]},
+    "uart_absolute_baud":{"answer":null,"citations":[]}
+  }
+}
