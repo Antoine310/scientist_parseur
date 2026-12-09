@@ -81,6 +81,7 @@ def main():
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--axi-memory", action="store_true", help="replay the pinned #204 data-latency profiles")
     parser.add_argument("--axi-guarded-store", action="store_true", help="replay the pinned #227 branch profiles")
+    parser.add_argument("--axi-fetch-gap", action="store_true", help="replay #203 with gaps between ROM beats")
     args = parser.parse_args()
     extra_profiles = {}
     if args.axi_memory:
@@ -89,6 +90,10 @@ def main():
         extra_profiles.update(profiles())
     if args.axi_guarded_store:
         from scripts.oracle_cva6_axi_guarded_store import profiles
+
+        extra_profiles.update(profiles())
+    if args.axi_fetch_gap:
+        from scripts.oracle_cva6_axi_fetch_gap import profiles
 
         extra_profiles.update(profiles())
     print(json.dumps(run(args.source_root.resolve(), args.out.resolve(),
