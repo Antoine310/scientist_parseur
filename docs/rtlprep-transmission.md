@@ -1116,3 +1116,16 @@ Les 21 essais ont démarré sous les paramètres préenregistrés.
 Ce jalon intermédiaire sauvegarde le protocole et le runner.
 Les résultats du modèle, la CI finale et son audit restent
 en cours.
+
+### Résultats publiés du pilote #282
+
+Les 21 sorties du modèle 3B sont conservées. Les trois modalités
+obtiennent 3/4 sur les tâches communes et 0/4 avec le support
+complet. Les six questions indisponibles par modalité reçoivent
+une réponse injustifiée. Le RTL complet, la recherche lexicale
+et les fiches consomment 25 315, 19 204 et 11 448 tokens d'entrée
+au total. Le [rapport du lot](pilotage-arbitres-rtl.md#résultat-apparié-du-pilote)
+consigne les limites et la méthode de reproduction. La #280
+est certifiée après relance du job dont l'installation Verilator
+avait échoué. La #281 est certifiée sur son premier run. Le
+dernier commit #282 attend son audit CI.
