@@ -263,3 +263,22 @@ Les prochaines PR indicatives sont :
    et version vérifiées, comparaison stricte du top et refus
    documentés. Le même protocole précède OpenTitan.
    `PR27-IMPORT-01`, `PR50-PIN-01`, `FUT-OT-01`.
+
+## Contrats préalables du lot mémoire et provenance
+
+Les brouillons #257 et #258 sont certifiés, avec 50/50 jobs chacun.
+`main` est à `9a67b7fb15938e166bfd4dec3f7850fe34236bf7`. Les plafonds,
+les contrats et les refus des lots précédents restent servis par la CI.
+Ce lot avance les fiches suivantes avant de choisir le suivant.
+
+| Étape | Axe et dette | Hypothèse, oracle et seuil |
+| --- | --- | --- |
+| Load externe | E2/D1, `PR65-PATH-01`, `FUT-CVA6-01` | L'image de #204 garde ses effets mémoire avec une réponse AXI immédiate ou différée. Oracle ISA #204 et rapprochement exact des beats, adresses, cycles et signatures. Les deux images #203 sont rejouées. |
+| Store conditionnel | E2/D1, `FUT-CVA6-01`, `FUT-EVIDENCE-BRIDGE-01` | Un store gardé est visible au port dans la branche exécutée seulement. Les programmes de #227 et l'oracle ISA figent les opérations permises. Toute transaction supplémentaire est un refus. |
+| Latence multibeat | E2/F1, `FUT-CVA6-01`, `PR65-PATH-01` | Des pauses inter-beats de fetch peuvent modifier les cycles sans modifier la signature. Vérifier séquence, identifiants, contenu et échéance de chaque beat avec un contrôle négatif temporel. |
+| Aliases de provenance structurelle | A1/C1/G2, `PR52-HIER-01`, `CVA6-CORE-BUDGET-01` | Comparer un inventaire de liaisons borné à des annotations officielles gelées des deux cœurs. Garder exclusions et inconnus distincts des liens démontrés. |
+| Amorçage Ibex | A1/G3, `PR27-IMPORT-01`, `PR50-PIN-01` | Un manifeste explicite et borné peut matérialiser une variante Ibex. Comparer source, ordre et révision aux manifestes et arbres officiels, avec refus des dépendances non proposées. |
+
+L'ampleur des essais est bornée à une configuration épinglée et des
+programmes dirigés. Chaque lot préserve les 50 jobs, contrôle les
+SHA exacts et consigne les écarts avant d'engager le suivant.
