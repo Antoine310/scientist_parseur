@@ -1093,3 +1093,16 @@ réconciliés hors ligne. Les tests et la consultation MCP distinguent
 les trois statuts sur des fiches de même révision. Le modèle muté
 reste une preuve de l'efficacité du contrôle négatif. CI et audit à
 consigner. La suite confronte les représentations au RTL officiel.
+
+## 9 décembre 2026 — référence RTL du pilote OpenTitan (#281)
+
+Sept tâches ont été préenregistrées avec leurs oracles.
+Les 21 paquets portent la même question par groupe. Le
+contexte RTL complet livre 252 lignes sur deux fichiers,
+la sélection lexicale 164 lignes et la vue de preuves trois
+fiches. Les octets de contexte donnent respectivement 9 712,
+6 814 et 4 569. Les différences de disponibilité sont annotées
+par modalité et les références de citation sont réservées au
+juge. Python et préparation Cloud réussis. CI et audit à
+consigner. Le prochain jalon mesure les réponses sur les
+trois conditions avec le même modèle et les mêmes budgets.
