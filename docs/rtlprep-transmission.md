@@ -1011,3 +1011,13 @@ continuation qui n'avance pas. Le gain de l'interface pour
 un modèle reste à mesurer. CI et audit à consigner. Le lot
 passe au transfert OpenTitan des contrats structurels et
 temporels sur deux arbitres.
+
+## 9 décembre 2026 — transfert structurel OpenTitan (#275)
+
+Deux arbitres OpenTitan sont épinglés à
+`fc1fb41c808f8d22a992c6e6240264126e4af788`. L'élaboration Cloud
+retrouve 19 ports de top ancrés, 23 ports dans les deux hiérarchies
+et quatre headers réellement ouverts par profil. L'absence de
+l'unité de sélection PPC provoque un refus de compilation.
+CI et audit à consigner. Le prochain contrat confronte les
+sorties de l'arbitre fixe aux configurations et vecteurs gelés.
