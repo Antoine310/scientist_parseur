@@ -1083,3 +1083,13 @@ ouvertes. Les neuf PR précédentes de ce lot sont certifiées
 pré-fusion. Le dernier commit #279 attend la CI et le
 contre-audit. La [revue A–K](pilotage-representation-opentitan.md#revue-ak-après-les-dix-brouillons)
 conserve tous les axes et leurs dettes.
+
+## 9 décembre 2026 — catalogue OpenTitan qualifié (#280)
+
+Le [catalogue](../evidence/opentitan-arbiters-pr280.json) reconstruit
+six observations, trois preuves et trois couvertures sur les ZIP
+certifiés #277 et #278. Les 12 pointeurs et les 663 vecteurs ont été
+réconciliés hors ligne. Les tests et la consultation MCP distinguent
+les trois statuts sur des fiches de même révision. Le modèle muté
+reste une preuve de l'efficacité du contrôle négatif. CI et audit à
+consigner. La suite confronte les représentations au RTL officiel.

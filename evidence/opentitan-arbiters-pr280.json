@@ -1,0 +1,422 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "opentitan.prim_arbiter_fixed.n3.ports",
+      "subject": {
+        "design": "OpenTitan",
+        "component": "prim_arbiter_fixed",
+        "repository": "lowRISC/opentitan",
+        "revision": "fc1fb41c808f8d22a992c6e6240264126e4af788"
+      },
+      "kind": "simulation_observation",
+      "verdict": "observed",
+      "claim": "Valid, grant, selected index and selected payload agree with fixed low-index priority on all directed vectors.",
+      "scope": "N=3, DW=8, EnDataPort=1, pinned upstream RTL.",
+      "assumptions": [
+        "Verilator 5.040, binary sampled inputs and directed payloads."
+      ],
+      "limits": [
+        "Index and payload are unqualified with no valid request.",
+        "The observation is limited to the listed port vectors."
+      ],
+      "metrics": {
+        "vectors": 17,
+        "qualified_selections": 14,
+        "blocked_valid": 7,
+        "grants": 7,
+        "unqualified_payloads": 3
+      },
+      "provenance": {
+        "repository": "Antoine310/scientist_parseur",
+        "revision": "14a4fb2dc138bd77323b237bdd970ceb7af0456e",
+        "run_id": 48315395682,
+        "artifact_id": 16290719949,
+        "archive_sha256": "e4bfb838abc70ac445a7820d2d78b9f3b4bc01926069678377d980805e133190",
+        "report": "simulation.json",
+        "report_sha256": "a489bab74f8c4aa01ed28573cd5ece15ada88f201afb69e8b16c424b5a459e70",
+        "pointer": "/profiles/fixed-n3"
+      }
+    },
+    {
+      "id": "opentitan.prim_arbiter_fixed.n5.ports",
+      "subject": {
+        "design": "OpenTitan",
+        "component": "prim_arbiter_fixed",
+        "repository": "lowRISC/opentitan",
+        "revision": "fc1fb41c808f8d22a992c6e6240264126e4af788"
+      },
+      "kind": "simulation_observation",
+      "verdict": "observed",
+      "claim": "Valid, grant, selected index and selected payload agree with fixed low-index priority on all directed vectors.",
+      "scope": "N=5, DW=8, EnDataPort=1, pinned upstream RTL.",
+      "assumptions": [
+        "Verilator 5.040, binary sampled inputs and directed payloads."
+      ],
+      "limits": [
+        "Index and payload are unqualified with no valid request.",
+        "The observation is limited to the listed port vectors."
+      ],
+      "metrics": {
+        "vectors": 65,
+        "qualified_selections": 62,
+        "blocked_valid": 31,
+        "grants": 31,
+        "unqualified_payloads": 3
+      },
+      "provenance": {
+        "repository": "Antoine310/scientist_parseur",
+        "revision": "14a4fb2dc138bd77323b237bdd970ceb7af0456e",
+        "run_id": 48315395682,
+        "artifact_id": 16290719949,
+        "archive_sha256": "e4bfb838abc70ac445a7820d2d78b9f3b4bc01926069678377d980805e133190",
+        "report": "simulation.json",
+        "report_sha256": "a489bab74f8c4aa01ed28573cd5ece15ada88f201afb69e8b16c424b5a459e70",
+        "pointer": "/profiles/fixed-n5"
+      }
+    },
+    {
+      "id": "opentitan.prim_arbiter_fixed.n8.ports",
+      "subject": {
+        "design": "OpenTitan",
+        "component": "prim_arbiter_fixed",
+        "repository": "lowRISC/opentitan",
+        "revision": "fc1fb41c808f8d22a992c6e6240264126e4af788"
+      },
+      "kind": "simulation_observation",
+      "verdict": "observed",
+      "claim": "Valid, grant, selected index and selected payload agree with fixed low-index priority on all directed vectors.",
+      "scope": "N=8, DW=8, EnDataPort=1, pinned upstream RTL.",
+      "assumptions": [
+        "Verilator 5.040, binary sampled inputs and directed payloads."
+      ],
+      "limits": [
+        "Index and payload are unqualified with no valid request.",
+        "The observation is limited to the listed port vectors."
+      ],
+      "metrics": {
+        "vectors": 513,
+        "qualified_selections": 510,
+        "blocked_valid": 255,
+        "grants": 255,
+        "unqualified_payloads": 3
+      },
+      "provenance": {
+        "repository": "Antoine310/scientist_parseur",
+        "revision": "14a4fb2dc138bd77323b237bdd970ceb7af0456e",
+        "run_id": 48315395682,
+        "artifact_id": 16290719949,
+        "archive_sha256": "e4bfb838abc70ac445a7820d2d78b9f3b4bc01926069678377d980805e133190",
+        "report": "simulation.json",
+        "report_sha256": "a489bab74f8c4aa01ed28573cd5ece15ada88f201afb69e8b16c424b5a459e70",
+        "pointer": "/profiles/fixed-n8"
+      }
+    },
+    {
+      "id": "opentitan.prim_arbiter_ppc.n3.ports",
+      "subject": {
+        "design": "OpenTitan",
+        "component": "prim_arbiter_ppc",
+        "repository": "lowRISC/opentitan",
+        "revision": "fc1fb41c808f8d22a992c6e6240264126e4af788"
+      },
+      "kind": "simulation_observation",
+      "verdict": "observed",
+      "claim": "The traces match cyclic arbitration, including retained selection during stall, wraparound and reset.",
+      "scope": "N=3, DW=8, EnDataPort=1, pinned upstream RTL.",
+      "assumptions": [
+        "Verilator 5.040, binary sampled inputs and directed payloads."
+      ],
+      "limits": [
+        "Index and payload are unqualified with no valid request.",
+        "The observation is limited to the listed port vectors."
+      ],
+      "metrics": {
+        "vectors": 18,
+        "qualified_selections": 14,
+        "blocked_valid": 4,
+        "grants": 10,
+        "unqualified_payloads": 4
+      },
+      "provenance": {
+        "repository": "Antoine310/scientist_parseur",
+        "revision": "14a4fb2dc138bd77323b237bdd970ceb7af0456e",
+        "run_id": 48315395682,
+        "artifact_id": 16290719949,
+        "archive_sha256": "e4bfb838abc70ac445a7820d2d78b9f3b4bc01926069678377d980805e133190",
+        "report": "simulation.json",
+        "report_sha256": "a489bab74f8c4aa01ed28573cd5ece15ada88f201afb69e8b16c424b5a459e70",
+        "pointer": "/profiles/ppc-n3"
+      }
+    },
+    {
+      "id": "opentitan.prim_arbiter_ppc.n5.ports",
+      "subject": {
+        "design": "OpenTitan",
+        "component": "prim_arbiter_ppc",
+        "repository": "lowRISC/opentitan",
+        "revision": "fc1fb41c808f8d22a992c6e6240264126e4af788"
+      },
+      "kind": "simulation_observation",
+      "verdict": "observed",
+      "claim": "The traces match cyclic arbitration, including retained selection during stall, wraparound and reset.",
+      "scope": "N=5, DW=8, EnDataPort=1, pinned upstream RTL.",
+      "assumptions": [
+        "Verilator 5.040, binary sampled inputs and directed payloads."
+      ],
+      "limits": [
+        "Index and payload are unqualified with no valid request.",
+        "The observation is limited to the listed port vectors."
+      ],
+      "metrics": {
+        "vectors": 22,
+        "qualified_selections": 18,
+        "blocked_valid": 4,
+        "grants": 14,
+        "unqualified_payloads": 4
+      },
+      "provenance": {
+        "repository": "Antoine310/scientist_parseur",
+        "revision": "14a4fb2dc138bd77323b237bdd970ceb7af0456e",
+        "run_id": 48315395682,
+        "artifact_id": 16290719949,
+        "archive_sha256": "e4bfb838abc70ac445a7820d2d78b9f3b4bc01926069678377d980805e133190",
+        "report": "simulation.json",
+        "report_sha256": "a489bab74f8c4aa01ed28573cd5ece15ada88f201afb69e8b16c424b5a459e70",
+        "pointer": "/profiles/ppc-n5"
+      }
+    },
+    {
+      "id": "opentitan.prim_arbiter_ppc.n8.ports",
+      "subject": {
+        "design": "OpenTitan",
+        "component": "prim_arbiter_ppc",
+        "repository": "lowRISC/opentitan",
+        "revision": "fc1fb41c808f8d22a992c6e6240264126e4af788"
+      },
+      "kind": "simulation_observation",
+      "verdict": "observed",
+      "claim": "The traces match cyclic arbitration, including retained selection during stall, wraparound and reset.",
+      "scope": "N=8, DW=8, EnDataPort=1, pinned upstream RTL.",
+      "assumptions": [
+        "Verilator 5.040, binary sampled inputs and directed payloads."
+      ],
+      "limits": [
+        "Index and payload are unqualified with no valid request.",
+        "The observation is limited to the listed port vectors."
+      ],
+      "metrics": {
+        "vectors": 28,
+        "qualified_selections": 24,
+        "blocked_valid": 4,
+        "grants": 20,
+        "unqualified_payloads": 4
+      },
+      "provenance": {
+        "repository": "Antoine310/scientist_parseur",
+        "revision": "14a4fb2dc138bd77323b237bdd970ceb7af0456e",
+        "run_id": 48315395682,
+        "artifact_id": 16290719949,
+        "archive_sha256": "e4bfb838abc70ac445a7820d2d78b9f3b4bc01926069678377d980805e133190",
+        "report": "simulation.json",
+        "report_sha256": "a489bab74f8c4aa01ed28573cd5ece15ada88f201afb69e8b16c424b5a459e70",
+        "pointer": "/profiles/ppc-n8"
+      }
+    },
+    {
+      "id": "opentitan.prim_arbiter_ppc.n3.cursor",
+      "subject": {
+        "design": "OpenTitan",
+        "component": "prim_arbiter_ppc",
+        "repository": "lowRISC/opentitan",
+        "revision": "fc1fb41c808f8d22a992c6e6240264126e4af788"
+      },
+      "kind": "formal_proof",
+      "verdict": "proved",
+      "claim": "Induction proves port equivalence with a cyclic cursor model. After the initial reset, scan cyclically from cursor zero. With a valid selection, the cursor advances past the selected index on acceptance and is set to the selected index when stalled. With no requests the cursor is unchanged. Grant is one-hot at the selected index on acceptance and zero otherwise. The selected payload is the current input of that index.",
+      "scope": "N=3, DW=8, EnDataPort=1, pinned upstream RTL.",
+      "assumptions": [
+        "Reset asserted at the first sampled edge. Symbolic binary request, ready and payload inputs."
+      ],
+      "limits": [
+        "Port assertions are qualified after reset.",
+        "Retained selection is conditional on the stalled requester remaining asserted.",
+        "Index and payload are unqualified without a request.",
+        "System fairness and unreviewed parameterizations are outside the contract."
+      ],
+      "metrics": {},
+      "provenance": {
+        "repository": "Antoine310/scientist_parseur",
+        "revision": "d3301b2f91b0e3631cf7f55adf53ece136b1de83",
+        "run_id": 48315681833,
+        "artifact_id": 16292382685,
+        "archive_sha256": "aff767a75e0d9efed448fef62a52361465074b015482a71179ed31166d6f0af1",
+        "report": "opentitan-ppc-formal.json",
+        "report_sha256": "6ebd201e25a51c2306009f571d3f6f4d33a6c792ee067ffff1d5acdce64166cb",
+        "pointer": "/results/prove-n3"
+      }
+    },
+    {
+      "id": "opentitan.prim_arbiter_ppc.n3.stall-witness",
+      "subject": {
+        "design": "OpenTitan",
+        "component": "prim_arbiter_ppc",
+        "repository": "lowRISC/opentitan",
+        "revision": "fc1fb41c808f8d22a992c6e6240264126e4af788"
+      },
+      "kind": "formal_cover",
+      "verdict": "witnessed",
+      "claim": "A cover trace reaches a ready cycle retaining a higher index while index zero first becomes requested.",
+      "scope": "N=3, DW=8, EnDataPort=1, pinned upstream RTL.",
+      "assumptions": [
+        "Reset asserted at the first sampled edge. Symbolic binary request, ready and payload inputs."
+      ],
+      "limits": [
+        "The claim is existential for this harness and profile."
+      ],
+      "metrics": {
+        "witnesses": 1
+      },
+      "provenance": {
+        "repository": "Antoine310/scientist_parseur",
+        "revision": "d3301b2f91b0e3631cf7f55adf53ece136b1de83",
+        "run_id": 48315681833,
+        "artifact_id": 16292382685,
+        "archive_sha256": "aff767a75e0d9efed448fef62a52361465074b015482a71179ed31166d6f0af1",
+        "report": "opentitan-ppc-formal.json",
+        "report_sha256": "6ebd201e25a51c2306009f571d3f6f4d33a6c792ee067ffff1d5acdce64166cb",
+        "pointer": "/results/cover-n3"
+      }
+    },
+    {
+      "id": "opentitan.prim_arbiter_ppc.n5.cursor",
+      "subject": {
+        "design": "OpenTitan",
+        "component": "prim_arbiter_ppc",
+        "repository": "lowRISC/opentitan",
+        "revision": "fc1fb41c808f8d22a992c6e6240264126e4af788"
+      },
+      "kind": "formal_proof",
+      "verdict": "proved",
+      "claim": "Induction proves port equivalence with a cyclic cursor model. After the initial reset, scan cyclically from cursor zero. With a valid selection, the cursor advances past the selected index on acceptance and is set to the selected index when stalled. With no requests the cursor is unchanged. Grant is one-hot at the selected index on acceptance and zero otherwise. The selected payload is the current input of that index.",
+      "scope": "N=5, DW=8, EnDataPort=1, pinned upstream RTL.",
+      "assumptions": [
+        "Reset asserted at the first sampled edge. Symbolic binary request, ready and payload inputs."
+      ],
+      "limits": [
+        "Port assertions are qualified after reset.",
+        "Retained selection is conditional on the stalled requester remaining asserted.",
+        "Index and payload are unqualified without a request.",
+        "System fairness and unreviewed parameterizations are outside the contract."
+      ],
+      "metrics": {},
+      "provenance": {
+        "repository": "Antoine310/scientist_parseur",
+        "revision": "d3301b2f91b0e3631cf7f55adf53ece136b1de83",
+        "run_id": 48315681833,
+        "artifact_id": 16292382685,
+        "archive_sha256": "aff767a75e0d9efed448fef62a52361465074b015482a71179ed31166d6f0af1",
+        "report": "opentitan-ppc-formal.json",
+        "report_sha256": "6ebd201e25a51c2306009f571d3f6f4d33a6c792ee067ffff1d5acdce64166cb",
+        "pointer": "/results/prove-n5"
+      }
+    },
+    {
+      "id": "opentitan.prim_arbiter_ppc.n5.stall-witness",
+      "subject": {
+        "design": "OpenTitan",
+        "component": "prim_arbiter_ppc",
+        "repository": "lowRISC/opentitan",
+        "revision": "fc1fb41c808f8d22a992c6e6240264126e4af788"
+      },
+      "kind": "formal_cover",
+      "verdict": "witnessed",
+      "claim": "A cover trace reaches a ready cycle retaining a higher index while index zero first becomes requested.",
+      "scope": "N=5, DW=8, EnDataPort=1, pinned upstream RTL.",
+      "assumptions": [
+        "Reset asserted at the first sampled edge. Symbolic binary request, ready and payload inputs."
+      ],
+      "limits": [
+        "The claim is existential for this harness and profile."
+      ],
+      "metrics": {
+        "witnesses": 1
+      },
+      "provenance": {
+        "repository": "Antoine310/scientist_parseur",
+        "revision": "d3301b2f91b0e3631cf7f55adf53ece136b1de83",
+        "run_id": 48315681833,
+        "artifact_id": 16292382685,
+        "archive_sha256": "aff767a75e0d9efed448fef62a52361465074b015482a71179ed31166d6f0af1",
+        "report": "opentitan-ppc-formal.json",
+        "report_sha256": "6ebd201e25a51c2306009f571d3f6f4d33a6c792ee067ffff1d5acdce64166cb",
+        "pointer": "/results/cover-n5"
+      }
+    },
+    {
+      "id": "opentitan.prim_arbiter_ppc.n8.cursor",
+      "subject": {
+        "design": "OpenTitan",
+        "component": "prim_arbiter_ppc",
+        "repository": "lowRISC/opentitan",
+        "revision": "fc1fb41c808f8d22a992c6e6240264126e4af788"
+      },
+      "kind": "formal_proof",
+      "verdict": "proved",
+      "claim": "Induction proves port equivalence with a cyclic cursor model. After the initial reset, scan cyclically from cursor zero. With a valid selection, the cursor advances past the selected index on acceptance and is set to the selected index when stalled. With no requests the cursor is unchanged. Grant is one-hot at the selected index on acceptance and zero otherwise. The selected payload is the current input of that index.",
+      "scope": "N=8, DW=8, EnDataPort=1, pinned upstream RTL.",
+      "assumptions": [
+        "Reset asserted at the first sampled edge. Symbolic binary request, ready and payload inputs."
+      ],
+      "limits": [
+        "Port assertions are qualified after reset.",
+        "Retained selection is conditional on the stalled requester remaining asserted.",
+        "Index and payload are unqualified without a request.",
+        "System fairness and unreviewed parameterizations are outside the contract."
+      ],
+      "metrics": {},
+      "provenance": {
+        "repository": "Antoine310/scientist_parseur",
+        "revision": "d3301b2f91b0e3631cf7f55adf53ece136b1de83",
+        "run_id": 48315681833,
+        "artifact_id": 16292382685,
+        "archive_sha256": "aff767a75e0d9efed448fef62a52361465074b015482a71179ed31166d6f0af1",
+        "report": "opentitan-ppc-formal.json",
+        "report_sha256": "6ebd201e25a51c2306009f571d3f6f4d33a6c792ee067ffff1d5acdce64166cb",
+        "pointer": "/results/prove-n8"
+      }
+    },
+    {
+      "id": "opentitan.prim_arbiter_ppc.n8.stall-witness",
+      "subject": {
+        "design": "OpenTitan",
+        "component": "prim_arbiter_ppc",
+        "repository": "lowRISC/opentitan",
+        "revision": "fc1fb41c808f8d22a992c6e6240264126e4af788"
+      },
+      "kind": "formal_cover",
+      "verdict": "witnessed",
+      "claim": "A cover trace reaches a ready cycle retaining a higher index while index zero first becomes requested.",
+      "scope": "N=8, DW=8, EnDataPort=1, pinned upstream RTL.",
+      "assumptions": [
+        "Reset asserted at the first sampled edge. Symbolic binary request, ready and payload inputs."
+      ],
+      "limits": [
+        "The claim is existential for this harness and profile."
+      ],
+      "metrics": {
+        "witnesses": 1
+      },
+      "provenance": {
+        "repository": "Antoine310/scientist_parseur",
+        "revision": "d3301b2f91b0e3631cf7f55adf53ece136b1de83",
+        "run_id": 48315681833,
+        "artifact_id": 16292382685,
+        "archive_sha256": "aff767a75e0d9efed448fef62a52361465074b015482a71179ed31166d6f0af1",
+        "report": "opentitan-ppc-formal.json",
+        "report_sha256": "6ebd201e25a51c2306009f571d3f6f4d33a6c792ee067ffff1d5acdce64166cb",
+        "pointer": "/results/cover-n8"
+      }
+    }
+  ]
+}

@@ -29,3 +29,25 @@ guide le protocole suivant.
   certifiées sont réutilisées. Les refus doivent laisser le
   catalogue absent. La CI ajoute les contrôles au job MCP
   existant et préserve les 50 jobs.
+
+## Catalogue candidat OpenTitan
+
+La commande ci-dessous reconstruit les fiches et résout les 12
+pointeurs. Les SHA des deux ZIP et les révisions d'origine sont
+fixés dans le producteur.
+
+```bash
+python -m scripts.build_opentitan_evidence \
+  --source-root "$OPENTITAN_CHECKOUT" \
+  --simulation "$PR277_ZIP" --formal "$PR278_ZIP" \
+  --out /tmp/opentitan-catalog.json
+python -m rtlprep mcp --evidence-catalog /tmp/opentitan-catalog.json
+```
+
+Le principal fait temporel relie l'état de recherche aux événements
+du port. Un grant avance le curseur. Un candidat bloqué détermine
+la prochaine position tant que l'arbitre voit une sélection valide.
+Les trois preuves supposent le reset au premier front, avec entrées
+binaires. L'index et le payload en l'absence de requêtes restent
+hors contrat. Les trois couvertures attestent l'existence de
+trajectoires. Le mutant BMC reste identifiable dans l'archive.
