@@ -82,3 +82,19 @@ exact du profil. La granularité de citation est propre à chaque
 source. Les scores rapportent séparément les quatre tâches communes
 et les contrôles de disponibilité. Le corpus ne constitue pas un
 test final indépendant.
+
+## Gel de l'exécution 3B
+
+L'exécution reprend la calibration 8/8 de la #279, le même
+GGUF Q4_K_M et llama.cpp b13072 sur CPU. Les couples question
+et modalité sont mélangés avec la graine 282. La température
+est nulle, la limite d'entrée est de 6 000 tokens et la
+sortie de 128. Chaque requête repart sans cache de prompt.
+
+L'exactitude se calcule sur la valeur entière attendue ou
+sur une abstention attendue selon la modalité. L'étayage
+exige aussi toutes les références préenregistrées et aucune
+citation hors support. Les refus, interruptions, sorties mal
+formées et réponses injustifiées restent visibles. Le rapport
+distingue les quatre tâches communes des trois contrôles de
+disponibilité. Les réponses aux sept tâches restent publiques.
