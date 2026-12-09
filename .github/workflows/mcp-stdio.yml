@@ -97,6 +97,19 @@ jobs:
           name: rtlprep-evidence-scoring
           if-no-files-found: error
           path: reports/evidence-scoring.xml
+      - name: Measure representation tokens with pinned tokenizer files
+        run: |
+          python -m pip install --no-deps tokenizers==0.22.1
+          mkdir -p reports/evidence-tokenizers
+          curl -fLSs --retry 3 'https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct/resolve/2e1fd397ee46e1388853d2af2c993145b0f1098a/tokenizer.json' -o reports/evidence-tokenizers/qwen.json
+          curl -fLSs --retry 3 'https://huggingface.co/TinyLlama/TinyLlama-1.1B-Chat-v1.0/resolve/fe8a4ea1ffedaf415f4da2f062534de366a451e6/tokenizer.json' -o reports/evidence-tokenizers/tinyllama.json
+          python -m scripts.measure_evidence_task_tokens --tasks reports/evidence-tasks --tokenizers reports/evidence-tokenizers --out reports/evidence-tokens.json
+      - name: Preserve paired token counts
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-evidence-tokens
+          if-no-files-found: error
+          path: reports/evidence-tokens.json
       - name: Upload reports if integration fails
         if: failure()
         uses: actions/upload-artifact@v4
