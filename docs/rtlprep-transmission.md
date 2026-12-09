@@ -1021,3 +1021,16 @@ et quatre headers réellement ouverts par profil. L'absence de
 l'unité de sélection PPC provoque un refus de compilation.
 CI et audit à consigner. Le prochain contrat confronte les
 sorties de l'arbitre fixe aux configurations et vecteurs gelés.
+
+## 9 décembre 2026 — oracle de priorité fixe OpenTitan (#276)
+
+Verilator 5.040 rejoue l'arbitre fixe officiel sur N=3, 5 et
+8, avec un octet de données par voie. Les 595 vecteurs
+comprennent chaque masque de requêtes avec les deux valeurs de
+ready et les contrôles de reset. L'oracle de priorité de
+plus petit indice retrouve 586 sélections valides, dont 293
+bloquées et 293 grants. Les neuf cas sans sélection laissent
+l'index et le payload hors contrat. Les trois perturbations de
+grant sont refusées. La première compilation du banc pointait
+une dépendance de paquet manquante. Les unités ont été ajoutées
+explicitement dans leur ordre épinglé. CI et audit à consigner.
