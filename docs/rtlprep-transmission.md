@@ -901,3 +901,16 @@ ISA et les signatures 17 ou 115 à `0x44`. Les images #203 sont
 conservées et les contrôles négatifs refusent les mutations de
 signature, de délai et de données. CI et audit à consigner. Le
 prochain jalon prépare la consultation MCP de reçus comparables.
+
+## 9 décembre 2026 — reçus de mémoire alignée via MCP (#268)
+
+Le [catalogue multi-cœurs](shared-cpu-memory-evidence.md) réconcilie
+dix profils et 30 effets #204. Cloud, deux profils OBI CV32E40P et
+quatre AXI CVA6 recalculés sur archives, quatre profils Ibex recalculés
+sur le rejeu local. 20 tests de catalogue, archive et protocole
+réussis. Les tests MCP vérifient la consultation typée et le refus
+d'exposer une preuve formelle pour ces observations. La production
+avec les trois archives GitHub et la certification complète sont
+à consigner par commentaire permanent. Les brouillons #259–268
+restent empilés. La revue A–K du lot et les prochaines étapes sont
+dans [le journal de pilotage](pilotage-lot-cva6.md#revue-après-le-lot-259268).
