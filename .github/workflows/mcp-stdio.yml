@@ -169,6 +169,14 @@ jobs:
           name: rtlprep-opentitan-tasks
           if-no-files-found: error
           path: reports/opentitan-tasks/
+      - name: Qualify modality-specific scores for the OpenTitan pilot
+        run: python -m pytest -q tests/test_opentitan_arbiter_scoring.py --junitxml=reports/opentitan-scoring.xml
+      - name: Preserve the OpenTitan scoring controls
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-opentitan-llm
+          if-no-files-found: error
+          path: reports/opentitan-scoring.xml
       - name: Upload reports if integration fails
         if: failure()
         uses: actions/upload-artifact@v4

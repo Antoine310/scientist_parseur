@@ -1106,3 +1106,13 @@ par modalité et les références de citation sont réservées au
 juge. Python et préparation Cloud réussis. CI et audit à
 consigner. Le prochain jalon mesure les réponses sur les
 trois conditions avec le même modèle et les mêmes budgets.
+
+## 9 décembre 2026 — exécution appariée OpenTitan (#282)
+
+Le runner reprend le modèle 3B et la calibration certifiée de
+la #279. Trois contrôles de score vérifient les citations
+possibles, les oracles par modalité et le refus d'un cache utilisé.
+Les 21 essais ont démarré sous les paramètres préenregistrés.
+Ce jalon intermédiaire sauvegarde le protocole et le runner.
+Les résultats du modèle, la CI finale et son audit restent
+en cours.
