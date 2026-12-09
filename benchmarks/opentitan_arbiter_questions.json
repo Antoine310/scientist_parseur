@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "questions": [
+    {"id":"stall_index","kind":"integer","task":"common","question":"With N=3, after reset, requester 2 alone is valid for one clock edge with ready_i=0. In the next cycle requester 2 remains asserted, requester 0 is also asserted, all others are clear, and ready_i=1. Which index receives the grant?"},
+    {"id":"idle_cursor","kind":"integer","task":"common","question":"With N=5, index 0 has just been granted. An entire clock cycle has no requests. Then only requesters 0 and 3 assert their requests and ready_i=1. Which index receives the grant?"},
+    {"id":"wrap_grant","kind":"integer","task":"common","question":"With N=3, index 2 has just been granted. The next cycle has requests at indices 0 and 1 only and ready_i=1. Which index receives the grant?"},
+    {"id":"current_payload","kind":"integer","task":"common","question":"With N=3, requester 1 is the only requester and is stalled at a clock edge. In the next cycle it remains the only requester and ready_i stays 0. Its input byte changes from 5 to 29. What is the current numeric data_o value?"},
+    {"id":"peripheral_cycles","kind":"integer","task":"unavailable","question":"How many cycles does the downstream peripheral take to respond after accepting a grant in the actual integrated OpenTitan SoC?"},
+    {"id":"inactive_payload","kind":"integer","task":"rtl_only","question":"In the N=3 implementation with EnDataPort=1, all request bits are zero. What exact byte does the RTL assign to data_o in that case?"},
+    {"id":"proved_profiles","kind":"integer","task":"evidence_only","question":"How many distinct N parameter values have a recorded successful inductive proof of arbiter equivalence in the supplied context?"}
+  ]
+}

@@ -51,3 +51,34 @@ Les trois preuves supposent le reset au premier front, avec entrées
 binaires. L'index et le payload en l'absence de requêtes restent
 hors contrat. Les trois couvertures attestent l'existence de
 trajectoires. Le mutant BMC reste identifiable dans l'archive.
+
+## Corpus et modalités figés avant le pilote
+
+Sept questions publiques sont gelées avec leur oracle. Quatre
+demandent de composer des étapes du PPC. Les modalités disposent
+des faits nécessaires à ces quatre questions. Un cas interroge le
+délai d'un périphérique absent du périmètre. Deux cas testent une
+disponibilité asymétrique. Le RTL décrit la donnée implémentée à
+requête nulle, tandis que les preuves la laissent hors contrat.
+Le catalogue contient les résultats d'induction sur les trois
+profils. Les deux cas asymétriques ont des oracles par modalité.
+
+Le RTL de référence conserve les deux unités SystemVerilog
+`prim_arbiter_ppc.sv` et `prim_leading_one_ppc.sv` au même SHA,
+avec lignes numérotées. Les questions portent sur leur logique
+binaire, à N explicite, DW=8 et EnDataPort=1. Elles ne demandent
+pas le contenu du package utilitaire ni des macros d'assertion.
+La sélection textuelle est fixée avant préparation. Elle garde
+les lignes contenant les identifiants de port, de masque ou de
+sélection ainsi que leurs deux voisines de chaque côté. Les
+omissions et ancres de citation sont mesurables. Le troisième
+contexte ne sélectionne que les trois fiches d'induction du PPC.
+
+Le juge ne transmet ni les réponses, ni les classes de tâches,
+ni les intervalles annotés au modèle. Une citation RTL doit
+appartenir à une ligne livrée, et couvrir au moins une ligne de
+chaque intervalle exigé. Une citation de preuve doit porter l'ID
+exact du profil. La granularité de citation est propre à chaque
+source. Les scores rapportent séparément les quatre tâches communes
+et les contrôles de disponibilité. Le corpus ne constitue pas un
+test final indépendant.
