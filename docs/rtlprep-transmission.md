@@ -820,3 +820,14 @@ quatre requêtes AR, sept beats R et trois effets mémoire réconciliés.
 La CI et son audit restent à consigner dans la PR. Le prochain jalon
 reprend les stores gardés #227 avec le même oracle ISA commun. Les
 contrats de retrait et de couverture restent ouverts.
+
+## 9 décembre 2026 — store conditionnel (#260)
+
+Les quatre programmes #227 passent sur le binaire Cloud de la #259,
+avec le banc identique. Le nouveau contrôle vérifie que les octets du
+SW de `0x80000018` sont visibles dans un beat R et rapproche les
+transactions data avec l'oracle ISA. Deux stores conditionnels attendus
+sur les quatre cas, exactement deux observés. Quatre perturbations
+de la signature sont refusées. Une transaction surnuméraire sur le
+chemin pris est aussi refusée par le test. CI et audit à consigner dans
+la PR. La suite caractérise un paramètre temporel du transport AXI.

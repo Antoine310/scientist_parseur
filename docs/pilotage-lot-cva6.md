@@ -304,3 +304,16 @@ Les six perturbations de l'octet échantillonné sont refusées. Ces
 observations portent sur les interfaces mémoire et les signatures
 dirigées. Le retrait, les accès désalignés AXI et la preuve de progression
 du pipeline restent ouverts.
+
+### Store conditionnel observé au port AXI
+
+Les quatre cas #227 lisent les octets du SW conditionnel au cycle 269.
+Le SW en question est à `0x80000018`. L'interpréteur ISA détermine
+indépendamment son exécution attendue. Le banc CVA6 montre un store de
+19 à `0x48` après 290 cycles avec la réponse rapide et 321 avec la
+réponse différée, uniquement pour le chemin séquentiel. Les quatre
+signatures terminales valent 26 à `0x44`. Une copie de la trace avec
+un store supplémentaire est refusée. Les traces OBI de la #227 et les
+traces AXI donnent les mêmes effets mémoire dans ce périmètre. La
+présence des octets dans un beat de fetch laisse l'admission interne et
+le retrait ouverts sur CVA6.

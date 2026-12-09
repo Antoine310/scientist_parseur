@@ -80,10 +80,19 @@ def main():
     parser.add_argument("--source-root", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--axi-memory", action="store_true", help="replay the pinned #204 data-latency profiles")
+    parser.add_argument("--axi-guarded-store", action="store_true", help="replay the pinned #227 branch profiles")
     args = parser.parse_args()
-    from scripts.oracle_cva6_axi_memory import profiles
+    extra_profiles = {}
+    if args.axi_memory:
+        from scripts.oracle_cva6_axi_memory import profiles
+
+        extra_profiles.update(profiles())
+    if args.axi_guarded_store:
+        from scripts.oracle_cva6_axi_guarded_store import profiles
+
+        extra_profiles.update(profiles())
     print(json.dumps(run(args.source_root.resolve(), args.out.resolve(),
-                         extra_profiles=profiles() if args.axi_memory else None), indent=2))
+                         extra_profiles=extra_profiles), indent=2))
 
 
 if __name__ == "__main__":
