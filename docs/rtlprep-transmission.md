@@ -1272,3 +1272,16 @@ publication. Le site 261 de l'ALU est qualifié dans chacun
 des deux tops. Résidus 148 cœur et 14 ALU, graphe historique
 préservé. CI et audit à consigner. Le prochain lot reprend
 la causalité locale et les événements du registre DECODE.
+
+## 10 décembre 2026 — événements et identités d'écriture DECODE (#294)
+
+Le contrôleur épinglé a produit seize événements isolés
+pour quatre scénarios sans forcer le registre. Quatre
+échantillonnages sont reliés au dernier site modélisé,
+avec 26 lectures exactes chacun. Deux sites de `ecall`
+distincts donnent le même Q. Les huit maintiens, quatre
+resets, refus de simultanéité et refus de prémisse sont
+conservés. Les statuts #190 et la portée CPU restent
+en suspens. CI et audit à consigner. Le transfert au
+CVA6 part désormais des refus d'opcodes de package et de
+littéraux dans les concaténations.

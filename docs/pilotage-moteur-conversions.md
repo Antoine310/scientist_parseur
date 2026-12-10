@@ -124,3 +124,13 @@ distinction. Ils ont la même valeur attendue mais leurs
 derniers sites modélisés sont 583 et 681. Les valeurs sont
 binaires et les événements observés sont séparés. Les 78
 statuts ouverts du catalogue #190 restent référencés.
+
+Verilator 5.040 observe seize événements du contrôleur
+officiel, dont quatre échantillonnages, huit maintiens
+et quatre resets asynchrones. Les quatre jointures de
+modèle ont chacune 26 lectures exactes. Les écritures 583
+et 681 mènent chacune à la valeur 8. La combinaison `fence`
+et pas à pas mène à 13 selon le site 701. Une suite de
+contrôles refuse un événement simultané et distingue
+un écart de Q d'une prémisse de garde différente. Les
+preuves #197 et #202 restent des références distinctes.
