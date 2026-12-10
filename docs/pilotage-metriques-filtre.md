@@ -95,3 +95,18 @@ pendant le bypass. Sa comparaison au port échoue au pas 5
 pour la fenêtre 3. Ce contrôle n'active pas les assertions
 sur l'état interne. Les spécifications SBY, états, logs
 et VCD sont conservés dans `rtlprep-opentitan-filter-formal`.
+
+## Contrat de projection du filtre
+
+Pour chaque fenêtre, trois fiches distinctes pointent vers
+la ligne JSON des observations, de l'induction et du témoin.
+Les ZIP, rapports, fixtures et fichiers RTL sont reliés par
+empreinte. Une seconde reconstruction des traces utilise
+un historique glissant à la place du compteur de suite.
+L'archive formelle doit contenir l'induction, le témoin et
+l'échec prévu du mutant. Le mutant reste un contrôle, sans
+fiche positive. Le nombre de témoins ne figure que dans
+la fiche existentielle. L'induction n'a pas de métrique
+numérique de couverture. Le catalogue est construit sur
+deux archives figées. La qualification des deux CI reste
+attribuée aux commentaires de certification de leurs PR.
