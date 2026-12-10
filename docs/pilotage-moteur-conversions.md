@@ -205,3 +205,21 @@ L'égalité porte sur les plafonds. Le nombre de tokens
 utilisés peut varier entre vues. L'essai porte sur deux IP
 publiques réservées au projet et un modèle. L'ablation de
 l'accès interactif à MCP reste un jalon distinct.
+
+Les 24 paquets couvrent huit questions, trois par modalité
+qui sont résolubles sur chacune des deux unités et deux
+questions sans réponse liée au timing physique. Les
+extraits bruts gardent les lignes 1–299 de `prim_packer`
+et 1–162 de `prim_count`. L'oracle fixe les valeurs et
+les groupes de citations séparément.
+
+Slang 12.1 élabore les deux configurations par défaut
+avec `SYNTHESIS` et les sources épinglées. La vue
+`prim_packer` est disponible. La construction de l'index
+de `prim_count` refuse `unproven_generate_instance_scope`.
+Ses quatre questions restent dans les trois modalités.
+Les huit paquets index/sémantique du compteur exposent
+le refus avec zéro ancre visible. Le moteur figé reste
+celui de la #295. Ce défaut constitue une dette de
+généralisation. Les scores devront séparer l'échec de
+disponibilité du raisonnement sur les vues disponibles.
