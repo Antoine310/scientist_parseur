@@ -134,3 +134,23 @@ et pas à pas mène à 13 selon le site 701. Une suite de
 contrôles refuse un événement simultané et distingue
 un écart de Q d'une prémisse de garde différente. Les
 preuves #197 et #202 restent des références distinctes.
+
+## Transfert du moteur au décodeur CVA6
+
+Le décodeur CVA6 `cv32a6_imac_sv32` fait partie du
+développement. Les 51 concaténations de sortie collectées
+sur la révision `742dc82a0c706e0a3bfb98b709fd3ee06d50d12a`
+sont la population du transfert. Le premier rejeu #293
+refuse les 51. Les opcodes de package, les littéraux
+binaires et les répétitions fixes font partie du contrat
+étendu. Une constante nommée exige la résolution exacte
+de sa déclaration et la vérification de son initialiseur.
+La carte de bits indique la provenance des constantes
+et conserve les zéros qui viennent d'une extension.
+
+Un oracle indépendant lit les concaténations dans le
+RTL épinglé et les littéraux du package. Il reconstruit les
+positions et vérifie aussi la population par ligne. Le banc
+C.ADDI4SPN compare la sortie à l'encodage ISA d'un ADDI,
+avec immédiat non nul. Il fournit un essai dynamique
+ciblé du vrai décodeur, complémentaire aux cartes RHS.
