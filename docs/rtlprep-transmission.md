@@ -1309,3 +1309,12 @@ vues. Quatre questions par unité, deux questions au total
 sur des données physiques absentes. Le moteur reste figé
 sur la #295 pour l'essai. Deux tests de protocole et la
 préparation Cloud réussissent. CI et audit à consigner.
+
+## 10 décembre 2026 — lancement de l'essai apparié (#297)
+
+Le Qwen Coder 3B local a été lancé après contrôle du SHA-256
+des poids et reprend la calibration #285. La campagne
+planifie 24 essais à partir des questions figées de la #296.
+Le premier jalon distant sauvegarde 3 réponses brutes.
+La notation finale, la CI et le contre-audit restent en cours.
+La suite Python Cloud a donné 4 022 réussites et dix ignorés.
