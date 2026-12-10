@@ -122,3 +122,15 @@ les deux ZIP et le checkout épinglé. `rtlprep evidence-catalog`
 et MCP peuvent consulter le catalogue local. Les deux
 empreintes de ZIP et les pointeurs restent contrôlables hors
 ligne en fournissant les archives exactes.
+
+## Contrat de vérification des reçus
+
+Une requête rejouée sur le catalogue épinglé doit restituer
+le même reçu JSON, y compris les types, les gardes et la
+provenance. Une fiche qualifiée exige le ZIP de son seul
+pointeur. Une réponse sans provenance exige zéro ZIP.
+La vérification contrôle la correspondance avec le
+catalogue et la résolution du pointeur. Le rapprochement
+scientifique entre une métrique projetée et le résultat
+brut appartient au constructeur du catalogue. Le contrôle
+hors ligne ne relance ni simulation ni preuve.
