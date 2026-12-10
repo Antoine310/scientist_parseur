@@ -1194,3 +1194,14 @@ retrouve quatre valeurs, une mesure absente, deux gardes
 incompatibles et une fiche absente. Les références et les
 prémisses restent dans la réponse qualifiée. CI et audit à
 consigner. Le deuxième lot passe au filtre synchrone OpenTitan.
+
+## 10 décembre 2026 — observations du filtre OpenTitan (#288)
+
+Le RTL amont du filtre est vérifié par révision et blob.
+Cloud Verilator 5.040 confirme l'oracle des échantillons
+consécutifs sur 1 461 cycles et 2 922 valeurs de port.
+Le bypass et la remise à zéro sont exercés pour les trois
+fenêtres. Les trois contrôles perturbés sont refusés.
+Les résultats sont limités à `AsyncOn=0` et aux tailles
+2, 3 et 4. CI et audit à consigner. Le prochain jalon
+traite séparément l'induction et les témoins.

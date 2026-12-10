@@ -62,3 +62,11 @@ au filtre après une suite d'échantillons constants. Les valeurs
 de port sont contrôlées avant et après le front. Le négatif
 modifie une sortie échantillonnée et doit être refusé.
 Le jalon formel indiquera séparément ses prémisses et sa portée.
+
+Verilator 5.040 observe respectivement 330, 782 et 1 810
+valeurs de port, sans écart pour les 165, 391 et 905 cycles.
+Les trois sorties perturbées sont refusées. Ces valeurs sont
+des observations binaires discrètes. Le nombre de transitions
+compte uniquement les sorties différentes de part et d'autre
+du même front. Les vecteurs, traces, journaux de construction
+et empreintes sont conservés dans `rtlprep-opentitan-filter-sim`.

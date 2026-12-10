@@ -209,7 +209,7 @@ jobs:
             reports/ibex-core/include-provenance.json
             reports/ibex-core/native/*.json
             reports/ibex-core/native/*.log
-      - name: Check out the pinned OpenTitan arbiter sources
+      - name: Check out the pinned OpenTitan primitive sources
         uses: actions/checkout@v4
         with:
           repository: lowRISC/opentitan
@@ -224,6 +224,7 @@ jobs:
             /hw/ip/prim/rtl/prim_leading_one_ppc.sv
             /hw/ip/prim/rtl/prim_assert*
             /hw/ip/prim/rtl/prim_flop_macros.sv
+            /hw/ip/prim/rtl/prim_filter.sv
           sparse-checkout-cone-mode: false
           persist-credentials: false
       - name: Project the pinned OpenTitan arbiter interfaces
@@ -251,6 +252,19 @@ jobs:
           name: rtlprep-opentitan-ports
           if-no-files-found: error
           path: reports/opentitan-arbiter-sim/
+      - name: Compare synchronous OpenTitan filter ports against the sample oracle
+        env:
+          OBJCACHE: ''
+          MAKEFLAGS: 'CFG_LDFLAGS_VERILATED='
+        run: |
+          python -m pytest -q tests/test_opentitan_filter.py
+          python -m scripts.run_opentitan_filter --source-root upstream_opentitan_arbiters --out reports/opentitan-filter-sim
+      - name: Preserve the OpenTitan filter traces and vectors
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-opentitan-filter-sim
+          if-no-files-found: error
+          path: reports/opentitan-filter-sim/
       - name: Check two shared ISA signatures on the official RV64 core
         env:
           OBJCACHE: ''
