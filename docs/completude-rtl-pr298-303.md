@@ -167,3 +167,16 @@ exhaustivement en binaire, distingue le complément
 d'un remplacement par zéro et contrôle la double
 inversion. Les résultats restent attachés à leur
 site, leur configuration et leurs prémisses.
+
+Cloud contrôle 2 048 entrées C.J sur le vrai décodeur,
+et les 256 entrées de la fixture. La mutation qui
+retire les polarités échoue sur les 256 entrées.
+Le contrôle arithmétique reste refusé au niveau de
+l'opérateur. Le premier essai avait présenté une borne
+de déclaration différente dans ce contrôle, ce qui
+provoquait un refus antérieur. Les deux déclarations
+du contrôle négatif ont été rapprochées pour exercer
+le refus voulu. Le nouvel adaptateur caractérise
+51/51 de ces concaténations et reproduit exactement
+les 50 cartes précédentes. Aucun statut historique
+du graphe n'est promu.
