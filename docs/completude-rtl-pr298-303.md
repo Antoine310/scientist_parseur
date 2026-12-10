@@ -180,3 +180,29 @@ le refus voulu. Le nouvel adaptateur caractérise
 51/51 de ces concaténations et reproduit exactement
 les 50 cartes précédentes. Aucun statut historique
 du graphe n'est promu.
+
+## #302 · Phases et dernière écriture NBA
+
+Le contrat lit les chemins d'un seul processus
+`always_ff` déjà extraits par `register_flow`.
+Il se limite aux écritures NBA scalaires, aux
+gardes binaires résolues, aux lectures préfront
+et aux événements isolés. Un changement de garde
+avec horloge basse ne déclenche pas d'écriture.
+Au front, le chemin actif doit être unique. La
+dernière NBA de ce chemin détermine l'échantillon
+postérieur. Un chemin sans écriture prévoit un
+maintien local. L'échantillonnage et l'observation
+du port restent distincts de la résolution du
+dernier site dans le modèle.
+
+Deux gardes indépendantes rendent la priorité
+observable sur une fixture. Pour les deux états
+initiaux et toutes les valeurs binaires des données
+et des gardes, l'oracle compare l'attente, le front
+montant, le front descendant, le reset asynchrone
+et son relâchement. Les événements simultanés et
+les liaisons manquantes doivent être refusés.
+La priorité de plusieurs processus, les races,
+X/Z, et le comportement complet du circuit restent
+au-delà du contrat.
