@@ -273,6 +273,19 @@ jobs:
           name: rtlprep-heldout-rtl-views
           if-no-files-found: error
           path: reports/heldout-rtl-views/
+      - name: Recompute heldout RTL view scores from the recorded model outputs
+        run: |
+          python -m pytest -q tests/test_heldout_rtl_view_scoring.py --junitxml=reports/heldout-rtl-view-scoring.xml
+          python -m scripts.run_heldout_rtl_view_pilot --packets reports/heldout-rtl-views --campaign benchmarks/runs/heldout-rtl-pr297/campaign.json --out reports/heldout-rtl-view-scores.json
+          cmp reports/heldout-rtl-view-scores.json benchmarks/runs/heldout-rtl-pr297/scores.json
+      - name: Preserve the heldout RTL view scores and scoring controls
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-heldout-rtl-view-results
+          if-no-files-found: error
+          path: |
+            reports/heldout-rtl-view-scores.json
+            reports/heldout-rtl-view-scoring.xml
       - name: Upload reports if integration fails
         if: failure()
         uses: actions/upload-artifact@v4

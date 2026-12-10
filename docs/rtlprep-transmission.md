@@ -1318,3 +1318,28 @@ planifie 24 essais à partir des questions figées de la #296.
 Le premier jalon distant sauvegarde 3 réponses brutes.
 La notation finale, la CI et le contre-audit restent en cours.
 La suite Python Cloud a donné 4 022 réussites et dix ignorés.
+
+### Résultats complets du lot d'évaluation
+
+Les 24 inférences sont terminées et leurs sorties sauvegardées
+dans `benchmarks/runs/heldout-rtl-pr297/`. Le rejeu du
+barème est identique. Le RTL brut, l'index et la vue
+sémantique donnent respectivement 4, 2 et 2 réponses
+exactes sur huit, dont 0, 1 et 1 avec citations complètes.
+Quatre affirmations de timing sans preuve et les huit
+abstentions sur les paquets refusés restent visibles.
+Les résultats par IP et les coûts figurent dans le
+[rapport](pilotage-moteur-conversions.md#résultat-apparié-du-pilote-réservé).
+CI et audit du head final à consigner.
+
+Les certificats exacts [#292](https://github.com/Antoine310/scientist_parseur/pull/292#issuecomment-7583113993),
+[#293](https://github.com/Antoine310/scientist_parseur/pull/293#issuecomment-7583117458),
+[#294](https://github.com/Antoine310/scientist_parseur/pull/294#issuecomment-7583153384),
+[#295](https://github.com/Antoine310/scientist_parseur/pull/295#issuecomment-7583295178)
+et [#296](https://github.com/Antoine310/scientist_parseur/pull/296#issuecomment-7583365660)
+établissent la CI 50/50 et la portée de chaque archive.
+La #294 corrige le chemin du test de correspondance
+NBA avant le head certifié. La prochaine priorité moteur
+proposée est la résolution exacte des instances dans
+les scopes generate. Le benchmark indépendant devra
+conserver le refus du compteur comme état historique.

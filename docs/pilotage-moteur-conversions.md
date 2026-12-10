@@ -223,3 +223,48 @@ le refus avec zéro ancre visible. Le moteur figé reste
 celui de la #295. Ce défaut constitue une dette de
 généralisation. Les scores devront séparer l'échec de
 disponibilité du raisonnement sur les vues disponibles.
+
+## Résultat apparié du pilote réservé
+
+Les 24 réponses du Qwen Coder 3B sont terminées sous
+le même plafond de 6 000 tokens d'entrée et 128 en
+sortie. La lecture a vérifié zéro token de cache par essai.
+Le rejeu du barème sur les sorties brutes restitue les
+scores à l'identique.
+
+| Vue | Exactitude / 8 | Exactes avec citations complètes | Tokens d'entrée | Temps cumulé |
+| --- | ---: | ---: | ---: | ---: |
+| RTL brut | 4 | 0 | 25 581 | 686,189 s |
+| Index | 2 | 1 | 1 526 | 48,235 s |
+| Sémantique | 2 | 1 | 3 195 | 94,283 s |
+
+Sur les quatre questions de `prim_packer`, où les
+trois vues sont disponibles, le RTL brut donne 2 bonnes
+réponses, l'index et la vue sémantique une chacun.
+Leurs coûts d'entrée sont de 15 280, 981 et 2 650 tokens.
+Les deux vues produites par le moteur donnent la même
+réponse et une citation suffisante pour le bit de
+`data_o`. Les trois vues se trompent sur l'effet de
+`flush_done` avant le front d'horloge.
+
+Sur `prim_count`, chacune des vues refusées conduit à
+quatre abstentions. Le RTL brut répond correctement à
+deux questions et affirme une fréquence sans source.
+Au total le modèle fait quatre affirmations sur les six
+essais relatifs au timing physique absent, deux depuis
+le RTL brut et une dans chaque autre condition. Aucune
+citation ne référence une ancre absente de son paquet.
+La baisse du coût total inclut les huit entrées de refus.
+Ces résultats portent sur huit questions, deux IP publiques
+et un seul modèle. Le gain sémantique sur le raisonnement
+et l'apport d'un MCP interactif restent à mesurer.
+
+Les [sorties et scores versionnés](../benchmarks/runs/heldout-rtl-pr297/)
+permettent de rejouer le barème sur les paquets archivés.
+Cette campagne fournit deux suites pour le moteur
+d'identité et la temporalité. La première cible le scope
+`generate` refusé en partant de fixtures puis d'un autre
+corpus de développement. La seconde porte sur la
+représentation des phases entre les gardes combinatoires
+et les mises à jour de registre. Les IP de ce pilote
+restent une référence gelée pour comparer les effets.
