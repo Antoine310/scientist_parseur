@@ -109,3 +109,24 @@ d'élaboration de la boucle sont hors périmètre des
 affectations matérielles. Les trois contrôles ciblés
 incluent la suppression d'un reçu et la perte complète
 de l'index, avec le même dénominateur de référence.
+
+## #300 · Transfert et second frontend
+
+Comparer la même mesure sur le décodeur CVA6 historique
+`cv32a6_imac_sv32` et sur le compteur OpenTitan par
+défaut avec `prim_flop` générique et `SYNTHESIS`.
+Les blobs et l'ordre des fichiers sont figés pour
+chacun. Verilator 5.040 fournit indépendamment la
+hiérarchie XML. Le rapprochement compare les chemins,
+modules d'origine et ancrages d'instanciations. Les
+encodages XML des indices sont décodés explicitement.
+Une position, un module ou un chemin incompatible
+doit être refusé. Ce contrôle qualifie la famille
+instance. Les autres familles restent visibles dans
+la mesure Slang, avec leurs dispositions de présence.
+
+Les oracles attendent deux instances pour le décodeur
+et trois pour le compteur, avec deux spécialisations
+de `prim_flop`. Le résultat historique #297 reste une
+expérience gelée avec l'ancien indexeur. Ce nouveau
+rejeu mesure la régression et la transférabilité.
