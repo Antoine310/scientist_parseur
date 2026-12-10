@@ -70,3 +70,20 @@ des observations binaires discrètes. Le nombre de transitions
 compte uniquement les sorties différentes de part et d'autre
 du même front. Les vecteurs, traces, journaux de construction
 et empreintes sont conservés dans `rtlprep-opentitan-filter-sim`.
+
+## Contrat formel du filtre
+
+Sur le chemin synchrone, l'entrée et le bypass sont
+symboliques à chaque pas. Le premier échantillon d'horloge
+impose le reset. Les resets suivants restent possibles. La
+référence conserve une valeur candidate, une longueur de suite
+saturante et la valeur qualifiée. Une relation inductive fait
+correspondre la suite candidate aux derniers bits du registre
+RTL. Les bits internes servent uniquement aux assertions.
+La comparaison du port tient aussi pendant le bypass.
+
+Chaque fenêtre a un témoin distinct de réactivation après une
+suite de uns reçus pendant le bypass, avec une entrée revenue
+à zéro. Un mutant qui gèle son modèle pendant le bypass doit
+échouer. Le modèle est discret et binaire. Les synchroniseurs,
+la métastabilité et les durées analogiques restent hors portée.
