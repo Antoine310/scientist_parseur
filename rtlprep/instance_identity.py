@@ -17,17 +17,69 @@ IDENT = re.compile(r"[A-Za-z_$][A-Za-z0-9_$]*(?:\[[0-9]+\])?\Z")
 CONTAINERS = ("GenerateBlock", "GenerateBlockArray", "Scope")
 
 
-def instance_catalog(ast: dict[str, Any]):
+LOOP_NAME = re.compile(r"[A-Za-z_$][A-Za-z0-9_$]*")
+LOOP_SYMBOL = re.compile(r"[0-9]{1,24} ([A-Za-z_$][A-Za-z0-9_$]*)")
+LOOP_VALUE = re.compile(r"(?:0|-?[1-9][0-9]{0,9})")
+
+
+def generate_iteration_labels(array):
+    """Bind Slang loop children to their implicit elaborated genvar values."""
+    name, token, members = array.get("name"), array.get("loopVariable"), array.get("members")
+    if (not isinstance(name, str) or not LOOP_NAME.fullmatch(name)
+            or not isinstance(token, str) or not (loop := LOOP_SYMBOL.fullmatch(token))
+            or not isinstance(members, list)):
+        return None
+    variable = loop[1]
+    declared = [node for node in members if isinstance(node, dict) and node.get("kind") == "Genvar"]
+    if len(declared) != 1 or declared[0].get("name") != variable:
+        return None
+    keys = ("source_file", "source_line", "source_column")
+    anchor = tuple(declared[0].get(k) for k in keys)
+    if not isinstance(anchor[0], str) or not anchor[0] or not all(type(v) is int and v > 0 for v in anchor[1:]):
+        return None
+    labels, values = {}, set()
+    for block in members:
+        if block is declared[0]:
+            continue
+        if not isinstance(block, dict) or block.get("kind") != "GenerateBlock":
+            return None
+        if block.get("isUninstantiated") is True:
+            continue
+        children = block.get("members")
+        if (block.get("branchKind") != "LoopIteration" or block.get("name") != ""
+                or block.get("isUninstantiated") is not False or not isinstance(children, list)):
+            return None
+        parameters = [n for n in children if isinstance(n, dict) and n.get("kind") == "Parameter"
+                      and n.get("name") == variable]
+        if len(parameters) != 1:
+            return None
+        binding = parameters[0]
+        if (binding.get("type") != "integer" or binding.get("isLocal") is not True
+                or binding.get("isPort") is not False or binding.get("isBody") is not True
+                or "initializer" in binding or tuple(binding.get(k) for k in keys) != anchor):
+            return None
+        raw = binding.get("value")
+        if not isinstance(raw, str) or not LOOP_VALUE.fullmatch(raw):
+            return None
+        value = int(raw)
+        if not -(1 << 31) <= value < (1 << 31) or value in values:
+            return None
+        values.add(value)
+        labels[id(block)] = f"{name}[{value}]"
+    return labels
+
+
+def instance_catalog(ast: dict[str, Any], *, iteration_paths=None):
     """Map AST object identity to (qualified path, lexical parent, scopes).
 
     Keep existing direct-instance paths and inactive-branch exclusion.
-    An unnamed array iteration has no proven scope label in this version.
+    Loop labels are kept only for arrays whose active scopes contain an instance.
     """
     catalog = {}
     seen_paths = set()
     budget = MAX_INSTANCE_MEMBERS
 
-    def visit(members, owner=None, scopes=(), safe=True, depth=0):
+    def visit(members, owner=None, scopes=(), safe=True, depth=0, loop_labels=None):
         nonlocal budget
         if not isinstance(members, list):
             return
@@ -54,14 +106,17 @@ def instance_catalog(ast: dict[str, Any]):
                 visit(body.get("members"), path, (), True, depth+1)
             elif kind in CONTAINERS:
                 if kind == "GenerateBlock":
-                    label = node.get("name")
-                    good = isinstance(label,str) and IDENT.fullmatch(label) is not None
+                    iteration = loop_labels.get(id(node)) if loop_labels is not None else None
+                    label = iteration or node.get("name")
+                    good = iteration is not None or (isinstance(label, str) and IDENT.fullmatch(label) is not None)
                     visit(node.get("members"),owner,(*scopes,label) if good else scopes,
                           safe and good,depth+1)
                 elif kind == "GenerateBlockArray":
-                    # Slang 12.1 loop children have empty names; an iteration
-                    # identity must not be guessed from enumeration order.
-                    visit(node.get("members"),owner,scopes,False,depth+1)
+                    labels = generate_iteration_labels(node) if safe else None
+                    before = len(catalog)
+                    visit(node.get("members"), owner, scopes, labels is not None, depth + 1, labels)
+                    if iteration_paths is not None and labels and len(catalog) > before:
+                        iteration_paths.update(labels)
                 else:
                     # Generic Scope has no proven hierarchy semantics here.
                     visit(node.get("members"),owner,scopes,False,depth+1)

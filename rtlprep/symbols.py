@@ -50,7 +50,8 @@ class SignalResolver:
     """Retrouve le signal indexé par l'adresse sémantique *et* son instance."""
 
     def __init__(self, ast: dict[str, Any], index: dict[str, Any]) -> None:
-        self._instance_catalog = instance_catalog(ast)
+        iteration_paths = {}
+        self._instance_catalog = instance_catalog(ast, iteration_paths=iteration_paths)
         existing: dict[tuple[str, str], str] = {}
         for instance in index["instances"]:
             owner = instance["path"]
@@ -111,7 +112,7 @@ class SignalResolver:
                     if node.get("isUninstantiated") is True:
                         continue
                     if kind == "GenerateBlock":
-                        label = generate_scope(node)
+                        label = iteration_paths.get(id(node)) or generate_scope(node)
                         if label is not None and scope_safe:
                             visit(node.get("members"), owner, (*scopes, label), True)
                         else:

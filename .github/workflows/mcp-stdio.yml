@@ -263,10 +263,21 @@ jobs:
           path: |
             reports/filter-metric-verifier.xml
             reports/filter-metric-transfer.json
+      - name: Check out the exact engine used in the holdout pilot
+        uses: actions/checkout@v4
+        with:
+          ref: c92c4b9c612b810923949ba6af7dc0df712aa50c
+          path: heldout-frozen-engine
+          persist-credentials: false
+          sparse-checkout: |
+            rtlprep
+            scripts
+            benchmarks/heldout-rtl-pr296
       - name: Construct pinned holdout source, index and engine views
         run: |
           python -m pytest -q tests/test_heldout_rtl_views.py
-          python -m scripts.prepare_heldout_rtl_views --source-root upstream_opentitan_pilot --out reports/heldout-rtl-views
+          cd heldout-frozen-engine
+          python -m scripts.prepare_heldout_rtl_views --source-root ../upstream_opentitan_pilot --out ../reports/heldout-rtl-views
       - name: Preserve the holdout packets and visible anchor inventory
         uses: actions/upload-artifact@v4
         with:

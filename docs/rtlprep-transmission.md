@@ -1343,3 +1343,19 @@ NBA avant le head certifié. La prochaine priorité moteur
 proposée est la résolution exacte des instances dans
 les scopes generate. Le benchmark indépendant devra
 conserver le refus du compteur comme état historique.
+
+## 10 décembre 2026 — identité des instances répétées (#298)
+
+La section 0.1 intègre la directive du mainteneur de la
+#297. La [nouvelle campagne](completude-rtl-pr298-303.md)
+commence par les boucles nommées contenant une instance
+active. Les indices 4, 1 et −2 de la fixture proviennent
+des valeurs de genvar élaborées et leurs trois chemins
+sont confirmés par Slang natif. Verilator 5.040 concorde
+sur 4 096 vecteurs et 12 288 valeurs de port. 31 tests
+ciblés réussissent. Le pilote #297 est rejoué avec son
+moteur exact pour conserver le refus historique du
+compteur. Après correction, l'AST réservé du compteur
+donne en diagnostic Cloud deux instances de bascule et
+leurs ports. Le transfert séparé reste à valider en CI.
+Le prochain jalon pose l'inventaire de référence permanent.
