@@ -1185,3 +1185,12 @@ lire la valeur. Un zéro présent, une fiche absente, un champ
 absent et une incompatibilité sont distingués. Le Cloud a
 exécuté quatre tests ciblés. CI et audit à consigner. Le prochain
 jalon vérifie la même lecture via la CLI et MCP.
+
+## 10 décembre 2026 — parité CLI et MCP du premier lot (#287)
+
+Huit requêtes sur des reçus CV32E40P, CVA6, Ibex et OpenTitan
+sont réconciliées entre Python, CLI et MCP stdio. Le Cloud
+retrouve quatre valeurs, une mesure absente, deux gardes
+incompatibles et une fiche absente. Les références et les
+prémisses restent dans la réponse qualifiée. CI et audit à
+consigner. Le deuxième lot passe au filtre synchrone OpenTitan.

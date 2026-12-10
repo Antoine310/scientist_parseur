@@ -206,6 +206,11 @@ def create_server(snapshot: ReadOnlyRtl):
             return snapshot.evidence_items(design=design, kind=kind, item_id=item_id,
                                            limit=limit, offset=offset)
 
+        @server.tool(structured_output=True)
+        def rtl_evidence_metric(item_id: str, metric: str, kind: str, revision: str, scope: str) -> dict[str, Any]:
+            """Lire une métrique enregistrée sous les gardes exactes du catalogue."""
+            return snapshot.evidence_metric(item_id=item_id, metric=metric, kind=kind, revision=revision, scope=scope)
+
     return server
 
 

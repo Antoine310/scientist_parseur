@@ -29,3 +29,17 @@ et le pointeur d'archive de la fiche. Une discordance de garde
 refuse la valeur même si le champ existe. Les résultats
 d'absence portent sur le catalogue chargé et sur cette
 requête exacte. Le service ne déduit aucune nouvelle mesure.
+
+## Parité de consultation
+
+L'outil `rtl_evidence_metric` est enregistré si l'opérateur
+charge explicitement un catalogue. La CLI équivalente est
+`rtlprep evidence-metric`. Les cinq arguments sont
+`item-id`, `metric`, `kind`, `revision` et `scope`.
+Consulter d'abord le catalogue si les gardes sont inconnues.
+
+Huit requêtes avec attendu indépendant sont rejouées sur les
+trois transports. Elles comprennent quatre valeurs observées
+ou archivées, une mesure absente, deux gardes incompatibles
+et une fiche absente. La lecture de quatre valeurs ne mesure
+pas la capacité d'un modèle à choisir l'ID ou la métrique.
