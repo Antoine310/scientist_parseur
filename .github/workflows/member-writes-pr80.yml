@@ -971,6 +971,29 @@ jobs:
           test -f "${refs[0]}"
           python -m scripts.run_non_selection_catalog_pr180 --out reports/pr180 --reference "${refs[0]}" --reports-root reports
 
+      - name: PR292 literal conversion chains on exact PR180 residuals
+        env:
+          OBJCACHE: ''
+          MAKEFLAGS: 'CFG_LDFLAGS_VERILATED='
+        run: |
+          set -euo pipefail
+          python -m pytest -q tests/test_integral_conversion_chains.py
+          refs=(reports/pr80/run-*/reference/run-*/diagnostics.result.json)
+          catalogs=(reports/pr180/run-*/summary.json)
+          test "${#refs[@]}" -eq 1
+          test "${#catalogs[@]}" -eq 1
+          core=$(python -c 'import json,sys; from pathlib import Path; print(Path(json.load(open(sys.argv[1]))["core_reference_report"]).parent / "static")' "${refs[0]}")
+          python -m scripts.run_integral_conversion_chains --catalog-summary "${catalogs[0]}" --core "$core" --alu "$(dirname "${refs[0]}")/alu" --out reports/pr292
+
+      - name: Preserve the literal chain scope, decisions and Verilator checks
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-integral-conversion-chains
+          if-no-files-found: error
+          path: |
+            reports/pr292/*.json
+            reports/pr292/*.log
+
       - name: PR181 structural writer pair relations
         run: |
           set -euo pipefail

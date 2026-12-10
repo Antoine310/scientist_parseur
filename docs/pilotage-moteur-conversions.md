@@ -53,3 +53,20 @@ de repliement servent à corroborer une valeur reconstruite.
 Le résultat décrit la valeur du RHS au site et les positions de
 la cible. Les gardes, la portée des NBA et les états X/Z
 restent en dehors de ce contrat local.
+
+Les onze sites du cœur sont admis, dont sept valeurs locales
+de `illegal_insn_o` à 1 et quatre valeurs locales à 0.
+Treize positions de cible sont reconstruites. Le nouveau
+résidu local est de 149 sites sur le cœur et de 15 sur
+l'ALU. Empreinte cœur
+`33292e04cd39aa3eb7cfeef80ac569cad6223c3c602fa79009376457ba224996`.
+Le rapport #180 et ses dénominateurs restent la référence
+historique. Le nouveau partitionnement est accessible par
+`python -m scripts.run_integral_conversion_chains --help`.
+
+La fixture Slang 12.1 porte quatre admissions et un refus
+de conversion combinée d'état et de largeur. Verilator 5.040
+contrôle cinq valeurs de port, dont celle du site refusé.
+Le contrôle dynamique établit cette observation dirigée
+sur la fixture. La preuve de la présence des onze sites
+vient des entrées AST, index et graphe exactes du catalogue #180.
