@@ -1418,3 +1418,14 @@ mutation de Q détectée. Cinq tests ciblés réussissent.
 CI et audit à consigner. Le prochain lot mesure la
 contribution des représentations sur un bloc réservé,
 avec une condition de recherche textuelle.
+
+## 11 décembre 2026 — lancement des quatre vues (#303)
+
+Le corpus OpenTitan réserve  (2 bits,
+2 entrées) et  (1 bit, synchroniseur
+désactivé). Six questions et leurs réponses indépendantes
+sont figées avant inférence. Les quatre vues ont les
+groupes d'ancres des quatre questions résolubles.
+Qwen Coder 3B est lancé localement après contrôle des poids.
+Le premier jalon distant sauvegarde 10 réponses brutes.
+La notation et le contre-audit restent en cours.

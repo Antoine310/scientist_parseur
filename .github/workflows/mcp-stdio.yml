@@ -159,6 +159,9 @@ jobs:
             /hw/ip/prim/rtl/prim_leading_one_ppc.sv
             /LICENSE
             /hw/ip/prim/rtl/prim_packer.sv
+            /hw/ip/prim/rtl/prim_onehot_mux.sv
+            /hw/ip/prim/rtl/prim_edge_detector.sv
+            /hw/ip/prim_generic/rtl/prim_and2.sv
             /hw/ip/prim/rtl/prim_count.sv
             /hw/ip/prim/rtl/prim_count_pkg.sv
             /hw/ip/prim/rtl/prim_util_pkg.sv
@@ -297,6 +300,16 @@ jobs:
           path: |
             reports/heldout-rtl-view-scores.json
             reports/heldout-rtl-view-scoring.xml
+      - name: Prepare the four paired representations of reserved RTL
+        run: |
+          python -m pytest -q tests/test_retrieval_view_pilot.py
+          python -m scripts.run_retrieval_view_pilot --source-root upstream_opentitan_pilot --out reports/retrieval-views
+      - name: Preserve the paired query packets and visible anchor counts
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-retrieval-view-packets
+          if-no-files-found: error
+          path: reports/retrieval-views/
       - name: Upload reports if integration fails
         if: failure()
         uses: actions/upload-artifact@v4
