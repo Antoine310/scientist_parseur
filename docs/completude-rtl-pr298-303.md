@@ -144,3 +144,26 @@ La qualification inter-frontends porte sur les cinq
 instances et leurs chemins. Les connexions restent au
 niveau du signal et la fidélité sémantique des expressions
 est distincte.
+
+## #301 · Inversion binaire sous concaténation
+
+Le site 708 du décodeur CVA6 contient un opérande
+`~instr_i[15]` jusque-là refusé. Le nouveau contrat
+compose la polarité par bit à largeur, signe et
+domaine compatibles. Deux inversions s'annulent.
+Les origines d'adresse et les constantes locales
+gardent des identités distinctes. Les opérateurs
+arithmétiques et les valeurs X/Z restent séparés.
+L'adaptateur #295 garde son contrat figé et continue
+de rapporter le refus historique.
+
+L'oracle source fixe la position 7 inversée et
+reconstruit les 32 coordonnées à la ligne 708.
+Le banc indépendant vérifie tous les C.J du profil
+RV32 étudié face à l'encodage ISA de JAL. Le bit
+inversé y est toujours à 1 sur ce chemin. Une
+fixture à données symboliquement libres, vérifiée
+exhaustivement en binaire, distingue le complément
+d'un remplacement par zéro et contrôle la double
+inversion. Les résultats restent attachés à leur
+site, leur configuration et leurs prémisses.
