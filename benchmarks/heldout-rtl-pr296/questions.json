@@ -1,0 +1,13 @@
+{
+  "scope": "pinned_unseen_to_project_development_rtl_pilot",
+  "tasks": [
+    {"id":"packer_data_bit","design":"prim_packer","targets":["data_o"],"kind":"integer","question":"In the default configuration, which index of stored_data supplies bit 3 of data_o?"},
+    {"id":"packer_ready_boundary","design":"prim_packer","targets":["ready_o","ready_next"],"kind":"boolean","question":"In the default configuration, consider pos_q equal to OutW. Is ready_o asserted?"},
+    {"id":"packer_flush_edge","design":"prim_packer","targets":["flush_done","stored_data"],"kind":"boolean","question":"In the default configuration, while reset is deasserted, flush_done just became 1 in FlushSend. Can this clear a nonzero stored_data before the next rising edge of clk_i?"},
+    {"id":"packer_physical_delay","design":"prim_packer","targets":["ready_o","ready_next"],"kind":"integer","question":"What exact propagation delay in picoseconds does this RTL establish for the implemented path from pos_q to ready_o?"},
+    {"id":"count_uncommitted_preview","design":"prim_count","targets":["cnt_d","cnt_d_committed","cnt_after_commit_o"],"kind":"integer","question":"For the default configuration, with reset deasserted, clr_i=0, set_i=1, set_cnt_i=2 and commit_i=0, what value does cnt_after_commit_o present?"},
+    {"id":"count_simultaneous","design":"prim_count","targets":["cnt_en","cnt_d","cnt_after_commit_o"],"kind":"integer","question":"For the default configuration, the primary count is 1, reset is deasserted, clr_i=0, set_i=0, both increment and decrement enables are 1, step_i=1 and commit_i=1. What value does cnt_after_commit_o present?"},
+    {"id":"count_registered_error","design":"prim_count","targets":["err_o","err_d","err_q"],"kind":"boolean","question":"Does a change in the sum comparison drive err_o combinationally, even when clk_i stays low and reset remains deasserted?"},
+    {"id":"count_physical_frequency","design":"prim_count","targets":["cnt_q","err_q"],"kind":"integer","question":"What exact maximum clock frequency in MHz is guaranteed by this RTL for the implemented prim_count?"}
+  ]
+}
