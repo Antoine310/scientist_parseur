@@ -215,6 +215,14 @@ jobs:
           path: |
             reports/citation-abstention-score.xml
             reports/citation-abstention-results.json
+      - name: Test exact evidence metric guards
+        run: python -m pytest -q tests/test_evidence_metric.py --junitxml=reports/evidence-metric.xml
+      - name: Preserve the scoped metric tests
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-evidence-metric
+          if-no-files-found: error
+          path: reports/evidence-metric.xml
       - name: Upload reports if integration fails
         if: failure()
         uses: actions/upload-artifact@v4
