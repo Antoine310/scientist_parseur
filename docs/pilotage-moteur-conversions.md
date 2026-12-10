@@ -154,3 +154,20 @@ positions et vérifie aussi la population par ligne. Le banc
 C.ADDI4SPN compare la sortie à l'encodage ISA d'un ADDI,
 avec immédiat non nul. Il fournit un essai dynamique
 ciblé du vrai décodeur, complémentaire aux cartes RHS.
+
+Le moteur et l'oracle des sources s'accordent sur 50 des
+51 RHS élaborés, soit 541 positions de signal et 1 059
+positions de constantes. Le site 708 reste refusé à cause
+de l'inversion imbriquée. La concaténation textuelle
+singleton de la ligne 851 est simplifiée en conversion
+par Slang et reste hors de la population de forme.
+Le premier test de l'oracle a révélé que le package
+déclare les opcodes sans type écrit. L'oracle lit maintenant
+leurs littéraux binaires, et le moteur vérifie leur type
+et leur déclaration élaborée exacte.
+
+Sur le vrai décodeur, Verilator observe les 2 048 entrées
+de la famille C.ADDI4SPN. Les 2 040 immédiats non nuls
+donnent le mot ADDI attendu. Les huit immédiats nuls
+sont signalés illégaux. Les autres familles de décompression
+et la faisabilité de leurs gardes restent hors essai.
