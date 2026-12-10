@@ -35,7 +35,7 @@ def _port(node: dict[str, Any]) -> dict[str, Any]:
             "type": node.get("type"), "source": source_location(node)}
 
 
-def build_index(ast: dict[str, Any], *, expected_top: str) -> dict[str, Any]:
+def build_index(ast: dict[str, Any], *, expected_top: str, occurrence_trace=None) -> dict[str, Any]:
     """Construire l'index à partir des membres élaborés de chaque instance.
 
     Valide l'AST via summarize_ast et n'utilise jamais des recherches regex sur RTL.
@@ -65,9 +65,10 @@ def build_index(ast: dict[str, Any], *, expected_top: str) -> dict[str, Any]:
                     raise ValueError(f"Instance non validée : {path}")
                 module_name = body["name"]
                 body_members = body["members"]
-                ports = [_port(child) for child in body_members
-                         if isinstance(child, dict) and child.get("kind") == "Port"
-                         and isinstance(child.get("name"), str)]
+                port_nodes = [child for child in body_members
+                              if isinstance(child, dict) and child.get("kind") == "Port"
+                              and isinstance(child.get("name"), str)]
+                ports = [_port(child) for child in port_nodes]
                 instance = {
                     "path": path, "name": node["name"], "module": module_name,
                     "parent": ".".join(parents) or None,
@@ -77,6 +78,11 @@ def build_index(ast: dict[str, Any], *, expected_top: str) -> dict[str, Any]:
                 }
                 if catalog[id(node)][2]:
                     instance["generate_scopes"] = list(catalog[id(node)][2])
+                if occurrence_trace is not None:
+                    pointer = f"/instances/{len(instances)}"
+                    occurrence_trace[id(node)] = ("represented", "instance_index", [pointer])
+                    for i, port in enumerate(port_nodes):
+                        occurrence_trace[id(port)] = ("represented", "port_index", [f"{pointer}/ports/{i}"])
                 instances.append(instance)
                 grouped = modules.setdefault(module_name, {"name": module_name, "instance_paths": []})
                 grouped["instance_paths"].append(path)
@@ -85,6 +91,8 @@ def build_index(ast: dict[str, Any], *, expected_top: str) -> dict[str, Any]:
                         continue
                     if not isinstance(child.get("name"), str) or not child["name"]:
                         continue
+                    if occurrence_trace is not None:
+                        occurrence_trace[id(child)] = ("represented", "signal_index", [f"/signals/{len(signals)}"])
                     signals.append({
                         "instance_path": path, "name": child["name"],
                         "kind": child["kind"], "type": child.get("type"),
@@ -112,6 +120,8 @@ def build_index(ast: dict[str, Any], *, expected_top: str) -> dict[str, Any]:
                 # englobante, sans prétendre qu'il existe une instance
                 # RTL "genblk". Les chemins qualifiés évitent les collisions.
                 owner = ".".join(parents)
+                if occurrence_trace is not None:
+                    occurrence_trace[id(node)] = ("represented", "signal_index", [f"/signals/{len(signals)}"])
                 signals.append({
                     "instance_path": owner, "name": node["name"],
                     "path": declared_path(owner, scopes, node["name"]),

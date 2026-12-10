@@ -1359,3 +1359,19 @@ compteur. Après correction, l'AST réservé du compteur
 donne en diagnostic Cloud deux instances de bascule et
 leurs ports. Le transfert séparé reste à valider en CI.
 Le prochain jalon pose l'inventaire de référence permanent.
+
+## 10 décembre 2026 — mesure permanente de complétude (#299)
+
+La commande `rtlprep completeness` émet un recensement
+de référence indépendant de l'index et du graphe.
+Dénominateurs par famille, sources ouvertes avec empreintes,
+pointeurs AST, dispositions par occurrence et qualification
+sémantique sont versionnés dans des champs distincts.
+Le premier contrat évalue la présence dans l'index et le
+graphe pour six familles. Les autres familles reconnues,
+les budgets, refus et omissions restent visibles.
+Cloud réconcilie la fixture, conserve ses six affectations
+matérielles et six connexions, et détecte une suppression
+artificielle sans déplacer le dénominateur. CI et audit
+à consigner. Le prochain jalon transfère la commande à
+CVA6 et à la régression du compteur OpenTitan.

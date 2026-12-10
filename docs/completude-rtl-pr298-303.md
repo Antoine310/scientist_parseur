@@ -85,3 +85,27 @@ des affectations. Trois itérations et trois corps
 actifs sont recoupés avec leurs indices signés et
 leurs ports. Un contrôle supprimera un reçu et
 préservera le dénominateur.
+
+### Reproduire la mesure
+
+```bash
+python -m rtlprep completeness chemin/design.json --root chemin --out reports/mesure
+```
+
+Le manifeste fixe le top et l'ordre des sources, puis le
+frontend rapporte les fichiers ouverts. Les états de la
+vue et leurs pointeurs résident dans `completeness.json`.
+Chaque vue disponible a son empreinte et son fichier.
+Le même AST peut contenir des dispositions indépendantes
+pour la structure et les expressions. Les arêtes de port
+sont partielles car elles sont au niveau du signal. Le
+rapport expose aussi les familles sans adaptateur précis.
+La fidélité sémantique reste `not_assessed` dans cette v1.
+
+Cloud reproduit quatre instances, six affectations
+représentées et six connexions partielles. Les trois
+affectations internes d'adaptation de port et le pas
+d'élaboration de la boucle sont hors périmètre des
+affectations matérielles. Les trois contrôles ciblés
+incluent la suppression d'un reçu et la perte complète
+de l'index, avec le même dénominateur de référence.

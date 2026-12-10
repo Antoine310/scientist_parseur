@@ -49,7 +49,7 @@ def _source(node: dict[str, Any]) -> dict[str, Any] | None:
 
 def build_expression_index(ast: dict[str, Any], *, expected_top: str,
                            index: dict[str, Any] | None = None,
-                           row_limit: int | None = None) -> dict[str, Any]:
+                           row_limit: int | None = None, occurrence_trace=None) -> dict[str, Any]:
     """Extraire RHS, gardes et événements d'affectations RTL élaborées.
 
     Les gardes décrivent le chemin syntaxique de chaque affectation, pas
@@ -284,6 +284,8 @@ def build_expression_index(ast: dict[str, Any], *, expected_top: str,
         if len(results) >= limit:
             stats["truncated"] = True
             cap_events["row_cap_hits"] += 1
+            if occurrence_trace is not None and isinstance(node, dict) and node.get("kind") == "Assignment":
+                occurrence_trace[id(node)] = ("unassessed", "expression_row_budget", [])
             if cap_events["first"] is None:
                 cap_events["first"] = {"instance": path, "source": _source(node) if isinstance(node, dict) else None}
             return
@@ -294,6 +296,8 @@ def build_expression_index(ast: dict[str, Any], *, expected_top: str,
         resolved_target, is_selected = selected_target(path, lhs)
         if resolved_target is None:
             stats["unsupported_targets"] += 1
+            if occurrence_trace is not None:
+                occurrence_trace[id(node)] = ("unsupported", "expression_target_refused", [])
             return
         state: dict[str, Any] = {"nodes": 0, "partial": context_partial}
         tree = expression(path, node.get("right"), state)
@@ -370,6 +374,9 @@ def build_expression_index(ast: dict[str, Any], *, expected_top: str,
         row["coverage"] = "partial" if state["partial"] else "syntax_supported"
         if state["partial"]:
             stats["partial_expressions"] += 1
+        if occurrence_trace is not None:
+            status = "partial" if state["partial"] else "represented"
+            occurrence_trace[id(node)] = (status, "expression_projection", [f"/expressions/items/{len(results)}"])
         results.append(row)
 
     def statements(path: str, node: Any, *, procedure_kind: str,

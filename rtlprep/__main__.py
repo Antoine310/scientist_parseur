@@ -45,6 +45,11 @@ def main() -> int:
             s.add_argument("--member-combinational", action="store_true", help="constantes et références logiques candidates")
             s.add_argument("--member-sequential", action="store_true", help="relations NBA locales candidates")
             s.add_argument("--member-all", action="store_true", help="activer les trois canaux membres")
+    cm = sub.add_parser("completeness", help="mesurer la représentation contre l'inventaire élaboré")
+    cm.add_argument("manifest", type=Path)
+    cm.add_argument("--root", type=Path, required=True, help="racine des fichiers RTL de cette configuration")
+    cm.add_argument("--out", type=Path, required=True, help="nouveau dossier de résultat")
+    cm.add_argument("--timeout", type=int, default=120)
     cb = sub.add_parser("selection-census-build", help="publier un census V1/V2 séparé depuis les artefacts deps existants")
     cb.add_argument("artifact_dir", type=Path)
     cb.add_argument("--out", type=Path, required=True)
@@ -341,6 +346,11 @@ def main() -> int:
             print(f"[hierarchy] {result['status']}")
             print(f"Rapports : {out}")
             return 0 if result["status"] == "passed" else 2
+        if args.cmd == "completeness":
+            from .completeness import run
+            status, totals = run(load_design(args.manifest), args.root, args.out, args.timeout)
+            print(json.dumps({"status": status, "families": totals}, ensure_ascii=False))
+            return 0 if status == "passed" else 2
         d = load_design(args.manifest)
         out = Path(args.out).resolve()
         out.mkdir(parents=True, exist_ok=True)
