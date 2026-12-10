@@ -206,3 +206,10 @@ les liaisons manquantes doivent être refusés.
 La priorité de plusieurs processus, les races,
 X/Z, et le comportement complet du circuit restent
 au-delà du contrat.
+
+Cloud compare 32 situations et 160 paires de phases.
+Huit entrées activent les deux gardes au front.
+L'ordre de la dernière NBA est alors vérifié dans
+le modèle et la valeur de Q concorde avec le banc.
+Les mutations d'événement simultané et de valeur de Q
+sont traitées respectivement comme refus et écart.
