@@ -213,3 +213,32 @@ L'ordre de la dernière NBA est alors vérifié dans
 le modèle et la valeur de Q concorde avec le banc.
 Les mutations d'événement simultané et de valeur de Q
 sont traitées respectivement comme refus et écart.
+
+## #303 · Comparaison de quatre vues sur deux unités réservées
+
+Le moteur est figé après le contrat #302. Réserver
+`prim_onehot_mux.sv` (blob `16d377d63440dfcfbaa87cd77d4216c132cb6cd6`)
+et `prim_edge_detector.sv` (blob `94b45cd7b86baca22865f155e405316fb9218c41`)
+à la révision OpenTitan `fc1fb41c808f8d22a992c6e6240264126e4af788`.
+Les questions concernent leur comportement local et
+leurs limites. Le protocole est gelé avant lecture
+des sources. Le barème est gelé avant l'inférence.
+
+Pour chaque question, comparer le RTL numéroté, une
+recherche textuelle littérale à une ligne de voisinage,
+l'index ciblé, et cette même base avec les expressions
+et positions du moteur. Donner les mêmes mots-clés
+aux sélecteurs textuel et structurés. Les ancres
+sont des lignes du même fichier. Chaque tâche garde
+les quatre modalités, y compris les refus. Mesurer
+la disponibilité des ancres requises avant inférence
+et la séparer de l'exactitude, des citations, de
+l'abstention et des coûts du modèle.
+
+Réutiliser le modèle local calibré de la #297, les
+mêmes plafonds, la même température et le format
+de réponse typé. La graine commune est 303 et l'ordre
+est mélangé de façon déterministe. Aucun cache de
+prompt. Cet essai borné porte sur des vues fournies
+en contexte, sur deux IP publiques, avec un modèle
+et une répétition.
