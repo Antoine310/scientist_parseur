@@ -50,6 +50,10 @@ def main() -> int:
     cm.add_argument("--root", type=Path, required=True, help="racine des fichiers RTL de cette configuration")
     cm.add_argument("--out", type=Path, required=True, help="nouveau dossier de résultat")
     cm.add_argument("--timeout", type=int, default=120)
+    diff = sub.add_parser("completeness-diff", help="comparer deux mesures de la même population exacte")
+    diff.add_argument("before", type=Path)
+    diff.add_argument("after", type=Path)
+    diff.add_argument("--out", type=Path, required=True, help="fichier de résultat à créer")
     cb = sub.add_parser("selection-census-build", help="publier un census V1/V2 séparé depuis les artefacts deps existants")
     cb.add_argument("artifact_dir", type=Path)
     cb.add_argument("--out", type=Path, required=True)
@@ -346,6 +350,13 @@ def main() -> int:
             print(f"[hierarchy] {result['status']}")
             print(f"Rapports : {out}")
             return 0 if result["status"] == "passed" else 2
+        if args.cmd == "completeness-diff":
+            from .completeness_delta import compare_files
+            result = compare_files(args.before, args.after)
+            with args.out.open("x", encoding="utf-8") as stream:
+                json.dump(result, stream, indent=2, ensure_ascii=False)
+                stream.write("\n")
+            return 0
         if args.cmd == "completeness":
             from .completeness import run
             status, totals = run(load_design(args.manifest), args.root, args.out, args.timeout)

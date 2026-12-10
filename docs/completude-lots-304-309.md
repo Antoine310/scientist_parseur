@@ -37,3 +37,18 @@ référence sur son moteur exact. Les questions réservées
 suivantes doivent permettre de distinguer les défauts de
 sélection et de représentation des erreurs du modèle,
 en conservant RTL brut et recherche textuelle.
+
+## Premier jalon du lot ports
+
+La commande compare les dispositions sous configuration
+et empreinte d'inventaire exactes.
+
+```bash
+python -m rtlprep completeness-diff avant/completeness.json après/completeness.json --out delta.json
+```
+
+Le résultat conserve les matrices de transition par
+famille, les identités modifiées, les refus des vues
+et les deux empreintes des fichiers. Les déplacements
+de pointeurs dans les vues et la vérité des propriétés
+restent hors de cette comparaison de dispositions.
