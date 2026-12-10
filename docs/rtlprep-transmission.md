@@ -1226,3 +1226,21 @@ résolvent dans les deux rapports. SHA-256 du catalogue
 `23de71a5001c5d2d9eda64f6059f0f4aebd5cc93b94aee84d558bf1b391383b0`.
 CI complète et certifications à consigner. Le prochain
 jalon vérifie la portabilité des requêtes typées et des reçus.
+
+## 10 décembre 2026 — transfert et contrôle des reçus (#291)
+
+Le Cloud trouve la parité Python, CLI et MCP pour onze
+requêtes de filtre. Les onze reçus sont rejoués hors ligne,
+huit avec pointeur dans les ZIP des #288 et #289.
+La suite ciblée a réussi 28 tests. Les altérations du nombre,
+du type, du pointeur et les clés dupliquées sont refusées.
+Les trois lots sont publiés en brouillon. CI et audits finaux
+sont suivis dans les commentaires permanents de chaque PR.
+
+La prochaine campagne doit éprouver l'emploi de ces
+représentations par un agent interactif et préparer un jeu
+indépendant séparé avant les inférences. Conserver les
+conditions du pilote factoriel, les dettes d'abstention et
+les limites de RVFI. Au-delà des profils étudiés, l'asynchrone
+et la généralisation des preuves restent ouverts. La feuille
+de route A–K reste la référence pour les autres dettes.

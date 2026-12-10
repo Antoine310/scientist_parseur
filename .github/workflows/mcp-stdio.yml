@@ -241,6 +241,18 @@ jobs:
           path: |
             evidence/opentitan-filter-pr290*.json
             reports/opentitan-filter-evidence.xml
+      - name: Reconcile filter metrics and reject altered receipts
+        run: |
+          python -m pytest -q tests/test_evidence_verify.py --junitxml=reports/filter-metric-verifier.xml
+          python -m scripts.check_filter_metric_transfer --out reports/filter-metric-transfer.json
+      - name: Preserve the filter metric transfer and verification controls
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-filter-metric-transfer
+          if-no-files-found: error
+          path: |
+            reports/filter-metric-verifier.xml
+            reports/filter-metric-transfer.json
       - name: Upload reports if integration fails
         if: failure()
         uses: actions/upload-artifact@v4

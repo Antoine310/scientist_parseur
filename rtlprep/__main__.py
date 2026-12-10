@@ -108,6 +108,7 @@ def main() -> int:
         ev_metric.add_argument("--" + field, required=True)
     verify_ev = sub.add_parser("verify-evidence", help="contrôler les références d'un catalogue hors ligne")
     verify_ev.add_argument("catalog", type=Path)
+    verify_ev.add_argument("--metric-receipt", type=Path)
     verify_ev.add_argument("--archive", metavar="ARTIFACT_ID=PATH", action="append", default=[])
     kf = sub.add_parser("knowledge-frontier", help="frontières locales et pistes structurelles séparées")
     kf.add_argument("snapshot", type=Path)
@@ -257,9 +258,11 @@ def main() -> int:
             return 0
         if args.cmd == "verify-evidence":
             from zipfile import BadZipFile
-            from .evidence_verify import archive_args, verify_catalog
+            from .evidence_verify import archive_args, verify_catalog, verify_metric_receipt
             try:
-                result = verify_catalog(args.catalog, archive_args(args.archive))
+                archives = archive_args(args.archive)
+                result = (verify_metric_receipt(args.catalog, args.metric_receipt, archives)
+                          if args.metric_receipt else verify_catalog(args.catalog, archives))
             except BadZipFile as exc:
                 raise ValueError("Archive ZIP invalide") from exc
             print(json.dumps(result, ensure_ascii=False, indent=2))
