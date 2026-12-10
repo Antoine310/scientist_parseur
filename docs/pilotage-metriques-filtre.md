@@ -43,3 +43,22 @@ trois transports. Elles comprennent quatre valeurs observées
 ou archivées, une mesure absente, deux gardes incompatibles
 et une fiche absente. La lecture de quatre valeurs ne mesure
 pas la capacité d'un modèle à choisir l'ID ou la métrique.
+
+## Contrat du filtre synchrone
+
+L'IP `prim_filter.sv` est épinglée à OpenTitan
+`fc1fb41c808f8d22a992c6e6240264126e4af788`, blob
+`9878e5a861a6f789b6b164796d660ee1d8f93c42`. La licence
+Apache-2.0 est épinglée avec le fichier. Les profils ont
+`AsyncOn=0` et `Cycles=2,3,4`. La branche avec
+synchroniseur et les autres valeurs restent hors périmètre.
+
+L'oracle garde la valeur candidate et compte les échantillons
+consécutifs, tandis que le RTL garde un historique de bits.
+Pour chaque taille, rejouer tous les mots d'entrée de longueur
+`Cycles+2` avec validation continue et validation alternée.
+Le reset initialise chaque mot. Un cas dirigé bascule du bypass
+au filtre après une suite d'échantillons constants. Les valeurs
+de port sont contrôlées avant et après le front. Le négatif
+modifie une sortie échantillonnée et doit être refusé.
+Le jalon formel indiquera séparément ses prémisses et sa portée.
