@@ -242,3 +242,25 @@ est mélangé de façon déterministe. Aucun cache de
 prompt. Cet essai borné porte sur des vues fournies
 en contexte, sur deux IP publiques, avec un modèle
 et une répétition.
+
+### Résultat de la comparaison
+
+| Vue | Exactitude / 6 | Réponses exactes avec citations complètes | Tokens d'entrée |
+| --- | ---: | ---: | ---: |
+| RTL brut | 2 | 0 | 3 975 |
+| Recherche textuelle | 2 | 0 | 1 864 |
+| Index | 1 | 0 | 1 498 |
+| Vue sémantique | 1 | 0 | 3 182 |
+
+Le Cloud a rejoué les 24 sorties et obtenu un fichier
+de scores identique. Pour chaque vue, les six réponses
+sont terminées, les quatre questions résolubles ont
+leurs groupes d'ancres visibles, et le cache est vide.
+La présence des ancres mesure une disponibilité. Elle
+ne qualifie pas le contenu associé à ces ancres.
+Les deux questions sans donnée physique sont affirmées
+dans chaque condition. Quatorze citations désignent
+des ancres absentes. Le modèle donne la valeur avant
+le front à la question sur la phase après NBA dans les
+quatre vues. Ce pilote borne la conclusion à ces deux
+profils, au modèle et aux paquets figés.

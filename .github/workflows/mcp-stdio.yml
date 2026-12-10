@@ -310,6 +310,19 @@ jobs:
           name: rtlprep-retrieval-view-packets
           if-no-files-found: error
           path: reports/retrieval-views/
+      - name: Replay the four-view results scored against the independent rubric
+        run: |
+          python -m pytest -q tests/test_heldout_rtl_view_scoring.py tests/test_retrieval_view_pilot.py --junitxml=reports/retrieval-scoring.xml
+          python -m scripts.run_retrieval_view_pilot --packets reports/retrieval-views --campaign benchmarks/runs/reserved-rtl-pr303/campaign.json --out reports/retrieval-scores.json
+          cmp reports/retrieval-scores.json benchmarks/runs/reserved-rtl-pr303/scores.json
+      - name: Preserve the reproducible retrieval comparison
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-retrieval-view-scores
+          if-no-files-found: error
+          path: |
+            reports/retrieval-scores.json
+            reports/retrieval-scoring.xml
       - name: Upload reports if integration fails
         if: failure()
         uses: actions/upload-artifact@v4
