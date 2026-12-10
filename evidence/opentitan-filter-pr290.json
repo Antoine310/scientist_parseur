@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "opentitan.prim_filter.cycles2.ports",
+      "subject": {
+        "design": "OpenTitan",
+        "component": "prim_filter",
+        "repository": "lowRISC/opentitan",
+        "revision": "fc1fb41c808f8d22a992c6e6240264126e4af788"
+      },
+      "kind": "simulation_observation",
+      "verdict": "observed",
+      "claim": "The sampled port agrees with an independent history of input values before and after each driven edge.",
+      "scope": "AsyncOn=0, Cycles=2, pinned upstream RTL.",
+      "assumptions": [
+        "Verilator 5.040 and the archived binary stimulus, including resets and bypass."
+      ],
+      "limits": [
+        "Limited to this pinned binary synchronous profile. The asynchronous synchronizer and CDC are outside the contract.",
+        "The observations are limited to the issued vectors."
+      ],
+      "metrics": {
+        "vectors": 165,
+        "observations": 330,
+        "reset_vectors": 33,
+        "bypass_vectors": 34,
+        "observed_output_transitions": 12
+      },
+      "provenance": {
+        "repository": "Antoine310/scientist_parseur",
+        "revision": "55a4765d40d13a198d448a07d5b3eae1f61b14ab",
+        "run_id": 48440159419,
+        "artifact_id": 16352810062,
+        "archive_sha256": "6846d20cb9203e83bf27333bf27e8204e34b1c759293ae63a0f5b8f67457cb23",
+        "report": "filter-simulation.json",
+        "report_sha256": "d635239acd8c655d8d4190bba773ba6608a66ae9f7b98ed100693aae75fc08d8",
+        "pointer": "/profiles/cycles-2"
+      }
+    },
+    {
+      "id": "opentitan.prim_filter.cycles3.ports",
+      "subject": {
+        "design": "OpenTitan",
+        "component": "prim_filter",
+        "repository": "lowRISC/opentitan",
+        "revision": "fc1fb41c808f8d22a992c6e6240264126e4af788"
+      },
+      "kind": "simulation_observation",
+      "verdict": "observed",
+      "claim": "The sampled port agrees with an independent history of input values before and after each driven edge.",
+      "scope": "AsyncOn=0, Cycles=3, pinned upstream RTL.",
+      "assumptions": [
+        "Verilator 5.040 and the archived binary stimulus, including resets and bypass."
+      ],
+      "limits": [
+        "Limited to this pinned binary synchronous profile. The asynchronous synchronizer and CDC are outside the contract.",
+        "The observations are limited to the issued vectors."
+      ],
+      "metrics": {
+        "vectors": 391,
+        "observations": 782,
+        "reset_vectors": 65,
+        "bypass_vectors": 67,
+        "observed_output_transitions": 15
+      },
+      "provenance": {
+        "repository": "Antoine310/scientist_parseur",
+        "revision": "55a4765d40d13a198d448a07d5b3eae1f61b14ab",
+        "run_id": 48440159419,
+        "artifact_id": 16352810062,
+        "archive_sha256": "6846d20cb9203e83bf27333bf27e8204e34b1c759293ae63a0f5b8f67457cb23",
+        "report": "filter-simulation.json",
+        "report_sha256": "d635239acd8c655d8d4190bba773ba6608a66ae9f7b98ed100693aae75fc08d8",
+        "pointer": "/profiles/cycles-3"
+      }
+    },
+    {
+      "id": "opentitan.prim_filter.cycles4.ports",
+      "subject": {
+        "design": "OpenTitan",
+        "component": "prim_filter",
+        "repository": "lowRISC/opentitan",
+        "revision": "fc1fb41c808f8d22a992c6e6240264126e4af788"
+      },
+      "kind": "simulation_observation",
+      "verdict": "observed",
+      "claim": "The sampled port agrees with an independent history of input values before and after each driven edge.",
+      "scope": "AsyncOn=0, Cycles=4, pinned upstream RTL.",
+      "assumptions": [
+        "Verilator 5.040 and the archived binary stimulus, including resets and bypass."
+      ],
+      "limits": [
+        "Limited to this pinned binary synchronous profile. The asynchronous synchronizer and CDC are outside the contract.",
+        "The observations are limited to the issued vectors."
+      ],
+      "metrics": {
+        "vectors": 905,
+        "observations": 1810,
+        "reset_vectors": 129,
+        "bypass_vectors": 196,
+        "observed_output_transitions": 11
+      },
+      "provenance": {
+        "repository": "Antoine310/scientist_parseur",
+        "revision": "55a4765d40d13a198d448a07d5b3eae1f61b14ab",
+        "run_id": 48440159419,
+        "artifact_id": 16352810062,
+        "archive_sha256": "6846d20cb9203e83bf27333bf27e8204e34b1c759293ae63a0f5b8f67457cb23",
+        "report": "filter-simulation.json",
+        "report_sha256": "d635239acd8c655d8d4190bba773ba6608a66ae9f7b98ed100693aae75fc08d8",
+        "pointer": "/profiles/cycles-4"
+      }
+    },
+    {
+      "id": "opentitan.prim_filter.cycles2.equivalence",
+      "subject": {
+        "design": "OpenTitan",
+        "component": "prim_filter",
+        "repository": "lowRISC/opentitan",
+        "revision": "fc1fb41c808f8d22a992c6e6240264126e4af788"
+      },
+      "kind": "formal_proof",
+      "verdict": "proved",
+      "claim": "Induction proves sampled port equivalence with a saturating run-length reference.",
+      "scope": "AsyncOn=0, Cycles=2, pinned upstream RTL.",
+      "assumptions": [
+        "Reset asserted at the initial clock sample. Sample and bypass are symbolic at each step."
+      ],
+      "limits": [
+        "Limited to this pinned binary synchronous profile. The asynchronous synchronizer and CDC are outside the contract.",
+        "The claim is local to the primitive and harness."
+      ],
+      "metrics": {},
+      "provenance": {
+        "repository": "Antoine310/scientist_parseur",
+        "revision": "512d4c13ff715a5d8003fb0826f0e97686ef9033",
+        "run_id": 48440341881,
+        "artifact_id": 16352731538,
+        "archive_sha256": "81770137b12a893a0d1166120f7d7a7db1da22f042129231ec324d56d9cc995d",
+        "report": "filter-formal.json",
+        "report_sha256": "b64da1d3baed3093f2076cf6d424dc720aa5840a3968ac4807638007ff8a9caa",
+        "pointer": "/results/prove-cycles-2"
+      }
+    },
+    {
+      "id": "opentitan.prim_filter.cycles2.bypass-witness",
+      "subject": {
+        "design": "OpenTitan",
+        "component": "prim_filter",
+        "repository": "lowRISC/opentitan",
+        "revision": "fc1fb41c808f8d22a992c6e6240264126e4af788"
+      },
+      "kind": "formal_cover",
+      "verdict": "witnessed",
+      "claim": "A trace reaches reactivation with a held high output and current low input after training in bypass.",
+      "scope": "AsyncOn=0, Cycles=2, pinned upstream RTL.",
+      "assumptions": [
+        "Reset asserted at the initial clock sample. Sample and bypass are symbolic at each step."
+      ],
+      "limits": [
+        "Limited to this pinned binary synchronous profile. The asynchronous synchronizer and CDC are outside the contract.",
+        "This is an existential claim for this harness."
+      ],
+      "metrics": {
+        "witnesses": 1
+      },
+      "provenance": {
+        "repository": "Antoine310/scientist_parseur",
+        "revision": "512d4c13ff715a5d8003fb0826f0e97686ef9033",
+        "run_id": 48440341881,
+        "artifact_id": 16352731538,
+        "archive_sha256": "81770137b12a893a0d1166120f7d7a7db1da22f042129231ec324d56d9cc995d",
+        "report": "filter-formal.json",
+        "report_sha256": "b64da1d3baed3093f2076cf6d424dc720aa5840a3968ac4807638007ff8a9caa",
+        "pointer": "/results/cover-cycles-2"
+      }
+    },
+    {
+      "id": "opentitan.prim_filter.cycles3.equivalence",
+      "subject": {
+        "design": "OpenTitan",
+        "component": "prim_filter",
+        "repository": "lowRISC/opentitan",
+        "revision": "fc1fb41c808f8d22a992c6e6240264126e4af788"
+      },
+      "kind": "formal_proof",
+      "verdict": "proved",
+      "claim": "Induction proves sampled port equivalence with a saturating run-length reference.",
+      "scope": "AsyncOn=0, Cycles=3, pinned upstream RTL.",
+      "assumptions": [
+        "Reset asserted at the initial clock sample. Sample and bypass are symbolic at each step."
+      ],
+      "limits": [
+        "Limited to this pinned binary synchronous profile. The asynchronous synchronizer and CDC are outside the contract.",
+        "The claim is local to the primitive and harness."
+      ],
+      "metrics": {},
+      "provenance": {
+        "repository": "Antoine310/scientist_parseur",
+        "revision": "512d4c13ff715a5d8003fb0826f0e97686ef9033",
+        "run_id": 48440341881,
+        "artifact_id": 16352731538,
+        "archive_sha256": "81770137b12a893a0d1166120f7d7a7db1da22f042129231ec324d56d9cc995d",
+        "report": "filter-formal.json",
+        "report_sha256": "b64da1d3baed3093f2076cf6d424dc720aa5840a3968ac4807638007ff8a9caa",
+        "pointer": "/results/prove-cycles-3"
+      }
+    },
+    {
+      "id": "opentitan.prim_filter.cycles3.bypass-witness",
+      "subject": {
+        "design": "OpenTitan",
+        "component": "prim_filter",
+        "repository": "lowRISC/opentitan",
+        "revision": "fc1fb41c808f8d22a992c6e6240264126e4af788"
+      },
+      "kind": "formal_cover",
+      "verdict": "witnessed",
+      "claim": "A trace reaches reactivation with a held high output and current low input after training in bypass.",
+      "scope": "AsyncOn=0, Cycles=3, pinned upstream RTL.",
+      "assumptions": [
+        "Reset asserted at the initial clock sample. Sample and bypass are symbolic at each step."
+      ],
+      "limits": [
+        "Limited to this pinned binary synchronous profile. The asynchronous synchronizer and CDC are outside the contract.",
+        "This is an existential claim for this harness."
+      ],
+      "metrics": {
+        "witnesses": 1
+      },
+      "provenance": {
+        "repository": "Antoine310/scientist_parseur",
+        "revision": "512d4c13ff715a5d8003fb0826f0e97686ef9033",
+        "run_id": 48440341881,
+        "artifact_id": 16352731538,
+        "archive_sha256": "81770137b12a893a0d1166120f7d7a7db1da22f042129231ec324d56d9cc995d",
+        "report": "filter-formal.json",
+        "report_sha256": "b64da1d3baed3093f2076cf6d424dc720aa5840a3968ac4807638007ff8a9caa",
+        "pointer": "/results/cover-cycles-3"
+      }
+    },
+    {
+      "id": "opentitan.prim_filter.cycles4.equivalence",
+      "subject": {
+        "design": "OpenTitan",
+        "component": "prim_filter",
+        "repository": "lowRISC/opentitan",
+        "revision": "fc1fb41c808f8d22a992c6e6240264126e4af788"
+      },
+      "kind": "formal_proof",
+      "verdict": "proved",
+      "claim": "Induction proves sampled port equivalence with a saturating run-length reference.",
+      "scope": "AsyncOn=0, Cycles=4, pinned upstream RTL.",
+      "assumptions": [
+        "Reset asserted at the initial clock sample. Sample and bypass are symbolic at each step."
+      ],
+      "limits": [
+        "Limited to this pinned binary synchronous profile. The asynchronous synchronizer and CDC are outside the contract.",
+        "The claim is local to the primitive and harness."
+      ],
+      "metrics": {},
+      "provenance": {
+        "repository": "Antoine310/scientist_parseur",
+        "revision": "512d4c13ff715a5d8003fb0826f0e97686ef9033",
+        "run_id": 48440341881,
+        "artifact_id": 16352731538,
+        "archive_sha256": "81770137b12a893a0d1166120f7d7a7db1da22f042129231ec324d56d9cc995d",
+        "report": "filter-formal.json",
+        "report_sha256": "b64da1d3baed3093f2076cf6d424dc720aa5840a3968ac4807638007ff8a9caa",
+        "pointer": "/results/prove-cycles-4"
+      }
+    },
+    {
+      "id": "opentitan.prim_filter.cycles4.bypass-witness",
+      "subject": {
+        "design": "OpenTitan",
+        "component": "prim_filter",
+        "repository": "lowRISC/opentitan",
+        "revision": "fc1fb41c808f8d22a992c6e6240264126e4af788"
+      },
+      "kind": "formal_cover",
+      "verdict": "witnessed",
+      "claim": "A trace reaches reactivation with a held high output and current low input after training in bypass.",
+      "scope": "AsyncOn=0, Cycles=4, pinned upstream RTL.",
+      "assumptions": [
+        "Reset asserted at the initial clock sample. Sample and bypass are symbolic at each step."
+      ],
+      "limits": [
+        "Limited to this pinned binary synchronous profile. The asynchronous synchronizer and CDC are outside the contract.",
+        "This is an existential claim for this harness."
+      ],
+      "metrics": {
+        "witnesses": 1
+      },
+      "provenance": {
+        "repository": "Antoine310/scientist_parseur",
+        "revision": "512d4c13ff715a5d8003fb0826f0e97686ef9033",
+        "run_id": 48440341881,
+        "artifact_id": 16352731538,
+        "archive_sha256": "81770137b12a893a0d1166120f7d7a7db1da22f042129231ec324d56d9cc995d",
+        "report": "filter-formal.json",
+        "report_sha256": "b64da1d3baed3093f2076cf6d424dc720aa5840a3968ac4807638007ff8a9caa",
+        "pointer": "/results/cover-cycles-4"
+      }
+    }
+  ]
+}

@@ -231,6 +231,16 @@ jobs:
           name: rtlprep-evidence-metric-parity
           if-no-files-found: error
           path: reports/evidence-metric-parity.json
+      - name: Check the filter catalog types, scopes and source bindings
+        run: python -m pytest -q tests/test_opentitan_filter_evidence.py --junitxml=reports/opentitan-filter-evidence.xml
+      - name: Preserve the scoped OpenTitan filter catalog and its bindings
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-opentitan-filter-evidence
+          if-no-files-found: error
+          path: |
+            evidence/opentitan-filter-pr290*.json
+            reports/opentitan-filter-evidence.xml
       - name: Upload reports if integration fails
         if: failure()
         uses: actions/upload-artifact@v4
