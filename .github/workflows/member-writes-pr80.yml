@@ -994,6 +994,29 @@ jobs:
             reports/pr292/*.json
             reports/pr292/*.log
 
+      - name: PR293 compose exact packed RHS origins through selections and casts
+        env:
+          OBJCACHE: ''
+          MAKEFLAGS: 'CFG_LDFLAGS_VERILATED='
+        run: |
+          set -euo pipefail
+          python -m pytest -q tests/test_composed_packed_casts.py
+          refs=(reports/pr80/run-*/reference/run-*/diagnostics.result.json)
+          catalogs=(reports/pr180/run-*/summary.json)
+          test "${#refs[@]}" -eq 1
+          test "${#catalogs[@]}" -eq 1
+          core=$(python -c 'import json,sys; from pathlib import Path; print(Path(json.load(open(sys.argv[1]))["core_reference_report"]).parent / "static")' "${refs[0]}")
+          python -m scripts.run_composed_packed_casts --catalog-summary "${catalogs[0]}" --literal-dir reports/pr292 --core "$core" --alu "$(dirname "${refs[0]}")/alu" --out reports/pr293
+
+      - name: Preserve packed origin maps and the exhaustive fixture trace
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-composed-packed-origins
+          if-no-files-found: error
+          path: |
+            reports/pr293/*.json
+            reports/pr293/*.log
+
       - name: PR181 structural writer pair relations
         run: |
           set -euo pipefail

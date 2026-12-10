@@ -92,3 +92,14 @@ Dans la fixture exhaustivement simulée, la concaténation
 jointe est étendue avec et sans signe et tronquée à deux
 bits. Les trois sorties attendues sont calculées depuis les
 stimuli, indépendamment de la carte produite.
+
+Cloud Slang et Verilator comparent trois sorties sur
+les 256 entrées de la fixture, soit 768 valeurs. Le
+premier rejeu statique refusait la plage ascendante.
+L'étape de sélection reprend les coordonnées déclarées
+avant de normaliser sa largeur relative. Le sélecteur
+dynamique reste explicitement refusé. Deux tests unitaires
+complètent les cinq de la #292. Les deux sites de l'ALU dans
+les deux populations donnent deux sources et quatorze zéros
+chacun. Les résidus finaux sont de 148 et 14 sites.
+Aucune union inter-top n'est déduite.
