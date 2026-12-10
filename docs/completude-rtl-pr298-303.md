@@ -50,3 +50,38 @@ Les prochains contrats transfèrent la mesure sur
 plusieurs architectures, réduisent les refus par
 famille, puis confrontent des faits temporels et les
 vues destinées aux agents sur des tâches réservées.
+
+### Contrat de la première mesure reproductible
+
+Le recensement parcourt l'AST Slang strict avant tout
+appel à l'indexeur ou au graphe. Il compte notamment
+instances, scopes generate, déclarations, affectations,
+liaisons de ports, expressions et événements. Les
+branches inactives sérialisées et les adaptateurs de
+sortie de port gardent un motif de hors périmètre.
+Les types de nœuds sans famille versionnée sont
+inventoriés séparément. La v1 mesure les occurrences
+de cette élaboration Slang. Le rapprochement inter-frontends
+et l'exhaustivité vis-à-vis du texte source resteront
+des validations indépendantes.
+
+La clé stable repose sur la configuration, le pointeur
+AST et la famille. Le profil de configuration contient
+les fichiers ordonnés, macros, includes utilisés et
+la version du frontend. Les exemples sans ancre
+source gardent leur pointeur. Le rapprochement avec
+les producteurs se fait dans le même AST, par objet
+exact, avec un pointeur publié dans la vue. Une absence
+sans disposition du producteur est une omission de la
+vue suivie. Un échec de la vue, un budget atteint ou une
+famille sans adaptateur laisse une occurrence non évaluée.
+La qualification reste distincte même pour une
+information entièrement représentée.
+
+L'oracle de la fixture #298 attend quatre instances,
+six connexions et six affectations matérielles. Les
+trois adaptateurs de ports sortants sont hors périmètre
+des affectations. Trois itérations et trois corps
+actifs sont recoupés avec leurs indices signés et
+leurs ports. Un contrôle supprimera un reçu et
+préservera le dénominateur.
