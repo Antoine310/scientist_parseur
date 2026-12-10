@@ -130,3 +130,17 @@ et trois pour le compteur, avec deux spécialisations
 de `prim_flop`. Le résultat historique #297 reste une
 expérience gelée avec l'ancien indexeur. Ce nouveau
 rejeu mesure la régression et la transférabilité.
+
+| Périmètre | Instances confirmées | Affectations représentées dans le périmètre | Connexions partielles |
+| --- | ---: | ---: | ---: |
+| Décodeur CVA6 | 2 | 93/93 | 6/6 |
+| Compteur OpenTitan | 3 | 34/34 | 8/8 |
+
+Cloud réconcilie les deux profils avec Slang 12.1 et
+Verilator 5.040. Une altération de ligne d'instanciation
+est refusée sur chaque profil. Les comptes d'affectations
+mesurent leur présence syntaxique dans la vue suivie.
+La qualification inter-frontends porte sur les cinq
+instances et leurs chemins. Les connexions restent au
+niveau du signal et la fidélité sémantique des expressions
+est distincte.

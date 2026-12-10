@@ -1375,3 +1375,18 @@ matérielles et six connexions, et détecte une suppression
 artificielle sans déplacer le dénominateur. CI et audit
 à consigner. Le prochain jalon transfère la commande à
 CVA6 et à la régression du compteur OpenTitan.
+
+## 10 décembre 2026 — transfert et confrontation des frontends (#300)
+
+Cloud réconcilie la hiérarchie AST Slang et XML Verilator
+pour les deux instances du décodeur CVA6 et les trois
+du compteur OpenTitan. Les deux valeurs de reset du
+compteur sont portées par deux spécialisations de la
+bascule générique. Les deux mutations de provenance
+source sont refusées. Les 93 et 34 affectations
+matérielles sont représentées syntaxiquement, avec
+six et huit connexions partielles au niveau signal.
+La qualification structurelle ne préjuge pas de la
+fidélité sémantique. CI et audit à consigner. Le prochain
+jalon traite l'inversion imbriquée encore refusée sur
+le site CVA6 ligne 708.
