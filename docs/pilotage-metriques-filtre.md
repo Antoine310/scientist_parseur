@@ -87,3 +87,11 @@ suite de uns reçus pendant le bypass, avec une entrée revenue
 à zéro. Un mutant qui gèle son modèle pendant le bypass doit
 échouer. Le modèle est discret et binaire. Les synchroniseurs,
 la métastabilité et les durées analogiques restent hors portée.
+
+Les trois profils terminent par induction SBY/Bitwuzla.
+Les témoins atteignent la réactivation aux pas 4, 5 et 6
+pour les tailles 2, 3 et 4. Le mutant gèle la référence
+pendant le bypass. Sa comparaison au port échoue au pas 5
+pour la fenêtre 3. Ce contrôle n'active pas les assertions
+sur l'état interne. Les spécifications SBY, états, logs
+et VCD sont conservés dans `rtlprep-opentitan-filter-formal`.
