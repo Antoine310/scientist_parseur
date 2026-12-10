@@ -103,3 +103,24 @@ complètent les cinq de la #292. Les deux sites de l'ALU dans
 les deux populations donnent deux sources et quatorze zéros
 chacun. Les résidus finaux sont de 148 et 14 sites.
 Aucune union inter-top n'est déduite.
+
+## Événements locaux et origine d'écriture dans DECODE
+
+Les scénarios `ecall`, `ecall_step`, `fence` et
+`fence_step` reprennent les prémisses #196 et le registre
+#197. Chaque scénario rejoint DECODE sans forcer le
+contrôleur. Le banc observe successivement front montant,
+front descendant, reset asynchrone et relâchement du reset.
+La classification demande les niveaux d'horloge et de reset
+des deux côtés de l'événement. Un changement simultané reste
+hors contrat. Une valeur de registre incompatible est un
+écart, distinct d'un refus de liaison de prémisses.
+
+L'origine d'écriture vient de la séquence des sites du modèle
+#196, uniquement sur l'échantillonnage. Le port et le registre
+du RTL donnent la valeur, sans information directe sur le
+site d'origine. Les deux `ecall` sont un contrôle de cette
+distinction. Ils ont la même valeur attendue mais leurs
+derniers sites modélisés sont 583 et 681. Les valeurs sont
+binaires et les événements observés sont séparés. Les 78
+statuts ouverts du catalogue #190 restent référencés.
