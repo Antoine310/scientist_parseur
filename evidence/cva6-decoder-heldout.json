@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "cva6.decoder.compressed-oracle",
+      "subject": {
+        "design": "CVA6",
+        "repository": "openhwfoundation/cva6",
+        "revision": "742dc82a0c706e0a3bfb98b709fd3ee06d50d12a",
+        "component": "compressed_decoder"
+      },
+      "kind": "simulation_observation",
+      "verdict": "observed",
+      "claim": "The four compressed families passed their independent ISA-based output and flag comparisons.",
+      "scope": "C.ADDI/C.NOP, C.ADDI4SPN, C.LW and C.SW on CVA6 cv32a6_imac_sv32.",
+      "assumptions": [
+        "Two-state Verilator simulation, exhaustive low-halfword sweep for the four families with zero upper halfword, plus deterministic upper-halfword samples."
+      ],
+      "limits": [
+        "Only flags are checked for reserved C.ADDI4SPN encodings.",
+        "No formal proof, architectural retirement, or full CVA6 validation follows."
+      ],
+      "metrics": {
+        "family_tests": 4,
+        "vectors": 9216
+      },
+      "provenance": {
+        "repository": "Antoine310/scientist_parseur",
+        "revision": "9a67b7fb15938e166bfd4dec3f7850fe34236bf7",
+        "run_id": 48037252921,
+        "artifact_id": 16156594245,
+        "archive_sha256": "92472259d3890c7b2304d299f7792ac65435cec5685d8975647e56e51bce8df6",
+        "report": "pr44-gold/cva6_compressed_simulation.result.json",
+        "report_sha256": "d51758de72c99f9935157516b17fba6a824a344f90104a06ab2b543c404cc496",
+        "pointer": "/completed_stimulus_vectors"
+      }
+    }
+  ]
+}
