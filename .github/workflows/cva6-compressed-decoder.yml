@@ -220,6 +220,23 @@ jobs:
         run: |
           python -m pytest -q tests/test_cva6_boot_signature.py
           python -m scripts.run_cva6_boot_signature --source-root upstream_cva6_core --out reports/cva6-boot-signature --axi-memory --axi-guarded-store --axi-fetch-gap
+      - name: Replay the shared ISA signatures on the official Ibex RV32I core
+        env:
+          OBJCACHE: ''
+          MAKEFLAGS: 'CFG_LDFLAGS_VERILATED='
+        run: |
+          python -m pytest -q tests/test_ibex_boot_signature.py
+          python -m scripts.run_ibex_boot_signature --source-root upstream_ibex --out reports/ibex-boot-signature
+      - name: Preserve the Ibex boot transcript and compiler diagnostics
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-ibex-boot-signature
+          if-no-files-found: error
+          path: |
+            reports/ibex-boot-signature/boot.result.json
+            reports/ibex-boot-signature/design.json
+            reports/ibex-boot-signature/*.hex
+            reports/ibex-boot-signature/*.log
       - name: Preserve the CVA6 boot transcript and compiler diagnostics
         uses: actions/upload-artifact@v4
         with:
