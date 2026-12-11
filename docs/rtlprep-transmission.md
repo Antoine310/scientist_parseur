@@ -975,3 +975,14 @@ du runner et les temps ou tokens mesurés devront être vérifiés
 avec ses transcriptions. Aucun score de modèle n'est revendiqué.
 CI et audit à consigner. La suite mesure la tokenisation des
 paquets réels et conserve l'écart avec les tailles en octets.
+
+## 9 décembre 2026 — coût tokenisé des paquets (#272)
+
+Les [comptes de tokens](pilotage-representation-opentitan.md#mesure-du-coût-tokenisé)
+sont mesurés sur deux tokenizers épinglés, Qwen2.5 Coder et
+TinyLlama. Sur les dix reçus, la factorisation JSON donne
+2 437 au lieu de 4 811 et 2 959 au lieu de 5 539 tokens.
+Le reçu unique présente un surcoût avec les deux tokenizers.
+Le rapport distingue le contexte du contenu complet des
+messages. CI et audit à consigner. Le prochain contrat mesure
+la sélection explicite du contexte par architecture.

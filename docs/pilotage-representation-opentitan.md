@@ -29,3 +29,22 @@ des deux séries de reçus. Le différentiel 98 et la somme 2 sont des
 compositions de l'évaluateur. Les questions de retrait, de délai
 interne et de payload nul exigent une abstention. Le jeu sert au
 développement. Il n'entre pas dans un corpus final tenu à l'écart.
+
+## Mesure du coût tokenisé
+
+Le Cloud a chargé les deux fichiers de vocabulaire par SHA-256
+et utilisé `tokenizers 0.22.1`, sans ajout de tokens spéciaux.
+Le rapport conserve les comptes du contexte et des contenus
+système et utilisateur pour les 24 paquets. Le template de
+conversation du modèle et son coût d'exécution restent à mesurer.
+
+| Tokenizer | Cas | JSON plat | JSON factorisé | Texte factorisé |
+| --- | --- | ---: | ---: | ---: |
+| Qwen2.5 Coder | 10 reçus mémoire | 4 811 | 2 437 | 2 661 |
+| Qwen2.5 Coder | 1 reçu IP | 394 | 419 | 458 |
+| TinyLlama | 10 reçus mémoire | 5 539 | 2 959 | 3 223 |
+| TinyLlama | 1 reçu IP | 443 | 469 | 513 |
+
+Les deux tokenizers confirment l'ordre des tailles des trois
+vues dans les cas étudiés. Le surcoût du reçu unique reste
+visible. Les nombres mesurent les entrées de ce pilote.
