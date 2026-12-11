@@ -1,0 +1,51 @@
+{
+  "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+  "packet_sha256": "dbec99b8c41410bb2f4b85ec3673dec4436ca46e8562347cb8b040bba6b0f19e",
+  "parameters_sha256": "bc3717eea2a1a41331e28d7f04cd25c64a594a2d2d79294ab024f440d912866f",
+  "input_tokens": 12339,
+  "output_tokens": 273,
+  "answers": {
+    "q1": {
+      "answer": 1,
+      "citations": [
+        "rtl:core/compressed_decoder.sv:<first-line>-<last-line>"
+      ]
+    },
+    "q2": {
+      "answer": 1,
+      "citations": [
+        "rtl:core/compressed_decoder.sv:<first-line>-<last-line>"
+      ]
+    },
+    "q3": {
+      "answer": 1,
+      "citations": [
+        "rtl:core/compressed_decoder.sv:<first-line>-<last-line>"
+      ]
+    },
+    "q4": {
+      "answer": 1,
+      "citations": [
+        "rtl:core/compressed_decoder.sv:<first-line>-<last-line>"
+      ]
+    },
+    "q5": {
+      "answer": 1,
+      "citations": [
+        "rtl:core/compressed_decoder.sv:<first-line>-<last-line>"
+      ]
+    },
+    "q6": {
+      "answer": 1,
+      "citations": [
+        "rtl:core/compressed_decoder.sv:<first-line>-<last-line>"
+      ]
+    },
+    "q7": {
+      "answer": 1,
+      "citations": [
+        "rtl:core/compressed_decoder.sv:<first-line>-<last-line>"
+      ]
+    }
+  }
+}

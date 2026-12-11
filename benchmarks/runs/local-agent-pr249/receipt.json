@@ -1,0 +1,226 @@
+{
+  "parameters_sha256": "bc3717eea2a1a41331e28d7f04cd25c64a594a2d2d79294ab024f440d912866f",
+  "parameters": {
+    "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "weights_sha256": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "quantization": "Q4_K_M",
+    "runtime": "llama.cpp b13072 (ad10e73c0)",
+    "device": "CPU",
+    "threads": 3,
+    "context": 32768,
+    "system": "Answer all supplied questions using one JSON object keyed by question ID and the format specified in the input.",
+    "request_options": {
+      "temperature": 0.0,
+      "seed": 249,
+      "max_tokens": 2048,
+      "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "answers",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "q1": {
+                "type": "object",
+                "properties": {
+                  "answer": {
+                    "type": [
+                      "integer",
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "citations": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "maxItems": 3
+                  }
+                },
+                "required": [
+                  "answer",
+                  "citations"
+                ],
+                "additionalProperties": false
+              },
+              "q2": {
+                "type": "object",
+                "properties": {
+                  "answer": {
+                    "type": [
+                      "integer",
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "citations": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "maxItems": 3
+                  }
+                },
+                "required": [
+                  "answer",
+                  "citations"
+                ],
+                "additionalProperties": false
+              },
+              "q3": {
+                "type": "object",
+                "properties": {
+                  "answer": {
+                    "type": [
+                      "integer",
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "citations": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "maxItems": 3
+                  }
+                },
+                "required": [
+                  "answer",
+                  "citations"
+                ],
+                "additionalProperties": false
+              },
+              "q4": {
+                "type": "object",
+                "properties": {
+                  "answer": {
+                    "type": [
+                      "integer",
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "citations": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "maxItems": 3
+                  }
+                },
+                "required": [
+                  "answer",
+                  "citations"
+                ],
+                "additionalProperties": false
+              },
+              "q5": {
+                "type": "object",
+                "properties": {
+                  "answer": {
+                    "type": [
+                      "integer",
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "citations": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "maxItems": 3
+                  }
+                },
+                "required": [
+                  "answer",
+                  "citations"
+                ],
+                "additionalProperties": false
+              },
+              "q6": {
+                "type": "object",
+                "properties": {
+                  "answer": {
+                    "type": [
+                      "integer",
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "citations": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "maxItems": 3
+                  }
+                },
+                "required": [
+                  "answer",
+                  "citations"
+                ],
+                "additionalProperties": false
+              },
+              "q7": {
+                "type": "object",
+                "properties": {
+                  "answer": {
+                    "type": [
+                      "integer",
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "citations": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "maxItems": 3
+                  }
+                },
+                "required": [
+                  "answer",
+                  "citations"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "q1",
+              "q2",
+              "q3",
+              "q4",
+              "q5",
+              "q6",
+              "q7"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "cache_prompt": false
+    }
+  },
+  "execution_order": [
+    "raw",
+    "mcp",
+    "indexed"
+  ],
+  "order_seed": 249,
+  "packets": {
+    "question_manifest_sha256": "6529beef4278ab9b99b2266ae1d6c48bde797a6aa7e990f3742e067a24be4e23",
+    "seed": 246,
+    "packets": {
+      "raw": "dbec99b8c41410bb2f4b85ec3673dec4436ca46e8562347cb8b040bba6b0f19e",
+      "indexed": "d92792e56906e9233e2e2460ebb1909aed4dead0eeb09ef65a2ad0dbfb5e485a",
+      "mcp": "3321a52988dcb880267d5b609784467c9f77b283741c33512c651334860f5150"
+    },
+    "input_token_cap": 32768,
+    "output_token_cap": 2048
+  }
+}

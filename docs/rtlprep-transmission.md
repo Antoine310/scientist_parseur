@@ -689,3 +689,20 @@ références d'archives originales avec `rtlprep verify-evidence`. Les
 Les limites des observations RVFI restent celles de #244. La campagne
 d'agents reste ouverte. Les CI des brouillons et leurs certifications se
 suivent sur GitHub.
+
+## Jalon du premier essai local apparié
+
+Les #245, #246 et #247 sont certifiées pré-fusion, 50/50 jobs sur chaque
+paire base/head. Les rapports d'audit historique sont identiques au
+main de référence. [#245](https://github.com/Antoine310/scientist_parseur/pull/245#issuecomment-7516586224),
+[#246](https://github.com/Antoine310/scientist_parseur/pull/246#issuecomment-7516746010),
+[#247](https://github.com/Antoine310/scientist_parseur/pull/247#issuecomment-7516765637).
+
+Le [premier essai apparié](local-agent-pilot-results.md) a exécuté un
+Qwen2.5-Coder-0.5B Q4_K_M local sur les trois conditions. Bilan observé,
+0/7 dans chaque condition, et chaque réponse est l'entier `1`. Toutes les
+réponses et consommations de tokens sont enregistrées. Aucun effet
+généralisable estimé pour MCP avec ce pilote. Prochain chantier
+d'évaluation, contrôles de capacité en contexte plus court, questions
+annotées indépendamment sur plusieurs blocs, répétitions et modèle
+suffisamment capable pour comparer l'apport documentaire et le raisonnement.
