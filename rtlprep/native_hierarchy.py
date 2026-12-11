@@ -18,7 +18,7 @@ MAX_HIERARCHY_BYTES = 16 * 1024 * 1024
 ARTIFACT = "rtl_hierarchy.json"
 
 
-def project(design):
+def project(design, *, input_bindings=()):
     try:
         from pyslang import ast, driver
         from pyslang import __version__ as slang_version
@@ -45,10 +45,13 @@ def project(design):
         raise ValueError("Expected exactly the requested module top")
 
     instances = {}
+    requested = set(input_bindings)
+    if len(requested) != len(input_bindings):
+        raise ValueError("Duplicate input binding target")
+    bindings = {}
     visited = 0
 
-    def location(symbol):
-        loc = symbol.location
+    def location(loc):
         manager = frontend.sourceManager
         if not manager.isFileLoc(loc):
             return None
@@ -73,8 +76,35 @@ def project(design):
                          "modport": port.modport or None}
             else:
                 raise ValueError(f"Unsupported port kind at {node.hierarchicalPath}.{port.name}")
-            result[port.name] = {"name": port.name, "source": location(port), **facts}
+            result[port.name] = {"name": port.name, "source": location(port.location), **facts}
         return list(result.values())
+
+    def record_binding(node, parent, connection):
+        port = connection.port
+        key = (node.hierarchicalPath, port.name)
+        if key not in requested:
+            return
+        if key in bindings:
+            raise ValueError(f"Duplicate elaborated input binding at {key}")
+        expr = connection.expression
+        row = {"instance": key[0], "port": key[1],
+               "use": location(expr.sourceRange.start) if expr is not None else None}
+        if not isinstance(port, ast.PortSymbol) or port.direction != ast.ArgumentDirection.In:
+            row["status"] = "not_input"
+        elif not port.type.isIntegral or port.type.bitWidth != 1:
+            row["status"] = "not_scalar"
+        elif not isinstance(expr, ast.NamedValueExpression) or expr.hasHierarchicalReference:
+            row["status"] = "not_simple_name"
+        else:
+            symbol = expr.symbol
+            if (not isinstance(symbol, (ast.NetSymbol, ast.VariableSymbol))
+                    or parent is None or symbol.hierarchicalPath != parent + "." + symbol.name
+                    or not symbol.type.isIntegral or symbol.type.bitWidth != 1):
+                row["status"] = "not_parent_scalar"
+            else:
+                row.update(status="bound", parent_symbol=symbol.hierarchicalPath,
+                           declaration=location(symbol.location))
+        bindings[key] = row
 
     def walk(members, parent=None, depth=0):
         nonlocal visited
@@ -98,9 +128,12 @@ def project(design):
                 instances[path] = {
                     "path": path, "parent": parent, "module": node.definition.name,
                     "kind": "interface" if node.isInterface else "module",
-                    "source": location(node), "definition_source": location(node.definition),
+                    "source": location(node.location), "definition_source": location(node.definition.location),
                     "ports": ports(node),
                 }
+                if path in binding_instances:
+                    for connection in node.portConnections:
+                        record_binding(node, parent, connection)
                 walk(node.body, path, depth + 1)
             elif isinstance(node, ast.InstanceArraySymbol) and not node.isUninstantiated:
                 walk(node.elements, parent, depth + 1)
@@ -109,7 +142,10 @@ def project(design):
             elif isinstance(node, ast.GenerateBlockSymbol) and not node.isUninstantiated:
                 walk(node, parent, depth + 1)
 
+    binding_instances = {path for path, _ in requested}
     walk(tops)
+    if requested != bindings.keys():
+        raise ValueError(f"Unresolved input bindings: {sorted(requested - bindings.keys())}")
     if fingerprint(design) != original:
         raise ValueError("Declared sources changed during native projection")
     return {
@@ -120,6 +156,7 @@ def project(design):
         "counts": {"instances": len(instances), "ports": sum(len(i["ports"]) for i in instances.values()),
                    "members_visited": visited},
         "instances": [instances[path] for path in sorted(instances)],
+        **({"input_bindings": [bindings[key] for key in sorted(bindings)]} if requested else {}),
     }
 
 

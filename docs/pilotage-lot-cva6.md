@@ -331,3 +331,19 @@ mémoire et branche des deux jalons précédents passent avec le banc
 modifié et le délai inter-beats par défaut. L'essai porte sur la
 cadence de réponse mémoire imposée par le banc. La contre-pression
 arbitraire du consommateur et la progression formelle restent ouvertes.
+
+### Liaisons structurales d'entrées scalaires
+
+Seize couples instance-port, huit par cœur, ont été annotés dans les
+sources officielles avant extraction. Chaque résultat admis relie une
+entrée scalaire directe au symbole scalaire de son instance parente.
+Les formes nommées explicites et abrégées sont couvertes. Le reçu
+contient le site d'utilisation et la déclaration du symbole résolu.
+La vérification indépendante compare les identités et lignes aux
+annotations. Le Cloud retrouve 12 liens et quatre refus, dont deux
+ports multibits, une sortie et une expression conditionnelle. En
+particulier, le `clk` de `cv32e40p_core.if_stage_i` est le signal
+`cv32e40p_core.clk`, tandis que `cva6.i_frontend.clk_i` reçoit le
+`clk_i` du parent. L'analyse de la génération du signal, des délais
+et de la propagation des resets demeure à établir, tout comme
+l'ensemble des ports en dehors des 16 couples.
