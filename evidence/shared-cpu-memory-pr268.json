@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "cv32.memory-pr204.branch_taken-direct",
+      "subject": {
+        "design": "CV32E40P",
+        "component": "cv32e40p_core",
+        "repository": "openhwfoundation/cv32e40p",
+        "revision": "b353438ff469c030c89f6804f3b24a2852880e8b"
+      },
+      "kind": "trace_field_comparison",
+      "verdict": "matched",
+      "claim": "branch_taken has the expected ordered aligned word-memory effects and terminal store.",
+      "scope": "A reconciled simulation trace for one fixed program and memory profile.",
+      "assumptions": [
+        "PR65 integer core, direct OBI memory profile.",
+        "Program words and enabled data bytes are fixed by the shared #204 oracle."
+      ],
+      "limits": [
+        "Only the compared bus effects in the named directed program are qualified.",
+        "Retirement, global correctness, and equivalent internal timing are unestablished."
+      ],
+      "metrics": {
+        "transactions": 3,
+        "load_operations": 1,
+        "store_operations": 2,
+        "terminal_address": 68,
+        "terminal_word": 17,
+        "terminal_byte_mask": 15
+      },
+      "provenance": {
+        "artifact_id": 16235956643,
+        "run_id": 48198946451,
+        "revision": "9654d5e6aa541bce4fd9d7a53c991acec80e7616",
+        "archive_sha256": "809590c904403fde4cb44255e950c5344f28d05de4a2fd8d1313d5c307fd6d6b",
+        "repository": "Antoine310/scientist_parseur",
+        "report": "pr204/run-xtkn0ouu/summary.json",
+        "report_sha256": "08f19f7a7b464ce095761e8049f4348d97b205499e7e548df6200f5bb0443552",
+        "pointer": "/cases/branch_taken-direct"
+      }
+    },
+    {
+      "id": "cv32.memory-pr204.branch_not_taken-direct",
+      "subject": {
+        "design": "CV32E40P",
+        "component": "cv32e40p_core",
+        "repository": "openhwfoundation/cv32e40p",
+        "revision": "b353438ff469c030c89f6804f3b24a2852880e8b"
+      },
+      "kind": "trace_field_comparison",
+      "verdict": "matched",
+      "claim": "branch_not_taken has the expected ordered aligned word-memory effects and terminal store.",
+      "scope": "A reconciled simulation trace for one fixed program and memory profile.",
+      "assumptions": [
+        "PR65 integer core, direct OBI memory profile.",
+        "Program words and enabled data bytes are fixed by the shared #204 oracle."
+      ],
+      "limits": [
+        "Only the compared bus effects in the named directed program are qualified.",
+        "Retirement, global correctness, and equivalent internal timing are unestablished."
+      ],
+      "metrics": {
+        "transactions": 3,
+        "load_operations": 1,
+        "store_operations": 2,
+        "terminal_address": 68,
+        "terminal_word": 115,
+        "terminal_byte_mask": 15
+      },
+      "provenance": {
+        "artifact_id": 16235956643,
+        "run_id": 48198946451,
+        "revision": "9654d5e6aa541bce4fd9d7a53c991acec80e7616",
+        "archive_sha256": "809590c904403fde4cb44255e950c5344f28d05de4a2fd8d1313d5c307fd6d6b",
+        "repository": "Antoine310/scientist_parseur",
+        "report": "pr204/run-xtkn0ouu/summary.json",
+        "report_sha256": "08f19f7a7b464ce095761e8049f4348d97b205499e7e548df6200f5bb0443552",
+        "pointer": "/cases/branch_not_taken-direct"
+      }
+    },
+    {
+      "id": "cva6.memory-pr204.branch_taken-latency1",
+      "subject": {
+        "design": "CVA6",
+        "component": "cva6",
+        "repository": "openhwfoundation/cva6",
+        "revision": "742dc82a0c706e0a3bfb98b709fd3ee06d50d12a"
+      },
+      "kind": "trace_field_comparison",
+      "verdict": "matched",
+      "claim": "branch_taken has the expected ordered aligned word-memory effects and terminal store.",
+      "scope": "A reconciled simulation trace for one fixed program and memory profile.",
+      "assumptions": [
+        "cv64a6_imafdc_sv39 and aligned AXI word accesses.",
+        "Program words and enabled data bytes are fixed by the shared #204 oracle.",
+        "The bench schedules the single load response exactly 1 cycles after acceptance."
+      ],
+      "limits": [
+        "Only the compared bus effects in the named directed program are qualified.",
+        "Retirement, global correctness, and equivalent internal timing are unestablished."
+      ],
+      "metrics": {
+        "transactions": 3,
+        "load_operations": 1,
+        "store_operations": 2,
+        "terminal_address": 68,
+        "terminal_word": 17,
+        "terminal_byte_mask": 15,
+        "configured_load_response_cycles": 1
+      },
+      "provenance": {
+        "artifact_id": 16234967848,
+        "run_id": 48198946451,
+        "revision": "9654d5e6aa541bce4fd9d7a53c991acec80e7616",
+        "archive_sha256": "9191848e97e123e62945f681cb65cd53fc1820a2f017f248a529b404f80f8f91",
+        "repository": "Antoine310/scientist_parseur",
+        "report": "boot.result.json",
+        "report_sha256": "5095923e4ebe5b826ac080319290371108034bc104fca49c92fc8d781b2ad9ba",
+        "pointer": "/cases/branch_taken-latency1"
+      }
+    },
+    {
+      "id": "cva6.memory-pr204.branch_taken-latency32",
+      "subject": {
+        "design": "CVA6",
+        "component": "cva6",
+        "repository": "openhwfoundation/cva6",
+        "revision": "742dc82a0c706e0a3bfb98b709fd3ee06d50d12a"
+      },
+      "kind": "trace_field_comparison",
+      "verdict": "matched",
+      "claim": "branch_taken has the expected ordered aligned word-memory effects and terminal store.",
+      "scope": "A reconciled simulation trace for one fixed program and memory profile.",
+      "assumptions": [
+        "cv64a6_imafdc_sv39 and aligned AXI word accesses.",
+        "Program words and enabled data bytes are fixed by the shared #204 oracle.",
+        "The bench schedules the single load response exactly 32 cycles after acceptance."
+      ],
+      "limits": [
+        "Only the compared bus effects in the named directed program are qualified.",
+        "Retirement, global correctness, and equivalent internal timing are unestablished."
+      ],
+      "metrics": {
+        "transactions": 3,
+        "load_operations": 1,
+        "store_operations": 2,
+        "terminal_address": 68,
+        "terminal_word": 17,
+        "terminal_byte_mask": 15,
+        "configured_load_response_cycles": 32
+      },
+      "provenance": {
+        "artifact_id": 16234967848,
+        "run_id": 48198946451,
+        "revision": "9654d5e6aa541bce4fd9d7a53c991acec80e7616",
+        "archive_sha256": "9191848e97e123e62945f681cb65cd53fc1820a2f017f248a529b404f80f8f91",
+        "repository": "Antoine310/scientist_parseur",
+        "report": "boot.result.json",
+        "report_sha256": "5095923e4ebe5b826ac080319290371108034bc104fca49c92fc8d781b2ad9ba",
+        "pointer": "/cases/branch_taken-latency32"
+      }
+    },
+    {
+      "id": "cva6.memory-pr204.branch_not_taken-latency1",
+      "subject": {
+        "design": "CVA6",
+        "component": "cva6",
+        "repository": "openhwfoundation/cva6",
+        "revision": "742dc82a0c706e0a3bfb98b709fd3ee06d50d12a"
+      },
+      "kind": "trace_field_comparison",
+      "verdict": "matched",
+      "claim": "branch_not_taken has the expected ordered aligned word-memory effects and terminal store.",
+      "scope": "A reconciled simulation trace for one fixed program and memory profile.",
+      "assumptions": [
+        "cv64a6_imafdc_sv39 and aligned AXI word accesses.",
+        "Program words and enabled data bytes are fixed by the shared #204 oracle.",
+        "The bench schedules the single load response exactly 1 cycles after acceptance."
+      ],
+      "limits": [
+        "Only the compared bus effects in the named directed program are qualified.",
+        "Retirement, global correctness, and equivalent internal timing are unestablished."
+      ],
+      "metrics": {
+        "transactions": 3,
+        "load_operations": 1,
+        "store_operations": 2,
+        "terminal_address": 68,
+        "terminal_word": 115,
+        "terminal_byte_mask": 15,
+        "configured_load_response_cycles": 1
+      },
+      "provenance": {
+        "artifact_id": 16234967848,
+        "run_id": 48198946451,
+        "revision": "9654d5e6aa541bce4fd9d7a53c991acec80e7616",
+        "archive_sha256": "9191848e97e123e62945f681cb65cd53fc1820a2f017f248a529b404f80f8f91",
+        "repository": "Antoine310/scientist_parseur",
+        "report": "boot.result.json",
+        "report_sha256": "5095923e4ebe5b826ac080319290371108034bc104fca49c92fc8d781b2ad9ba",
+        "pointer": "/cases/branch_not_taken-latency1"
+      }
+    },
+    {
+      "id": "cva6.memory-pr204.branch_not_taken-latency32",
+      "subject": {
+        "design": "CVA6",
+        "component": "cva6",
+        "repository": "openhwfoundation/cva6",
+        "revision": "742dc82a0c706e0a3bfb98b709fd3ee06d50d12a"
+      },
+      "kind": "trace_field_comparison",
+      "verdict": "matched",
+      "claim": "branch_not_taken has the expected ordered aligned word-memory effects and terminal store.",
+      "scope": "A reconciled simulation trace for one fixed program and memory profile.",
+      "assumptions": [
+        "cv64a6_imafdc_sv39 and aligned AXI word accesses.",
+        "Program words and enabled data bytes are fixed by the shared #204 oracle.",
+        "The bench schedules the single load response exactly 32 cycles after acceptance."
+      ],
+      "limits": [
+        "Only the compared bus effects in the named directed program are qualified.",
+        "Retirement, global correctness, and equivalent internal timing are unestablished."
+      ],
+      "metrics": {
+        "transactions": 3,
+        "load_operations": 1,
+        "store_operations": 2,
+        "terminal_address": 68,
+        "terminal_word": 115,
+        "terminal_byte_mask": 15,
+        "configured_load_response_cycles": 32
+      },
+      "provenance": {
+        "artifact_id": 16234967848,
+        "run_id": 48198946451,
+        "revision": "9654d5e6aa541bce4fd9d7a53c991acec80e7616",
+        "archive_sha256": "9191848e97e123e62945f681cb65cd53fc1820a2f017f248a529b404f80f8f91",
+        "repository": "Antoine310/scientist_parseur",
+        "report": "boot.result.json",
+        "report_sha256": "5095923e4ebe5b826ac080319290371108034bc104fca49c92fc8d781b2ad9ba",
+        "pointer": "/cases/branch_not_taken-latency32"
+      }
+    },
+    {
+      "id": "ibex.memory-pr204.branch_taken-latency1",
+      "subject": {
+        "design": "Ibex",
+        "component": "ibex_core",
+        "repository": "lowRISC/ibex",
+        "revision": "743aa1ac58a274d569e91814fc1b53e54ff804dd"
+      },
+      "kind": "trace_field_comparison",
+      "verdict": "matched",
+      "claim": "branch_taken has the expected ordered aligned word-memory effects and terminal store.",
+      "scope": "A reconciled simulation trace for one fixed program and memory profile.",
+      "assumptions": [
+        "Default RV32I Ibex core with the pinned external FF register file.",
+        "Program words and enabled data bytes are fixed by the shared #204 oracle.",
+        "The bench schedules the single load response exactly 1 cycles after acceptance."
+      ],
+      "limits": [
+        "Only the compared bus effects in the named directed program are qualified.",
+        "Retirement, global correctness, and equivalent internal timing are unestablished."
+      ],
+      "metrics": {
+        "transactions": 3,
+        "load_operations": 1,
+        "store_operations": 2,
+        "terminal_address": 68,
+        "terminal_word": 17,
+        "terminal_byte_mask": 15,
+        "configured_load_response_cycles": 1
+      },
+      "provenance": {
+        "artifact_id": 16236371857,
+        "run_id": 48201158714,
+        "revision": "80f4a28e8fb385123c3915a576814a2ec03f0a37",
+        "archive_sha256": "d192efafd62309e5eb3281a804bc9baf546c46894dabea59aabeaf36647276d7",
+        "repository": "Antoine310/scientist_parseur",
+        "report": "boot.result.json",
+        "report_sha256": "e0846a7e66542532d729711dcf5973f25b5d36dc1e8ac5bfd219187265330ac4",
+        "pointer": "/cases/branch_taken-latency1"
+      }
+    },
+    {
+      "id": "ibex.memory-pr204.branch_taken-latency32",
+      "subject": {
+        "design": "Ibex",
+        "component": "ibex_core",
+        "repository": "lowRISC/ibex",
+        "revision": "743aa1ac58a274d569e91814fc1b53e54ff804dd"
+      },
+      "kind": "trace_field_comparison",
+      "verdict": "matched",
+      "claim": "branch_taken has the expected ordered aligned word-memory effects and terminal store.",
+      "scope": "A reconciled simulation trace for one fixed program and memory profile.",
+      "assumptions": [
+        "Default RV32I Ibex core with the pinned external FF register file.",
+        "Program words and enabled data bytes are fixed by the shared #204 oracle.",
+        "The bench schedules the single load response exactly 32 cycles after acceptance."
+      ],
+      "limits": [
+        "Only the compared bus effects in the named directed program are qualified.",
+        "Retirement, global correctness, and equivalent internal timing are unestablished."
+      ],
+      "metrics": {
+        "transactions": 3,
+        "load_operations": 1,
+        "store_operations": 2,
+        "terminal_address": 68,
+        "terminal_word": 17,
+        "terminal_byte_mask": 15,
+        "configured_load_response_cycles": 32
+      },
+      "provenance": {
+        "artifact_id": 16236371857,
+        "run_id": 48201158714,
+        "revision": "80f4a28e8fb385123c3915a576814a2ec03f0a37",
+        "archive_sha256": "d192efafd62309e5eb3281a804bc9baf546c46894dabea59aabeaf36647276d7",
+        "repository": "Antoine310/scientist_parseur",
+        "report": "boot.result.json",
+        "report_sha256": "e0846a7e66542532d729711dcf5973f25b5d36dc1e8ac5bfd219187265330ac4",
+        "pointer": "/cases/branch_taken-latency32"
+      }
+    },
+    {
+      "id": "ibex.memory-pr204.branch_not_taken-latency1",
+      "subject": {
+        "design": "Ibex",
+        "component": "ibex_core",
+        "repository": "lowRISC/ibex",
+        "revision": "743aa1ac58a274d569e91814fc1b53e54ff804dd"
+      },
+      "kind": "trace_field_comparison",
+      "verdict": "matched",
+      "claim": "branch_not_taken has the expected ordered aligned word-memory effects and terminal store.",
+      "scope": "A reconciled simulation trace for one fixed program and memory profile.",
+      "assumptions": [
+        "Default RV32I Ibex core with the pinned external FF register file.",
+        "Program words and enabled data bytes are fixed by the shared #204 oracle.",
+        "The bench schedules the single load response exactly 1 cycles after acceptance."
+      ],
+      "limits": [
+        "Only the compared bus effects in the named directed program are qualified.",
+        "Retirement, global correctness, and equivalent internal timing are unestablished."
+      ],
+      "metrics": {
+        "transactions": 3,
+        "load_operations": 1,
+        "store_operations": 2,
+        "terminal_address": 68,
+        "terminal_word": 115,
+        "terminal_byte_mask": 15,
+        "configured_load_response_cycles": 1
+      },
+      "provenance": {
+        "artifact_id": 16236371857,
+        "run_id": 48201158714,
+        "revision": "80f4a28e8fb385123c3915a576814a2ec03f0a37",
+        "archive_sha256": "d192efafd62309e5eb3281a804bc9baf546c46894dabea59aabeaf36647276d7",
+        "repository": "Antoine310/scientist_parseur",
+        "report": "boot.result.json",
+        "report_sha256": "e0846a7e66542532d729711dcf5973f25b5d36dc1e8ac5bfd219187265330ac4",
+        "pointer": "/cases/branch_not_taken-latency1"
+      }
+    },
+    {
+      "id": "ibex.memory-pr204.branch_not_taken-latency32",
+      "subject": {
+        "design": "Ibex",
+        "component": "ibex_core",
+        "repository": "lowRISC/ibex",
+        "revision": "743aa1ac58a274d569e91814fc1b53e54ff804dd"
+      },
+      "kind": "trace_field_comparison",
+      "verdict": "matched",
+      "claim": "branch_not_taken has the expected ordered aligned word-memory effects and terminal store.",
+      "scope": "A reconciled simulation trace for one fixed program and memory profile.",
+      "assumptions": [
+        "Default RV32I Ibex core with the pinned external FF register file.",
+        "Program words and enabled data bytes are fixed by the shared #204 oracle.",
+        "The bench schedules the single load response exactly 32 cycles after acceptance."
+      ],
+      "limits": [
+        "Only the compared bus effects in the named directed program are qualified.",
+        "Retirement, global correctness, and equivalent internal timing are unestablished."
+      ],
+      "metrics": {
+        "transactions": 3,
+        "load_operations": 1,
+        "store_operations": 2,
+        "terminal_address": 68,
+        "terminal_word": 115,
+        "terminal_byte_mask": 15,
+        "configured_load_response_cycles": 32
+      },
+      "provenance": {
+        "artifact_id": 16236371857,
+        "run_id": 48201158714,
+        "revision": "80f4a28e8fb385123c3915a576814a2ec03f0a37",
+        "archive_sha256": "d192efafd62309e5eb3281a804bc9baf546c46894dabea59aabeaf36647276d7",
+        "repository": "Antoine310/scientist_parseur",
+        "report": "boot.result.json",
+        "report_sha256": "e0846a7e66542532d729711dcf5973f25b5d36dc1e8ac5bfd219187265330ac4",
+        "pointer": "/cases/branch_not_taken-latency32"
+      }
+    }
+  ]
+}

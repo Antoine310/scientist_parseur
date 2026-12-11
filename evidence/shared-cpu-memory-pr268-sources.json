@@ -1,0 +1,20 @@
+{
+  "cv32": {
+    "artifact_id": 16235956643,
+    "run_id": 48198946451,
+    "revision": "9654d5e6aa541bce4fd9d7a53c991acec80e7616",
+    "archive_sha256": "809590c904403fde4cb44255e950c5344f28d05de4a2fd8d1313d5c307fd6d6b"
+  },
+  "cva6": {
+    "artifact_id": 16234967848,
+    "run_id": 48198946451,
+    "revision": "9654d5e6aa541bce4fd9d7a53c991acec80e7616",
+    "archive_sha256": "9191848e97e123e62945f681cb65cd53fc1820a2f017f248a529b404f80f8f91"
+  },
+  "ibex": {
+    "artifact_id": 16236371857,
+    "run_id": 48201158714,
+    "revision": "80f4a28e8fb385123c3915a576814a2ec03f0a37",
+    "archive_sha256": "d192efafd62309e5eb3281a804bc9baf546c46894dabea59aabeaf36647276d7"
+  }
+}

@@ -66,7 +66,9 @@ jobs:
           python -m rtlprep deps examples/counter/design.json --out reports/mcp-counter
           python scripts/test_mcp_procedural_stdio.py
       - name: Read audited multi-design evidence using real MCP stdio
-        run: python scripts/test_mcp_evidence_stdio.py
+        run: |
+          python scripts/test_mcp_evidence_stdio.py
+          python -m pytest -q tests/test_cpu_memory_catalog.py
       - name: Upload reports if integration fails
         if: failure()
         uses: actions/upload-artifact@v4

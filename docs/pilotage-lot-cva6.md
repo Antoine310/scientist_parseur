@@ -431,3 +431,35 @@ et 47 sur la branche non prise. Il écrit respectivement 17 et 115
 à `0x44`. Les contrôles négatifs ciblent le contenu du load, son
 délai et la signature terminale. Le délai mesure la réponse du banc
 dans la configuration dirigée. L'effet sur le retrait reste ouvert.
+
+### Consultation des reçus mémoire multi-cœurs
+
+Le constructeur de catalogue réconcilie dix traces et 30 effets
+mémoire à l'oracle ISA #204. Validation Cloud sur archives Actions
+pour CV32E40P et CVA6, et sur les journaux bruts du rejeu local
+Ibex. La qualification de l'archive GitHub Ibex et de l'ensemble
+du catalogue reste à consigner. Le protocole MCP réel a été testé
+sur des métadonnées de fixture. La consultation, les refus et les
+pointeurs de chaque item sont décrits dans le
+[contrat de consultation](shared-cpu-memory-evidence.md).
+
+## Revue après le lot #259–268
+
+| Axe | Avancée du lot et prochain point de contrôle |
+| --- | --- |
+| A | Includes ouverts et blobs corrélés sur trois profils. La fermeture des variantes reste ouverte. |
+| B | Contrats historiques préservés. Sélection d'une famille sémantique commune et de son dénominateur à préparer. |
+| C | Liaisons scalaires et effets mémoire avec provenance. Les jointures intercycles restent ouvertes. |
+| D | Chronologies de grants et réponses sur des profils dirigés. Writers, CDC et conditions de progression restent au backlog. |
+| E | Deux signatures sur trois cœurs et loads comparables. L'oracle de retrait reste à établir. |
+| F | Négatifs sur masques, contenu, latence, provenance et dépendances. Les preuves locales historiques gardent leur portée. |
+| G | Troisième cœur épinglé, élaboré et simulé en RV32I. Variante alternative CV32E40P, IP OpenTitan et sous-système restent ouverts. |
+| H | Reçus d'effets comparés interrogeables en MCP. Les catalogues combinés et l'accès de navigation restent à consolider. |
+| I | Corpus de développement à trois cœurs. Mesure appariée et corpus réservé restent à préparer. |
+| J | Contrats historiques préservés. Première IP OpenTitan à sélectionner sous un objectif défensif. |
+| K | Reproduction locale et 50 jobs maintenus. Les certifications permanentes fixent l'état des PR exactes. |
+
+Poursuivre avec un périmètre défensif OpenTitan épinglé, une famille
+sémantique commune sur corpus annoté, puis une calibration d'agents
+avec budget et corpus réservés. Les dettes historiques et les refus
+des profils locaux restent à la transmission.

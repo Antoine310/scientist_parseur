@@ -27,6 +27,9 @@ async def run():
     for file, design, item_id, verdict in (
         ("cva6-decoder-heldout.json", "CVA6", "cva6.decoder.compressed-oracle", "observed"),
         ("axis-register-pr247.json", "verilog-axis", "verilog-axis.axis-register.skid-queue-safety", "proved"),
+        ("shared-cpu-memory-pr268.json", "CV32E40P", "cv32.memory-pr204.branch_taken-direct", "matched"),
+        ("shared-cpu-memory-pr268.json", "CVA6", "cva6.memory-pr204.branch_taken-latency32", "matched"),
+        ("shared-cpu-memory-pr268.json", "Ibex", "ibex.memory-pr204.branch_taken-latency32", "matched"),
         ("external-rtl-pr253.json", "verilog-axis", "priority-encoder.extremal-selection", "proved"),
         ("external-rtl-pr253.json", "wbuart32", "rxuart.error-recovery-strobes", "observed"),
     ):
