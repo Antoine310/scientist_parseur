@@ -110,6 +110,16 @@ jobs:
           name: rtlprep-evidence-tokens
           if-no-files-found: error
           path: reports/evidence-tokens.json
+      - name: Compare explicit design selection with the fixed task support
+        run: |
+          python -m pytest -q tests/test_evidence_task_selection.py
+          python -m scripts.select_evidence_task_context --out reports/evidence-selection
+      - name: Preserve selected evidence and explicit omissions
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-evidence-selection
+          if-no-files-found: error
+          path: reports/evidence-selection/
       - name: Upload reports if integration fails
         if: failure()
         uses: actions/upload-artifact@v4

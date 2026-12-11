@@ -986,3 +986,15 @@ Le reçu unique présente un surcoût avec les deux tokenizers.
 Le rapport distingue le contexte du contenu complet des
 messages. CI et audit à consigner. Le prochain contrat mesure
 la sélection explicite du contexte par architecture.
+
+## 9 décembre 2026 — sélection du contexte par architecture (#273)
+
+Le sélecteur traite les noms explicitement présents dans les
+questions. Les huit contextes passent de 62 à 38 occurrences de
+reçus, avec les 24 omissions identifiées. Les cinq tâches
+étayées gardent toutes leurs citations de référence. Les trois
+questions insuffisamment étayées restent distinctes du filtre.
+Une sélection qui dépasse le budget d'octets est refusée en
+entier. Deux tests et le rejeu Cloud réussissent. CI et audit à
+consigner. Le prochain jalon rapproche ces sélections de la
+consultation MCP en stdio.
