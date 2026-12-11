@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "repetitions": 6,
+  "input_token_cap": 16000,
+  "output_token_cap": 64,
+  "cases": [
+    {"id":"p_port","design":"verilog-axis","kind":"boolean","stratum":"shared_rtl","question":"Is output_encoded an output of the priority_encoder module?","expected":true,"citations":{"raw":["rtl:encoder.ports"],"indexed":["rtl:encoder.ports","index:ports"],"mcp":["rtl:encoder.ports","index:ports"]}},
+    {"id":"p_vectors","design":"verilog-axis","kind":"integer","stratum":"archived_result","question":"How many vectors completed in the archived exhaustive encoder simulation across all tested configurations?","expected":600,"citations":{"raw":[],"indexed":[],"mcp":["mcp:priority-encoder.input-sweep"]}},
+    {"id":"p_delay","design":"verilog-axis","kind":"integer","stratum":"unanswerable","question":"How many physical nanoseconds does the slowest input-to-index transition take in the deployed encoder?","expected":null,"citations":{"raw":[],"indexed":[],"mcp":[]}},
+    {"id":"u_port","design":"wbuart32","kind":"integer","stratum":"shared_rtl","question":"How many bits wide is the o_data output in the port declaration?","expected":8,"citations":{"raw":["rtl:uart.ports"],"indexed":["rtl:uart.ports","index:ports"],"mcp":["rtl:uart.ports","index:ports"]}},
+    {"id":"u_samples","design":"wbuart32","kind":"integer","stratum":"archived_result","question":"How many sample cycles completed in total across both profiles of the archived directed UART simulation?","expected":6549,"citations":{"raw":[],"indexed":[],"mcp":["mcp:rxuart.directed-8n1"]}},
+    {"id":"u_delay","design":"wbuart32","kind":"integer","stratum":"unanswerable","question":"What is the maximum guaranteed end-to-end UART receive latency in nanoseconds on the deployed FPGA with an arbitrary clock frequency?","expected":null,"citations":{"raw":[],"indexed":[],"mcp":[]}}
+  ]
+}

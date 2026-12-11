@@ -742,3 +742,19 @@ les défauts de stop et le break sont vérifiés. Les traces montrent aussi
 un strobe tardif après stop erroné et au relâchement du break. L'hypothèse
 initiale de suppression n'est pas retenue. L'archive doit préserver les
 deux flux de stimuli et d'échantillons. CI et contre-audit à constater.
+
+## Jalon MCP et benchmark sur deux blocs externes
+
+Le [lot externe](external-rtl-agent-packets.md) expose quatre résultats de
+preuve et simulation depuis l'archive `16169287114` du job formel réussi
+de #253. Les quatre références d'archive sont vérifiées. Les lignes UART
+d'échantillons concordent octet pour octet. La ligne finale d'Icarus
+contient le chemin local du banc et explique seule la différence des
+empreintes de logs bruts.
+
+La génération réelle slang/MCP prépare 18 paquets, six questions et six
+ordres appariés. La notation des 108 lignes de contrôle synthétiques
+passe. Qwen3-0.6B Q4_K_M obtient 3/8, comme le premier modèle, avec les
+deux abstentions attendues exactes. Aucun des deux ne passe le seuil
+préétabli. L'inférence comparative sur ce lot reste ouverte. Les CI des
+cinq brouillons et certifications sont suivies sur GitHub.
