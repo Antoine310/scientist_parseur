@@ -360,3 +360,17 @@ a 17 sources, dont une seule absente de CAPI, le fichier de banque de
 registres externe au top `ibex_core`. Le reçu garde les deux listes
 entières. Les dépendances des primitives, les includes et la
 configuration effective restent à établir par l'élaboration suivante.
+
+### Élaboration native de la configuration Ibex RV32 par défaut
+
+Le manifeste ajoute cinq unités primitives vendored, vérifiées par
+blob Git, aux 24 unités Ibex du contrat précédent. Il utilise
+`ibex_core` sans surcharge de paramètres ni macro. Deux élaborations
+strictes Slang 12.1.0 donnent un reçu identique, 32 instances actives
+et 813 ports. L'oracle source rapproche sept ports et trois enfants
+directs. Retirer `ibex_pkg.sv` provoque un refus de compilation et
+aucune projection. À l'inverse, le retrait exploratoire de
+`prim_mubi_pkg.sv` compile encore pour ce profil. Les cinq unités sont
+donc des entrées explicites sélectionnées et l'expérience ne démontre
+pas que chacune est nécessaire. Le cœur n'inclut pas ici la banque
+de registres externe. Les includes transitifs restent ouverts.
