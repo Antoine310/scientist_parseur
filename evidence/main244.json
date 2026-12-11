@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "cv32e40p.lsu.split-load",
+      "subject": {
+        "design": "CV32E40P",
+        "repository": "openhwfoundation/cv32e40p",
+        "revision": "b353438ff469c030c89f6804f3b24a2852880e8b",
+        "component": "cv32e40p_load_store_unit"
+      },
+      "kind": "formal_proof",
+      "verdict": "proved",
+      "claim": "Arithmetic reference and RTL load data agree under the split-load harness.",
+      "scope": "Pinned LSU with PULP_OBI=0 and TRANS_STABLE=1. Word offsets 1–3 and signed/unsigned halfword at offset 3.",
+      "assumptions": [
+        "initial_reset_asserted",
+        "clock_stable_when_reset_changes",
+        "word_offsets_one_to_three_or_halfword_offset_three",
+        "two_ordered_responses_with_optional_concurrent_second_grant",
+        "no_bus_error"
+      ],
+      "limits": [
+        "Local LSU property. No CPU retirement or system atomicity conclusion."
+      ],
+      "metrics": {},
+      "provenance": {
+        "repository": "Antoine310/scientist_parseur",
+        "revision": "9a67b7fb15938e166bfd4dec3f7850fe34236bf7",
+        "run_id": 48037252921,
+        "artifact_id": 16156534078,
+        "archive_sha256": "ec9e0dc2bf9958371e48adabe7e1c5cf876e240c56b3d80121a26c5e1f8766e0",
+        "report": "pr237-formal/run-tu7oaufu/summary.json",
+        "report_sha256": "a1d4d6063e228ea9b9d50fb4d78a31b8d7fd20a289fc36c8ffe39175b075463f",
+        "pointer": "/tasks/prove"
+      }
+    },
+    {
+      "id": "cv32e40p.core.minstret-split-load",
+      "subject": {
+        "design": "CV32E40P",
+        "repository": "openhwfoundation/cv32e40p",
+        "revision": "b353438ff469c030c89f6804f3b24a2852880e8b",
+        "component": "cv32e40p_core"
+      },
+      "kind": "simulation_observation",
+      "verdict": "observed",
+      "claim": "The enabled minstret counter increments before the final split-load response. The inhibited controls stay constant at that edge.",
+      "scope": "Eight directed trajectories with enabled/inhibited counting and direct/stalled response profiles.",
+      "assumptions": [
+        "The counter sample is attributed to the target load by the ID and response trace oracle."
+      ],
+      "limits": [
+        "Architectural retirement is unobserved by this bench."
+      ],
+      "metrics": {
+        "cases": 8,
+        "increment_cases": 4
+      },
+      "provenance": {
+        "repository": "Antoine310/scientist_parseur",
+        "revision": "9a67b7fb15938e166bfd4dec3f7850fe34236bf7",
+        "run_id": 48037252921,
+        "artifact_id": 16158971016,
+        "archive_sha256": "9143d871b7272412337f334b6e4eecf3fab8df5624738ec91710c0f9c01e1e7d",
+        "report": "pr242/run-uayzmg2t/summary.json",
+        "report_sha256": "86b1a8bb6579d22106b1d454bb5f9eca3dbc02f317314d51760d01eafc5cfc14",
+        "pointer": "/cases"
+      }
+    },
+    {
+      "id": "cv32e40p.rvfi.instructions",
+      "subject": {
+        "design": "CV32E40P",
+        "repository": "openhwfoundation/cv32e40p",
+        "revision": "b353438ff469c030c89f6804f3b24a2852880e8b",
+        "component": "cv32e40p_rvfi"
+      },
+      "kind": "trace_field_comparison",
+      "verdict": "matched",
+      "claim": "PC, instruction encoding, order and illegal-trap indication agree with the ISA sequence, with terminal-loop repeats.",
+      "scope": "Only the listed fields on the #244 directed corpus.",
+      "assumptions": [
+        "Official monitor in the #244 Verilator bench with the eight directed exception and NOP trajectories."
+      ],
+      "limits": [
+        "The comparison does not establish architectural retirement or RVFI compliance."
+      ],
+      "metrics": {
+        "trajectories": 8,
+        "rows": 136
+      },
+      "provenance": {
+        "repository": "Antoine310/scientist_parseur",
+        "revision": "9a67b7fb15938e166bfd4dec3f7850fe34236bf7",
+        "run_id": 48037252921,
+        "artifact_id": 16158971016,
+        "archive_sha256": "9143d871b7272412337f334b6e4eecf3fab8df5624738ec91710c0f9c01e1e7d",
+        "report": "pr244/run-060xl8c9/summary.json",
+        "report_sha256": "bcb7d3f18e80a8ba6ff5116016243b8aef54cc7c0531f61c94bdc8a281787bc0",
+        "pointer": "/cases"
+      }
+    },
+    {
+      "id": "cv32e40p.rvfi.memory-addresses",
+      "subject": {
+        "design": "CV32E40P",
+        "repository": "openhwfoundation/cv32e40p",
+        "revision": "b353438ff469c030c89f6804f3b24a2852880e8b",
+        "component": "cv32e40p_rvfi"
+      },
+      "kind": "trace_field_comparison",
+      "verdict": "matched",
+      "claim": "Memory addresses agree with the EX/LSU records. The row arrives one cycle after the OBI response.",
+      "scope": "Only the listed fields on the #244 directed corpus.",
+      "assumptions": [
+        "Official monitor in the #244 Verilator bench with the eight directed exception and NOP trajectories."
+      ],
+      "limits": [
+        "The comparison does not establish architectural retirement or RVFI compliance."
+      ],
+      "metrics": {
+        "trajectories": 8,
+        "operations": 36
+      },
+      "provenance": {
+        "repository": "Antoine310/scientist_parseur",
+        "revision": "9a67b7fb15938e166bfd4dec3f7850fe34236bf7",
+        "run_id": 48037252921,
+        "artifact_id": 16158971016,
+        "archive_sha256": "9143d871b7272412337f334b6e4eecf3fab8df5624738ec91710c0f9c01e1e7d",
+        "report": "pr244/run-060xl8c9/summary.json",
+        "report_sha256": "bcb7d3f18e80a8ba6ff5116016243b8aef54cc7c0531f61c94bdc8a281787bc0",
+        "pointer": "/cases"
+      }
+    },
+    {
+      "id": "cv32e40p.rvfi.load-register-results",
+      "subject": {
+        "design": "CV32E40P",
+        "repository": "openhwfoundation/cv32e40p",
+        "revision": "b353438ff469c030c89f6804f3b24a2852880e8b",
+        "component": "cv32e40p_rvfi"
+      },
+      "kind": "trace_field_comparison",
+      "verdict": "matched",
+      "claim": "The load destination and register value agree with the reference records.",
+      "scope": "Only the listed fields on the #244 directed corpus.",
+      "assumptions": [
+        "Official monitor in the #244 Verilator bench with the eight directed exception and NOP trajectories."
+      ],
+      "limits": [
+        "The comparison does not establish architectural retirement or RVFI compliance."
+      ],
+      "metrics": {
+        "trajectories": 8,
+        "loads": 8
+      },
+      "provenance": {
+        "repository": "Antoine310/scientist_parseur",
+        "revision": "9a67b7fb15938e166bfd4dec3f7850fe34236bf7",
+        "run_id": 48037252921,
+        "artifact_id": 16158971016,
+        "archive_sha256": "9143d871b7272412337f334b6e4eecf3fab8df5624738ec91710c0f9c01e1e7d",
+        "report": "pr244/run-060xl8c9/summary.json",
+        "report_sha256": "bcb7d3f18e80a8ba6ff5116016243b8aef54cc7c0531f61c94bdc8a281787bc0",
+        "pointer": "/cases"
+      }
+    },
+    {
+      "id": "cv32e40p.rvfi.memory-masks",
+      "subject": {
+        "design": "CV32E40P",
+        "repository": "openhwfoundation/cv32e40p",
+        "revision": "b353438ff469c030c89f6804f3b24a2852880e8b",
+        "component": "cv32e40p_rvfi"
+      },
+      "kind": "trace_field_comparison",
+      "verdict": "discrepant",
+      "claim": "RVFI read and write masks are reversed relative to the operation direction established by OBI and the ISA.",
+      "scope": "Only the listed fields on the #244 directed corpus.",
+      "assumptions": [
+        "Official monitor in the #244 Verilator bench with the eight directed exception and NOP trajectories."
+      ],
+      "limits": [
+        "The comparison does not establish architectural retirement or RVFI compliance."
+      ],
+      "metrics": {
+        "trajectories": 8,
+        "operations": 36,
+        "inversions": 36
+      },
+      "provenance": {
+        "repository": "Antoine310/scientist_parseur",
+        "revision": "9a67b7fb15938e166bfd4dec3f7850fe34236bf7",
+        "run_id": 48037252921,
+        "artifact_id": 16158971016,
+        "archive_sha256": "9143d871b7272412337f334b6e4eecf3fab8df5624738ec91710c0f9c01e1e7d",
+        "report": "pr244/run-060xl8c9/summary.json",
+        "report_sha256": "bcb7d3f18e80a8ba6ff5116016243b8aef54cc7c0531f61c94bdc8a281787bc0",
+        "pointer": "/cases"
+      }
+    },
+    {
+      "id": "cv32e40p.rvfi.pc-next-stop-cycle",
+      "subject": {
+        "design": "CV32E40P",
+        "repository": "openhwfoundation/cv32e40p",
+        "revision": "b353438ff469c030c89f6804f3b24a2852880e8b",
+        "component": "cv32e40p_rvfi"
+      },
+      "kind": "trace_field_comparison",
+      "verdict": "unqualified",
+      "claim": "Next PC and stop-cycle fields stayed zero on all recorded rows.",
+      "scope": "Only the listed fields on the #244 directed corpus.",
+      "assumptions": [
+        "Official monitor in the #244 Verilator bench with the eight directed exception and NOP trajectories."
+      ],
+      "limits": [
+        "The comparison does not establish architectural retirement or RVFI compliance."
+      ],
+      "metrics": {
+        "trajectories": 8,
+        "rows_per_field": 136
+      },
+      "provenance": {
+        "repository": "Antoine310/scientist_parseur",
+        "revision": "9a67b7fb15938e166bfd4dec3f7850fe34236bf7",
+        "run_id": 48037252921,
+        "artifact_id": 16158971016,
+        "archive_sha256": "9143d871b7272412337f334b6e4eecf3fab8df5624738ec91710c0f9c01e1e7d",
+        "report": "pr244/run-060xl8c9/summary.json",
+        "report_sha256": "bcb7d3f18e80a8ba6ff5116016243b8aef54cc7c0531f61c94bdc8a281787bc0",
+        "pointer": "/cases"
+      }
+    },
+    {
+      "id": "cv32e40p.rvfi.memory-data",
+      "subject": {
+        "design": "CV32E40P",
+        "repository": "openhwfoundation/cv32e40p",
+        "revision": "b353438ff469c030c89f6804f3b24a2852880e8b",
+        "component": "cv32e40p_rvfi"
+      },
+      "kind": "trace_field_comparison",
+      "verdict": "unqualified",
+      "claim": "Read and write memory-data fields stayed zero on all recorded memory operations.",
+      "scope": "Only the listed fields on the #244 directed corpus.",
+      "assumptions": [
+        "Official monitor in the #244 Verilator bench with the eight directed exception and NOP trajectories."
+      ],
+      "limits": [
+        "The comparison does not establish architectural retirement or RVFI compliance."
+      ],
+      "metrics": {
+        "trajectories": 8,
+        "operations_per_field": 36
+      },
+      "provenance": {
+        "repository": "Antoine310/scientist_parseur",
+        "revision": "9a67b7fb15938e166bfd4dec3f7850fe34236bf7",
+        "run_id": 48037252921,
+        "artifact_id": 16158971016,
+        "archive_sha256": "9143d871b7272412337f334b6e4eecf3fab8df5624738ec91710c0f9c01e1e7d",
+        "report": "pr244/run-060xl8c9/summary.json",
+        "report_sha256": "bcb7d3f18e80a8ba6ff5116016243b8aef54cc7c0531f61c94bdc8a281787bc0",
+        "pointer": "/cases"
+      }
+    },
+    {
+      "id": "cva6.ras.state-transition",
+      "subject": {
+        "design": "CVA6",
+        "repository": "openhwfoundation/cva6",
+        "revision": "742dc82a0c706e0a3bfb98b709fd3ee06d50d12a",
+        "component": "ras"
+      },
+      "kind": "formal_proof",
+      "verdict": "proved",
+      "claim": "RAS top and two entries agree with the independent reset/flush/push/pop state model by induction.",
+      "scope": "Pinned CVA6 RAS in the RV32 configuration with two entries.",
+      "assumptions": [
+        "initial reset asserted",
+        "two-state formal semantics"
+      ],
+      "limits": [
+        "Formal model of the local state. Physical reset timing and frontend integration remain outside the scope."
+      ],
+      "metrics": {},
+      "provenance": {
+        "repository": "Antoine310/scientist_parseur",
+        "revision": "9a67b7fb15938e166bfd4dec3f7850fe34236bf7",
+        "run_id": 48037252921,
+        "artifact_id": 16158526294,
+        "archive_sha256": "a6cc3b1cc0a9cadbe6d84fa4dd4287d9b97cad40881ca494de2739b339685c08",
+        "report": "reset_formal.result.json",
+        "report_sha256": "a0699471391a7aa8e608978fdcece4bc9b9bf7ebc63271727f146e94cda5aef1",
+        "pointer": "/tasks/ras_prove"
+      }
+    },
+    {
+      "id": "cva6.ras.controls",
+      "subject": {
+        "design": "CVA6",
+        "repository": "openhwfoundation/cva6",
+        "revision": "742dc82a0c706e0a3bfb98b709fd3ee06d50d12a",
+        "component": "ras"
+      },
+      "kind": "formal_cover",
+      "verdict": "witnessed",
+      "claim": "There are witnesses for simultaneous push/pop in an active stack, flush with push, and hold.",
+      "scope": "Pinned CVA6 RAS in the RV32 configuration with two entries.",
+      "assumptions": [
+        "initial reset asserted",
+        "two-state formal semantics"
+      ],
+      "limits": [
+        "Formal model of the local state. Physical reset timing and frontend integration remain outside the scope."
+      ],
+      "metrics": {
+        "witnesses": 3
+      },
+      "provenance": {
+        "repository": "Antoine310/scientist_parseur",
+        "revision": "9a67b7fb15938e166bfd4dec3f7850fe34236bf7",
+        "run_id": 48037252921,
+        "artifact_id": 16158526294,
+        "archive_sha256": "a6cc3b1cc0a9cadbe6d84fa4dd4287d9b97cad40881ca494de2739b339685c08",
+        "report": "reset_formal.result.json",
+        "report_sha256": "a0699471391a7aa8e608978fdcece4bc9b9bf7ebc63271727f146e94cda5aef1",
+        "pointer": "/tasks/ras_cover"
+      }
+    }
+  ]
+}

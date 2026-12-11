@@ -619,3 +619,26 @@ Le [contrat #243](official-rvfi-compatibility-pr243.md) réconcilie 232 entrées
 ### Jalon #244 en brouillon
 
 Le [contrat #244](official-rvfi-observations-pr244.md) exécute le RVFI amont inchangé en désactivant le découpage du C++ généré. Les huit trajectoires donnent 136 lignes, dont 36 opérations mémoire. Le PC, le mot, l'ordre, le drapeau d'exception et les adresses concordent. Les masques de lecture et d'écriture sont inversés au regard de l'OBI et de l'ISA. Les champs données mémoire, prochain PC et cycle d'arrêt sont nuls dans ce corpus. Rejeu Cloud `/workspace/work/resume-audits/pr244-verified/run-w2c13fnb/summary.json`. La suite donne 3 889 réussites et dix ignorés. CI et audit d'archives restent à constater. Reprendre par l'attribution de provenance d'une trace candidate et par la distinction entre la présentation d'un paquet du moniteur et le retrait réel.
+
+## 8 décembre 2026 — Clôture de la pile et catalogue scientifique MCP
+
+Point de départ `main` à `9a67b7fb15938e166bfd4dec3f7850fe34236bf7`,
+arbre `531677ce8ad158132815a0bb45b4b181d4e0cefc` identique au head #244.
+La CI push [48037252921](https://github.com/Antoine310/scientist_parseur/actions/runs/48037252921)
+a 50/50 jobs réussis. La
+[clôture permanente](https://github.com/Antoine310/scientist_parseur/pull/244#issuecomment-7515792085)
+couvre les 77 PR #168–244. Le contre-audit exécuté lors de cette reprise produit
+13 sections, 176 cas CPU et 136 lignes RVFI sur huit trajectoires, avec le
+même SHA-256 `ee8f5d9f022bf8f560c79152306c9460ff6793cca94badf96bb51dbfe7370760`
+que la certification. Les 36 inversions de masques RVFI et les champs non
+qualifiés restent visibles.
+
+Le [catalogue](mcp-scientific-evidence.md) expose dix reçus pour CV32E40P et
+CVA6. La validation ciblée donne 24 tests réussis et le vrai échange MCP
+stdio passe. Rejeu du formel CVA6 RAS sur les cinq blobs épinglés sous
+OSS CAD Suite 2026-11-18, résumé identique octet pour octet à l'archive
+`16158526294`. Trois témoins RAS et le contre-exemple mutant sont conservés.
+La CI du brouillon et le contre-audit de ses archives restent à constater.
+Les prochaines étapes sont la réservation d'un lot indépendant pour tester
+le transfert et le protocole comparatif RTL brut, index, MCP. La preuve
+locale, la couverture dirigée et le retrait architectural restent séparés.
