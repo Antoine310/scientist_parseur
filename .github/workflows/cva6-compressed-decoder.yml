@@ -173,6 +173,29 @@ jobs:
             reports/native-cpu-hierarchy/cv32e40p-historical/rtl_index.json
             reports/native-cpu-hierarchy/*/measurement.json
             reports/native-cpu-hierarchy/*/hierarchy.stderr.log
+      - name: Check out the pinned Ibex core source declarations
+        uses: actions/checkout@v4
+        with:
+          repository: lowRISC/ibex
+          ref: 743aa1ac58a274d569e91814fc1b53e54ff804dd
+          path: upstream_ibex
+          sparse-checkout: |
+            /ibex_pkg.core
+            /ibex_icache.core
+            /ibex_core.core
+            /rtl/
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Reconcile the direct Ibex CAPI inventory with its Git tree
+        run: |
+          python -m pytest -q tests/test_ibex_core_inventory.py
+          python -m scripts.check_ibex_core_inventory --source-root upstream_ibex --output reports/ibex-core/inventory.json
+      - name: Preserve the pinned Ibex inventory and its legacy filelist contrast
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-ibex-core
+          if-no-files-found: error
+          path: reports/ibex-core/inventory.json
       - name: Install pinned Verilator for the architectural bench
         uses: veryl-lang/setup-verilator@76aba8a3059d050453f35d4589e623ef60309089
         with:
