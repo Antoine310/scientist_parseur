@@ -31,7 +31,7 @@ module cva6_boot_signature;
     logic [31:0] rom[256];
     logic [63:0] data_memory[32];
     string image;
-    int data_latency = 1, r_ready_at;
+    int data_latency = 1, fetch_gap = 0, r_ready_at;
     addr_t signature_address = 64'h40;
     data_t r_payload;
     int cycle = 0, write_cycle = -1;
@@ -83,6 +83,8 @@ module cva6_boot_signature;
         $readmemh(image, rom);
         if ($value$plusargs("data_latency=%d", data_latency) && (data_latency < 1 || data_latency > 256))
             $fatal(1, "Data read delay outside bench contract");
+        if ($value$plusargs("fetch_gap=%d", fetch_gap) && (fetch_gap < 0 || fetch_gap > 16))
+            $fatal(1, "Fetch gap outside bench contract");
         if ($value$plusargs("signature_address=%h", signature_address) && signature_address >= 256)
             $fatal(1, "Signature address outside bench memory");
         foreach (data_memory[i])
@@ -120,6 +122,7 @@ module cva6_boot_signature;
                     r_addr <= next_read(r_addr, r_origin, r_len, r_size, r_burst);
                     r_payload <= read_word(next_read(r_addr, r_origin, r_len, r_size, r_burst));
                     r_index <= r_index + 1;
+                    r_ready_at <= cycle + 1 + fetch_gap;
                 end
             end
             if (req.aw_valid && resp.aw_ready) begin

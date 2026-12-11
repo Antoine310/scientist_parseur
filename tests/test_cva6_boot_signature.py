@@ -31,3 +31,19 @@ def test_native_axi_signature_checks_visible_bytes_only():
 def test_bad_axi_receipts_are_distinct(old, new, reason):
     with pytest.raises(ValueError, match=reason):
         verify(TRACE.replace(old, new), WORDS)
+
+
+@pytest.mark.parametrize("gap", [0, 3])
+def test_multibeat_fetch_cadence_keeps_the_signature(gap):
+    from scripts.oracle_cva6_axi_fetch_gap import verify as verify_gap
+
+    rows = []
+    for line in TRACE.splitlines():
+        tag, cycle, *fields = line.split()
+        cycle = int(cycle)
+        shift = (cycle - 5) * gap if tag == "BOOT_R" else (3 * gap if cycle >= 10 else 0)
+        rows.append(" ".join((tag, str(cycle + shift), *fields)))
+    trace = "\n".join(rows)
+    assert verify_gap(trace, WORDS, gap=gap)["store_bytes"][0] == [64, 4]
+    with pytest.raises(ValueError, match="fetch beat cadence"):
+        verify_gap(trace, WORDS, gap=3 - gap)

@@ -317,3 +317,17 @@ un store supplémentaire est refusée. Les traces OBI de la #227 et les
 traces AXI donnent les mêmes effets mémoire dans ce périmètre. La
 présence des octets dans un beat de fetch laisse l'admission interne et
 le retrait ouverts sur CVA6.
+
+### Cadence entre beats de fetch
+
+Les deux images #203 sont rejouées avec zéro ou trois cycles libres
+entre deux beats ROM. Le premier beat reste attendu un cycle après AR.
+L'oracle vérifie ensuite chaque échéance, adresse, identifiant, contenu
+et indication de dernier beat à partir de la requête et de l'image.
+Il refuse la même trace si le délai déclaré est changé. Pour les deux
+images, la fin de fenêtre passe du cycle 288 au cycle 291. Les écritures
+observées et le nombre de beats restent identiques. Les huit cas
+mémoire et branche des deux jalons précédents passent avec le banc
+modifié et le délai inter-beats par défaut. L'essai porte sur la
+cadence de réponse mémoire imposée par le banc. La contre-pression
+arbitraire du consommateur et la progression formelle restent ouvertes.

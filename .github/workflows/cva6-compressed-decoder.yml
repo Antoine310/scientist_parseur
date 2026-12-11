@@ -181,7 +181,7 @@ jobs:
           MAKEFLAGS: 'CFG_LDFLAGS_VERILATED='
         run: |
           python -m pytest -q tests/test_cva6_boot_signature.py
-          python -m scripts.run_cva6_boot_signature --source-root upstream_cva6_core --out reports/cva6-boot-signature --axi-memory --axi-guarded-store
+          python -m scripts.run_cva6_boot_signature --source-root upstream_cva6_core --out reports/cva6-boot-signature --axi-memory --axi-guarded-store --axi-fetch-gap
       - name: Preserve the CVA6 boot transcript and compiler diagnostics
         uses: actions/upload-artifact@v4
         with:

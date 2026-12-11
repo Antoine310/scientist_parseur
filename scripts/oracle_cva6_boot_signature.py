@@ -17,7 +17,7 @@ def require(condition, reason):
         raise ValueError(f"CVA6 boot: {reason}")
 
 
-def read_events(log, words, *, admit_data=False):
+def read_events(log, words, *, admit_data=False, fetch_gap=None):
     events = defaultdict(list)
     active = None
     read_program_bytes = set()
@@ -45,6 +45,7 @@ def read_events(log, words, *, admit_data=False):
             base = addr // span * span if burst == 2 else addr
             addresses = [base + (addr - base + (i << size)) % span for i in range(length + 1)]
             active = (cycle, ident, iter(addresses), length + 1, size, length)
+            previous_beat = None
         elif name == "R":
             require(active is not None, "unsolicited read response")
             requested, ident, addresses, remaining, size, length = active
@@ -57,9 +58,13 @@ def read_events(log, words, *, admit_data=False):
                 data_reads.append((requested, cycle, addr, data))
             else:
                 require(BOOT <= aligned < BOOT + ROM_WORDS * 4, "read outside the declared boot ROM")
+                if fetch_gap is not None:
+                    due = requested + 1 if previous_beat is None else previous_beat + 1 + fetch_gap
+                    require(cycle == due, "fetch beat cadence")
                 index = (aligned - BOOT) // 4
                 require(data == (rom[index] | rom[index + 1] << 32), "read response image")
                 read_program_bytes.update(range(aligned, aligned + 8))
+            previous_beat = cycle
             active = None if remaining == 1 else (requested, ident, addresses, remaining - 1, size, length)
 
     require(len(events["DONE"]) == 1, "unique terminal observation required")
@@ -68,8 +73,8 @@ def read_events(log, words, *, admit_data=False):
     return events, data_reads
 
 
-def verify(log, words):
-    events, _ = read_events(log, words)
+def verify(log, words, *, fetch_gap=None):
+    events, _ = read_events(log, words, fetch_gap=fetch_gap)
     require(len(events["AW"]) == len(events["W"]) == len(events["B"]) == 1,
             "exactly one completed store required")
     aw_cycle, addr, ident, length, size = events["AW"][0]

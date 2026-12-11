@@ -831,3 +831,14 @@ sur les quatre cas, exactement deux observés. Quatre perturbations
 de la signature sont refusées. Une transaction surnuméraire sur le
 chemin pris est aussi refusée par le test. CI et audit à consigner dans
 la PR. La suite caractérise un paramètre temporel du transport AXI.
+
+## 9 décembre 2026 — cadence des beats de fetch (#261)
+
+Rejeu complet du banc CVA6 sur Verilator 5.040. Quatorze profils
+validés, dont quatre profils de cadence ROM et quatre cas de store
+conditionnel. Les deux images de démarrage conservent leurs signatures
+avec trois cycles libres entre beats. La fenêtre se termine au cycle
+291 au lieu de 288 sur les deux profils retardés. L'oracle refuse un
+délai déclaré incompatible avec le journal. CI et audit à consigner
+dans la PR. Le prochain lot compare des liaisons de ports fondées sur
+les sources épinglées de CV32E40P et CVA6.
