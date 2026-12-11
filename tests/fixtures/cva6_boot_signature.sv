@@ -29,7 +29,11 @@ module cva6_boot_signature;
     );
 
     logic [31:0] rom[256];
+    logic [63:0] data_memory[32];
     string image;
+    int data_latency = 1, r_ready_at;
+    addr_t signature_address = 64'h40;
+    data_t r_payload;
     int cycle = 0, write_cycle = -1;
     logic pending_r = 0, pending_aw = 0, pending_w = 0, pending_b = 0;
     addr_t r_addr, r_origin;
@@ -43,6 +47,8 @@ module cva6_boot_signature;
     function automatic data_t read_word(addr_t address);
         addr_t aligned = address & ~64'h7;
         int word_index;
+        if (aligned < 256)
+            return data_memory[int'(aligned >> 3)];
         if (aligned < BOOT || aligned >= BOOT + 1024)
             return '0;
         word_index = int'((aligned - BOOT) >> 2);
@@ -61,9 +67,9 @@ module cva6_boot_signature;
     always_comb begin
         resp = '0;
         resp.ar_ready = !pending_r;
-        resp.r_valid = pending_r;
+        resp.r_valid = pending_r && cycle >= r_ready_at;
         resp.r.id = r_id;
-        resp.r.data = read_word(r_addr);
+        resp.r.data = r_payload;
         resp.r.last = r_len == r_index;
         resp.aw_ready = !pending_aw && !pending_b;
         resp.w_ready = !pending_w && !pending_b;
@@ -75,6 +81,12 @@ module cva6_boot_signature;
         if (!$value$plusargs("image=%s", image))
             $fatal(1, "Missing program image");
         $readmemh(image, rom);
+        if ($value$plusargs("data_latency=%d", data_latency) && (data_latency < 1 || data_latency > 256))
+            $fatal(1, "Data read delay outside bench contract");
+        if ($value$plusargs("signature_address=%h", signature_address) && signature_address >= 256)
+            $fatal(1, "Signature address outside bench memory");
+        foreach (data_memory[i])
+            data_memory[i] = '0;
         repeat (8) @(negedge clk);
         reset_n = 1;
     end
@@ -89,6 +101,8 @@ module cva6_boot_signature;
                     $fatal(1, "Read size outside bench contract");
                 pending_r <= 1;
                 r_addr <= req.ar.addr;
+                r_payload <= read_word(req.ar.addr);
+                r_ready_at <= cycle + (req.ar.addr < 256 ? data_latency : 1);
                 r_origin <= req.ar.addr;
                 r_id <= req.ar.id;
                 r_len <= req.ar.len;
@@ -104,6 +118,7 @@ module cva6_boot_signature;
                     pending_r <= 0;
                 else begin
                     r_addr <= next_read(r_addr, r_origin, r_len, r_size, r_burst);
+                    r_payload <= read_word(next_read(r_addr, r_origin, r_len, r_size, r_burst));
                     r_index <= r_index + 1;
                 end
             end
@@ -118,8 +133,11 @@ module cva6_boot_signature;
                 $display("BOOT_W %0d %h %h %h", cycle, req.w.data, req.w.strb, req.w.last);
             end
             if (pending_aw && pending_w && !pending_b) begin
-                if (aw.len != 0 || !w.last)
-                    $fatal(1, "Write burst outside bench contract");
+                if (aw.len != 0 || !w.last || aw.addr >= 256)
+                    $fatal(1, "Write outside bench contract");
+                for (int lane = 0; lane < 8; lane++)
+                    if (w.strb[lane])
+                        data_memory[int'(aw.addr >> 3)][8*lane +: 8] <= w.data[8*lane +: 8];
                 pending_b <= 1;
                 pending_aw <= 0;
                 pending_w <= 0;
@@ -127,9 +145,10 @@ module cva6_boot_signature;
             if (resp.b_valid && req.b_ready) begin
                 $display("BOOT_B %0d %h", cycle, resp.b.id);
                 if (write_cycle != -1)
-                    $fatal(1, "Unexpected second store response");
+                    $fatal(1, "Unexpected store response after terminal signature");
                 pending_b <= 0;
-                write_cycle <= cycle;
+                if (aw.addr == signature_address)
+                    write_cycle <= cycle;
             end
             if (write_cycle != -1 && cycle == write_cycle + 12) begin
                 $display("BOOT_DONE %0d", cycle);

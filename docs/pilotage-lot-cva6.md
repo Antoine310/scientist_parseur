@@ -263,3 +263,44 @@ Les prochaines PR indicatives sont :
    et version vérifiées, comparaison stricte du top et refus
    documentés. Le même protocole précède OpenTitan.
    `PR27-IMPORT-01`, `PR50-PIN-01`, `FUT-OT-01`.
+
+## Contrats préalables du lot mémoire et provenance
+
+Les brouillons #257 et #258 sont certifiés, avec 50/50 jobs chacun.
+`main` est à `9a67b7fb15938e166bfd4dec3f7850fe34236bf7`. Les plafonds,
+les contrats et les refus des lots précédents restent servis par la CI.
+Ce lot avance les fiches suivantes avant de choisir le suivant.
+
+| Étape | Axe et dette | Hypothèse, oracle et seuil |
+| --- | --- | --- |
+| Load externe | E2/D1, `PR65-PATH-01`, `FUT-CVA6-01` | L'image de #204 garde ses effets mémoire avec une réponse AXI immédiate ou différée. Oracle ISA #204 et rapprochement exact des beats, adresses, cycles et signatures. Les deux images #203 sont rejouées. |
+| Store conditionnel | E2/D1, `FUT-CVA6-01`, `FUT-EVIDENCE-BRIDGE-01` | Un store gardé est visible au port dans la branche exécutée seulement. Les programmes de #227 et l'oracle ISA figent les opérations permises. Toute transaction supplémentaire est un refus. |
+| Latence multibeat | E2/F1, `FUT-CVA6-01`, `PR65-PATH-01` | Des pauses inter-beats de fetch peuvent modifier les cycles sans modifier la signature. Vérifier séquence, identifiants, contenu et échéance de chaque beat avec un contrôle négatif temporel. |
+| Aliases de provenance structurelle | A1/C1/G2, `PR52-HIER-01`, `CVA6-CORE-BUDGET-01` | Comparer un inventaire de liaisons borné à des annotations officielles gelées des deux cœurs. Garder exclusions et inconnus distincts des liens démontrés. |
+| Amorçage Ibex | A1/G3, `PR27-IMPORT-01`, `PR50-PIN-01` | Un manifeste explicite et borné peut matérialiser une variante Ibex. Comparer source, ordre et révision aux manifestes et arbres officiels, avec refus des dépendances non proposées. |
+
+L'ampleur des essais est bornée à une configuration épinglée et des
+programmes dirigés. Chaque lot préserve les 50 jobs, contrôle les
+SHA exacts et consigne les écarts avant d'engager le suivant.
+
+### Load externe et délai dirigé
+
+La fenêtre mémoire AXI commence à 0, sur 256 octets initialement nuls.
+Le banc ne modifie les octets qu'à la collecte de AW et W, d'après le
+masque. Un load de quatre octets observe le beat de huit octets de cette
+fenêtre. L'oracle reconstruit chacun des octets indépendamment du banc
+avec les programmes et l'interpréteur ISA de la #204. Il vérifie aussi
+l'association AR/R, l'identifiant de réponse B et le respect des masques.
+
+| Chemin | Délai AR → R | Cycle R | Store final | Cycle B |
+| --- | ---: | ---: | ---: | ---: |
+| Pris | 1 | 280 | 17 | 297 |
+| Pris | 32 | 311 | 17 | 328 |
+| Non pris | 1 | 280 | 115 | 293 |
+| Non pris | 32 | 311 | 115 | 324 |
+
+Le rejeu Cloud sur Verilator 5.040 a aussi reproduit les deux cas #203.
+Les six perturbations de l'octet échantillonné sont refusées. Ces
+observations portent sur les interfaces mémoire et les signatures
+dirigées. Le retrait, les accès désalignés AXI et la preuve de progression
+du pipeline restent ouverts.

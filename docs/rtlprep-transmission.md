@@ -808,3 +808,15 @@ Les contrôles négatifs refusent l'octet falsifié dans chaque copie de
 journal. La portée est l'effet mémoire dirigé. Le retrait, les loads,
 les variantes de latence et la branche restent ouverts. La revue A–K
 et les trois prochains travaux figurent dans le journal de pilotage.
+
+## 9 décembre 2026 — load AXI et attente dirigée (#259)
+
+Le [contrat mémoire du lot CVA6](pilotage-lot-cva6.md#load-externe-et-délai-dirigé)
+rejoue les images #204 sur le cœur RV64 officiel. Les deux chemins
+donnent 17 et 115 à l'adresse 0x44 après un load en 1 ou 32 cycles.
+Les deux images #203 et les six négatifs par mutation de la signature
+passent sur Verilator 5.040 en Cloud. Les traces #204 comportent chacune
+quatre requêtes AR, sept beats R et trois effets mémoire réconciliés.
+La CI et son audit restent à consigner dans la PR. Le prochain jalon
+reprend les stores gardés #227 avec le même oracle ISA commun. Les
+contrats de retrait et de couverture restent ouverts.
