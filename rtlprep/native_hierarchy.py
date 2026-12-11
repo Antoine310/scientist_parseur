@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from hashlib import sha256
 from importlib.metadata import version
 import json
 from pathlib import Path
@@ -18,9 +19,9 @@ MAX_HIERARCHY_BYTES = 16 * 1024 * 1024
 ARTIFACT = "rtl_hierarchy.json"
 
 
-def project(design, *, input_bindings=()):
+def project(design, *, input_bindings=(), include_buffers=False):
     try:
-        from pyslang import ast, driver
+        from pyslang import BufferKind, ast, driver
         from pyslang import __version__ as slang_version
     except ImportError as exc:
         raise ValueError("Install the optional RTLPrep hierarchy extra for Python 3.11+") from exc
@@ -60,6 +61,23 @@ def project(design, *, input_bindings=()):
             return None
         return {"file": str(file.resolve()), "line": manager.getLineNumber(loc),
                 "column": manager.getColumnNumber(loc)}
+
+    def include_receipts():
+        manager = frontend.sourceManager
+        rows = []
+        for buffer in manager.getAllBuffers():
+            if manager.getBufferKind(buffer) != BufferKind.IncludeFile:
+                continue
+            parent = manager.getIncludedFrom(buffer)
+            where = location(parent)
+            file = manager.getFullPath(buffer)
+            if where is None or not file.is_absolute():
+                raise ValueError("Unresolved compiler include provenance")
+            data = manager.getSourceText(buffer).removesuffix("\0").encode()
+            rows.append({"path": str(file), "sha256": sha256(data).hexdigest(),
+                         "included_from": where})
+        return sorted(rows, key=lambda r: (r["path"], r["included_from"]["file"],
+                                          r["included_from"]["line"], r["included_from"]["column"]))
 
     def ports(node):
         result = {}
@@ -156,6 +174,7 @@ def project(design, *, input_bindings=()):
         "counts": {"instances": len(instances), "ports": sum(len(i["ports"]) for i in instances.values()),
                    "members_visited": visited},
         "instances": [instances[path] for path in sorted(instances)],
+        **({"include_buffers": include_receipts()} if include_buffers else {}),
         **({"input_bindings": [bindings[key] for key in sorted(bindings)]} if requested else {}),
     }
 

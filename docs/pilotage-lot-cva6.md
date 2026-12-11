@@ -374,3 +374,24 @@ aucune projection. À l'inverse, le retrait exploratoire de
 donc des entrées explicites sélectionnées et l'expérience ne démontre
 pas que chacune est nécessaire. Le cœur n'inclut pas ici la banque
 de registres externe. Les includes transitifs restent ouverts.
+
+### Provenance des includes réellement ouverts
+
+L'expérience A1 utilise les tampons de lecture du préprocesseur de
+Slang et distingue ouvertures répétées, sites physiques et fichiers.
+Pour chaque ligne, le contre-oracle rapproche le site de la directive
+source, le chemin du header, son SHA-256 et les deux blobs Git
+épinglés dans le dépôt ou le sous-module propriétaire. Un test sépare
+l'include imbriqué de la branche désactivée et refuse un octet de
+provenance altéré.
+
+| Profil figé | Ouvertures | Sites distincts | Fichiers |
+| --- | ---: | ---: | ---: |
+| CV32E40P entier historique | 0 | 0 | 0 |
+| CVA6 RV64 | 20 | 20 | 7 |
+| Ibex RV32I par défaut | 71 | 26 | 5 |
+
+Le zéro CV32E40P décrit cette exécution de compilation et son
+manifeste. Les macros ou variantes non exécutées restent hors
+périmètre. L'empreinte historique conserve son contrat sur les sources
+déclarées. Le nouveau reçu reste distinct de l'index et du graphe.

@@ -196,6 +196,9 @@ jobs:
       - name: Elaborate the pinned default Ibex RV32 core twice
         run: |
           python -m scripts.check_ibex_native_core --source-root upstream_ibex --out reports/ibex-core/native
+      - name: Reconcile opened include buffers on three pinned cores
+        run: |
+          python -m scripts.check_cpu_include_provenance --manifests reports/native-cpu-hierarchy --cv32 upstream_cv32e40p_hierarchy --cva6 upstream_cva6_core --ibex upstream_ibex --ibex-manifest reports/ibex-core/native/design.json --output reports/ibex-core/include-provenance.json
       - name: Preserve the pinned Ibex inventory and its legacy filelist contrast
         uses: actions/upload-artifact@v4
         with:
@@ -203,6 +206,7 @@ jobs:
           if-no-files-found: error
           path: |
             reports/ibex-core/inventory.json
+            reports/ibex-core/include-provenance.json
             reports/ibex-core/native/*.json
             reports/ibex-core/native/*.log
       - name: Install pinned Verilator for the architectural bench
