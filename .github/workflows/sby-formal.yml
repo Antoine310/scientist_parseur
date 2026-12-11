@@ -278,6 +278,19 @@ jobs:
         run: |
           python -m scripts.run_priority_encoder_pr252 \
             --source-root upstream_unknown/verilog-axis --out reports/pr252-encoder
+      - name: Check out pinned wbuart32 RX
+        uses: actions/checkout@v4
+        with:
+          repository: ZipCPU/wbuart32
+          ref: f43a6b83c3a70fb2ac0696a45c5545b233fb860b
+          path: upstream_unknown/wbuart32
+          sparse-checkout: rtl/rxuart.v
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: PR253 check 8N1 frames, bad stop and break on the pinned UART
+        run: |
+          python -m scripts.run_rxuart_pr253 \
+            --source-root upstream_unknown/wbuart32 --out reports/pr253-uart
       - name: Upload formal reports, proof logs and traces (even on failure)
         if: always()
         uses: actions/upload-artifact@v4
@@ -379,6 +392,9 @@ jobs:
             reports/pr239-formal/run-*/*.sv
             reports/pr239-formal/run-*/*.log
             reports/pr239-formal/**/summary.json
+            reports/pr253-uart/summary.json
+            reports/pr253-uart/*/samples.log
+            reports/pr253-uart/*/stimulus.txt
             reports/pr252-encoder/summary.json
             reports/pr252-encoder/**/*.log
             reports/pr252-encoder/*/task.sby
