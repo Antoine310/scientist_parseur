@@ -1,0 +1,42 @@
+import pytest
+
+from scripts.oracle_cva6_axi_guarded_store import PROGRAMS, verify
+
+SCENARIO = "branch_store_taken_delayed"
+TRACE = """
+BOOT_AR 258 0000000080000000 0 01 3 1
+BOOT_R 259 0000000080000000 0 0130009304000393 0
+BOOT_R 260 0000000080000008 0 0013a02300300193 1
+BOOT_AR 267 0000000080000010 0 01 3 1
+BOOT_R 268 0000000080000010 0 000004630003a183 0
+BOOT_R 269 0000000080000018 0 007182130013a423 1
+BOOT_AW 274 0000000000000040 1 00 2
+BOOT_W 274 0000001300000013 0f 1
+BOOT_AR 276 0000000080000020 0 01 3 1
+BOOT_B 276 1
+BOOT_R 277 0000000080000020 0 0000006f0043a223 0
+BOOT_R 278 0000000080000028 0 0000001300000013 1
+BOOT_AR 280 0000000000000040 1 00 2 1
+BOOT_R 312 0000000000000040 1 0000000000000013 1
+BOOT_AR 313 0000000080000020 0 01 3 1
+BOOT_R 314 0000000080000020 0 0000006f0043a223 0
+BOOT_R 315 0000000080000028 0 0000001300000013 1
+BOOT_AW 325 0000000000000044 1 00 2
+BOOT_W 325 0000001a0000001a f0 1
+BOOT_B 327 1
+BOOT_DONE 339
+"""
+
+
+def test_fetched_guarded_instruction_is_not_a_visible_store():
+    report = verify(TRACE, PROGRAMS[SCENARIO], scenario=SCENARIO)
+    assert report["branch_reference"]["taken"]
+    assert report["guarded_word_fetch_cycles"] == [269]
+    assert report["guarded_stores"] == []
+
+
+def test_unexpected_completed_guarded_store_is_refused():
+    unwanted = "BOOT_AW 319 48 1 00 2\nBOOT_W 319 13 0f 1\nBOOT_B 321 1\n"
+    trace = TRACE.replace("BOOT_AW 325", unwanted + "BOOT_AW 325")
+    with pytest.raises(ValueError, match="transaction count"):
+        verify(trace, PROGRAMS[SCENARIO], scenario=SCENARIO)
