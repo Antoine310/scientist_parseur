@@ -126,3 +126,48 @@ refuse `TARGET_CFG` absent sans créer de manifeste. Le périmètre A1,
 `PR27-IMPORT-01` et `PR50-PIN-01` progresse partiellement. Les includes
 transitifs, les types d'interface et l'élaboration restent ouverts pour
 G1, `PR35-CVA6-01` et `FUT-CVA6-01`. Aucun axe n'est clôturé.
+
+### Ajustement du contrat d'élaboration
+
+Le premier essai strict RV32 a renvoyé deux erreurs de sélection dans la
+MMU et le TLB. La prochaine PR conserve ce refus et ajoute une
+comparaison contrôlée avec `cv64a6_imafdc_sv39`, au même commit et avec
+les mêmes options de diagnostic. Seul le package de configuration
+change dans l'ordre des sources. Le critère de réussite du jalon borné
+est une élaboration native strictement réussie et la vérification
+d'ancrages sélectionnés. Les erreurs RV32 et tout refus du budget du
+moteur restent des résultats distincts. A1/G1, `PR35-CVA6-01`,
+`FUT-CVA6-01`, `PR50-PIN-01` et les dettes performance restent suivies.
+
+## Revue du lot import et élaboration native
+
+L'import est vérifié sur deux listes et quatre révisions. Le
+[deuxième contrat](cva6-core-native-elaboration.md) livre une élaboration
+native stricte RV64, 11 ancrages, le refus RV32 sur deux diagnostics et le
+refus d'admission du flux AST à 256 Mio. Aucun index global CVA6 ni
+benchmark commun n'est acquis.
+
+| Axe | Après le lot | Jalon suivant |
+| --- | --- | --- |
+| A | Entrées explicites auditées. Budget mesuré. | A1 partiel, projection bornée et includes transitifs |
+| B | Contrats historiques conservés. | B1 ouvert, dénominateurs CVA6 à établir |
+| C | Reçus natifs séparés de l'analyse sémantique. | C1 ouvert |
+| D | Ancrages du cœur RV64. | D1 ouvert, temporalité et DECODE |
+| E | Élaboration RV64 acquise au niveau du compilateur. | E1/E2 ouverts, banc et oracle CPU |
+| F | Le statut EDA et le budget sont mesurés séparément. | F1 ouvert |
+| G | Premier top CVA6 RV64 complet élaboré par slang. | G1 partiel et G2–G5 ouverts |
+| H | Jalons candidats précédents réutilisés. | H1 ouvert, index et navigation |
+| I | Calibrations antérieures conservées. | I1 pilote et I2 ouvert |
+| J | Objectifs défensifs conservés. | J1 ouvert |
+| K | Reproduction locale des deux profils et limites documentées. | K1 en cours et K2 ouvert |
+
+La nouvelle dette `CVA6-CORE-BUDGET-01` impose une étape de projection
+générique avant l'inventaire commun. `CVA6-RV32-SLANG-01` maintient le
+refus RV32 visible. Aucune dette historique n'est fermée par équivalence
+avec le RV64. Les trois prochaines PR indicatives sont la projection
+hiérarchique bornée face à l'explosion AST, l'inventaire commun sur les
+périmètres effectivement admis, puis le premier scénario architectural
+avec oracle indépendant. Pour la projection, comparer la stabilité des
+identités au RTL source et à un AST de référence sur petit corpus,
+refuser toute identité perdue ou ambiguë et mesurer les budgets sans
+changer les plafonds.

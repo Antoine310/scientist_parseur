@@ -49,12 +49,12 @@ def trees(root: Path) -> dict[str, tuple[str, str]]:
     return inventory
 
 
-def expected_inventory(root: Path) -> dict:
+def expected_inventory(root: Path, configuration: str = CONFIG) -> dict:
     """Independent, line-oriented oracle for these two official filelists."""
     native = trees(root)
     sources, includes, filelists = {}, {}, []
     occurrences = 0
-    values = {"CVA6_REPO_DIR": ".", "HPDCACHE_DIR": HPD, "TARGET_CFG": CONFIG}
+    values = {"CVA6_REPO_DIR": ".", "HPDCACHE_DIR": HPD, "TARGET_CFG": configuration}
 
     def verified(relative: str) -> str:
         record = native.get(relative)
@@ -89,12 +89,12 @@ def expected_inventory(root: Path) -> dict:
             else:
                 raise ValueError(f"{relative}:{n}: expression outside the CVA6 oracle")
     read_list(ENTRY)
-    config_package = f"core/include/{CONFIG}_config_pkg.sv"
+    config_package = f"core/include/{configuration}_config_pkg.sv"
     if config_package not in sources or "core/cva6.sv" not in sources or len(filelists) != 2:
         raise ValueError("Either the official configuration, core, or nested list is missing")
 
     return {
-        "configuration": CONFIG, "checkout_commits": PINS,
+        "configuration": configuration, "checkout_commits": PINS,
         "sources": [{"path": name, "git_blob": pin} for name, pin in sources.items()],
         "source_occurrences": occurrences, "include_dirs": list(includes),
         "filelists": filelists, "defines": [],
@@ -115,7 +115,7 @@ def compare(manifest: Path, root: Path, expected: dict) -> None:
     bindings = {
         "CVA6_REPO_DIR": {"value": ".", "base": "source_root"},
         "HPDCACHE_DIR": {"value": HPD, "base": "source_root"},
-        "TARGET_CFG": {"value": CONFIG, "base": "literal"},
+        "TARGET_CFG": {"value": expected["configuration"], "base": "literal"},
     }
     if import_data["path_variables"] != bindings:
         raise ValueError("CVA6 receipt has different path bindings")

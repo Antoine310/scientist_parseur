@@ -1328,3 +1328,19 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 - [~] **PR243-OFFICIAL-RVFI-COMPATIBILITY-01 · P1** — le [contrat #243](official-rvfi-compatibility-pr243.md) vérifie les ports du wrapper amont et enregistre le blocage de compilation du C++ du moniteur. Reprendre par la qualification d'un adaptateur aux signaux observables du cœur, sans substituer la seule valeur du compteur à la retraite.
 
 - [~] **PR244-OFFICIAL-RVFI-OBSERVATIONS-01 · P1** — le [contrat #244](official-rvfi-observations-pr244.md) exécute le moniteur officiel avec la génération C++ non découpée et recoupe les champs séparément. Poursuivre une trace candidate qui rende le prochain PC, les champs mémoire et le front de fin observables avec leur provenance, puis la qualifier contre l'ISA.
+
+## Blocages mesurés sur le cœur complet CVA6
+
+- [ ] **CVA6-RV32-SLANG-01 · P1** — `cv32a6_imac_sv32` refuse deux
+  sélections dans la MMU et le TLB avec slang 12.1. Établir le périmètre des
+  diagnostics et options officielles compatibles en conservant la sévérité
+  du contraste fixé. Le comportement RV32 reste ouvert.
+- [ ] **CVA6-CORE-BUDGET-01 · P1** — Sur le RV64 épinglé, un export
+  natif limité à six corps d'instances dépasse déjà les 256 Mio du budget
+  AST courant. Prouver l'identité des instances avec une projection
+  bornée ou une représentation compacte avant un nouvel index global.
+  Mesurer RSS/temps et réconcilier la couverture historique.
+
+Dettes liées `PR35-CVA6-01`, `FUT-CVA6-01`, `PR27-IMPORT-01`,
+`PR123-PERF-OBS-01` et `PR145-PERF-OBS-01`.
+[Contrat, mesures et limites](cva6-core-native-elaboration.md).
