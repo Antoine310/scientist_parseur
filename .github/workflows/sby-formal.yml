@@ -274,6 +274,10 @@ jobs:
         run: |
           python -m scripts.run_axis_register_formal_pr247 \
             --source-root upstream_unknown/verilog-axis --out reports/pr247-axis-formal
+      - name: PR252 verify pinned encoder against independent priority oracles
+        run: |
+          python -m scripts.run_priority_encoder_pr252 \
+            --source-root upstream_unknown/verilog-axis --out reports/pr252-encoder
       - name: Upload formal reports, proof logs and traces (even on failure)
         if: always()
         uses: actions/upload-artifact@v4
@@ -375,6 +379,11 @@ jobs:
             reports/pr239-formal/run-*/*.sv
             reports/pr239-formal/run-*/*.log
             reports/pr239-formal/**/summary.json
+            reports/pr252-encoder/summary.json
+            reports/pr252-encoder/**/*.log
+            reports/pr252-encoder/*/task.sby
+            reports/pr252-encoder/*/work/status
+            reports/pr252-encoder/**/*.vcd
             reports/pr247-axis-formal/summary.json
             reports/pr247-axis-formal/*/console.log
             reports/pr247-axis-formal/*/task.sby
