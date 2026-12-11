@@ -81,8 +81,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-root", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--data-delay", action="store_true", help="replay #204 with two directed load delays")
     args = parser.parse_args()
-    print(json.dumps(run(args.source_root.resolve(), args.out.resolve()), indent=2))
+    from scripts.oracle_ibex_data_delay import profiles
+
+    print(json.dumps(run(args.source_root.resolve(), args.out.resolve(),
+                         extra_profiles=profiles() if args.data_delay else None), indent=2))
 
 
 if __name__ == "__main__":

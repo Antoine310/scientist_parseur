@@ -891,3 +891,13 @@ banque de registres FF officielle. Deux signatures de 4 et 5 à
 d'instructions entre grant et réponse. Les preuves historiques
 restent intactes. CI et audit à consigner. La prochaine extension
 porte sur le load aligné et les deux délais de réponse #204.
+
+## 9 décembre 2026 — load Ibex et attente dirigée (#267)
+
+Le banc Ibex rejoue six profils dont quatre délais/branches #204.
+Les lectures demandées au cycle 9 répondent au cycle 10 ou 41.
+Chacun des quatre cas retrouve les trois effets mémoire de l'oracle
+ISA et les signatures 17 ou 115 à `0x44`. Les images #203 sont
+conservées et les contrôles négatifs refusent les mutations de
+signature, de délai et de données. CI et audit à consigner. Le
+prochain jalon prépare la consultation MCP de reçus comparables.

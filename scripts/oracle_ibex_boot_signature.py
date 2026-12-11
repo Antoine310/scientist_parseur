@@ -13,7 +13,7 @@ def require(condition, reason):
         raise ValueError(f"Ibex: {reason}")
 
 
-def read_bus(log, words, *, fields=FIELDS):
+def read_bus(log, words, *, fields=FIELDS, required_indices=None):
     events = defaultdict(list)
     previous = -1
     for line in log.splitlines():
@@ -38,7 +38,8 @@ def read_bus(log, words, *, fields=FIELDS):
         if cycle < stop:
             expected.append((cycle + 1, addr, rom[(addr - ENTRY) // 4]))
     require(events["IF_RESPONSE"] == expected, "instruction response association or payload")
-    require({ENTRY + 4 * i for i in range(len(words))} <= {addr for _, addr, _ in expected}, "program read coverage")
+    indices = range(len(words)) if required_indices is None else required_indices
+    require({ENTRY + 4 * i for i in indices} <= {addr for _, addr, _ in expected}, "program read coverage")
     return events
 
 
