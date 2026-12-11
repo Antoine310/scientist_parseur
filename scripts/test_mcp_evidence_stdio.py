@@ -24,7 +24,19 @@ async def run():
         assert row["verdict"] == "proved" and row["provenance"]["pointer"] == "/tasks/ras_prove"
         missing = await client.call_tool("rtl_evidence_catalog", {"design": "CVA6", "item_id": "cv32e40p.rvfi.memory-masks"})
         assert not missing.is_error and missing.structured_content["total"] == 0
-        print("MCP_EVIDENCE_STDIO_PASSED")
+    for file, design, item_id, verdict in (
+        ("cva6-decoder-heldout.json", "CVA6", "cva6.decoder.compressed-oracle", "observed"),
+        ("axis-register-pr247.json", "verilog-axis", "verilog-axis.axis-register.skid-queue-safety", "proved"),
+    ):
+        params = StdioServerParameters(command=sys.executable, args=[
+            "-m", "rtlprep", "mcp", "--evidence-catalog", str(catalog.with_name(file)),
+        ])
+        async with Client(params) as client:
+            response = await client.call_tool("rtl_evidence_catalog", {"design": design, "item_id": item_id})
+            assert not response.is_error
+            row, = response.structured_content["items"]
+            assert row["verdict"] == verdict
+    print("MCP_EVIDENCE_STDIO_PASSED")
 
 
 if __name__ == "__main__":

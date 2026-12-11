@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "subject": {
+        "design": "verilog-axis",
+        "component": "axis_register",
+        "repository": "alexforencich/verilog-axis",
+        "revision": "48ff7a7e2ef782cf778d47910cf85835c64b1bce"
+      },
+      "scope": "REG_TYPE=2, 16-bit AXI-Stream data, keep/last/id/dest/user enabled.",
+      "assumptions": [
+        "initial rising edge resets",
+        "upstream holds a pending beat until handshake",
+        "two-state formal model"
+      ],
+      "limits": [
+        "single configuration; no eventual-delivery, physical timing, or broader AXI compliance claim"
+      ],
+      "id": "verilog-axis.axis-register.skid-queue-safety",
+      "kind": "formal_proof",
+      "verdict": "proved",
+      "claim": "ABC PDR proves ordered preservation of accepted beats, capacity two and output stability while stalled.",
+      "metrics": {},
+      "provenance": {
+        "repository": "Antoine310/scientist_parseur",
+        "revision": "71316c6d22213b5878697c403ef616f99c434a94",
+        "run_id": 48056500037,
+        "artifact_id": 16165579568,
+        "archive_sha256": "6852e1b088e683afef9cb0de73d5f6649f2a5b192f1ed6aa4ce990b7a498a2a7",
+        "report": "pr247-axis-formal/summary.json",
+        "report_sha256": "6b81cb65ec73ff2e9e1f4b9482d5b215ce936cb9923b15892497487289a0ebc2",
+        "pointer": "/tasks/prove"
+      }
+    },
+    {
+      "subject": {
+        "design": "verilog-axis",
+        "component": "axis_register",
+        "repository": "alexforencich/verilog-axis",
+        "revision": "48ff7a7e2ef782cf778d47910cf85835c64b1bce"
+      },
+      "scope": "REG_TYPE=2, 16-bit AXI-Stream data, keep/last/id/dest/user enabled.",
+      "assumptions": [
+        "initial rising edge resets",
+        "upstream holds a pending beat until handshake",
+        "two-state formal model"
+      ],
+      "limits": [
+        "single configuration; no eventual-delivery, physical timing, or broader AXI compliance claim"
+      ],
+      "id": "verilog-axis.axis-register.skid-queue-covers",
+      "kind": "formal_cover",
+      "verdict": "witnessed",
+      "claim": "The port traces exhibit distinct full beats under stall, drain after full, and simultaneous enqueue and dequeue.",
+      "metrics": {
+        "witnesses": 3
+      },
+      "provenance": {
+        "repository": "Antoine310/scientist_parseur",
+        "revision": "71316c6d22213b5878697c403ef616f99c434a94",
+        "run_id": 48056500037,
+        "artifact_id": 16165579568,
+        "archive_sha256": "6852e1b088e683afef9cb0de73d5f6649f2a5b192f1ed6aa4ce990b7a498a2a7",
+        "report": "pr247-axis-formal/summary.json",
+        "report_sha256": "6b81cb65ec73ff2e9e1f4b9482d5b215ce936cb9923b15892497487289a0ebc2",
+        "pointer": "/tasks/cover/witnesses"
+      }
+    }
+  ]
+}

@@ -671,3 +671,21 @@ sont rejoués par un second oracle Python sur les ports. L'induction SMTBMC
 initiale restait `UNKNOWN`. Écrivains et analyse structurelle historiques
 inchangés. Le job formel existant doit publier les reçus de CI. L'ingestion
 MCP de ce bloc reste à faire après vérification de leur provenance exacte.
+
+## Jalon de vérification des références
+
+Le registre AXI-Stream est publié en [#247](https://github.com/Antoine310/scientist_parseur/pull/247)
+au head `71316c6d22213b5878697c403ef616f99c434a94`. Le job formel du
+[run 48056500037](https://github.com/Antoine310/scientist_parseur/actions/runs/48056500037)
+est réussi. Archive `16165579568`, SHA-256
+`6852e1b088e683afef9cb0de73d5f6649f2a5b192f1ed6aa4ce990b7a498a2a7`.
+Le résumé CI est identique au Cloud. Le contre-audit reconstruit les trois
+couvertures et le contre-exemple négatif. La suite Cloud sur ce head donne
+3 905 tests réussis, 10 ignorés.
+
+Le jalon suivant expose les deux reçus AXI-Stream via MCP et contrôle les
+références d'archives originales avec `rtlprep verify-evidence`. Les
+13 références de CV32E40P, CVA6 et verilog-axis sont vérifiées hors ligne.
+Les limites des observations RVFI restent celles de #244. La campagne
+d'agents reste ouverte. Les CI des brouillons et leurs certifications se
+suivent sur GitHub.
