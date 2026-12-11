@@ -259,6 +259,21 @@ jobs:
         run: |
           python -m pytest -q tests/test_lsu_error_boundary_pr239.py
           python -m scripts.run_lsu_byte_lanes_pr233 --out reports/pr239-formal --errors
+      - name: Check out pinned AXI-Stream sources
+        uses: actions/checkout@v4
+        with:
+          repository: alexforencich/verilog-axis
+          ref: 48ff7a7e2ef782cf778d47910cf85835c64b1bce
+          path: upstream_unknown/verilog-axis
+          sparse-checkout: |
+            rtl/axis_register.v
+            rtl/priority_encoder.v
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: PR247 prove pinned AXI-Stream skid buffer against a port-level queue
+        run: |
+          python -m scripts.run_axis_register_formal_pr247 \
+            --source-root upstream_unknown/verilog-axis --out reports/pr247-axis-formal
       - name: Upload formal reports, proof logs and traces (even on failure)
         if: always()
         uses: actions/upload-artifact@v4
@@ -360,6 +375,11 @@ jobs:
             reports/pr239-formal/run-*/*.sv
             reports/pr239-formal/run-*/*.log
             reports/pr239-formal/**/summary.json
+            reports/pr247-axis-formal/summary.json
+            reports/pr247-axis-formal/*/console.log
+            reports/pr247-axis-formal/*/task.sby
+            reports/pr247-axis-formal/*/work/status
+            reports/pr247-axis-formal/**/*.vcd
             reports/pr140-formal/**
             reports/pr141-formal/**
             reports/pr142-formal/**
