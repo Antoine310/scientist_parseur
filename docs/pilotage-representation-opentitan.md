@@ -1,0 +1,31 @@
+# Lot de représentation et de transfert après la #269
+
+La [section 0.1 de la feuille de route v1.1](roadmap-pilotage-2026-12-08.md#01-finalité-scientifique--clarification-du-9-décembre-2026)
+guide la comparaison des représentations destinées aux LLM.
+Le lot part de la #269 certifiée à
+`5e5e8306e710c099a95d18d1c503b5c89a73117a`. Les preuves historiques,
+les reçus et les dettes des axes A–K restent au registre.
+
+| Contrat envisagé | Axe et dette | Oracle et critère |
+| --- | --- | --- |
+| Corpus apparié | I1/C1, `PR16-BENCH-01`, `FUT-AGENT-01` | Geler huit questions et le corrigé évaluateur avant la préparation. Vérifier 24 paquets, mêmes instructions et mêmes faits pour chaque question. Aucun corrigé ni classe de notation dans les paquets. |
+| Notation | I1/K1, `FUT-AGENT-01` | Vérifier types, citations, abstentions, identités des entrées, modèle et budget avant calcul des scores. Garder les sorties incomplètes. |
+| Coût de contexte | I1, `PR16-BENCH-01` | Compter les tokens avec un tokenizer épinglé, sur le contexte et sur le paquet complet, avec dénominateurs et surcoûts. |
+| Sélection documentée | C1/I1, `FUT-EVIDENCE-BRIDGE-01` | Comparer un sélecteur explicite à des identifiants attendus et à un budget, distinguer omission et inconnue. |
+| Parité de consultation | H1/I1, `FUT-MCP-01` | Mêmes faits en accès direct et MCP stdio, avec ordre, pagination, identités et refus contrôlés. |
+| Premier transfert OpenTitan | A1/G4, `FUT-OT-01`, `PR50-PIN-01` | Sources officielles, bloc autonome, paramètres et ancres de provenance. Contrôler les entrées réelles et les refus. |
+| Priorité fixe | B1/G4, `FUT-OT-01` | Comparer validité, sélection, grant et payload à un oracle indépendant. |
+| Priorité tournante | D1/G4, `FUT-OT-01` | Vérifier les transitions et la rétention sous contre-pression. |
+| Propriété symbolique | F1/J1, `FUT-OT-01` | Preuve locale avec prémisses et contrôle négatif, aucun énoncé système. |
+| Exploitation et clôture de lot | C1/H1/I1/K1 | Selon les artefacts et outils disponibles, exposer les acquis typés ou exécuter un pilote calibré. Consigner ce qui reste à mesurer. |
+
+## Corpus d'entraînement du protocole I1
+
+Les huit tâches sont publiques et proviennent des deux populations de
+la #269. Deux portent sur des faits accessibles, trois sur une
+composition et trois sur des affirmations insuffisamment étayées.
+Le corrigé indépendant rapproche le contrat #204 et les certificats
+des deux séries de reçus. Le différentiel 98 et la somme 2 sont des
+compositions de l'évaluateur. Les questions de retrait, de délai
+interne et de payload nul exigent une abstention. Le jeu sert au
+développement. Il n'entre pas dans un corpus final tenu à l'écart.

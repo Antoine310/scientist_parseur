@@ -950,3 +950,15 @@ mesure les octets et la fidélité, sans campagne de modèle.
 La CI du nouveau brouillon et le contre-audit de son archive
 seront consignés dans la PR. Les autres axes A–K, les preuves
 acquises, les refus et les dettes restent au registre.
+
+## 9 décembre 2026 — tâches appariées sur les représentations (#270)
+
+Le [contrat I1/C1](pilotage-representation-opentitan.md#corpus-dentraînement-du-protocole-i1)
+gèle huit tâches et le corrigé évaluateur avant implémentation.
+Le Cloud a produit 24 paquets. Pour chaque tâche, les instructions
+restent identiques et seul le contexte sérialisé varie. Les paquets
+contiennent les sources validées de la #269 et la question visible.
+Le corrigé et la classe de notation sont réservés au score. Deux
+tests vérifient l'appariement et le refus d'une vue altérée. La CI
+et le contre-audit restent à consigner. Le prochain contrat fixe
+la notation et la vérification des métadonnées des soumissions.

@@ -79,6 +79,16 @@ jobs:
           name: rtlprep-evidence-representation
           if-no-files-found: error
           path: reports/evidence-representation/
+      - name: Prepare paired questions across evidence views
+        run: |
+          python -m pytest -q tests/test_evidence_representation_packets.py
+          python -m scripts.prepare_evidence_representation_tasks --out reports/evidence-tasks
+      - name: Preserve paired packets and their input bindings
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-evidence-tasks
+          if-no-files-found: error
+          path: reports/evidence-tasks/packets/
       - name: Upload reports if integration fails
         if: failure()
         uses: actions/upload-artifact@v4
