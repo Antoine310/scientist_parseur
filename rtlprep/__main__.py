@@ -1,11 +1,13 @@
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
+import sys
 from pathlib import Path
 
 from .manifest import load_design
-from .runner import analyze, doctor, fingerprint, lint, synth, index_design, dependency_design
+from .runner import analyze, doctor, fingerprint, lint, synth, index_design, dependency_design, run_command
 from .dependencies import trace_dependencies
 from .simulation import simulate
 from .formal import formal_verify
@@ -33,7 +35,7 @@ def main() -> int:
     imp.add_argument("--force", action="store_true",
                      help="autoriser le remplacement du manifeste de sortie")
 
-    for name in ("analyze", "lint", "synth", "all", "index", "deps", "simulate", "formal"):
+    for name in ("analyze", "lint", "synth", "all", "index", "deps", "simulate", "formal", "hierarchy"):
         s = sub.add_parser(name)
         s.add_argument("manifest", help="chemin vers design.json")
         s.add_argument("--out", default="reports", help="dossier de sortie")
@@ -302,6 +304,29 @@ def main() -> int:
                 print(f"  {result['error']}")
             for trace in result.get("trace_files", []):
                 print(f"  contre-exemple : {trace}")
+            return 0 if result["status"] == "passed" else 2
+        if args.cmd == "hierarchy":
+            from .native_hierarchy import ARTIFACT
+            if args.timeout < 1:
+                raise ValueError("Le timeout doit être positif")
+            out = Path(args.out).resolve()
+            target = out / ARTIFACT
+            if target.exists():
+                raise ValueError("Utiliser un dossier sans projection hiérarchique existante")
+            if importlib.util.find_spec("pyslang") is None:
+                out.mkdir(parents=True, exist_ok=True)
+                error = "Installer l'extra Python hierarchy (pyslang requis)"
+                result = {"task": "hierarchy", "status": "missing_tool", "returncode": None, "error": error}
+                (out / "hierarchy.result.json").write_text(json.dumps(result, indent=2) + "\n")
+                print(error, file=sys.stderr)
+                return 2
+            manifest = Path(args.manifest).resolve()
+            result = run_command(
+                [sys.executable, "-m", "rtlprep.native_hierarchy", str(manifest), str(target)],
+                "hierarchy", out, args.timeout,
+            )
+            print(f"[hierarchy] {result['status']}")
+            print(f"Rapports : {out}")
             return 0 if result["status"] == "passed" else 2
         d = load_design(args.manifest)
         out = Path(args.out).resolve()

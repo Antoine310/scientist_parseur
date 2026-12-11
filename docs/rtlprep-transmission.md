@@ -787,3 +787,13 @@ fonctionnelle ni trace CPU CVA6 produite par ce lot.
 La [revue du lot](pilotage-lot-cva6.md) donne l'écart de séquence,
 les nouveaux IDs de dette et les prochains contrats. Les drafts de ce
 lot gardent leurs résultats de CI et audits en commentaires GitHub.
+
+## Projection hiérarchique conjointe CV32E40P et CVA6
+
+Le [contrat natif](native-cpu-hierarchy.md) produit une projection
+versionnée des instances et ports sans exporter les corps AST. La
+comparaison locale compte 24 instances et 822 ports sur CV32E40P avec
+accord complet sur ces champs, et 404 instances et 4 121 ports sur
+CVA6 RV64. Sept ancrages sont vérifiés sur le RV64, avec rejeu
+déterministe. Le RV32 demeure refusé. Les preuves et graphes CVA6
+complets restent ouverts. CI et certification à constater.
