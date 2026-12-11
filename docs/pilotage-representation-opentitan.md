@@ -48,3 +48,23 @@ conversation du modèle et son coût d'exécution restent à mesurer.
 Les deux tokenizers confirment l'ordre des tailles des trois
 vues dans les cas étudiés. Le surcoût du reçu unique reste
 visible. Les nombres mesurent les entrées de ce pilote.
+
+## Provenance du transfert OpenTitan
+
+Le premier périmètre autonome contient `prim_arbiter_fixed` et
+`prim_arbiter_ppc` au commit OpenTitan
+`fc1fb41c808f8d22a992c6e6240264126e4af788`. Les sources
+sont reliées au CAPI officiel et la licence Apache-2.0 est
+contrôlée avec les blobs Git. Les profils chargent uniquement
+les unités déclarées pour les tops étudiés. Les deux autres
+arbitres du CAPI restent en dehors de ce lot.
+
+Sous Slang 12.1.0, les configurations par défaut donnent
+une instance et neuf ports pour l'arbitre fixe, deux
+instances et 14 ports pour le PPC. Les 19 ancres manuelles
+portent sur les ports des tops. Les quatre headers ouverts
+par profil sont rapportés avec leur site et leur blob. Le
+retrait de `prim_leading_one_ppc` est refusé avec diagnostic
+et sans projection. La portée est structurelle. Le protocole
+de grant et les relations temporelles sont à confronter aux
+oracles dynamiques et formels des prochains jalons.

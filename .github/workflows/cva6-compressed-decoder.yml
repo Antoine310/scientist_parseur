@@ -209,6 +209,31 @@ jobs:
             reports/ibex-core/include-provenance.json
             reports/ibex-core/native/*.json
             reports/ibex-core/native/*.log
+      - name: Check out the pinned OpenTitan arbiter sources
+        uses: actions/checkout@v4
+        with:
+          repository: lowRISC/opentitan
+          ref: fc1fb41c808f8d22a992c6e6240264126e4af788
+          path: upstream_opentitan_arbiters
+          sparse-checkout: |
+            /LICENSE
+            /hw/ip/prim/prim_arbiter.core
+            /hw/ip/prim/rtl/prim_arbiter_fixed.sv
+            /hw/ip/prim/rtl/prim_arbiter_ppc.sv
+            /hw/ip/prim/rtl/prim_util_pkg.sv
+            /hw/ip/prim/rtl/prim_leading_one_ppc.sv
+            /hw/ip/prim/rtl/prim_assert*
+            /hw/ip/prim/rtl/prim_flop_macros.sv
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Project the pinned OpenTitan arbiter interfaces
+        run: python -m scripts.check_opentitan_arbiters --source-root upstream_opentitan_arbiters --out reports/opentitan-arbiters
+      - name: Preserve OpenTitan pins, native hierarchy and refusals
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-opentitan-arbiters
+          if-no-files-found: error
+          path: reports/opentitan-arbiters/
       - name: Install pinned Verilator for the architectural bench
         uses: veryl-lang/setup-verilator@76aba8a3059d050453f35d4589e623ef60309089
         with:
