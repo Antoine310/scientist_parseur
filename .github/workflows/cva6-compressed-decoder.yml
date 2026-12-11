@@ -102,6 +102,32 @@ jobs:
               "coverage_assessment": report["coverage_assessment"],
           })
           PY
+      - name: Check out official CVA6 core filelist inputs
+        uses: actions/checkout@v4
+        with:
+          repository: openhwfoundation/cva6
+          ref: 742dc82a0c706e0a3bfb98b709fd3ee06d50d12a
+          path: upstream_cva6_core
+          sparse-checkout: |
+            /.gitmodules
+            /core/
+            /vendor/pulp-platform/
+            /common/local/util/
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Import and audit the pinned core compilation list
+        run: |
+          git -C upstream_cva6_core submodule update --init --depth 1 -- core/cvfpu core/cache_subsystem/hpdcache
+          git -C upstream_cva6_core/core/cvfpu submodule update --init --depth 1 -- src/fpu_div_sqrt_mvp
+          python -m scripts.check_cva6_core_filelist --source-root upstream_cva6_core --out reports/cva6-core-filelist
+      - name: Upload verified CVA6 core filelist inputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-cva6-core-filelist
+          if-no-files-found: error
+          path: |
+            reports/cva6-core-filelist/design.json
+            reports/cva6-core-filelist/core-filelist.result.json
       - name: Upload exact CVA6 analysis and limitations
         if: always()
         uses: actions/upload-artifact@v4

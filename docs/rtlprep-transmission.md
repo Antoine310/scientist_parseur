@@ -758,3 +758,19 @@ passe. Qwen3-0.6B Q4_K_M obtient 3/8, comme le premier modèle, avec les
 deux abstentions attendues exactes. Aucun des deux ne passe le seuil
 préétabli. L'inférence comparative sur ce lot reste ouverte. Les CI des
 cinq brouillons et certifications sont suivies sur GitHub.
+
+## Reprise pilotée vers le cœur CVA6
+
+La [feuille de route de pilotage](roadmap-pilotage-2026-12-08.md) est
+importée octet pour octet depuis `212c0433355dfdee41d8cc92e695fdb5a4b73e8a`.
+Le [journal CVA6](pilotage-lot-cva6.md) donne l'état A–K contradictoire et
+les quatre contrats indicatifs. Les 10 brouillons antérieurs restent
+candidats et leurs 500 jobs et certifications pré-fusion ont été
+réconciliés via GitHub.
+
+Le [premier import](cva6-core-filelist-import.md) relie les filelists
+officielles et quatre checkouts épinglés. 225 sources, sept includes
+déclarés et deux listes. Le contrôle négatif garde l'absence de manifeste
+si la configuration manque. L'élaboration et les includes transitifs
+restent ouverts. La prochaine étape est l'élaboration effective du top
+CVA6 avec oracle de hiérarchie. CI du nouveau brouillon à constater.

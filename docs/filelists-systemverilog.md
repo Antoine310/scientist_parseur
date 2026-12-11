@@ -33,6 +33,7 @@ résolution de leurs liens symboliques.
 | `+incdir+rtl/include+rtl/headers` | Un ou plusieurs répertoires |
 | `-D FOO=1`, `-DFOO=1` | Macro simple |
 | `+define+FOO+BAR=1` | Macros simples |
+| `${NAME}` dans un chemin | Liaison explicite avec `--path-var NAME=VALUE` |
 | commentaires `#`, `//`, guillemets, continuation de ligne | Pris en charge |
 
 **Toutes les entrées relatives sont interprétées par rapport au dossier du
@@ -50,6 +51,20 @@ dépendance entre packages.
 Les fichiers d'en-tête `.svh`/`.vh` doivent être accessibles via
 `include_dirs` et les directives d'inclusion du RTL ; ils ne sont
 pas compilés comme sources autonomes.
+
+## Liaisons explicites de chemin
+
+`--path-var NAME=VALUE` est répétable. Il lie uniquement les marqueurs
+`${NAME}` dans les chemins de source, de répertoire include et de liste
+imbriquée. Les macros sont conservées séparément. La valeur peut être un
+fragment littéral ou un chemin absolu sous `--root`. Les valeurs
+relatives suivent la règle du fichier contenant le chemin. Les valeurs
+absolues apparaissent sous forme relative à `source_root` dans le reçu.
+
+L'environnement du processus n'est pas consulté pour ces liaisons.
+Une liaison non fournie, répétée, récursive ou hors racine est refusée.
+Les [entrées du cœur CVA6](cva6-core-filelist-import.md) exercent le cas
+d'une racine, d'une configuration de package et d'une liste imbriquée.
 
 ## Exemple avec package et macro
 
@@ -70,7 +85,7 @@ La commande fonctionne localement, **hors MCP**. Le MCP reste strictement
 en lecture seule. Les contraintes :
 
 - **Fail closed** : les options non prises en charge `-y`, `-v`,
-  `+libext+`, scripts, options arbitraires, substitutions de variables,
+  `+libext+`, scripts, options arbitraires, variables de chemin non liées,
   expansions shell, jokers/globs, chemins hors racine ou fichiers absents
   produisent une **erreur** plutôt qu'une compilation partielle silencieuse.
 - Cycles de filelists détectés, limites sur les niveaux, fichiers, nombre
@@ -92,7 +107,7 @@ en lecture seule. Les contraintes :
 
 Cette PR ne résout pas encore automatiquement les `+libext+`,
 `-y`, bibliothèques vendor, génération de sources, transformations
-de scripts Tcl, substitutions de variables, options VCS/Questa,
+de scripts Tcl, substitutions de l'environnement, options VCS/Questa,
 langages VHDL ni toutes les dépendances d'un SoC. Les projets qui les
 requièrent doivent préparer une filelist **déjà développée et explicite**
 ou attendre un adaptateur spécialisé révisé.
