@@ -78,3 +78,14 @@ paires parmi 32. Au second front les contrôles sont inversés, ce qui
 interdit d'attribuer une différence à la seule donnée du premier front.
 Contrôler séparément le maintien en remplaçant seulement le deuxième jeu
 par cinq zéros dans le modèle, sans compter cette substitution comme simulée.
+
+## Contre-épreuve formelle du second lot
+
+Écart justifié par les 8 conflits de gardes, dont 4 observables dans
+la table. Vérifier indépendamment avec le solveur SAT de Yosys la loi
+de transition posée avant l'extraction sur guard_chain non modifié.
+Q initial libre, contrôles libres à chaque pas, modèle synchrone binaire
+à horloge commune. Après deux transitions, exiger zéro discordance
+au premier et au deuxième résultat. Un oracle mutant donnant priorité
+au premier writer doit fournir une divergence sur un conflit réel.
+Aucune assertion de complétude du moteur par cette preuve bornée.
