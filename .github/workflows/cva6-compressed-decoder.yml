@@ -312,7 +312,7 @@ jobs:
           path: reports/structure.json
       - name: Check direct array paths against flattened Verilator aliases
         run: |
-          python -m pytest -q tests/test_integration_slang.py::test_real_array_split_paths
+          python -m pytest -q tests/test_integration_slang.py::test_real_array_split_paths tests/test_integration_slang.py::test_local_array_index_isolates_failed_siblings
           python -m scripts.check_array_paths reports/array-paths
       - name: Preserve split witnesses and independent XML
         uses: actions/upload-artifact@v4
