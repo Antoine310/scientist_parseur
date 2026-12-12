@@ -667,3 +667,16 @@ def test_unknown_slice_symbol_retains_occurrence(tmp_path):
     assert len(actual["items"]) == len(result["items"]) == 5
     bad, = [r for r in actual["items"] if r["id"] == row["id"]]
     assert bad["target"] is None and bad["status"] == "unknown"
+
+
+def test_order_requires_direct_unguarded_sequence(tmp_path):
+    from rtlprep.capture_omissions import at
+    from rtlprep.slice_conflicts import ordered
+    from scripts.check_slice_writers import FIX, measure
+    ast, report, index, result = measure(FIX / "slice_order.sv", tmp_path / "order")
+    pid = result["items"][0]["process"]
+    assert [s["guard"] for s in ordered(ast, report, index, pid)] == ["slice_order.a", "slice_order.b"]
+    proc, = [r for r in report["items"] if r["id"] == pid]
+    at(ast, proc["ast_path"])["body"]["stmt"]["blockKind"] = "JoinAll"
+    with pytest.raises(ValueError, match="direct_sequence"):
+        ordered(ast, report, index, pid)
