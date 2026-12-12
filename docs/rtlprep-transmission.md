@@ -1747,3 +1747,8 @@ Parent a24e56284d14c20270687ac22a28fa374bb5f47a. CI, archives et certificat à s
 
 A/B/G. Voir docs/lot-coordonnees-328.md. Rejeu Slang et cinq tests ciblés réussis. Vue #325 sur prim_count et prim_packer avec 6/6 et 9/11 localisés, deux refus enum. Échec Slang du défaut FF à cinq bits conservé sans population. Sous ADDR_WIDTH=6 et FPU=0, 0/95 localisés dans la vue simple, dont 93 sélections non littérales et deux coordonnées imbriquées. Suite #329 pour séparer genvar et sélecteur d'exécution. Aucun changement de couverture historique.
 Parent d9a733708905e18216d16545c0e3051dbbee2212. CI, archives et certificat à suivre sur la PR.
+
+## #329 — Séparer les indices élaborés des domaines binaires des sélecteurs
+
+B/D/G. Sur les 95 sites de #328, les 93 références de paramètres locaux et deux littéraux donnent chacun un mot précis de 32 bits. Le statut #325 reste intact. Le mutant de constante contradictoire est refusé. Sur dyn[selector], huit indices possibles, aucun certain. Six tests ciblés réussis et rejeu des deux AST. Hypothèse binaire conditionnelle à l'écriture, au plus huit bits non signés pour les données dynamiques. Pas de conclusion sur les états atteignables. Suite #330 pour les concaténations.
+Parent 5fd06983e2770797f24d2059a4a9a5cee69f0004. CI, archives et certificat à suivre sur la PR.
