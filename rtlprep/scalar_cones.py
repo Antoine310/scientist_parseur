@@ -1,6 +1,7 @@
 """Bounded binary cones across exact scalar ports and continuous copies."""
 from .capture_omissions import at
 from .completeness import measure
+from .completeness_reference import digest
 from .dynamic_conversion_candidates import require
 from .instance_identity import LOOP_NAME, instance_catalog
 from .sampled_nba import read_bit
@@ -103,4 +104,5 @@ def extract(ast, top, configuration_id, normalize):
     cones = {s: compose(drivers, leaves, s) for s in sorted(signals)}
     return {"configuration_id": configuration_id, "scope": "scalar_binary_copy_and_complement",
             "reference_population_sha256": report["reference_population_sha256"],
+            "register_flow_sha256": digest(views["graph"]["register_flow"]),
             "inputs": sorted(inputs), "registers": sorted(registers), "cones": cones}, views
