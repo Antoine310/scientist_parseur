@@ -387,6 +387,14 @@ jobs:
           name: rtlprep-word-arrays
           if-no-files-found: error
           path: reports/word-arrays/
+      - name: Validate polarity
+        run: |
+          python -m scripts.check_polarity reports/packed-complement reports/polarity
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-polarity
+          if-no-files-found: error
+          path: reports/polarity/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''

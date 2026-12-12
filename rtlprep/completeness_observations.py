@@ -48,3 +48,31 @@ def attach(report, key, *, configuration_id, family, path, property_name, premis
                      if item["family"] == family and not item["outside_reason"])
     result["families"][family]["semantic_fidelity"] = dict(counts)
     return result
+
+
+def polarity_pairs(samples, source_bit):
+    """Compare two binary transfer functions and constants under matched stimuli.
+
+    The caller packs all modeled input pins into one unsigned stimulus word.
+    No inference about unmodeled pins or internal execution.
+    """
+    check(type(source_bit) is int and 0 <= source_bit < 64, "invalid source bit")
+    values = {}
+    mismatches = Counter(copy=0, complement=0, zero=0, one=0)
+    mask = 1 << source_bit
+    for word, output in samples:
+        check(type(word) is int and 0 <= word < 2**64 and word not in values
+              and type(output) is int and output in (0, 1), "invalid or repeated stimulus")
+        check(len(values) < 65536, "stimulus budget")
+        values[word] = output
+        bit = int(bool(word & mask))
+        mismatches["copy"] += bit != output
+        mismatches["complement"] += bit == output
+        mismatches["zero"] += output
+        mismatches["one"] += 1 - output
+    check(values, "empty stimulus set")
+    pairs = [(value, values[word | mask]) for word, value in values.items()
+             if not word & mask and word | mask in values]
+    return {"stimuli": len(values), "matched_pairs": len(pairs),
+            "changed_pairs": sum(left != right for left, right in pairs),
+            "unpaired": len(values) - 2 * len(pairs), "mismatches": dict(mismatches)}
