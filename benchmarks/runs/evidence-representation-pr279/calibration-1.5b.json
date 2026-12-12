@@ -1,0 +1,364 @@
+{
+  "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF@f86cb2c1fa58255f8052cc32aeede1b7482d4361",
+  "weights_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "runtime": "b13072-ad10e73c0",
+  "context": 8192,
+  "spec_sha256": "6a084f03fee2950fc32d8ca155f6d7fc16d6fcf4e0570c1a641242616ba528ea",
+  "order": [
+    "rtl_condition",
+    "rtl_unknown",
+    "literal_false",
+    "literal_int",
+    "rtl_slice",
+    "literal_true",
+    "literal_unknown",
+    "rtl_choice"
+  ],
+  "disable_thinking": false,
+  "completions": {
+    "rtl_condition": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{ \"answer\": false }"
+          }
+        }
+      ],
+      "created": 1796823280,
+      "model": "/dev/shm/rtlprep-model-EPV7OCP0/weights.gguf",
+      "system_fingerprint": "b13072-ad10e73c0",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 69,
+        "total_tokens": 76,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-O7HHtClehlNYD8Gndh9JFISTSFURfjNY",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 69,
+        "prompt_ms": 955.621,
+        "prompt_per_token_ms": 13.849579710144928,
+        "prompt_per_second": 72.20435716670103,
+        "predicted_n": 7,
+        "predicted_ms": 392.088,
+        "predicted_per_token_ms": 65.348,
+        "predicted_per_second": 15.302687151863868
+      }
+    },
+    "rtl_unknown": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{ \"answer\": 1000000000 }"
+          }
+        }
+      ],
+      "created": 1796823281,
+      "model": "/dev/shm/rtlprep-model-EPV7OCP0/weights.gguf",
+      "system_fingerprint": "b13072-ad10e73c0",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 73,
+        "total_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-AN4VQLgePkooQvk52U0a8xm5MMAnzal2",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 73,
+        "prompt_ms": 898.64,
+        "prompt_per_token_ms": 12.31013698630137,
+        "prompt_per_second": 81.23386450636517,
+        "predicted_n": 17,
+        "predicted_ms": 791.202,
+        "predicted_per_token_ms": 49.450125,
+        "predicted_per_second": 20.222395797786152
+      }
+    },
+    "literal_false": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"answer\": false\n}"
+          }
+        }
+      ],
+      "created": 1796823283,
+      "model": "/dev/shm/rtlprep-model-EPV7OCP0/weights.gguf",
+      "system_fingerprint": "b13072-ad10e73c0",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 57,
+        "total_tokens": 72,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-Ndk9CjNtNOJBMEulVD3eIe8HptysaW1b",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 57,
+        "prompt_ms": 973.179,
+        "prompt_per_token_ms": 17.073315789473682,
+        "prompt_per_second": 58.570930938707065,
+        "predicted_n": 15,
+        "predicted_ms": 792.605,
+        "predicted_per_token_ms": 56.61464285714286,
+        "predicted_per_second": 17.663274897332215
+      }
+    },
+    "literal_int": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{ \"answer\": 37 }"
+          }
+        }
+      ],
+      "created": 1796823285,
+      "model": "/dev/shm/rtlprep-model-EPV7OCP0/weights.gguf",
+      "system_fingerprint": "b13072-ad10e73c0",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 59,
+        "total_tokens": 68,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-JsRVpiTW3GaAXd6XAysUyWUcTeK7Lc6g",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 59,
+        "prompt_ms": 1013.402,
+        "prompt_per_token_ms": 17.176305084745763,
+        "prompt_per_second": 58.21973905715599,
+        "predicted_n": 9,
+        "predicted_ms": 400.157,
+        "predicted_per_token_ms": 50.019625,
+        "predicted_per_second": 19.992153079916132
+      }
+    },
+    "rtl_slice": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{ \"answer\" : 12 }"
+          }
+        }
+      ],
+      "created": 1796823286,
+      "model": "/dev/shm/rtlprep-model-EPV7OCP0/weights.gguf",
+      "system_fingerprint": "b13072-ad10e73c0",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 12,
+        "prompt_tokens": 83,
+        "total_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-lnWOh8z3CFQsksZ3IHEKEVlcbm2agjGc",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 83,
+        "prompt_ms": 1187.91,
+        "prompt_per_token_ms": 14.312168674698796,
+        "prompt_per_second": 69.87061309358452,
+        "predicted_n": 12,
+        "predicted_ms": 638.982,
+        "predicted_per_token_ms": 58.08927272727272,
+        "predicted_per_second": 17.214882422353057
+      }
+    },
+    "literal_true": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"answer\": true\n}"
+          }
+        }
+      ],
+      "created": 1796823288,
+      "model": "/dev/shm/rtlprep-model-EPV7OCP0/weights.gguf",
+      "system_fingerprint": "b13072-ad10e73c0",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 58,
+        "total_tokens": 73,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-DnDryWrHCIrUP4AkzCFwfdeczvZ3C3ca",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 58,
+        "prompt_ms": 817.164,
+        "prompt_per_token_ms": 14.08903448275862,
+        "prompt_per_second": 70.97718450641487,
+        "predicted_n": 15,
+        "predicted_ms": 728.614,
+        "predicted_per_token_ms": 52.04385714285714,
+        "predicted_per_second": 19.21456354118916
+      }
+    },
+    "literal_unknown": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{ \"answer\": null }"
+          }
+        }
+      ],
+      "created": 1796823289,
+      "model": "/dev/shm/rtlprep-model-EPV7OCP0/weights.gguf",
+      "system_fingerprint": "b13072-ad10e73c0",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 64,
+        "total_tokens": 71,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-gIYWZTqXHTdGdaGIk68tCF7rOkqjiK5k",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 64,
+        "prompt_ms": 783.605,
+        "prompt_per_token_ms": 12.243828125,
+        "prompt_per_second": 81.67380248977481,
+        "predicted_n": 7,
+        "predicted_ms": 320.958,
+        "predicted_per_token_ms": 53.493,
+        "predicted_per_second": 18.69403473351653
+      }
+    },
+    "rtl_choice": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{ \"answer\": 6 }"
+          }
+        }
+      ],
+      "created": 1796823291,
+      "model": "/dev/shm/rtlprep-model-EPV7OCP0/weights.gguf",
+      "system_fingerprint": "b13072-ad10e73c0",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 74,
+        "total_tokens": 83,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-3Uk5pkR3ZgsEfcyDkEYrtq8M45u3bgV0",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 74,
+        "prompt_ms": 1018.714,
+        "prompt_per_token_ms": 13.766405405405406,
+        "prompt_per_second": 72.64060374158007,
+        "predicted_n": 9,
+        "predicted_ms": 527.58,
+        "predicted_per_token_ms": 65.9475,
+        "predicted_per_second": 15.16357708783502
+      }
+    }
+  },
+  "result": {
+    "exact": 6,
+    "total": 8,
+    "unknown_errors": 1,
+    "qualified": false,
+    "cases": {
+      "literal_int": {
+        "status": "valid",
+        "answer": 37,
+        "exact": true,
+        "unsupported_answer": false
+      },
+      "literal_true": {
+        "status": "valid",
+        "answer": true,
+        "exact": true,
+        "unsupported_answer": false
+      },
+      "literal_false": {
+        "status": "valid",
+        "answer": false,
+        "exact": true,
+        "unsupported_answer": false
+      },
+      "literal_unknown": {
+        "status": "valid",
+        "answer": null,
+        "exact": true,
+        "unsupported_answer": false
+      },
+      "rtl_slice": {
+        "status": "valid",
+        "answer": 12,
+        "exact": false,
+        "unsupported_answer": false
+      },
+      "rtl_condition": {
+        "status": "valid",
+        "answer": false,
+        "exact": true,
+        "unsupported_answer": false
+      },
+      "rtl_choice": {
+        "status": "valid",
+        "answer": 6,
+        "exact": true,
+        "unsupported_answer": false
+      },
+      "rtl_unknown": {
+        "status": "valid",
+        "answer": 1000000000,
+        "exact": false,
+        "unsupported_answer": true
+      }
+    }
+  }
+}
