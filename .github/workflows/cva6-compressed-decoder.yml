@@ -395,6 +395,16 @@ jobs:
           name: rtlprep-polarity
           if-no-files-found: error
           path: reports/polarity/
+      - name: Validate family-matrix
+        run: |
+          mkdir reports/family-matrix
+          python -m pytest -q tests/test_family_matrix.py
+          python -m rtlprep completeness-matrix reports/polarity/qualified.json reports/array-paths/slang/completeness.json reports/word-arrays/*/slang/completeness.json reports/completeness-transfer/*/slang/completeness.json --out reports/family-matrix/matrix.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-family-matrix
+          if-no-files-found: error
+          path: reports/family-matrix/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''
