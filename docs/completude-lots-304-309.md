@@ -52,3 +52,24 @@ famille, les identités modifiées, les refus des vues
 et les deux empreintes des fichiers. Les déplacements
 de pointeurs dans les vues et la vérité des propriétés
 restent hors de cette comparaison de dispositions.
+
+## #305 — contrat préalable de liaison
+
+À inventaire v1 inchangé, ajouter une vue optionnelle de bornes élaborées.
+Exiger une déclaration locale unique, sa direction, son identité, et soit
+l'absence d'expression sérialisée, soit les coordonnées binaires ordonnées
+du parent. Aucun niveau logique supposé en cas de port ouvert.
+Oracle manuel de port_bounds.sv, bits de poids faible en premier, formels
+data[1,2,3], flag[0], valid[0] dans chaque lane.
+
+| Instance | data en entrée | flag en entrée | valid en sortie |
+| --- | --- | --- | --- |
+| a | bus[2,3,4] | 1 | ouvert |
+| b | 1,0,1 | ouvert | out[2] |
+| c | bus[1,2,3] | refus dynamique | out[0] |
+
+Refuser les déclarations discordantes, ambiguës et les adaptateurs invalides.
+Contrôler aussi les six connexions du décodeur CVA6 et les huit du compteur
+OpenTitan contre le câblage source. Garder les arêtes historiques séparées,
+les refus et la fidélité non évaluée. Budget du composeur existant, aucun
+nouveau job ni simulation nécessaire pour cette question structurelle.

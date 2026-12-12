@@ -1462,3 +1462,28 @@ Une suppression de reçu apparaît à dénominateur
 constant. Un autre profil ou un inventaire modifié
 est refusé. Les cinq jalons suivants sont préparés
 par contrat. CI et audit de ce comparateur à consigner.
+
+## Reprise après #304 — #305, contrat
+
+Base intégrée 68df7e5675d8c6fa351f06c2bc3c52ee3ae5bb14, arbre
+15a3be808349d4f6e9d4d63be2270b71f30e3a67. Les 42 intégrations
+sont acquises selon le bilan du mainteneur. Directive [#304](https://github.com/Antoine310/scientist_parseur/pull/304#issuecomment-7625632274)
+révisée le 12 décembre intégrée en §0.1 et I1/I2. GPT, Claude et Gemini
+restent candidats dans une comparaison par niveaux de capacité sans
+priorité fournisseur. Aucun nouvel essai LLM. Oracle des ports gelé dans
+completude-lots-304-309.md. Implémentation, tests et CI à venir.
+
+### #305 — résultats locaux après gel db1ee32
+
+`python -m rtlprep completeness MANIFEST --root RACINE --out SORTIE --structural-details`
+ajoute rtl_structure.json, indexé par identité v1. Le rapport par défaut reste
+inchangé. Slang 12.1 et Verilator 5.040, transfert régénéré puis
+`python -m scripts.check_structural_details TRANSFERT structure.json`.
+CVA6 6/6, OpenTitan 6/8 liaisons représentées, graphe et index inchangés.
+Les deux d_i indexés par le genvar k restent partiels. Fixture 8/9,
+sélection dynamique refusée. Domaines binaires de largeur ≤64,
+ouverture limitée à l'absence d'expression sérialisée. Ni équivalence,
+ni influence, ni preuve de comportement. 9 tests ciblés réussis après
+correction d'un accès dictionnaire sur adresse inconnue. CI et certification
+différentielle à suivre sur la PR. Prochaine étape, identité des itérations
+avec et sans enfant. Dettes et dénominateurs antérieurs conservés.

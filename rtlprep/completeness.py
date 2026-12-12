@@ -17,7 +17,8 @@ FAMILY_VIEW = {
     "assignment": "graph", "connection": "graph",
 }
 STATUSES = ("represented", "partial", "unsupported", "outside_scope", "omitted", "unassessed")
-VIEW_FILES = {"index": "rtl_index.json", "graph": "rtl_dependencies.json"}
+VIEW_FILES = {"index": "rtl_index.json", "graph": "rtl_dependencies.json",
+              "structure": "rtl_structure.json"}
 
 
 def reconcile(reference, objects, views, traces):
@@ -84,10 +85,13 @@ def project(ast, top):
     return views, traces, errors
 
 
-def measure(ast, top, configuration_id, normalize):
+def measure(ast, top, configuration_id, normalize, *, structural_details=False):
     reference, objects, unmapped, opaque = inventory(ast, top, configuration_id, normalize)
     views, traces, errors = project(ast, top)
     rows, families, unmatched = reconcile(reference, objects, views, traces)
+    if structural_details:
+        from .completeness_structure import supplement
+        supplement(ast, objects, rows, families, views)
     result = {
         "scope": "serialized_slang_elaboration_v1", "schema_version": 1,
         "reference_population_sha256": digest(reference),
@@ -102,7 +106,7 @@ def write_json(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def run(design, root, out, timeout):
+def run(design, root, out, timeout, *, structural_details=False):
     root, out = root.resolve(), out.resolve()
 
     def normalize(name):
@@ -129,7 +133,8 @@ def run(design, root, out, timeout):
               "include_dirs": include_dirs, "opened_files_sha256": used, "instance_caching": False}
     config_id = digest(config)
     try:
-        measured, views = measure(read_ast(ast_path), design.top, config_id, normalize)
+        measured, views = measure(read_ast(ast_path), design.top, config_id, normalize,
+                                  structural_details=structural_details)
     except ValueError as exc:
         write_json(out / "completeness.json", {"schema_version": 1, "status": "failed",
                    "configuration": config, "configuration_id": config_id, "ast_sha256": file_sha(ast_path),
