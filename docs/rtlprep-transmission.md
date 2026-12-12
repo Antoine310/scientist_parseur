@@ -1151,3 +1151,25 @@ l'ordre et les questions sont identiques dans les quatre
 modalités. Les 18 occurrences de fiches gardent leur provenance
 dans les reçus de préparation. L'oracle reste à part. CI et
 audit à consigner. Le prochain jalon exécute les 32 essais.
+
+## 9 décembre 2026 — lancement du pilote factoriel (#285)
+
+Le modèle 3B calibré de la #279 reprend les 32 paquets. Le
+score vérifie budget, absence de cache, identités des entrées
+et ordre gelé. Trois contrôles synthétiques distinguent
+les citations présentes, partielles ou répétées et les
+abstentions correctes. La publication intermédiaire sauvegarde
+le runner avant la fin des inférences. Résultats, CI finale
+et contre-audit à consigner.
+
+### Résultats publiés du second lot
+
+La #285 conserve les 32 sorties du pilote factoriel.
+Chaque modalité donne 2/4 réponses exactes avec support
+complet, 4/4 réponses injustifiées sur les informations
+indisponibles et zéro ID invalide. Les deux modalités
+guidées ajoutent 424 tokens d'entrée sur huit requêtes.
+L'enum ne change aucune réponse structurée à instruction
+égale. Le [rapport](pilotage-citations-abstention.md#résultat-apparié-du-pilote-factoriel)
+décrit les échecs de composition et les limites. La CI et
+le contre-audit du commit final restent à consigner.

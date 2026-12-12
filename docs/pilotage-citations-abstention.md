@@ -70,3 +70,56 @@ citations invalides, abstentions, interruptions, tokens et temps.
 Le modèle 3B, son poids, sa calibration et son template restent
 celui de la #279. Un seul essai par couple question-modalité,
 température nulle, 6 000 tokens d'entrée et 128 en sortie.
+
+## Résultat apparié du pilote factoriel
+
+Les 32 essais ont abouti avec le même modèle 3B. Le serveur
+rend compte des tokens réels avec l'habillage de conversation.
+
+| Modalité | Exactes et étayées sur 4 | Réponses injustifiées sur 4 | Citations invalides | Tokens d'entrée |
+| --- | ---: | ---: | ---: | ---: |
+| Libre | 2 | 4 | 0 | 4 171 |
+| Contraint | 2 | 4 | 0 | 4 171 |
+| Guidé | 2 | 4 | 0 | 4 595 |
+| Contraint et guidé | 2 | 4 | 0 | 4 595 |
+
+À instruction identique, la contrainte de choix des ID
+donne les mêmes réponses structurées et les mêmes citations
+sur les huit tâches. Le format libre était déjà complet au
+regard du vocabulaire des ID permis. Le pilote ne mesure
+donc aucun gain de résolution de références dans ce cas.
+
+La consigne de portée change la réponse et les citations
+sur le différentiel de grants, sans obtenir la valeur 17.
+Le XOR attendu à 0 reçoit 115 dans chaque modalité. Les
+deux tâches d'extraction directe sont exactes et étayées.
+Les quatre tâches dont le contexte ne donne pas la réponse
+reçoivent toutes une valeur, y compris le baud de l'UART
+et le délai de retrait CVA6. Les réponses et le barème restent
+versionnés. Le guidage ajoute 424 tokens d'entrée par
+condition sur huit requêtes.
+
+Ce pilote public mesure une seule répétition sur un modèle
+et huit questions. Les différences de contenu entre les
+anciens pilotes et celui-ci empêchent de comparer leurs
+taux de citations comme un effet causal. L'absence d'erreurs
+d'ID libres motive des cas de calibration qui déclenchent
+réellement ce défaut. L'abstention et la composition
+restent à mesurer sur un corpus indépendant.
+
+Le [fichier du pilote](../benchmarks/runs/citation-abstention-pr285/campaign.json)
+conserve les 32 sorties. La commande reproduit le score sans
+exécuter le modèle.
+
+```bash
+python -m scripts.prepare_citation_abstention_pilot --out /tmp/rtl-factorial
+python -m scripts.score_citation_abstention_pilot \
+  --packets /tmp/rtl-factorial \
+  --campaign benchmarks/runs/citation-abstention-pr285/campaign.json \
+  --out /tmp/rtl-factorial-scores.json
+```
+
+Le lot avance C1 par le lien ID–archive, H1 par le diagnostic
+du support, I1 par le contrôle factoriel et K1 par le rejeu.
+Les axes A–K et leurs autres dettes restent au
+[journal de référence](pilotage-representation-opentitan.md).

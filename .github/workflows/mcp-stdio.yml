@@ -202,6 +202,19 @@ jobs:
           name: rtlprep-citation-abstention-packets
           if-no-files-found: error
           path: reports/citation-abstention-packets/
+      - name: Qualify the citation and abstention scoring controls
+        run: python -m pytest -q tests/test_citation_abstention_scoring.py --junitxml=reports/citation-abstention-score.xml
+      - name: Reconcile the recorded factorial model outcomes
+        run: |
+          python -m scripts.score_citation_abstention_pilot --packets reports/citation-abstention-packets --campaign benchmarks/runs/citation-abstention-pr285/campaign.json --out reports/citation-abstention-results.json
+      - name: Preserve the factorial model scores and controls
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-citation-abstention-model
+          if-no-files-found: error
+          path: |
+            reports/citation-abstention-score.xml
+            reports/citation-abstention-results.json
       - name: Upload reports if integration fails
         if: failure()
         uses: actions/upload-artifact@v4
