@@ -134,3 +134,40 @@ et pas à pas mène à 13 selon le site 701. Une suite de
 contrôles refuse un événement simultané et distingue
 un écart de Q d'une prémisse de garde différente. Les
 preuves #197 et #202 restent des références distinctes.
+
+## Transfert du moteur au décodeur CVA6
+
+Le décodeur CVA6 `cv32a6_imac_sv32` fait partie du
+développement. Les 51 concaténations de sortie collectées
+sur la révision `742dc82a0c706e0a3bfb98b709fd3ee06d50d12a`
+sont la population du transfert. Le premier rejeu #293
+refuse les 51. Les opcodes de package, les littéraux
+binaires et les répétitions fixes font partie du contrat
+étendu. Une constante nommée exige la résolution exacte
+de sa déclaration et la vérification de son initialiseur.
+La carte de bits indique la provenance des constantes
+et conserve les zéros qui viennent d'une extension.
+
+Un oracle indépendant lit les concaténations dans le
+RTL épinglé et les littéraux du package. Il reconstruit les
+positions et vérifie aussi la population par ligne. Le banc
+C.ADDI4SPN compare la sortie à l'encodage ISA d'un ADDI,
+avec immédiat non nul. Il fournit un essai dynamique
+ciblé du vrai décodeur, complémentaire aux cartes RHS.
+
+Le moteur et l'oracle des sources s'accordent sur 50 des
+51 RHS élaborés, soit 541 positions de signal et 1 059
+positions de constantes. Le site 708 reste refusé à cause
+de l'inversion imbriquée. La concaténation textuelle
+singleton de la ligne 851 est simplifiée en conversion
+par Slang et reste hors de la population de forme.
+Le premier test de l'oracle a révélé que le package
+déclare les opcodes sans type écrit. L'oracle lit maintenant
+leurs littéraux binaires, et le moteur vérifie leur type
+et leur déclaration élaborée exacte.
+
+Sur le vrai décodeur, Verilator observe les 2 048 entrées
+de la famille C.ADDI4SPN. Les 2 040 immédiats non nuls
+donnent le mot ADDI attendu. Les huit immédiats nuls
+sont signalés illégaux. Les autres familles de décompression
+et la faisabilité de leurs gardes restent hors essai.

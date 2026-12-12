@@ -3,11 +3,14 @@
 from collections import Counter
 
 from .addition_candidates import endpoint as selection_endpoint, result_shape
+from .arithmetic_range_candidates import package_bounds
 from .array_dependencies import Unsupported, layouts
 from .bit_widths import width
 from .capture_omissions import at
 from .dynamic_conversion_candidates import endpoint, require
-from .integral_conversion_chains import apply, shape
+from .integral_conversion_chains import apply, literal_bits, shape
+from .non_selection_package_candidates import package_value
+from .parameter_mux_candidates import inventory
 from .selection_composition_candidates import kind, runtime
 from .symbols import SignalResolver
 from .typed_layout import raw_layouts
@@ -25,13 +28,24 @@ def packed_shape(node):
     return shape(node)
 
 
-def compose(node, path, resolve, raw, declared, depth=0):
+def compose(node, path, resolve, raw, declared, depth=0, package=None):
     """Return origins in relative LSB order and the enclosing operation stages."""
     require(depth < MAX_DEPTH, "packed_composition_depth")
-    runtime(node)
+    require(isinstance(node, dict), "malformed_packed_rhs")
     typ = packed_shape(node)
-    name = node["kind"]
+    name = node.get("kind")
     n = width(typ)
+    if name == "IntegerLiteral":
+        values = literal_bits(node.get("value"), typ)
+        if "constant" in node:
+            require(literal_bits(node["constant"], typ) == values, "packed_literal_constant_disagreement")
+        return [{"kind": "constant_bit", "ast_path": path, "value": int(v)} for v in values], []
+    if name == "NamedValue" and resolve(node) is None and package is not None:
+        fact = package(node)
+        values = fact.pop("values_lsb_first")
+        return [{"kind": "constant_bit", "ast_path": path, "value": int(v), **fact}
+                for v in values], []
+    runtime(node)
     if name in ("NamedValue", "ElementSelect", "RangeSelect"):
         if name == "NamedValue":
             source = {**endpoint(node, resolve, raw), "outer_packed_indices": []}
@@ -48,12 +62,25 @@ def compose(node, path, resolve, raw, declared, depth=0):
                 "unsupported_packed_concatenation")
         origins, stages = [], []
         for i in reversed(range(len(operands))):
-            bits, steps = compose(operands[i], f"{path}/operands/{i}", resolve, raw, declared, depth + 1)
+            bits, steps = compose(operands[i], f"{path}/operands/{i}", resolve, raw, declared, depth + 1, package)
             origins.extend(bits)
             stages.extend(steps)
             require(len(origins) <= n, "packed_concatenation_width")
         require(len(origins) == n, "packed_concatenation_width")
         return origins, [*stages, {"ast_path": path, "mode": "concatenate", "result_type": node["type"]}]
+    if name == "Replication":
+        count, repeated = node.get("count"), node.get("concat")
+        require(kind(count) == "IntegerLiteral" and kind(repeated) == "Concatenation"
+                and count.get("type") == "int" and isinstance(count.get("value"), str)
+                and count["value"].isascii() and count["value"].isdecimal()
+                and len(count["value"]) <= 2 and not typ[2], "unsupported_packed_replication")
+        repeats = int(count["value"])
+        require(1 <= repeats <= n and ("constant" not in count or count["constant"] == count["value"]),
+                "packed_replication_count")
+        bits, stages = compose(repeated, path + "/concat", resolve, raw, declared, depth + 1, package)
+        require(len(bits) * repeats == n, "packed_replication_width")
+        return bits * repeats, [*stages, {"ast_path": path, "mode": "replicate",
+                                         "count": repeats, "result_type": node["type"]}]
     if name == "Call":
         callee = node.get("subroutine")
         args = node.get("arguments")
@@ -64,11 +91,11 @@ def compose(node, path, resolve, raw, declared, depth=0):
         source = packed_shape(argument)
         require(width(source) == n and source[3] == typ[3] and typ[2] == SIGN_CAST[callee],
                 "packed_signedness_call_type_disagreement")
-        origins, stages = compose(argument, path + "/arguments/0", resolve, raw, declared, depth + 1)
+        origins, stages = compose(argument, path + "/arguments/0", resolve, raw, declared, depth + 1, package)
         return origins, [*stages, {"ast_path": path, "mode": callee, "result_type": node["type"]}]
     require(name == "Conversion" and isinstance(node.get("operand"), dict), "unsupported_packed_rhs_node")
     operand = node["operand"]
-    origins, stages = compose(operand, path + "/operand", resolve, raw, declared, depth + 1)
+    origins, stages = compose(operand, path + "/operand", resolve, raw, declared, depth + 1, package)
     mode, positions = apply(origins, packed_shape(operand), typ, ZERO)
     return positions, [*stages, {"ast_path": path, "mode": mode, "result_type": node["type"]}]
 
@@ -76,6 +103,12 @@ def compose(node, path, resolve, raw, declared, depth=0):
 def audit_packed_casts(ast, index, rows):
     resolver = SignalResolver(ast, index)
     raw, declared = raw_layouts(index), layouts(index)
+    parameters = package_bounds(ast)
+    _, local = inventory(ast)
+
+    def package(expr):
+        return package_value(expr, parameters, local)
+
     items = []
     counts = Counter(admitted=0, refused=0, source_coordinates=0, zero_coordinates=0)
     for row in rows:
@@ -94,7 +127,7 @@ def audit_packed_casts(ast, index, rows):
                 return resolver.resolve_exact(owner, expr)
 
             target = endpoint(lhs, resolve, raw)
-            origins, stages = compose(rhs, path + "/right", resolve, raw, declared)
+            origins, stages = compose(rhs, path + "/right", resolve, raw, declared, package=package)
             positions = [{"target_bit": dst, "origin": dict(src)}
                          for dst, src in zip(target["bits_lsb_first"], origins, strict=True)]
         except Unsupported as exc:
@@ -106,8 +139,11 @@ def audit_packed_casts(ast, index, rows):
         counts["admitted"] += 1
         counts["zero_coordinates"] += sum(src["kind"] == "local_zero" for src in origins)
         counts["source_coordinates"] += sum(src["kind"] == "bit" for src in origins)
-        require(counts["source_coordinates"] + counts["zero_coordinates"] <= MAX_COORDINATES,
-                "packed_cast_coordinate_budget")
+        constants = sum(src["kind"] == "constant_bit" for src in origins)
+        if constants:
+            counts["constant_coordinates"] += constants
+        require(sum(counts[k] for k in ("source_coordinates", "zero_coordinates", "constant_coordinates"))
+                <= MAX_COORDINATES, "packed_cast_coordinate_budget")
     return {"schema_version": 1, "scope": "local_binary_packed_rhs_bit_origins",
             "model_domain": "defined_binary_inputs_only", "items": items, "counts": dict(counts, sites=len(items)),
             "historical_graph_promoted": False, "functional_influence": "not_proven"}

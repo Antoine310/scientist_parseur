@@ -1285,3 +1285,15 @@ conservés. Les statuts #190 et la portée CPU restent
 en suspens. CI et audit à consigner. Le transfert au
 CVA6 part désormais des refus d'opcodes de package et de
 littéraux dans les concaténations.
+
+## 10 décembre 2026 — transfert des positions au CVA6 (#295)
+
+Les concaténations du décodeur CVA6 épinglé ont motivé
+trois règles génériques pour constantes, résolution du
+package et répétitions. L'oracle des sources vérifie
+50 RHS sur les 51 de la population, 1 600 positions.
+Un RHS contenant une inversion reste refusé. Verilator
+compare 2 040 mots décompressés à l'encodage ISA et
+huit cas d'immédiat nul qualifiés illégaux. CI et audit à
+consigner. Le moteur de ce lot est figé avant ouverture
+du corpus réservé pour l'essai apparié.

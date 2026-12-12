@@ -86,13 +86,13 @@ def fixture_case(out):
     return report, {**simulation, "output_checks": 5}
 
 
-def simulate_fixture(out, fixture, bench):
+def simulate_fixture(out, fixture, bench, *, dependencies=()):
     version = subprocess.check_output(["verilator", "--version"], text=True, timeout=10).strip()
     assert version.startswith("Verilator 5.040 ")
     with TemporaryDirectory(prefix="conversion-verilator-", dir=out) as build:
         proc = subprocess.run(["verilator", "--binary", "--timing", "-Wno-fatal", "-j", "2",
                                "--top-module", bench.stem, "--Mdir", build, "-o", "probe",
-                               str(fixture), str(bench)], capture_output=True, timeout=150)
+                               *map(str, dependencies), str(fixture), str(bench)], capture_output=True, timeout=150)
         (out / "simulation-build.log").write_bytes(proc.stdout + proc.stderr)
         proc.check_returncode()
         proc = subprocess.run([str(Path(build) / "probe")], capture_output=True, timeout=20)

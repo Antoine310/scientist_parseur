@@ -32,7 +32,19 @@ def expand(node, context, resolve, raw, parameters, local_addresses):
             and (context != "continuous" or not nonblocking), "unsupported_package_context")
     target = endpoint(lhs, resolve, raw)
     require(resolve(rhs) is None, "package_reference_is_signal")
-    symbol = rhs.get("symbol")
+    value = package_value(rhs, parameters, local_addresses)
+    require(len(value["values_lsb_first"]) == len(target["bits_lsb_first"]), "package_result_width_disagreement")
+    return {"target": target, **value, "nonblocking": nonblocking,
+            "observation": "rhs_value_at_assignment_evaluation", "guard_feasibility": "not_proven",
+            "permanent_constant": "not_inferred"}
+
+
+def package_value(expr, parameters, local_addresses):
+    """Resolve and independently evaluate a direct binary package localparam."""
+    typ = expr.get("type")
+    layout = LOGIC_VALUE.fullmatch(typ) if isinstance(typ, str) else None
+    require(expr.get("kind") == "NamedValue" and layout is not None, "unsupported_package_value_type")
+    symbol = expr.get("symbol")
     match = SYMBOL.fullmatch(symbol) if isinstance(symbol, str) else None
     require(match is not None, "malformed_package_symbol")
     addr, name = match.groups()
@@ -52,22 +64,17 @@ def expand(node, context, resolve, raw, parameters, local_addresses):
     original = BIT_VECTOR.fullmatch(leaf_type) if isinstance(leaf_type, str) else None
     require(original is not None and int(original[1]) == int(layout[1] or 0),
             "unsupported_package_initializer")
-    width = len(target["bits_lsb_first"])
+    width = int(layout[1]) + 1 if layout[1] is not None else 1
     bits = decode(leaf.get("value"), width, "bit")
     require(decode(decl.get("value"), width, "logic") == bits, "package_declaration_value_disagreement")
-    for expr, domain in ((leaf, "bit"), (init, "logic"), (rhs, "logic")):
+    for expr, domain in ((leaf, "bit"), (init, "logic"), (expr, "logic")):
         if "constant" in expr:
             require(decode(expr["constant"], width, domain) == bits, "package_folded_value_disagreement")
     return {
-        "target": target,
         "package": package,
         "parameter": name,
         "declaration_sha256": digest(decl),
         "values_lsb_first": bits,
-        "nonblocking": nonblocking,
-        "observation": "rhs_value_at_assignment_evaluation",
-        "guard_feasibility": "not_proven",
-        "permanent_constant": "not_inferred",
     }
 
 
