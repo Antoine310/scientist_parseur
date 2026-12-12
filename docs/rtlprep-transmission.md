@@ -1697,3 +1697,14 @@ ciblés réussis. L'empreinte doit provenir d'une source de confiance.
 Aucun gain LLM mesuré. Revue A–K, limites et trois suites dans
 lot-transfert-318.md. Les identifiants précédents ne valent pas certification.
 Parent a31eab41cd0a100929ca7d0b7bd534bc6a2e4e42. CI, archives et certificat à suivre sur la PR.
+
+## #323 — Modéliser les transitions locales des mots de prim_packer
+
+Oracle 47c00c1. 564 cas de frontière sur trois mots (7, 64 et 64 bits).
+Premier essai refusé faute de portée de pos_d dans le banc, corrigé
+après lecture de la déclaration dans g_pos_nodup. 12 tests ciblés et
+rejeu du contrat scalaire réussis. Pas de simulation dans ce jalon.
+Les deux paramètres de prim_flop restent refusés. Les variables de
+boucle int et initialisations de paramètres sont distinguées uniquement
+dans la vue vectorielle. Suite, résolution locale des paramètres.
+Parent f37082f852ca88259c0e60beff4ddd7499a1e844. CI, archives et certificat à suivre sur la PR.

@@ -477,6 +477,15 @@ jobs:
           name: rtlprep-process-mcp
           if-no-files-found: error
           path: reports/process-mcp/
+      - name: Validate vector-boundaries
+        run: |
+          python -m pytest -q tests/test_vector_transitions.py
+          python -m scripts.check_word_transitions reports/process-census reports/vector-boundaries
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-vector-boundaries
+          if-no-files-found: error
+          path: reports/vector-boundaries/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''
