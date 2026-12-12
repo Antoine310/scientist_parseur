@@ -1259,3 +1259,16 @@ dans la fixture. Verilator 5.040 observe cinq valeurs de
 port conformes aux attendus de la fixture. CI et audit à
 consigner. Le prochain jalon compose des positions issues
 de sélections, concaténations et conversions.
+
+## 10 décembre 2026 — composition positionnelle (#293)
+
+Le moteur relie les bits d'un RHS aux identités déclarées
+à travers sélections fixes, concaténations et conversions.
+La fixture compare 768 valeurs sur 256 vecteurs. Le refus
+d'identité/type et le refus de sélection dynamique sont
+conservés. Un premier rejeu a identifié la mauvaise
+normalisation d'une plage ascendante, corrigée avant
+publication. Le site 261 de l'ALU est qualifié dans chacun
+des deux tops. Résidus 148 cœur et 14 ALU, graphe historique
+préservé. CI et audit à consigner. Le prochain lot reprend
+la causalité locale et les événements du registre DECODE.

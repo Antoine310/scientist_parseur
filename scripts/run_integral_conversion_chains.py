@@ -81,20 +81,24 @@ def fixture_case(out):
     inventory, _ = audit_non_selection_inventory(ast, index, graph)
     report = audit_literal_chains(ast, index, inventory["items"])
     verify(report, inventory["items"], GOLD_FIXTURE, FIXTURE_REFUSAL)
+    simulation, log = simulate_fixture(out, FIXTURE, BENCH)
+    assert [row for row in log.splitlines() if row.startswith(b"CONVERSIONS ")] == [b"CONVERSIONS 1 5 ff 0f ff"]
+    return report, {**simulation, "output_checks": 5}
+
+
+def simulate_fixture(out, fixture, bench):
     version = subprocess.check_output(["verilator", "--version"], text=True, timeout=10).strip()
     assert version.startswith("Verilator 5.040 ")
     with TemporaryDirectory(prefix="conversion-verilator-", dir=out) as build:
         proc = subprocess.run(["verilator", "--binary", "--timing", "-Wno-fatal", "-j", "2",
-                               "--top-module", BENCH.stem, "--Mdir", build, "-o", "probe",
-                               str(FIXTURE), str(BENCH)], capture_output=True, timeout=150)
+                               "--top-module", bench.stem, "--Mdir", build, "-o", "probe",
+                               str(fixture), str(bench)], capture_output=True, timeout=150)
         (out / "simulation-build.log").write_bytes(proc.stdout + proc.stderr)
         proc.check_returncode()
         proc = subprocess.run([str(Path(build) / "probe")], capture_output=True, timeout=20)
         (out / "simulation.log").write_bytes(proc.stdout + proc.stderr)
         proc.check_returncode()
-    assert [row for row in proc.stdout.splitlines() if row.startswith(b"CONVERSIONS ")] == [b"CONVERSIONS 1 5 ff 0f ff"]
-    return report, {"tool": version, "output_checks": 5, "fixture_sha256": file_sha(FIXTURE),
-                    "bench_sha256": file_sha(BENCH)}
+    return {"tool": version, "fixture_sha256": file_sha(fixture), "bench_sha256": file_sha(bench)}, proc.stdout
 
 
 def run(out, summary_path, inputs):

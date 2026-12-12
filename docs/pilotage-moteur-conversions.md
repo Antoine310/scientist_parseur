@@ -70,3 +70,36 @@ contrôle cinq valeurs de port, dont celle du site refusé.
 Le contrôle dynamique établit cette observation dirigée
 sur la fixture. La preuve de la présence des onze sites
 vient des entrées AST, index et graphe exactes du catalogue #180.
+
+## Positions sous conversions, concaténations et sélections
+
+Le deuxième contrat du moteur suit une occurrence de bit
+résolue par identité à travers les sélections fixes et les
+concaténations, puis les conversions intégrales bornées.
+Un appel de signe doit être explicitement identifié parmi
+les deux intrinsèques et conserver la largeur et le domaine.
+La sélection dynamique conserve son refus. Les étapes
+portent leurs pointeurs AST et le résultat garde les indices
+déclarés, même avec une borne non nulle ou une plage ascendante.
+Un zéro de remplissage reste une constante locale.
+Le contrat concerne le RHS lors de l'évaluation.
+
+Dans chacun des deux tops archivés, la cible résiduelle
+`clpx_shift_ex` au site ALU 261 doit recevoir les deux bits
+déclarés de `clpx_shift_i`, puis quatorze zéros. Les
+pointeurs AST de ces deux décomptes restent distincts.
+Dans la fixture exhaustivement simulée, la concaténation
+jointe est étendue avec et sans signe et tronquée à deux
+bits. Les trois sorties attendues sont calculées depuis les
+stimuli, indépendamment de la carte produite.
+
+Cloud Slang et Verilator comparent trois sorties sur
+les 256 entrées de la fixture, soit 768 valeurs. Le
+premier rejeu statique refusait la plage ascendante.
+L'étape de sélection reprend les coordonnées déclarées
+avant de normaliser sa largeur relative. Le sélecteur
+dynamique reste explicitement refusé. Deux tests unitaires
+complètent les cinq de la #292. Les deux sites de l'ALU dans
+les deux populations donnent deux sources et quatorze zéros
+chacun. Les résidus finaux sont de 148 et 14 sites.
+Aucune union inter-top n'est déduite.
