@@ -56,3 +56,15 @@ configuration, utiliser completeness-diff. Poursuivre la composition
 sur les ports et les gardes avec une validation dynamique distincte.
 Les axes E/H/I/J conservent leurs limites de #309. Les axes A/B/C/D/F/G/K
 progressent sur les seuls contrats ci-dessus.
+
+## Oracle du second lot
+
+Sur guard_chain, pre.y et post.d valent 1-source via deux copies
+hiérarchiques. À chaque front, si override_i vaut un, choisir alt.
+Sinon si enable et allow valent un, choisir 1-source. Sinon garder q.
+Les 64 vecteurs codent de poids fort à faible q initial, enable, allow,
+override_i, source et alt. Attendre 32 choix alt dont 8 conflits,
+8 compléments et 24 maintiens. Un deuxième front applique les cinq
+contrôles inversés, à partir de la sortie du premier. Observer également
+le front descendant intermédiaire. Aucun reset supposé, initialiser par
+une écriture explicite. Refuser les chemins non couverts par le contrat.
