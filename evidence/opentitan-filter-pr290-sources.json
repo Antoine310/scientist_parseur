@@ -1,0 +1,14 @@
+{
+  "simulation": {
+    "revision": "55a4765d40d13a198d448a07d5b3eae1f61b14ab",
+    "run_id": 48440159419,
+    "artifact_id": 16352810062,
+    "archive_sha256": "6846d20cb9203e83bf27333bf27e8204e34b1c759293ae63a0f5b8f67457cb23"
+  },
+  "formal": {
+    "revision": "512d4c13ff715a5d8003fb0826f0e97686ef9033",
+    "run_id": 48440341881,
+    "artifact_id": 16352731538,
+    "archive_sha256": "81770137b12a893a0d1166120f7d7a7db1da22f042129231ec324d56d9cc995d"
+  }
+}

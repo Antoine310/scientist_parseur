@@ -1214,3 +1214,15 @@ réactivation après entraînement pendant le bypass. Le
 contre-exemple du modèle gelé vise l'assertion de port.
 CI et audit à consigner. Le lot suivant reconstruit les
 fiches depuis les archives exactes, avec types et limites.
+
+## 10 décembre 2026 — catalogue du filtre (#290)
+
+Neuf fiches sont reconstruites hors ligne depuis les ZIP
+GitHub `16352810062` et `16352731538`. La reconstruction
+glissante confirme les 2 922 valeurs. Les trois VCD confirment
+la réactivation avec une sortie haute et une entrée basse.
+Le VCD muté confirme un désaccord au port. Les neuf pointeurs
+résolvent dans les deux rapports. SHA-256 du catalogue
+`23de71a5001c5d2d9eda64f6059f0f4aebd5cc93b94aee84d558bf1b391383b0`.
+CI complète et certifications à consigner. Le prochain
+jalon vérifie la portabilité des requêtes typées et des reçus.
