@@ -28,3 +28,13 @@ Les pilotes acquis restent inchangés.
 5. MCP en lecture seule. Lier chaque résultat à sa configuration, source,
    domaine et limites. Refuser profil incompatible et reçu altéré.
    Aucun gain LLM déduit. Les dettes historiques restent ouvertes.
+
+### Oracle de simulation du reset
+
+16 trajectoires, toutes les paires (valeur chargée, pas) de deux bits.
+Huit transitions par trajectoire. Désassertion, chargement, descente,
+incrément saturé, assertion asynchrone horloge haute, descente,
+montée sous reset, descente. Compteur attendu après incrément
+min(3, valeur + pas). Relever err_d avant front et err_o stabilisé.
+Sans injection de faute, une trace constamment nulle ne différencie
+pas la copie d'une constante. La table de frontière reste distincte.
