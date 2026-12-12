@@ -1530,3 +1530,25 @@ fixture de 256 vecteurs de #301 réussies. Contre-exemple observé sur
 trace mutée de test uniquement. L'attache générique suppose un adaptateur
 de confiance, elle ne certifie pas une trace arbitraire. CI à suivre.
 22 tests Python ciblés réussis.
+
+## #309 — observations sur événements isolés et revue A–K
+
+Parent #308 df10d79, oracle abd0459. Slang 12.1, Verilator 5.040.
+Rejeu de run_sampled_nba et qualify_events. Sur 32 essais et 160 phases,
+32 fronts montants et 32 assertions asynchrones rapprochés séparément
+des deux occurrences de la ligne 5. Les 96 phases sans déclenchement
+ne sont pas des témoins supplémentaires. 8 conflits de gardes, dernière
+écriture locale modélisée, aucune observation directe du writer.
+36 tests ciblés réussis, dont rejet des changements simultanés et
+détection de Q muté. Aucune nouvelle preuve formelle. Le contrôle
+différentiel des archives #305–307 a retrouvé les populations CVA6
+(2 629), OpenTitan (293) et tableaux (75). CI et certificats finaux
+à vérifier dans les commentaires de chaque PR. Revue, commandes,
+dettes et quatre suites dans completude-lots-304-309.md.
+
+| PR | Base | Head | Arbre | Run initial |
+|---|---|---|---|---|
+| #305 | 68df7e5675d8c6fa351f06c2bc3c52ee3ae5bb14 | a042a2dbe2594d16f8a7afdb73c4947c7c713291 | 8ccb4d16d7e5ddecd185debc043e744ae901f602 | 48994387184 |
+| #306 | a042a2dbe2594d16f8a7afdb73c4947c7c713291 | 4135daabab197333e946ca0c68adbbda571f9d35 | 63fe4bdf0dd5a0efdc6c91af2a718f9ea255f4d3 | 48994582040 |
+| #307 | 4135daabab197333e946ca0c68adbbda571f9d35 | 3cb4535d02a75b5b01d0fc9452441ada1cb7bb5d | 4513d3e493a518dab755e697f8aa25c40f8958c2 | 48994872422 |
+| #308 | 3cb4535d02a75b5b01d0fc9452441ada1cb7bb5d | df10d79b6338aa71289d22bb89d62d4487d43bbc | 41e6d9bce7818882812b7ef50e48b94acb381eed | 48995222565 |

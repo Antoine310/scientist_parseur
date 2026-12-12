@@ -109,3 +109,75 @@ Un bit 7 observé muté doit produire un contre-exemple local, une trace
 incomplète ou une provenance incorrecte doit empêcher la qualification.
 Ne déduire ni exécution interne, ni influence, ni couverture des deux
 polarités, ni preuve formelle. Laisser inchangée la présence.
+
+## #309 — oracle préalable des événements
+
+Sur sampled_nba_paths, démarrer 32 essais selon q initial et quatre
+contrôles binaires. Cinq phases par essai. Mise en place des données,
+front montant isolé (late ? second_data : early ? first_data : q),
+front descendant sans écriture, assertion asynchrone isolée (q=0),
+désassertion sans écriture. Attendre 32 observations par occurrence
+d'événement et 96 contrôles sans déclenchement distincts. Vérifier
+l'ordre, la continuité et la stabilité aux fronts. Refuser fronts
+simultanés, contrôles instables, phases dupliquées et jeux incomplets.
+Une mutation de la sortie doit rester détectable. Aucune visibilité
+directe des écritures internes ni généralisation aux courses.
+
+## Revue des lots après #309
+
+Les résultats ci-dessous sont locaux. Les commentaires de certification sur
+les PR sont les reçus permanents pour les SHA finaux, les CI et leurs archives.
+Le cheminement de la référence à la représentation puis à la fidélité reste
+séparé. Aucun ancien dénominateur ni résultat négatif n'est remplacé.
+
+| Axe | Avancée de ces lots | Limite et suite |
+| --- | --- | --- |
+| A | Différences à inventaire constant et localisation par identité | Une empreinte identique ne garantit pas la vérité d'un fait |
+| B | Bornes de ports binaires, liaisons sans expression et sélections fixes | Refus dynamiques, conversions et agrégats à inventorier |
+| C | Reçus et observations par occurrence | Rendre la jointure persistante et contrôlable hors CI |
+| D | Générations sans enfant, tableaux directs, deux événements | PR52-HIER-01, PR127-GEN-ARRAY-01, PR31-EVENT-01 et PR65-PATH-01 restent ouverts |
+| E | C.J de la configuration RV32 épinglée | Ni retrait architectural ni validation CPU globale |
+| F | Confrontation aux ports, discordance mutée détectée | Aucun nouveau théorème formel, distinguabilité à renforcer |
+| G | Même adaptateur sur décodeur CVA6 et compteur OpenTitan | Élargir les configurations sans extrapoler aux architectures entières |
+| H | Identités et périmètre utilisables dans de futures réponses | Aucune nouvelle exposition MCP démontrée |
+| I | Protocole par niveaux de capacité intégré | Aucun essai ni bénéfice présumé, garder les tâches réservées |
+| J | Aucune nouvelle propriété de sécurité évaluée | Les vérifications défensives dédiées restent ouvertes |
+| K | Oracles préalables, scripts et archives dédiées | Rejouer les contre-audits à chaque changement des données pertinentes |
+
+**Écarts et décision.** La hiérarchie active a permis de résoudre les deux
+indices refusés de prim_count. Pour les tableaux, le XML non aplati ne
+distingue pas les cellules. Le contrat porte donc sur les alias aplatis.
+Sur C.J le bit est constant sur le domaine, d'où la nécessité d'un contrôle
+de distinguabilité avant toute affirmation d'influence. Poursuivre le moteur
+après revue, avec les quatre priorités suivantes.
+
+1. Propager les identités de tableaux qualifiées vers un index optionnel.
+   Exiger bijection référence/index et refus conservés sur les autres cas.
+2. Séparer la disponibilité des vues par instance. Une branche opaque doit
+   rester visible sans masquer les faits sûrs d'une branche indépendante.
+3. Étendre l'indexation des ports au découpage vectoriel et mesurer sur une
+   seconde configuration épinglée, avec oracle de bornes et mutants.
+4. Qualifier une propriété binaire sur les deux polarités et exposer le
+   contraste entre modèles indistinguables et distingués, avant usage MCP.
+
+### Rejeu ciblé après préparation des corpus épinglés
+
+Avec les versions du workflow cva6-compressed-decoder, utiliser des dossiers
+de sortie neufs. Les chemins des dépôts sont des arguments locaux.
+
+```bash
+python -m scripts.run_completeness_transfer --cva6 "$CVA6" --opentitan "$OT" --out "$R/transfer"
+python -m scripts.check_structural_details "$R/transfer" "$R/structure.json"
+python -m scripts.check_array_paths "$R/arrays"
+python -m scripts.run_packed_complement --cva6 "$CVA6" --input-dir "$R/transfer/cva6/slang" --out "$R/complement"
+python -m scripts.qualify_value "$CVA6" "$R/transfer/cva6/slang" "$R/complement" "$R/value.json"
+python -m scripts.run_sampled_nba --out "$R/nba"
+python -m scripts.qualify_events "$R/nba" "$R/events"
+```
+
+La commande completeness sans option conserve les dispositions v1.
+Avec --structural-details, un refus supplémentaire figure dans
+structure_refusal. Une entrée représentée conserve ses anciens localisateurs.
+Les deltas d'observation portent seulement sur la propriété et le domaine
+inscrits dans evidence. Un rapport partial interdit de conclure à une vue
+globale disponible.
