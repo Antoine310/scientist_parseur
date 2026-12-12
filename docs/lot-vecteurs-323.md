@@ -28,3 +28,6 @@ promotion des six refus historiques. Même budget v1 et 50 jobs.
    apu_lat sur 2 bits parmi cinq cibles. Reset à zéro, copie des deux
    adresses suivantes, maintien de la latence sauf valid_req. Comparer
    aux signaux stabilisés de l'unité réelle. Aucun résultat global CPU.
+
+Contrôle négatif supplémentaire avant #325. Dans le processus de dyn,
+écrire aussi le bit 0. La paire avec dyn[selector] reste indéterminée.

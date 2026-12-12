@@ -650,3 +650,20 @@ def test_local_writer_rejects_untrusted_paths(tmp_path):
     assert isolate(ast, report, index, flow)["items"][0]["reason"] == "process_source_mismatch"
     flow["items"] *= 2
     assert isolate(ast, report, index, flow)["items"][0]["reason"] == "unavailable_flow"
+
+
+def test_partial_writer_coordinates(tmp_path):
+    from scripts.check_slice_writers import check
+    check(tmp_path / "slice")
+
+
+def test_unknown_slice_symbol_retains_occurrence(tmp_path):
+    from rtlprep.capture_omissions import at
+    from scripts.check_slice_writers import FIX, inventory, measure
+    ast, report, index, result = measure(FIX / "slice_writers.sv", tmp_path / "slice")
+    row, = [r for r in report["items"] if r["family"] == "assignment" and r["source"]["line"] == 4]
+    at(ast, row["ast_path"])["left"]["value"]["symbol"] = "0 missing"
+    actual = inventory(ast, report, index)
+    assert len(actual["items"]) == len(result["items"]) == 5
+    bad, = [r for r in actual["items"] if r["id"] == row["id"]]
+    assert bad["target"] is None and bad["status"] == "unknown"

@@ -494,6 +494,14 @@ jobs:
           name: rtlprep-word-reset
           if-no-files-found: error
           path: reports/word-reset/
+      - name: Validate slice-writers
+        run: |
+          python -m scripts.check_slice_writers reports/slice-writers
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-slice-writers
+          if-no-files-found: error
+          path: reports/slice-writers/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''
