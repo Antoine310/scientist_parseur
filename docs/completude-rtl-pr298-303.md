@@ -144,3 +144,39 @@ La qualification inter-frontends porte sur les cinq
 instances et leurs chemins. Les connexions restent au
 niveau du signal et la fidélité sémantique des expressions
 est distincte.
+
+## #301 · Inversion binaire sous concaténation
+
+Le site 708 du décodeur CVA6 contient un opérande
+`~instr_i[15]` jusque-là refusé. Le nouveau contrat
+compose la polarité par bit à largeur, signe et
+domaine compatibles. Deux inversions s'annulent.
+Les origines d'adresse et les constantes locales
+gardent des identités distinctes. Les opérateurs
+arithmétiques et les valeurs X/Z restent séparés.
+L'adaptateur #295 garde son contrat figé et continue
+de rapporter le refus historique.
+
+L'oracle source fixe la position 7 inversée et
+reconstruit les 32 coordonnées à la ligne 708.
+Le banc indépendant vérifie tous les C.J du profil
+RV32 étudié face à l'encodage ISA de JAL. Le bit
+inversé y est toujours à 1 sur ce chemin. Une
+fixture à données symboliquement libres, vérifiée
+exhaustivement en binaire, distingue le complément
+d'un remplacement par zéro et contrôle la double
+inversion. Les résultats restent attachés à leur
+site, leur configuration et leurs prémisses.
+
+Cloud contrôle 2 048 entrées C.J sur le vrai décodeur,
+et les 256 entrées de la fixture. La mutation qui
+retire les polarités échoue sur les 256 entrées.
+Le contrôle arithmétique reste refusé au niveau de
+l'opérateur. Le premier essai avait présenté une borne
+de déclaration différente dans ce contrôle, ce qui
+provoquait un refus antérieur. Les deux déclarations
+du contrôle négatif ont été rapprochées pour exercer
+le refus voulu. Le nouvel adaptateur caractérise
+51/51 de ces concaténations et reproduit exactement
+les 50 cartes précédentes. Aucun statut historique
+du graphe n'est promu.

@@ -1390,3 +1390,17 @@ La qualification structurelle ne préjuge pas de la
 fidélité sémantique. CI et audit à consigner. Le prochain
 jalon traite l'inversion imbriquée encore refusée sur
 le site CVA6 ligne 708.
+
+## 10 décembre 2026 — complément sous concaténation (#301)
+
+Le moteur compose les origines de bits avec une
+polarité binaire. Les 50 cartes antérieures restent
+identiques et la nouvelle qualifie le site 708 du
+décodeur CVA6, lié à l'identifiant de l'inventaire.
+L'oracle ISA compare 2 048 mots C.J. La fixture
+exhaustive couvre les deux valeurs du bit inversé,
+la double inversion, et des plages ascendantes.
+Les 256 sorties concordent, tandis que le mutant
+sans polarité diverge sur les 256. CI et audit à
+consigner. Le prochain contrat représente les
+gardes et les phases d'écriture du registre.

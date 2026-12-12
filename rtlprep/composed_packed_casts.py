@@ -25,10 +25,31 @@ def packed_shape(node):
     if kind(node) in ("ElementSelect", "RangeSelect"):
         state, size = result_shape(node)
         return size - 1, 0, False, state != "bit"
+    if kind(node) == "UnaryOp":
+        try:
+            return shape(node)
+        except Unsupported:
+            state, size = result_shape(node)
+            return size - 1, 0, False, state != "bit"
     return shape(node)
 
 
-def compose(node, path, resolve, raw, declared, depth=0, package=None):
+def complement(origins, path):
+    result = []
+    for origin in origins:
+        entry = dict(origin)
+        if entry["kind"] == "bit":
+            if entry.pop("inverted", False) is False:
+                entry["inverted"] = True
+        elif entry["kind"] == "local_zero":
+            entry = {"kind": "constant_bit", "ast_path": path, "value": 1}
+        else:
+            entry["value"] ^= 1
+        result.append(entry)
+    return result
+
+
+def compose(node, path, resolve, raw, declared, depth=0, package=None, enable_complement=False):
     """Return origins in relative LSB order and the enclosing operation stages."""
     require(depth < MAX_DEPTH, "packed_composition_depth")
     require(isinstance(node, dict), "malformed_packed_rhs")
@@ -62,7 +83,7 @@ def compose(node, path, resolve, raw, declared, depth=0, package=None):
                 "unsupported_packed_concatenation")
         origins, stages = [], []
         for i in reversed(range(len(operands))):
-            bits, steps = compose(operands[i], f"{path}/operands/{i}", resolve, raw, declared, depth + 1, package)
+            bits, steps = compose(operands[i], f"{path}/operands/{i}", resolve, raw, declared, depth + 1, package, enable_complement)
             origins.extend(bits)
             stages.extend(steps)
             require(len(origins) <= n, "packed_concatenation_width")
@@ -77,7 +98,7 @@ def compose(node, path, resolve, raw, declared, depth=0, package=None):
         repeats = int(count["value"])
         require(1 <= repeats <= n and ("constant" not in count or count["constant"] == count["value"]),
                 "packed_replication_count")
-        bits, stages = compose(repeated, path + "/concat", resolve, raw, declared, depth + 1, package)
+        bits, stages = compose(repeated, path + "/concat", resolve, raw, declared, depth + 1, package, enable_complement)
         require(len(bits) * repeats == n, "packed_replication_width")
         return bits * repeats, [*stages, {"ast_path": path, "mode": "replicate",
                                          "count": repeats, "result_type": node["type"]}]
@@ -91,16 +112,23 @@ def compose(node, path, resolve, raw, declared, depth=0, package=None):
         source = packed_shape(argument)
         require(width(source) == n and source[3] == typ[3] and typ[2] == SIGN_CAST[callee],
                 "packed_signedness_call_type_disagreement")
-        origins, stages = compose(argument, path + "/arguments/0", resolve, raw, declared, depth + 1, package)
+        origins, stages = compose(argument, path + "/arguments/0", resolve, raw, declared, depth + 1, package, enable_complement)
         return origins, [*stages, {"ast_path": path, "mode": callee, "result_type": node["type"]}]
+    if name == "UnaryOp" and enable_complement and node.get("op") == "BitwiseNot":
+        operand = node.get("operand")
+        require(isinstance(operand, dict), "malformed_packed_complement")
+        source = packed_shape(operand)
+        require(width(source) == n and source[2:] == typ[2:], "packed_complement_type_disagreement")
+        bits, stages = compose(operand, path + "/operand", resolve, raw, declared, depth + 1, package, enable_complement)
+        return complement(bits, path), [*stages, {"ast_path": path, "mode": "bitwise_not", "result_type": node["type"]}]
     require(name == "Conversion" and isinstance(node.get("operand"), dict), "unsupported_packed_rhs_node")
     operand = node["operand"]
-    origins, stages = compose(operand, path + "/operand", resolve, raw, declared, depth + 1, package)
+    origins, stages = compose(operand, path + "/operand", resolve, raw, declared, depth + 1, package, enable_complement)
     mode, positions = apply(origins, packed_shape(operand), typ, ZERO)
     return positions, [*stages, {"ast_path": path, "mode": mode, "result_type": node["type"]}]
 
 
-def audit_packed_casts(ast, index, rows):
+def audit_packed_casts(ast, index, rows, *, enable_complement=False):
     resolver = SignalResolver(ast, index)
     raw, declared = raw_layouts(index), layouts(index)
     parameters = package_bounds(ast)
@@ -127,7 +155,8 @@ def audit_packed_casts(ast, index, rows):
                 return resolver.resolve_exact(owner, expr)
 
             target = endpoint(lhs, resolve, raw)
-            origins, stages = compose(rhs, path + "/right", resolve, raw, declared, package=package)
+            origins, stages = compose(rhs, path + "/right", resolve, raw, declared, package=package,
+                                     enable_complement=enable_complement)
             positions = [{"target_bit": dst, "origin": dict(src)}
                          for dst, src in zip(target["bits_lsb_first"], origins, strict=True)]
         except Unsupported as exc:
