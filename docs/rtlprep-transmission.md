@@ -1244,3 +1244,18 @@ conditions du pilote factoriel, les dettes d'abstention et
 les limites de RVFI. Au-delà des profils étudiés, l'asynchrone
 et la généralisation des preuves restent ouverts. La feuille
 de route A–K reste la référence pour les autres dettes.
+
+## 10 décembre 2026 — reprise du moteur et conversions (#292)
+
+La [#291 certifiée](https://github.com/Antoine310/scientist_parseur/pull/291#issuecomment-7571048889)
+est la base de cette campagne. Le [contrat des trois lots](pilotage-moteur-conversions.md)
+réserve deux IP OpenTitan avant adaptation. Les trois entrées
+exactes du #180 se réconcilient avec leurs empreintes.
+Onze sites littéraux sur 160 reçoivent une caractérisation
+par étapes. Treize coordonnées locales dans le cœur et
+résidus de 149 sites cœur et 15 ALU. Cinq tests ciblés
+réussis. Slang 12.1 extrait quatre admissions et un refus
+dans la fixture. Verilator 5.040 observe cinq valeurs de
+port conformes aux attendus de la fixture. CI et audit à
+consigner. Le prochain jalon compose des positions issues
+de sélections, concaténations et conversions.
