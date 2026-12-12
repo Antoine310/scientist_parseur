@@ -166,13 +166,8 @@ module writer_case_probe_pr182 #(parameter int CLUSTER = 0, PULP = 0);
     #1ns;
     $display("FSM_HOLD %0d %0d %0d %0d", probe_rst_n, probe_clk, old_q, dut.ctrl_fsm_cs);
   endtask
-  task automatic writer_nba_sample(input int probe_id);
-    logic [4:0] old_q, sampled_d;
-    logic [25:0] controls;
-    #1ns;
-    old_q = dut.ctrl_fsm_cs;
-    sampled_d = dut.ctrl_fsm_ns;
-    controls = {
+  function automatic logic [25:0] writer_readings();
+    return {
       dut.branch_in_id, dut.branch_taken_ex_i, dut.csr_status_i, dut.data_err_i,
       dut.data_load_event_i, dut.debug_mode_q, dut.debug_req_pending, dut.debug_single_step_i,
       dut.dret_insn_i, dut.ebrk_force_debug_mode, dut.ebrk_insn_i, dut.ecall_insn_i,
@@ -180,6 +175,31 @@ module writer_case_probe_pr182 #(parameter int CLUSTER = 0, PULP = 0);
       dut.illegal_insn_i, dut.instr_valid_i, dut.irq_req_ctrl_i, dut.is_fetch_failed_i,
       dut.is_hwlp_body, dut.jump_in_dec, dut.mret_insn_i, dut.trigger_match_i, dut.uret_insn_i, dut.wfi_active
     };
+  endfunction
+  task automatic equal_value_event(input int probe_id, phase, input logic next_clk, next_reset);
+    logic old_clk, old_reset;
+    logic [4:0] old_q, old_d;
+    logic [25:0] controls;
+    #1ns;
+    old_clk = probe_clk;
+    old_reset = probe_rst_n;
+    old_q = dut.ctrl_fsm_cs;
+    old_d = dut.ctrl_fsm_ns;
+    controls = writer_readings();
+    probe_clk = next_clk;
+    probe_rst_n = next_reset;
+    #1ns;
+    $display("WRITER_EVENT %0d %0d %0d %0d %0d %0d %0d %0d %0d %0d %026b",
+             probe_id, phase, old_clk, old_reset, old_q, old_d,
+             probe_clk, probe_rst_n, dut.ctrl_fsm_cs, dut.ctrl_fsm_ns, controls);
+  endtask
+  task automatic writer_nba_sample(input int probe_id);
+    logic [4:0] old_q, sampled_d;
+    logic [25:0] controls;
+    #1ns;
+    old_q = dut.ctrl_fsm_cs;
+    sampled_d = dut.ctrl_fsm_ns;
+    controls = writer_readings();
     probe_clk = 1;
     #1ns;
     $display("WRITER_NBA %0d %0d %0d %0d %0d %026b",
@@ -244,6 +264,43 @@ module writer_case_probe_pr182 #(parameter int CLUSTER = 0, PULP = 0);
       state_edge_sample();
       state_hold_sample(0);
       state_hold_sample(1);
+      $finish;
+    end
+    if ($test$plusargs("writer_equal_cycle_probe")) begin
+      illegal_input = 0;
+      debug_req = 0;
+      irq_wakeup = 0;
+      branch_taken = 0;
+      ex_valid = 0;
+      trigger = 0;
+      load_event = 0;
+      data_err = 0;
+      fetch_failed = 0;
+      for (int probe_id = 0; probe_id < 4; probe_id++) begin
+        probe_clk = 0;
+        probe_rst_n = 0;
+        fetch = 0;
+        instr_valid = 0;
+        id_ready = 0;
+        single_step = 0;
+        flush_dispatch = '0;
+        decoded_controls = '0;
+        state_edge_sample();
+        probe_rst_n = 1;
+        fetch = 1;
+        state_edge_sample();
+        state_edge_sample();
+        state_edge_sample();
+        instr_valid = 1;
+        id_ready = 1;
+        single_step = probe_id[0];
+        decoded_controls[0] = probe_id < 2;
+        flush_dispatch[7] = probe_id >= 2;
+        equal_value_event(probe_id, 0, 1, 1);
+        equal_value_event(probe_id, 1, 0, 1);
+        equal_value_event(probe_id, 2, 0, 0);
+        equal_value_event(probe_id, 3, 0, 1);
+      end
       $finish;
     end
     if ($test$plusargs("writer_nba_probe")) begin

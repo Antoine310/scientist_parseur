@@ -1173,6 +1173,29 @@ jobs:
           test -f "${refs[0]}"
           python -m scripts.run_controller_nba_pr197 --out reports/pr197 --reference "${refs[0]}" --reports-root reports
 
+      - name: PR294 isolated DECODE register events and modeled writer identities
+        env:
+          OBJCACHE: ''
+          MAKEFLAGS: 'CFG_LDFLAGS_VERILATED='
+        run: |
+          set -euo pipefail
+          python -m pytest -q tests/test_register_event_correspondence.py tests/test_writer_nba_correspondence_pr198.py
+          refs=(reports/pr80/run-*/reference/run-*/diagnostics.result.json)
+          last=(reports/pr196/run-*/summary.json)
+          register=(reports/pr197/run-*/summary.json)
+          test "${#refs[@]}" -eq 1 && test "${#last[@]}" -eq 1 && test "${#register[@]}" -eq 1
+          core=$(python -c 'import json,sys; from pathlib import Path; print(Path(json.load(open(sys.argv[1]))["core_reference_report"]).parent)' "${refs[0]}")
+          python -m scripts.run_decode_register_events --core "$core/static" --official "$core/official_sources" --last "${last[0]}" --register "${register[0]}" --out reports/pr294
+
+      - name: Preserve observed register events and modeled writer receipts
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-decode-register-events
+          if-no-files-found: error
+          path: |
+            reports/pr294/*.json
+            reports/pr294/*.log
+
       - name: PR198 compare modeled DECODE last writes to unforced NBA samples
         run: |
           set -euo pipefail
