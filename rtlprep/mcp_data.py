@@ -27,6 +27,7 @@ from .non_selection_query import load_catalog as load_non_selection_catalog
 from .non_selection_query import query_catalog as query_non_selection_catalog
 from .writer_pair_query import load_pair_catalog, query_pair_catalog
 from .evidence_catalog import load_catalog as load_evidence_catalog, query_catalog as query_evidence_catalog
+from .evidence_catalog import read_metric as read_evidence_metric
 from .census_query import _load as _load_with_digest
 from .member_query import (MAX_GRAPH_BYTES as MEMBER_GRAPH_BYTES, member_summary,
                            query_members)
@@ -594,6 +595,12 @@ class ReadOnlyRtl:
             raise ValueError("Catalogue de résultats non configuré")
         return query_evidence_catalog(self.evidence_catalog, design=design, kind=kind,
                                       item_id=item_id, limit=limit, offset=offset)
+
+    def evidence_metric(self, *, item_id: str, metric: str, kind: str, revision: str, scope: str):
+        if self.evidence_catalog is None:
+            raise ValueError("Catalogue de résultats non configuré")
+        return read_evidence_metric(self.evidence_catalog, item_id=item_id, metric=metric,
+                                    kind=kind, revision=revision, scope=scope)
 
     def writer_pairs(self, target: str | None = None, ast_path: str | None = None,
                      status: str | None = None, limit: int = 20, offset: int = 0,
