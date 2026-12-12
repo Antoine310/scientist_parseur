@@ -2,6 +2,7 @@
 from collections import Counter
 
 from .active_hierarchy import hierarchy
+from .array_identities import direct_arrays
 from .array_dependencies import Unsupported, layouts
 from .bit_widths import width
 from .capture_omissions import at
@@ -126,6 +127,9 @@ def supplement(ast, objects, rows, families, views):
         row.update(representation="represented", reason=reason)
         row["locators"].append({"view": "structure", "pointer": "/" + key})
 
+    if "instance_array" in families:
+        for disposition in direct_arrays(ast, objects, rows):
+            record(*disposition)
     if "index" in views:
         catalog = instance_catalog(ast)
         scopes, selectors = hierarchy(ast, catalog, objects)
