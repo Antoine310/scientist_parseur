@@ -96,3 +96,16 @@ sélections du bus. L'ordre des objets JSON ne doit rien changer. Refuser
 les indices dupliqués, absents, le broadcast sans témoin de découpage,
 les tableaux imbriqués et les homonymes ambigus. Aucun succès global de
 l'index ou du graphe n'est déduit de ces chemins.
+
+## #308 — oracle préalable de valeur
+
+Rattacher au complément de compressed_decoder.sv:719 (affectation
+ligne 708) une propriété observable sur le port, dans la configuration
+épinglée de #301. C.J produit JAL x0, donc bit de destination 7 nul
+pour les 2 048 encodages 0xa001 | (n << 2). L'origine statique est
+l'inverse du bit 15, toujours à un sur ce domaine. Le modèle constant
+zéro est indiscernable, la polarité opposée doit diverger 2 048 fois.
+Un bit 7 observé muté doit produire un contre-exemple local, une trace
+incomplète ou une provenance incorrecte doit empêcher la qualification.
+Ne déduire ni exécution interne, ni influence, ni couverture des deux
+polarités, ni preuve formelle. Laisser inchangée la présence.
