@@ -109,3 +109,16 @@ Un bit 7 observé muté doit produire un contre-exemple local, une trace
 incomplète ou une provenance incorrecte doit empêcher la qualification.
 Ne déduire ni exécution interne, ni influence, ni couverture des deux
 polarités, ni preuve formelle. Laisser inchangée la présence.
+
+## #309 — oracle préalable des événements
+
+Sur sampled_nba_paths, démarrer 32 essais selon q initial et quatre
+contrôles binaires. Cinq phases par essai. Mise en place des données,
+front montant isolé (late ? second_data : early ? first_data : q),
+front descendant sans écriture, assertion asynchrone isolée (q=0),
+désassertion sans écriture. Attendre 32 observations par occurrence
+d'événement et 96 contrôles sans déclenchement distincts. Vérifier
+l'ordre, la continuité et la stabilité aux fronts. Refuser fronts
+simultanés, contrôles instables, phases dupliquées et jeux incomplets.
+Une mutation de la sortie doit rester détectable. Aucune visibilité
+directe des écritures internes ni généralisation aux courses.
