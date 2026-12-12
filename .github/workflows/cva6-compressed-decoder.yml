@@ -273,6 +273,23 @@ jobs:
                            for name in ("fixture", "repeat")]
           assert all(first[k] == second[k] for k in ("configuration_id", "reference_population_sha256", "items", "families"))
           PY
+      - name: Compare repeated completeness reports on their exact population
+        run: |
+          python -m pytest -q tests/test_completeness_delta.py
+          python -m rtlprep completeness-diff reports/completeness-fixture/completeness.json reports/completeness-repeat/completeness.json --out reports/completeness-delta.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          delta = json.loads(Path("reports/completeness-delta.json").read_bytes())
+          assert not delta["changes"] and delta["population"] > 0
+          assert sum(f["observed"] for f in delta["families"].values()) == delta["population"]
+          PY
+      - name: Preserve the unchanged-population comparison receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-completeness-delta
+          if-no-files-found: error
+          path: reports/completeness-delta.json
       - name: Preserve the independent denominator and the bound engine views
         uses: actions/upload-artifact@v4
         with:

@@ -1450,3 +1450,15 @@ et [#301](https://github.com/Antoine310/scientist_parseur/pull/301#issuecomment-
 sont permanents. La prochaine mesure doit comparer deux
 états du moteur sur la même population exacte, puis
 qualifier les connexions et les scopes encore partiels.
+
+## 11 décembre 2026 — préparation des lots #304–309
+
+Les [trois lots suivants](completude-lots-304-309.md)
+partent des connexions partielles et des familles sans
+adaptateur identifiées par la campagne de complétude.
+La #304 ouvre le premier lot avec une comparaison
+exacte des dispositions sur une même configuration.
+Une suppression de reçu apparaît à dénominateur
+constant. Un autre profil ou un inventaire modifié
+est refusé. Les cinq jalons suivants sont préparés
+par contrat. CI et audit de ce comparateur à consigner.

@@ -1,0 +1,54 @@
+# Trois lots après la mesure de complétude v1
+
+Le moteur reste la priorité. Les expériences de
+représentation reprennent les inventaires et la qualification
+acquis. Les numéros donnent un ordre de travail indicatif.
+Chaque nouvelle admission doit conserver sa provenance,
+ses prémisses, ses contrôles négatifs et son dénominateur.
+
+| Lot | PR cibles | Contrat et critères de sortie |
+| --- | --- | --- |
+| Mesurer le progrès et rapprocher les ports | #304–305 | Comparer deux mesures du **même profil et de la même population**. Expliquer par occurrence chaque transition de présence et de fidélité. Pour les ports, commencer par les constantes et les liaisons ouvertes, puis les sélections fixes. Exiger une déclaration de port résolue, une direction et la borne exacte. La référence garde les branchements même quand le graphe ne produit aucune arête. |
+| Rendre explicite toute hiérarchie active | #306–307 | Recenser les branches et itérations avec et sans instance enfant. Traiter un sous-ensemble reproductible de `InstanceArray` selon les données disponibles. Prévoir des cas négatifs avec indice ambigu, bloc inactif, tableaux imbriqués et identités homonymes. Confronter chemins et cardinalités à un second frontend avant extension à un autre CPU. |
+| Qualifier les faits de valeur et d'événement | #308–309 | Relier la preuve ou l'observation à l'occurrence, à la propriété et à la configuration exactes. Commencer par une relation de bits binaires et un échantillonnage sur événement isolé. Exercer des prémisses manquantes, une valeur mutée et les événements simultanés. Différencier statuts de présence, preuve locale et contre-exemple. |
+
+## Base de mesure
+
+Le décodeur CVA6 et le compteur OpenTitan fournissent six
+et huit connexions partielles dans la première mesure.
+Leurs cinq instances sont rapprochées entre Slang et
+Verilator. Les populations restent distinctes. Les
+paramètres, conversions, événements et branches restent
+visibles dans l'inventaire, y compris les familles dont la
+première version ne rapproche pas encore les sorties du moteur.
+
+Les suites doivent détecter deux régressions distinctes.
+L'une perd une disposition pour une occurrence existante.
+L'autre change le profil ou le dénominateur de référence.
+Le premier cas doit signaler l'omission à identité constante.
+Le second impose une nouvelle comparaison scientifique et
+la conservation de la référence précédente.
+
+## Évaluation IA
+
+Un nouvel essai peut reprendre une vue quand le contrat
+moteur a gelé sa portée. L'ancienne évaluation reste une
+référence sur son moteur exact. Les questions réservées
+suivantes doivent permettre de distinguer les défauts de
+sélection et de représentation des erreurs du modèle,
+en conservant RTL brut et recherche textuelle.
+
+## Premier jalon du lot ports
+
+La commande compare les dispositions sous configuration
+et empreinte d'inventaire exactes.
+
+```bash
+python -m rtlprep completeness-diff avant/completeness.json après/completeness.json --out delta.json
+```
+
+Le résultat conserve les matrices de transition par
+famille, les identités modifiées, les refus des vues
+et les deux empreintes des fichiers. Les déplacements
+de pointeurs dans les vues et la vérité des propriétés
+restent hors de cette comparaison de dispositions.
