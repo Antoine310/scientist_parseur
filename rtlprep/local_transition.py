@@ -51,3 +51,24 @@ def predict(bound, values):
     value = evaluate(writes[0]["rhs"], values, scalar) if writes else prior
     return {"pre": prior, "post": value, "path_index": i,
             "modeled_writer_line": writes[0]["source"]["line"] if writes else None}
+
+
+def isolated_edge(bound, before, after):
+    """Single transition of one event pin. State and ordinary data are sampled before."""
+    item, scalar = bound
+    events = item["events"]
+    require(1 <= len(events) <= 2 and len({e["signal"] for e in events}) == len(events)
+            and all(e["edge"] in ("PosEdge", "NegEdge") for e in events), "unsupported_events")
+    pins = {e["signal"] for e in events}
+    require(set(before) == set(after) and pins <= before.keys(), "incomplete_boundary")
+    changes = [p for p in pins if read_bit(before, p) != read_bit(after, p)]
+    require(len(changes) == 1, "need_one_event_change")
+    target = item["target"]
+    for pin in before.keys() - pins - {target}:
+        require(read_bit(before, pin) == read_bit(after, pin), "unstable_boundary")
+    event, = [e for e in events if e["signal"] == changes[0]]
+    prior = read_bit(before, target)
+    if after[changes[0]] != int(event["edge"] == "PosEdge"):
+        return {"pre": prior, "post": prior, "event": None, "modeled_writer_line": None}
+    sampled = {**before, changes[0]: after[changes[0]]}
+    return {**predict(bound, sampled), "event": event}

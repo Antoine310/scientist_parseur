@@ -1671,3 +1671,13 @@ voisin indépendant est conservé. Sept tests ciblés réussis. Conditions
 ET, OU et négation logiques binaires, profondeur bornée, même une
 entrée masquée manquante est refusée. Suite, reset isolé de prim_count.
 Parent 02db3318e288f8a69a9ada7189fb4c1efe13e281. CI, archives et certificat à suivre sur la PR.
+
+## #321 — Confronter le reset asynchrone de prim_count aux transitions isolées
+
+PR31-EVENT-01. Table de 32 cas de frontière, y compris hypothétiques,
+distincte des 128 observations Verilator sur 16 trajectoires de prim_count.
+Entrée err_d toujours nulle aux fronts de capture hors reset. La copie
+et une constante zéro restent indiscernables dans ces observations.
+Huit tests ciblés réussis. Aucune injection de faute ou conclusion CDC.
+Suite, consultation MCP avec prémisses et provenance.
+Parent e5008861a86b5c78b95f2c7a3624e59746bc4c7b. CI, archives et certificat à suivre sur la PR.
