@@ -1173,3 +1173,15 @@ L'enum ne change aucune réponse structurée à instruction
 égale. Le [rapport](pilotage-citations-abstention.md#résultat-apparié-du-pilote-factoriel)
 décrit les échecs de composition et les limites. La CI et
 le contre-audit du commit final restent à consigner.
+
+## 10 décembre 2026 — lecture bornée des métriques (#286)
+
+Le [rapport du lot précédent](pilotage-citations-abstention.md)
+reste certifié sur la #285. Le nouveau
+[journal des trois lots](pilotage-metriques-filtre.md) commence
+par une lecture exacte d'une métrique depuis une fiche. Les
+gardes de type, révision RTL et portée sont vérifiées avant de
+lire la valeur. Un zéro présent, une fiche absente, un champ
+absent et une incompatibilité sont distingués. Le Cloud a
+exécuté quatre tests ciblés. CI et audit à consigner. Le prochain
+jalon vérifie la même lecture via la CLI et MCP.

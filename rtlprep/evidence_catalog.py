@@ -106,3 +106,27 @@ def query_catalog(loaded, *, design=None, kind=None, item_id=None, limit=20, off
     if end < len(matches):
         page["next_offset"] = end
     return deepcopy(page)
+
+
+def read_metric(loaded, *, item_id, metric, kind, revision, scope):
+    """Read one recorded metric under exact RTL, evidence kind and scope guards."""
+    require(text(item_id, 128) and text(metric, 128), "invalid metric selector")
+    require(text(kind, 64) and kind in VERDICTS and hex_digest(revision, 40) and text(scope),
+            "invalid metric guards")
+    catalog, digest = loaded
+    result = {
+        "schema_version": 1, "catalog_sha256": digest, "state": "item_absent", "value": None,
+        "query": {"item_id": item_id, "metric": metric, "kind": kind, "revision": revision, "scope": scope},
+    }
+    item = next((entry for entry in catalog["items"] if entry["id"] == item_id), None)
+    if item is None:
+        return result
+    expected = {"kind": kind, "revision": revision, "scope": scope}
+    actual = {"kind": item["kind"], "revision": item["subject"]["revision"], "scope": item["scope"]}
+    mismatches = [field for field in expected if expected[field] != actual[field]]
+    if mismatches:
+        return {**result, "state": "guard_mismatch", "mismatched_guards": mismatches}
+    evidence = {key: item[key] for key in ("subject", "kind", "verdict", "scope", "assumptions", "limits", "provenance")}
+    if metric not in item["metrics"]:
+        return {**result, "state": "metric_absent", "evidence": deepcopy(evidence)}
+    return {**result, "state": "recorded", "value": item["metrics"][metric], "evidence": deepcopy(evidence)}
