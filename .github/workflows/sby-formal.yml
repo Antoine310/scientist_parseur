@@ -74,6 +74,13 @@ jobs:
           assert traces and all(Path(p).is_file() for p in traces), report
           print("BUGGY_COUNTEREXAMPLE_DETECTED", traces)
           PY
+      - name: Check two symbolic guard-chain transitions and priority mutant
+        run: python -m scripts.prove_guard_chain reports/guard-chain-sat
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-guard-chain-sat
+          if-no-files-found: error
+          path: reports/guard-chain-sat/
       - name: PR96 independent modular addition model (Z3)
         run: python -m scripts.prove_addition_pr96 --out reports/pr96-formal
 

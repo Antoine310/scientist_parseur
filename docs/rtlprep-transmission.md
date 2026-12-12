@@ -1623,3 +1623,23 @@ supplémentaires sont uniquement modélisés. Trois tests ciblés réussis,
 dont mutation du second front. Pas de conclusion sur les délais physiques
 ni sur le writer exécuté. Suite, contrôle formel local indépendant.
 Parent a449c2570b5b163d31ee0f143ddf117e8169fdab. CI, archives et certificat à suivre sur la PR.
+
+| PR | Head | Arbre | Run initial |
+|---|---|---|---|
+| #310 | 584b0f014a36ad44d5a83598ebebd18c90311ff0 | bc5065688c5fecc597088cbd011f9b3479821bdf | 49004746634 |
+| #311 | 868b6a0b752f62a6557c930eb9f128a18f2a284d | a673be706ec26e52bae16254bb58aaf66cdec523 | 49004870386 |
+| #312 | e6cb94f7d95af18adb9bbd989b1035df4f731c17 | 7d05281fc071fdea85f07fde9a758df1d92d7eab | 49004982511 |
+| #313 | 6d04891d15ecd29bc1a39b970bcbc62b21f8daa9 | 5ce41c7f6619f08ac3d6690f10e0f957a23c1aff | 49005088536 |
+| #314 | 05fdfaefb66eb91a5c9c19fee330e8fa30c36e37 | b34cf935230f958468059ee1d28a99ebb1b38845 | 49005267011 |
+| #315 | a449c2570b5b163d31ee0f143ddf117e8169fdab | 2222ae9dd284ba5a4ce2db98eef3ff21848a6597 | 49005411717 |
+| #316 | 34d44342f2d83a7e7f45b9501a17f5a984a9338d | e694edf715d92f39d6e14590bf94a5e5eb3f530e | 49005574376 |
+
+## #317 — Vérifier deux transitions symboliques et rejouer le contre-exemple de priorité
+
+Lot 2, contrôle 84598f7. Yosys 0.71+50, SAT sur trois états avec
+valid initialisé à zéro, Q et contrôles libres. Deux transitions sans
+discordance. Oracle inversé réfuté au premier front dans le témoin local.
+63 tests ciblés réussis. Preuve locale du RTL de test, aucune preuve
+du moteur ou du CPU. Revue A–K et quatre suites dans lots-moteur-310.md.
+Les heads et runs ci-dessus sont des identifiants, pas des certificats.
+Parent 34d44342f2d83a7e7f45b9501a17f5a984a9338d. CI, archives et certificat à suivre sur la PR.
