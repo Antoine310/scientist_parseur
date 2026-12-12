@@ -1643,3 +1643,11 @@ discordance. Oracle inversé réfuté au premier front dans le témoin local.
 du moteur ou du CPU. Revue A–K et quatre suites dans lots-moteur-310.md.
 Les heads et runs ci-dessus sont des identifiants, pas des certificats.
 Parent 34d44342f2d83a7e7f45b9501a17f5a984a9338d. CI, archives et certificat à suivre sur la PR.
+
+## #318 — Mesurer les refus globaux et inventorier les processus des deux IP OpenTitan
+
+Oracle 13a6844. Slang 12.1, SYNTHESIS. Sur 293 occurrences de prim_count
+et 314 de prim_packer, trois always_ff chacun, 6 et 11 écritures NBA.
+Premier refus global unsupported_scalar_member sur les deux IP, sans
+inférence d'absence. Six tests ciblés réussis. Suite, isolation des writers.
+Parent 4e18ffe40684591150c115aca94c089c7108e905. CI, archives et certificat à suivre sur la PR.
