@@ -346,6 +346,16 @@ jobs:
             reports/packed-complement/summary.json
             reports/packed-complement/*/simulation.log
             reports/packed-complement/*/simulation-build.log
+      - name: Bind C.J port observations to one complement and its exact domain
+        run: |
+          python -m pytest -q tests/test_completeness_observations.py
+          python -m scripts.qualify_value upstream_cva6 reports/completeness-transfer/cva6/slang reports/packed-complement reports/value-observation.json
+      - name: Preserve scoped fidelity transition
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-value-observation
+          if-no-files-found: error
+          path: reports/value-observation.json
       - name: Check resolved scalar NBA paths against sampled register phases
         env:
           OBJCACHE: ''
