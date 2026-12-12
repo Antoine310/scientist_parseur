@@ -59,8 +59,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-root", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--ppc", action="store_true", help="add the rotating PPC profiles")
     args = parser.parse_args()
-    simulate(args.source_root.resolve(), args.out.resolve())
+    from scripts.oracle_opentitan_ppc_sim import profiles
+
+    simulate(args.source_root.resolve(), args.out.resolve(), extra=profiles() if args.ppc else ())
 
 
 if __name__ == "__main__":

@@ -1034,3 +1034,16 @@ l'index et le payload hors contrat. Les trois perturbations de
 grant sont refusées. La première compilation du banc pointait
 une dépendance de paquet manquante. Les unités ont été ajoutées
 explicitement dans leur ordre épinglé. CI et audit à consigner.
+
+## 9 décembre 2026 — chronologie PPC OpenTitan (#277)
+
+Les trois profils PPC ajoutent 68 vecteurs. L'oracle de
+rotation par position de recherche retrouve 56 sélections,
+12 blocages valides et 44 grants. Les traces montrent la
+rétention du candidat bloqué quand une requête d'indice plus
+faible arrive, la rotation après acceptation, le retour en
+début de liste et le reset dirigé. Les 595 vecteurs fixes
+sont rejoués dans la même campagne. Les six mutations de
+grant sont refusées. Cinq tests ciblés passent. CI et audit à
+consigner. La suite formalise la relation entre le masque
+physique et la position de recherche.
