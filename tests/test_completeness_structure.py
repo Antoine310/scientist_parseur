@@ -30,3 +30,23 @@ def test_refuse_constant_disagreement_and_fake_output():
         bind(PORT, expr=expr)
     with pytest.raises(Unsupported, match="output_adapter"):
         bind({**PORT, "direction": "Out"}, expr=expr)
+
+
+def test_reject_inactive_and_duplicate_scope_names():
+    from rtlprep.active_hierarchy import hierarchy
+
+    def block(name, inactive=False):
+        return dict(kind="GenerateBlock", name=name, isUninstantiated=inactive, members=[])
+
+    blocks = [block("same"), block("same"), block("dead", True), block("ok")]
+    top = dict(kind="Instance", name="t", body=dict(members=blocks))
+    scopes, _ = hierarchy({"design": {"members": [top]}}, {id(top): ("t", None, ())},
+                          {id(b): i for i, b in enumerate(blocks)})
+    assert scopes == {3: {"path": "t.ok", "owner": "t", "branch": None}}
+
+
+def test_constant_tag_without_lexical_identity_is_insufficient():
+    expr = dict(kind="ElementSelect", type="logic",
+                selector=dict(kind="NamedValue", type="integer", constant="0", symbol="77 k"))
+    with pytest.raises(Unsupported, match="unverified_iteration_selector"):
+        bind(PORT, expr=expr)

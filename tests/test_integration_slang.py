@@ -458,3 +458,33 @@ def test_real_port_bindings(tmp_path):
     }
     assert [r["structure_refusal"] for r in report["items"] if "structure_refusal" in r] == ["nonliteral_selection"]
     assert sum(f["binding"] == "no_serialized_expression" for f in facts.values()) == 2
+
+
+@pytest.mark.skipif(shutil.which("verilator") is None, reason="Verilator non installé")
+def test_real_leaf_scopes(tmp_path):
+    import json
+    from rtlprep.completeness import measure, run
+    from rtlprep.runner import run_command
+    from scripts.check_structural_details import load, scope_paths
+
+    top = "active_scopes"
+    source = ROOT / "tests/fixtures/active_scopes.sv"
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(json.dumps({"top": top, "sources": [str(source)]}))
+    out = tmp_path / "scopes"
+    assert run(load_design(manifest), ROOT, out, 60, structural_details=True)[0] == "passed"
+    xml = out / "check.xml"
+    assert run_command(["verilator", "-Wno-DEPRECATED", "--xml-only", "--xml-output", str(xml), "--top", top, str(source)],
+                       "xml", out, 60)["status"] == "passed"
+    facts = load(out / "rtl_structure.json")
+    scope_paths(xml, top, facts, {"odd", "odd[1]", "odd[3]", "odd[1].live", "odd[3].live",
+                                 "even", "even.lane", "even.lane[0]", "even.lane[2]"})
+    assert len(facts) == 9
+    ast = load(out / "elaborated_ast.json")
+    parent, = [node for node in ast["design"]["members"] if node.get("name") == top]
+    loop, = [node for node in parent["body"]["members"] if node.get("name") == "odd"]
+    params = [p for block in loop["members"] for p in block.get("members", []) if p["kind"] == "Parameter"]
+    params[0]["value"] = params[1]["value"]
+    rows, views = measure(ast, top, "fixture", str, structural_details=True)
+    assert len(views["structure"]) == 4
+    assert sum(r.get("structure_refusal") == "unresolved_generate_identity" for r in rows["items"]) == 5

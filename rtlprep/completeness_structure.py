@@ -1,6 +1,7 @@
 """Optional occurrence-level structure, independent of historical graph edges."""
 from collections import Counter
 
+from .active_hierarchy import hierarchy
 from .array_dependencies import Unsupported, layouts
 from .bit_widths import width
 from .capture_omissions import at
@@ -12,7 +13,7 @@ from .symbols import SignalResolver
 from .typed_layout import raw_layouts
 
 
-def binding(connection, path, context, resolve, raw, declared):
+def binding(connection, path, context, resolve, raw, declared, lexical=None):
     instance, parent, ports, addresses, uses, objects = context
     port = connection.get("port")
     require(isinstance(port, dict) and port.get("kind") == "Port", "missing_port")
@@ -47,6 +48,18 @@ def binding(connection, path, context, resolve, raw, declared):
     def lookup(node):
         return resolve(parent, node)
 
+    selector = expr.get("selector")
+    if (expr["kind"] == "ElementSelect" and isinstance(selector, dict)
+            and selector.get("kind") == "NamedValue" and selector.get("type") == "integer"):
+        token = selector.get("symbol")
+        source = (lexical or {}).get(token) if isinstance(token, str) else None
+        require(source and source["index"] >= 0 and selector.get("constant") == str(source["index"]),
+                "unverified_iteration_selector")
+        result["selector"] = {"ast_path": path + "/selector", "parameter_id": source["parameter_id"],
+                              "index": source["index"]}
+        # Reuse the fixed-position validator only after exact lexical resolution.
+        expr = {**expr, "selector": {"kind": "IntegerLiteral", "type": "int",
+                                     "value": str(source["index"])}}
     if expr["kind"] == "Conversion":
         operand = expr["operand"]
         require(width(shape(operand)) == width(formal)
@@ -61,8 +74,7 @@ def binding(connection, path, context, resolve, raw, declared):
     return {**result, "binding": "binary_coordinates", "actual_lsb_first": bits, "stages": stages}
 
 
-def connections(ast, objects, rows, index):
-    catalog = instance_catalog(ast)
+def connections(ast, objects, rows, index, catalog, selectors):
     resolver = SignalResolver(ast, index)
     raw, declared = raw_layouts(index), layouts(index)
     contexts = {}
@@ -89,7 +101,8 @@ def connections(ast, objects, rows, index):
         try:
             require(contexts[owner][1] and path.rsplit("/", 1)[0] == owner + "/connections",
                     "unresolved_instance_parent")
-            fact = binding(at(ast, path), path, contexts[owner], resolver.resolve_exact, raw, declared)
+            fact = binding(at(ast, path), path, contexts[owner], resolver.resolve_exact, raw, declared,
+                           selectors.get(id(at(ast, owner))))
         except Unsupported as exc:
             yield row, None, str(exc)
         else:
@@ -114,5 +127,12 @@ def supplement(ast, objects, rows, families, views):
         row["locators"].append({"view": "structure", "pointer": "/" + key})
 
     if "index" in views:
-        for disposition in connections(ast, objects, rows, views["index"]):
+        catalog = instance_catalog(ast)
+        scopes, selectors = hierarchy(ast, catalog, objects)
+        for row in rows:
+            if row["outside_reason"] or row["family"] not in ("generate_scope", "generate_loop", "generate_iteration"):
+                continue
+            fact = scopes.get(row["id"])
+            record(row, fact, "active_generate_path" if fact else "unresolved_generate_identity")
+        for disposition in connections(ast, objects, rows, views["index"], catalog, selectors):
             record(*disposition)

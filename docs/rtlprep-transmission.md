@@ -1487,3 +1487,17 @@ ni influence, ni preuve de comportement. 9 tests ciblés réussis après
 correction d'un accès dictionnaire sur adresse inconnue. CI et certification
 différentielle à suivre sur la PR. Prochaine étape, identité des itérations
 avec et sans enfant. Dettes et dénominateurs antérieurs conservés.
+
+## #306 — hiérarchie active et indice lexical
+
+Parent #305 a042a2d, oracle aac7b1a. Même option --structural-details.
+Comparaison Slang 12.1 et Verilator 5.040 des chemins nommés du top,
+9/9 sur la fixture sans enfant, 5/5 sur prim_count. Itérations par valeur
+implicite liée à la source, jamais par rang. Deux d_i supplémentaires
+sur prim_count, désormais 8/8 structurels contre 6/8 en #305, CVA6 6/6
+inchangés. Seul un sélecteur entier concordant avec le symbole lexical
+et sa valeur est ajouté. Test initial bloqué par l'avertissement de
+dépréciation XML, désactivation ciblée de cet avertissement dans la fixture,
+puis 12 tests ciblés réussis et transfert vérifié. Les blocs absents de
+l'AST ne sont pas dénombrés. Aucun changement de fidélité ni de graphe.
+CI différentielle à suivre. Suite, tableaux d'instances.
