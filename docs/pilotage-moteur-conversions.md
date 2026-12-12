@@ -171,3 +171,55 @@ de la famille C.ADDI4SPN. Les 2 040 immédiats non nuls
 donnent le mot ADDI attendu. Les huit immédiats nuls
 sont signalés illégaux. Les autres familles de décompression
 et la faisabilité de leurs gardes restent hors essai.
+
+## Protocole de l'essai sur les deux IP réservées
+
+Le moteur est gelé sur le head du transfert CVA6 avant
+l'accès aux sources réservées. Les questions portent
+sur des faits vérifiables des deux IP, notamment l'état,
+le choix de données et les événements de mise à jour.
+Les questions de portée limitée incluent des réponses
+indéterminables dans l'unité fournie. Barème et questions
+sont gelés avant la première réponse du modèle.
+
+Comparer trois vues pour chaque question et le même
+profil RTL. La première donne le texte numéroté de l'IP.
+La deuxième donne l'index des symboles et des affectations
+ainsi que leurs positions. La troisième ajoute les arbres
+extraits et des résultats sémantiques du moteur lorsqu'ils
+sont disponibles. Les noms et localisations utilisent des
+formats identiques. Les hypothèses propres à chaque vue
+restent visibles. Les réponses et l'oracle sont gardés
+hors des paquets. Les omissions de contenu sont mesurées
+par vue.
+
+Le pilote réutilise Qwen 2.5 Coder 3B Instruct GGUF, le
+runtime et le seuil de calibration de la #285. Les mêmes
+consignes, plafonds, format de sortie, graine et absence
+de cache s'appliquent aux trois modalités. L'ordre est
+apparié et mélangé avec une graine publiée. Mesurer les
+tokens réellement consommés, le temps, l'exactitude,
+l'abstention et les citations valides et suffisantes.
+Publier les sorties y compris les refus et échecs.
+L'égalité porte sur les plafonds. Le nombre de tokens
+utilisés peut varier entre vues. L'essai porte sur deux IP
+publiques réservées au projet et un modèle. L'ablation de
+l'accès interactif à MCP reste un jalon distinct.
+
+Les 24 paquets couvrent huit questions, trois par modalité
+qui sont résolubles sur chacune des deux unités et deux
+questions sans réponse liée au timing physique. Les
+extraits bruts gardent les lignes 1–299 de `prim_packer`
+et 1–162 de `prim_count`. L'oracle fixe les valeurs et
+les groupes de citations séparément.
+
+Slang 12.1 élabore les deux configurations par défaut
+avec `SYNTHESIS` et les sources épinglées. La vue
+`prim_packer` est disponible. La construction de l'index
+de `prim_count` refuse `unproven_generate_instance_scope`.
+Ses quatre questions restent dans les trois modalités.
+Les huit paquets index/sémantique du compteur exposent
+le refus avec zéro ancre visible. Le moteur figé reste
+celui de la #295. Ce défaut constitue une dette de
+généralisation. Les scores devront séparer l'échec de
+disponibilité du raisonnement sur les vues disponibles.

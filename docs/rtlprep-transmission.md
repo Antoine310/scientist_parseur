@@ -1297,3 +1297,15 @@ compare 2 040 mots décompressés à l'encodage ISA et
 huit cas d'immédiat nul qualifiés illégaux. CI et audit à
 consigner. Le moteur de ce lot est figé avant ouverture
 du corpus réservé pour l'essai apparié.
+
+## 10 décembre 2026 — corpus réservé et protocole apparié (#296)
+
+Les huit questions et le barème source sont versionnés
+avant inférence. Les 24 paquets partagent les mêmes
+questions et plafonds. Le refus d'identité index du
+compteur OpenTitan est conservé dans les deux modalités
+qui dépendent du moteur. `prim_packer` fournit les trois
+vues. Quatre questions par unité, deux questions au total
+sur des données physiques absentes. Le moteur reste figé
+sur la #295 pour l'essai. Deux tests de protocole et la
+préparation Cloud réussissent. CI et audit à consigner.

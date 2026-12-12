@@ -1,0 +1,13 @@
+{
+  "scope": "manual_source_oracle_by_pinned_line_and_default_parameters",
+  "answers": {
+    "packer_data_bit":{"answer":3,"support":[["P:295"]]},
+    "packer_ready_boundary":{"answer":true,"support":[["P:291"],["P:299"]]},
+    "packer_flush_edge":{"answer":false,"support":[["P:213"],["P:217","P:218"]]},
+    "packer_physical_delay":{"answer":null,"support":[]},
+    "count_uncommitted_preview":{"answer":2,"support":[["C:93"],["C:124"],["C:162"]]},
+    "count_simultaneous":{"answer":1,"support":[["C:117"],["C:125"],["C:162"]]},
+    "count_registered_error":{"answer":false,"support":[["C:151"],["C:155"],["C:158"]]},
+    "count_physical_frequency":{"answer":null,"support":[]}
+  }
+}
