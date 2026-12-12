@@ -86,3 +86,13 @@ inactives, indice perdu ou ambigu. Sur les deux d_i d'OpenTitan,
 exiger l'identité lexicale du paramètre implicite et son accord avec
 la constante du sélecteur. Attendre cnt_d_committed[k][0,1] pour k
 dans {0,1}. Aucun autre changement de liaison attendu.
+
+## #307 — oracle préalable des tableaux
+
+Fixture array_bounds. Attendre sous le top deux tableaux et six chemins.
+Pour chaque bit j du bus data[2:0], les éléments sont down[3+j] et up[4-j].
+Confronter les noms des six entrées à Verilator aplati et les indices aux
+sélections du bus. L'ordre des objets JSON ne doit rien changer. Refuser
+les indices dupliqués, absents, le broadcast sans témoin de découpage,
+les tableaux imbriqués et les homonymes ambigus. Aucun succès global de
+l'index ou du graphe n'est déduit de ces chemins.
