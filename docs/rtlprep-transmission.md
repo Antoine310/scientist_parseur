@@ -1404,3 +1404,17 @@ Les 256 sorties concordent, tandis que le mutant
 sans polarité diverge sur les 256. CI et audit à
 consigner. Le prochain contrat représente les
 gardes et les phases d'écriture du registre.
+
+## 10 décembre 2026 — gardes et phases NBA scalaires (#302)
+
+Le nouveau rapprochement lit les chemins `register_flow`.
+Slang et Verilator réconcilient 160 paires de phases,
+dont 32 fronts montants et huit conflits de gardes
+à priorité locale. Les changements à horloge basse,
+fronts descendants et relâchements gardent Q. Les
+valeurs de port observées et les sites issus du modèle
+restent distincts. La simultanéité est refusée et la
+mutation de Q détectée. Cinq tests ciblés réussissent.
+CI et audit à consigner. Le prochain lot mesure la
+contribution des représentations sur un bloc réservé,
+avec une condition de recherche textuelle.

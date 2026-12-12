@@ -309,6 +309,21 @@ jobs:
             reports/packed-complement/summary.json
             reports/packed-complement/*/simulation.log
             reports/packed-complement/*/simulation-build.log
+      - name: Check resolved scalar NBA paths against sampled register phases
+        env:
+          OBJCACHE: ''
+          MAKEFLAGS: 'CFG_LDFLAGS_VERILATED='
+        run: |
+          python -m pytest -q tests/test_sampled_nba.py tests/test_register_event_correspondence.py
+          python -m scripts.run_sampled_nba --out reports/sampled-nba
+      - name: Preserve local phase observations and ordered writer receipts
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-sampled-nba
+          if-no-files-found: error
+          path: |
+            reports/sampled-nba/*.json
+            reports/sampled-nba/*.log
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''
