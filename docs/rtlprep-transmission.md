@@ -1205,3 +1205,12 @@ fenêtres. Les trois contrôles perturbés sont refusés.
 Les résultats sont limités à `AsyncOn=0` et aux tailles
 2, 3 et 4. CI et audit à consigner. Le prochain jalon
 traite séparément l'induction et les témoins.
+
+## 10 décembre 2026 — induction et témoins du filtre (#289)
+
+Cloud SBY/Bitwuzla clôt trois inductions, sous reset initial,
+pour les fenêtres 2, 3 et 4. Trois témoins atteignent la
+réactivation après entraînement pendant le bypass. Le
+contre-exemple du modèle gelé vise l'assertion de port.
+CI et audit à consigner. Le lot suivant reconstruit les
+fiches depuis les archives exactes, avec types et limites.

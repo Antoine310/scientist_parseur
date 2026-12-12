@@ -291,7 +291,7 @@ jobs:
         run: |
           python -m scripts.run_rxuart_pr253 \
             --source-root upstream_unknown/wbuart32 --out reports/pr253-uart
-      - name: Check out pinned OpenTitan arbiter proof inputs
+      - name: Check out pinned OpenTitan primitive proof inputs
         uses: actions/checkout@v4
         with:
           repository: lowRISC/opentitan
@@ -306,6 +306,7 @@ jobs:
             /hw/ip/prim/rtl/prim_leading_one_ppc.sv
             /hw/ip/prim/rtl/prim_assert*
             /hw/ip/prim/rtl/prim_flop_macros.sv
+            /hw/ip/prim/rtl/prim_filter.sv
           sparse-checkout-cone-mode: false
           persist-credentials: false
       - name: Prove and cover the pinned PPC port contract
@@ -322,6 +323,22 @@ jobs:
             reports/opentitan-ppc-formal/*/status
             reports/opentitan-ppc-formal/*/logfile.txt
             reports/opentitan-ppc-formal/*/engine_0/trace*.vcd
+
+      - name: Prove and cover the pinned synchronous filter port contract
+        run: python -m scripts.prove_opentitan_filter --source-root upstream_opentitan_arbiters --out reports/opentitan-filter-formal
+      - name: Preserve the filter proof configurations, source inputs and witnesses
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-opentitan-filter-formal
+          if-no-files-found: error
+          path: |
+            reports/opentitan-filter-formal/*.json
+            reports/opentitan-filter-formal/*.sby
+            reports/opentitan-filter-formal/*.log
+            reports/opentitan-filter-formal/inputs/*.sv
+            reports/opentitan-filter-formal/*/status
+            reports/opentitan-filter-formal/*/logfile.txt
+            reports/opentitan-filter-formal/*/engine_0/trace*.vcd
 
       - name: Upload formal reports, proof logs and traces (even on failure)
         if: always()
