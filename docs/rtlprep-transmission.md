@@ -1662,3 +1662,12 @@ et de symbole non résolu refusés, 4 tests ciblés réussis. Aucune
 garantie sur les mécanismes externes de pilotage ou la valeur de err_d.
 Suite, prédicats composés.
 Parent 69301249498ebd4abe9cdb3c3cc2a91aa6b7e17c. CI, archives et certificat à suivre sur la PR.
+
+## #320 — Évaluer les gardes booléennes sous frontières scalaires explicites
+
+Lot D/F, 32 vecteurs confrontés aux ports Verilator 5.040 et à la
+table indépendante. 20 sélections de d et 12 maintiens. Un processus
+voisin indépendant est conservé. Sept tests ciblés réussis. Conditions
+ET, OU et négation logiques binaires, profondeur bornée, même une
+entrée masquée manquante est refusée. Suite, reset isolé de prim_count.
+Parent 02db3318e288f8a69a9ada7189fb4c1efe13e281. CI, archives et certificat à suivre sur la PR.
