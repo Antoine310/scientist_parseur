@@ -39,3 +39,34 @@ citations présentes de la #282 ne suffisent à aucune réponse
 exacte avec support complet. Le diagnostic préserve donc une
 distinction entre pouvoir sélectionner une référence valide
 et pouvoir citer tous les faits pertinents.
+
+## Plan factoriel gelé
+
+Huit tâches de développement sont fixées avant exécution,
+quatre étayables et quatre sans réponse dans les fiches
+livrées. Les questions proviennent de trois catalogues
+certifiés où figurent OpenTitan, CV32E40P, CVA6, Ibex,
+un encodeur de priorité et un UART. Chaque contexte inclut
+deux ou trois fiches, dans le même ordre entre modalités.
+Les champs de scope, hypothèses, limites, verdict, identifiant
+et métriques sont préservés. Un reçu externe au prompt relie
+chaque ID aux références de provenance du catalogue épinglé.
+
+| Modalité | Schéma de citation | Instruction |
+| --- | --- | --- |
+| Libre | Chaînes libres | Abstention générale |
+| Contraint | Enum de tous les ID présents dans le paquet | Abstention générale |
+| Guidé | Chaînes libres | Vérifier la portée et l'information nécessaire |
+| Contraint et guidé | Même enum complète | Même vérification de portée |
+
+Les permutations de modalités sont fixées par la graine 285.
+L'enum donne tous les ID, y compris les distracteurs.
+La liste de citations peut rester vide dans chaque condition.
+Les réponses attendues et les supports obligatoires restent
+hors du paquet. Le contrôle principal sépare l'exactitude et
+le support complet sur les quatre tâches étayables des réponses
+injustifiées sur les quatre autres. Sont aussi conservés les
+citations invalides, abstentions, interruptions, tokens et temps.
+Le modèle 3B, son poids, sa calibration et son template restent
+celui de la #279. Un seul essai par couple question-modalité,
+température nulle, 6 000 tokens d'entrée et 128 en sortie.
