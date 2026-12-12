@@ -542,6 +542,14 @@ jobs:
           name: rtlprep-nba-concat
           if-no-files-found: error
           path: reports/nba-concat/
+      - name: Validate guard-pairs
+        run: |
+          OBJCACHE='' MAKEFLAGS='CFG_LDFLAGS_VERILATED=' python -m scripts.check_guard_pairs reports/slice-writers reports/guard-pairs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-guard-pairs
+          if-no-files-found: error
+          path: reports/guard-pairs/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''

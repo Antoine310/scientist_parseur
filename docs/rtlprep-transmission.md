@@ -1757,3 +1757,8 @@ Parent 5fd06983e2770797f24d2059a4a9a5cee69f0004. CI, archives et certificat à s
 
 B/D/F. Réutilisation des coordonnées #109 avec source directe. Une occurrence, six positions sur deux cibles, 64 mots vérifiés en simulation Verilator 5.040 et par permutation indépendante. Collision interne refusée sans perdre le parent. Douze tests ciblés réussis et un ignoré (rxuart externe absent). Hors domaine pour les conversions et imbrications. Aucune priorité ou couverture globale déduite. Suite #331 pour les gardes.
 Parent 6c6abd611811acfe8b74f45706b0a75a10120095. CI, archives et certificat à suivre sur la PR.
+
+## #331 — Qualifier la conjonction de gardes directes sur des écritures qui se recouvrent
+
+D/F. Six paires sur le témoin. Une exclusion, deux conjonctions satisfaisables et trois non évaluées dont une disjointe. Contrôle du symbole absent. Sur #325, b=c=1 satisfait les deux gardes de processus distincts sans établir leur activation. Dix tests ciblés réussis et 64 simulations sur les deux bits définis du témoin. Garde composée conservée hors contrat, aucune inférence d’atteignabilité ni priorité entre processus. Suite #332 pour MCP.
+Parent c2ddd042e17e350ac164a9acff825c63f1266840. CI, archives et certificat à suivre sur la PR.
