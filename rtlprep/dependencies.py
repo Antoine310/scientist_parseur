@@ -103,7 +103,8 @@ def build_dependency_graph(ast: dict[str, Any], *, expected_top: str,
                            enable_typed_layout: bool = True,
                            enable_member_positions: bool = False,
                            enable_member_combinational: bool = False,
-                           enable_member_sequential: bool = False) -> dict[str, Any]:
+                           enable_member_sequential: bool = False,
+                           expression_trace=None, connection_trace=None) -> dict[str, Any]:
     """Bâtir des liens orientés source -> destination, à granularité signal.
 
     Les détails de sélection de bits et les effets combinatoires de primitives
@@ -757,16 +758,21 @@ def build_dependency_graph(ast: dict[str, Any], *, expected_top: str,
             "scope": "initial_only_not_runtime",
         }]
 
+    connection_edges = {}
+
     def connections(node: dict[str, Any], path: str, parent: str | None) -> None:
         if parent is None:
             return
         for connection in node.get("connections", []):
             if not isinstance(connection, dict):
                 continue
+            before = len(edges)
             port = connection.get("port")
             expr = connection.get("expr")
             if not isinstance(port, dict) or not isinstance(port.get("name"), str):
                 warn(path, "Connexion sans port identifiable")
+                if connection_trace is not None:
+                    connection_trace[id(connection)] = ("unsupported", "connection_port_identity", [])
                 continue
             local = f"{path}.{port['name']}"
             direction = port.get("direction")
@@ -789,6 +795,12 @@ def build_dependency_graph(ast: dict[str, Any], *, expected_top: str,
                     add(local, dest, "port_output", expr if isinstance(expr, dict) else port)
             else:
                 warn(path, f"Port {port['name']} direction {direction} non prise en charge")
+            if connection_trace is not None:
+                if len(edges) > before:
+                    connection_edges[id(connection)] = edges[before:]
+                else:
+                    connection_trace[id(connection)] = ("unsupported", "connection_without_signal_edge", [])
+
 
     visited_instances: set[str] = set()
 
@@ -839,6 +851,11 @@ def build_dependency_graph(ast: dict[str, Any], *, expected_top: str,
     for missing_path in sorted(set(instances) - visited_instances):
         warn(missing_path, "Instance connue de l'index mais absente du graphe")
     edges.sort(key=lambda x: (x["target"], x["source"], x["kind"], x["detail"]))
+    if connection_trace is not None:
+        edge_indices = {id(edge): i for i, edge in enumerate(edges)}
+        for connection, associated_edges in connection_edges.items():
+            pointers = [f"/edges/{edge_indices[id(edge)]}" for edge in associated_edges]
+            connection_trace[connection] = ("partial", "signal_level_port_edges", pointers)
     initializations.sort(key=lambda x: (
         x["target"], str(x["source"]), x["expression_kind"]
     ))
@@ -857,7 +874,7 @@ def build_dependency_graph(ast: dict[str, Any], *, expected_top: str,
         "counts": {"nodes": len(nodes), "edges": len(edges), "warnings": len(warnings)},
         "warnings": warnings,
         "expressions": build_expression_index(ast, expected_top=expected_top, index=structural,
-                                              row_limit=budget.expression_rows),
+                                              row_limit=budget.expression_rows, occurrence_trace=expression_trace),
         "register_flow": build_register_flow(ast, expected_top=expected_top, index=structural),
         "bit_accesses": build_bit_access_index(ast, expected_top=expected_top, index=structural,
                                               enable_width_conversions=enable_width_conversions,

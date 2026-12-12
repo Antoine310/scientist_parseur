@@ -50,3 +50,62 @@ Les prochains contrats transfèrent la mesure sur
 plusieurs architectures, réduisent les refus par
 famille, puis confrontent des faits temporels et les
 vues destinées aux agents sur des tâches réservées.
+
+### Contrat de la première mesure reproductible
+
+Le recensement parcourt l'AST Slang strict avant tout
+appel à l'indexeur ou au graphe. Il compte notamment
+instances, scopes generate, déclarations, affectations,
+liaisons de ports, expressions et événements. Les
+branches inactives sérialisées et les adaptateurs de
+sortie de port gardent un motif de hors périmètre.
+Les types de nœuds sans famille versionnée sont
+inventoriés séparément. La v1 mesure les occurrences
+de cette élaboration Slang. Le rapprochement inter-frontends
+et l'exhaustivité vis-à-vis du texte source resteront
+des validations indépendantes.
+
+La clé stable repose sur la configuration, le pointeur
+AST et la famille. Le profil de configuration contient
+les fichiers ordonnés, macros, includes utilisés et
+la version du frontend. Les exemples sans ancre
+source gardent leur pointeur. Le rapprochement avec
+les producteurs se fait dans le même AST, par objet
+exact, avec un pointeur publié dans la vue. Une absence
+sans disposition du producteur est une omission de la
+vue suivie. Un échec de la vue, un budget atteint ou une
+famille sans adaptateur laisse une occurrence non évaluée.
+La qualification reste distincte même pour une
+information entièrement représentée.
+
+L'oracle de la fixture #298 attend quatre instances,
+six connexions et six affectations matérielles. Les
+trois adaptateurs de ports sortants sont hors périmètre
+des affectations. Trois itérations et trois corps
+actifs sont recoupés avec leurs indices signés et
+leurs ports. Un contrôle supprimera un reçu et
+préservera le dénominateur.
+
+### Reproduire la mesure
+
+```bash
+python -m rtlprep completeness chemin/design.json --root chemin --out reports/mesure
+```
+
+Le manifeste fixe le top et l'ordre des sources, puis le
+frontend rapporte les fichiers ouverts. Les états de la
+vue et leurs pointeurs résident dans `completeness.json`.
+Chaque vue disponible a son empreinte et son fichier.
+Le même AST peut contenir des dispositions indépendantes
+pour la structure et les expressions. Les arêtes de port
+sont partielles car elles sont au niveau du signal. Le
+rapport expose aussi les familles sans adaptateur précis.
+La fidélité sémantique reste `not_assessed` dans cette v1.
+
+Cloud reproduit quatre instances, six affectations
+représentées et six connexions partielles. Les trois
+affectations internes d'adaptation de port et le pas
+d'élaboration de la boucle sont hors périmètre des
+affectations matérielles. Les trois contrôles ciblés
+incluent la suppression d'un reçu et la perte complète
+de l'index, avec le même dénominateur de référence.

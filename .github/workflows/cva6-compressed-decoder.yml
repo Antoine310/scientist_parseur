@@ -255,6 +255,26 @@ jobs:
             reports/generated-loop-instances/*.json
             reports/generated-loop-instances/*.log
             reports/generated-loop-instances/static/rtl_index.json
+      - name: Measure elaborated completeness independently of the index and graph
+        run: |
+          python -m pytest -q tests/test_completeness.py
+          manifest=reports/generated-loop-instances/static/design.json
+          python -m rtlprep completeness "$manifest" --root . --out reports/completeness-fixture
+          python -m scripts.check_completeness_fixture reports/completeness-fixture
+          python -m rtlprep completeness "$manifest" --root . --out reports/completeness-repeat
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          first, second = [json.loads(Path(f"reports/completeness-{name}/completeness.json").read_bytes())
+                           for name in ("fixture", "repeat")]
+          assert all(first[k] == second[k] for k in ("configuration_id", "reference_population_sha256", "items", "families"))
+          PY
+      - name: Preserve the independent denominator and the bound engine views
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-completeness-fixture
+          if-no-files-found: error
+          path: reports/completeness-fixture/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''
