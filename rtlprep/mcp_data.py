@@ -94,9 +94,14 @@ class ReadOnlyRtl:
                  omission_knowledge_file: Path | None = None,
                  non_selection_catalog_file: Path | None = None,
                  writer_pair_catalog_file: Path | None = None,
+                 process_snapshot: list[str] | None = None,
                  evidence_catalog_file: Path | None = None) -> None:
+        self.process_snapshot = None
+        if process_snapshot is not None:
+            from .process_snapshot import load_process_snapshot
+            self.process_snapshot = load_process_snapshot(*process_snapshot)
         if not any((index_file, graph_file, reports_dir, census_file, knowledge_file, omission_knowledge_file,
-                    non_selection_catalog_file, writer_pair_catalog_file, evidence_catalog_file)):
+                    non_selection_catalog_file, writer_pair_catalog_file, evidence_catalog_file, process_snapshot)):
             raise ValueError("Fournir --index, --graph, --reports-dir, --selection-census, --knowledge --omission-knowledge --non-selection-catalog ou --writer-pair-catalog ou --evidence-catalog")
         artifact_hashes = {}
         if index_file is not None and any(x is not None for x in
@@ -219,6 +224,7 @@ class ReadOnlyRtl:
             "selection_census_available": self.selection_census_report is not None,
             "selection_census_versions": [1,2] if self.selection_census_report is not None else [],
             "non_selection_catalog_available": self.non_selection_catalog is not None,
+            "process_snapshot_available": self.process_snapshot is not None,
             "evidence_catalog_available": self.evidence_catalog is not None,
             "writer_pair_catalog_available": self.writer_pair_catalog is not None,
             "knowledge_available": self.knowledge_report is not None,

@@ -155,6 +155,8 @@ def main() -> int:
     mcp_cmd.add_argument("--omission-knowledge", type=Path, help="catalogue hors capture explicitement autorisé")
     mcp_cmd.add_argument("--non-selection-catalog", type=Path, help="catalogue local hors sélection explicitement autorisé")
     mcp_cmd.add_argument("--writer-pair-catalog", type=Path, help="catalogue de paires explicitement autorisé")
+    mcp_cmd.add_argument("--process-snapshot", nargs=2, metavar=("FILE", "SHA256"),
+                         help="reçus de processus et empreinte de confiance")
     mcp_cmd.add_argument("--evidence-catalog", type=Path, help="catalogue de résultats RTL explicitement autorisé")
     q = sub.add_parser("query", help="interroger un rtl_index.json déjà généré")
     q.add_argument("index_file")
@@ -191,6 +193,7 @@ def main() -> int:
                   **({"omission_knowledge_file":args.omission_knowledge} if args.omission_knowledge is not None else {}),
                   **({"non_selection_catalog_file":args.non_selection_catalog} if args.non_selection_catalog is not None else {}),
                   **({"writer_pair_catalog_file":args.writer_pair_catalog} if args.writer_pair_catalog is not None else {}),
+                  **({"process_snapshot": args.process_snapshot} if args.process_snapshot else {}),
                   **({"evidence_catalog_file":args.evidence_catalog} if args.evidence_catalog is not None else {}))
             return 0
         except (OSError, ValueError, RuntimeError) as exc:

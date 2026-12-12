@@ -197,6 +197,13 @@ def create_server(snapshot: ReadOnlyRtl):
             """Lire les paires d'écritures et leurs reçus locaux avec une pagination bornée."""
             return snapshot.writer_pairs(target, ast_path, status, limit, offset, guard_status)
 
+    if snapshot.process_snapshot is not None:
+        @server.tool(structured_output=True)
+        def rtl_process_receipt(configuration_id: str, target: str) -> dict[str, Any]:
+            """Lire un résultat local ou un refus pour une configuration et une cible exactes."""
+            from .process_snapshot import query
+            return query(snapshot.process_snapshot, configuration_id, target)
+
     if snapshot.evidence_catalog is not None:
         @server.tool(structured_output=True)
         def rtl_evidence_catalog(design: str | None = None, kind: str | None = None,
@@ -220,6 +227,7 @@ def serve(*, index_file: Path | None = None, graph_file: Path | None = None,
           knowledge_file: Path | None = None, omission_knowledge_file: Path | None = None,
           non_selection_catalog_file: Path | None = None,
           writer_pair_catalog_file: Path | None = None,
+          process_snapshot: list[str] | None = None,
           evidence_catalog_file: Path | None = None) -> None:
     """Lancer un serveur stdio : aucune écoute HTTP, stdout réservé à MCP."""
     snapshot = ReadOnlyRtl(index_file=index_file, graph_file=graph_file,
@@ -227,5 +235,5 @@ def serve(*, index_file: Path | None = None, graph_file: Path | None = None,
                            knowledge_file=knowledge_file, omission_knowledge_file=omission_knowledge_file,
                            non_selection_catalog_file=non_selection_catalog_file,
                            writer_pair_catalog_file=writer_pair_catalog_file,
-                           evidence_catalog_file=evidence_catalog_file)
+                           process_snapshot=process_snapshot, evidence_catalog_file=evidence_catalog_file)
     create_server(snapshot).run(transport="stdio")

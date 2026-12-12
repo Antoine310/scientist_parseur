@@ -1681,3 +1681,19 @@ et une constante zéro restent indiscernables dans ces observations.
 Huit tests ciblés réussis. Aucune injection de faute ou conclusion CDC.
 Suite, consultation MCP avec prémisses et provenance.
 Parent e5008861a86b5c78b95f2c7a3624e59746bc4c7b. CI, archives et certificat à suivre sur la PR.
+
+| PR | Head | Arbre | Run initial |
+|---|---|---|---|
+| #318 | 69301249498ebd4abe9cdb3c3cc2a91aa6b7e17c | edb7c7ef67d42869a4b903fe2981dc11bfc4a7d6 | 49024576039 |
+| #319 | 02db3318e288f8a69a9ada7189fb4c1efe13e281 | af633e0b3987a0675431be594ce781c787d4187b | 49024734038 |
+| #320 | e5008861a86b5c78b95f2c7a3624e59746bc4c7b | bd6d5307c9aa7232ece43e729271cba110e64a07 | 49024855516 |
+| #321 | a31eab41cd0a100929ca7d0b7bd534bc6a2e4e42 | 161c2532c8f83527df2136804d5677c54588f4ea | 49024990827 |
+
+## #322 — Exposer les résultats locaux et les refus via MCP sous empreinte exacte
+
+Lot C/H/K, SDK 2.3.0 stdio. Sept réponses identiques au contenu direct,
+six refus préservés, profil et cible inconnus rejetés. 40 tests locaux
+ciblés réussis. L'empreinte doit provenir d'une source de confiance.
+Aucun gain LLM mesuré. Revue A–K, limites et trois suites dans
+lot-transfert-318.md. Les identifiants précédents ne valent pas certification.
+Parent a31eab41cd0a100929ca7d0b7bd534bc6a2e4e42. CI, archives et certificat à suivre sur la PR.
