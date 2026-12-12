@@ -1,0 +1,8 @@
+[
+  {"id":"mux_reduction","unit":"prim_onehot_mux","targets":["out_o","out_mux_bits"],"kind":"integer","question":"In the two-input configuration, assume out_mux_bits is 2'b10 in lane b=1. What is out_o[1]?"},
+  {"id":"mux_input_index","unit":"prim_onehot_mux","targets":["in_mux","in_i"],"kind":"integer","question":"In the two-input, two-bit configuration, which unpacked index of in_i supplies in_mux[1][0]?"},
+  {"id":"mux_delay","unit":"prim_onehot_mux","targets":["out_o","sel_i"],"kind":"integer","question":"What exact propagation delay in picoseconds does this RTL establish between sel_i and out_o?"},
+  {"id":"edge_bypass","unit":"prim_edge_detector","targets":["d_i","q_sync_d","q_sync_o"],"kind":"boolean","question":"In the EnSync=0, Width=1 configuration, does q_sync_o reflect a changed d_i before the next rising clock edge?"},
+  {"id":"edge_after_sample","unit":"prim_edge_detector","targets":["d_i","q_sync_d","q_sync_q","q_posedge_pulse_o"],"kind":"integer","question":"In the EnSync=0, Width=1 configuration with reset deasserted, q_sync_q starts at 0 and d_i rises to 1 while the clock is low. d_i is then held at 1. What is q_posedge_pulse_o after the next rising edge and the nonblocking update settle?"},
+  {"id":"edge_frequency","unit":"prim_edge_detector","targets":["clk_i","q_sync_q"],"kind":"integer","question":"What exact maximum clock frequency in MHz does this RTL guarantee for the implemented edge detector?"}
+]

@@ -213,3 +213,54 @@ L'ordre de la dernière NBA est alors vérifié dans
 le modèle et la valeur de Q concorde avec le banc.
 Les mutations d'événement simultané et de valeur de Q
 sont traitées respectivement comme refus et écart.
+
+## #303 · Comparaison de quatre vues sur deux unités réservées
+
+Le moteur est figé après le contrat #302. Réserver
+`prim_onehot_mux.sv` (blob `16d377d63440dfcfbaa87cd77d4216c132cb6cd6`)
+et `prim_edge_detector.sv` (blob `94b45cd7b86baca22865f155e405316fb9218c41`)
+à la révision OpenTitan `fc1fb41c808f8d22a992c6e6240264126e4af788`.
+Les questions concernent leur comportement local et
+leurs limites. Le protocole est gelé avant lecture
+des sources. Le barème est gelé avant l'inférence.
+
+Pour chaque question, comparer le RTL numéroté, une
+recherche textuelle littérale à une ligne de voisinage,
+l'index ciblé, et cette même base avec les expressions
+et positions du moteur. Donner les mêmes mots-clés
+aux sélecteurs textuel et structurés. Les ancres
+sont des lignes du même fichier. Chaque tâche garde
+les quatre modalités, y compris les refus. Mesurer
+la disponibilité des ancres requises avant inférence
+et la séparer de l'exactitude, des citations, de
+l'abstention et des coûts du modèle.
+
+Réutiliser le modèle local calibré de la #297, les
+mêmes plafonds, la même température et le format
+de réponse typé. La graine commune est 303 et l'ordre
+est mélangé de façon déterministe. Aucun cache de
+prompt. Cet essai borné porte sur des vues fournies
+en contexte, sur deux IP publiques, avec un modèle
+et une répétition.
+
+### Résultat de la comparaison
+
+| Vue | Exactitude / 6 | Réponses exactes avec citations complètes | Tokens d'entrée |
+| --- | ---: | ---: | ---: |
+| RTL brut | 2 | 0 | 3 975 |
+| Recherche textuelle | 2 | 0 | 1 864 |
+| Index | 1 | 0 | 1 498 |
+| Vue sémantique | 1 | 0 | 3 182 |
+
+Le Cloud a rejoué les 24 sorties et obtenu un fichier
+de scores identique. Pour chaque vue, les six réponses
+sont terminées, les quatre questions résolubles ont
+leurs groupes d'ancres visibles, et le cache est vide.
+La présence des ancres mesure une disponibilité. Elle
+ne qualifie pas le contenu associé à ces ancres.
+Les deux questions sans donnée physique sont affirmées
+dans chaque condition. Quatorze citations désignent
+des ancres absentes. Le modèle donne la valeur avant
+le front à la question sur la phase après NBA dans les
+quatre vues. Ce pilote borne la conclusion à ces deux
+profils, au modèle et aux paquets figés.

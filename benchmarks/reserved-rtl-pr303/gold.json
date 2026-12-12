@@ -1,0 +1,8 @@
+{
+  "mux_reduction":{"answer":1,"support":[["M:37"]]},
+  "mux_input_index":{"answer":0,"support":[["M:28"]]},
+  "mux_delay":{"answer":null,"support":[]},
+  "edge_bypass":{"answer":true,"support":[["E:42"],["E:45"]]},
+  "edge_after_sample":{"answer":0,"support":[["E:42"],["E:49"],["E:52"]]},
+  "edge_frequency":{"answer":null,"support":[]}
+}

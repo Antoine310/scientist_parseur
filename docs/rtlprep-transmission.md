@@ -1418,3 +1418,35 @@ mutation de Q détectée. Cinq tests ciblés réussissent.
 CI et audit à consigner. Le prochain lot mesure la
 contribution des représentations sur un bloc réservé,
 avec une condition de recherche textuelle.
+
+## 11 décembre 2026 — lancement des quatre vues (#303)
+
+Le corpus OpenTitan réserve `prim_onehot_mux` (2 bits,
+2 entrées) et `prim_edge_detector` (1 bit, synchroniseur
+désactivé). Six questions et leurs réponses indépendantes
+sont figées avant inférence. Les quatre vues ont les
+groupes d'ancres des quatre questions résolubles.
+Qwen Coder 3B est lancé localement après contrôle des poids.
+Le premier jalon distant sauvegarde 10 réponses brutes.
+La notation et le contre-audit restent en cours.
+
+### Résultats complets de la #303
+
+Les 24 sorties et le rejeu strict sont versionnés dans
+`benchmarks/runs/reserved-rtl-pr303/`. Le RTL brut,
+la recherche textuelle, l'index et la vue sémantique
+donnent 2, 2, 1 et 1 bonnes réponses sur six. Aucune
+n'a toutes les citations de référence. Les quatre vues
+rendent visibles les ancres des quatre questions
+résolubles. Huit affirmations de timing sans donnée
+et quatorze citations invalides restent au dossier.
+La suite Cloud de la campagne donne 4 041 réussites
+et dix ignorés. CI et audit final à consigner.
+
+Les certificats exacts [#298](https://github.com/Antoine310/scientist_parseur/pull/298#issuecomment-7603951446),
+[#299](https://github.com/Antoine310/scientist_parseur/pull/299#issuecomment-7603955476),
+[#300](https://github.com/Antoine310/scientist_parseur/pull/300#issuecomment-7603958908)
+et [#301](https://github.com/Antoine310/scientist_parseur/pull/301#issuecomment-7603962230)
+sont permanents. La prochaine mesure doit comparer deux
+états du moteur sur la même population exacte, puis
+qualifier les connexions et les scopes encore partiels.
