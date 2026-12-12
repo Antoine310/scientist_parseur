@@ -310,6 +310,16 @@ jobs:
           name: rtlprep-structure
           if-no-files-found: error
           path: reports/structure.json
+      - name: Check direct array paths against flattened Verilator aliases
+        run: |
+          python -m pytest -q tests/test_integration_slang.py::test_real_array_split_paths
+          python -m scripts.check_array_paths reports/array-paths
+      - name: Preserve split witnesses and independent XML
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-array-paths
+          if-no-files-found: error
+          path: reports/array-paths/
       - name: Preserve the cross-frontend hierarchy and the reference populations
         uses: actions/upload-artifact@v4
         with:

@@ -50,3 +50,10 @@ def test_constant_tag_without_lexical_identity_is_insufficient():
                 selector=dict(kind="NamedValue", type="integer", constant="0", symbol="77 k"))
     with pytest.raises(Unsupported, match="unverified_iteration_selector"):
         bind(PORT, expr=expr)
+
+
+def test_nested_instance_arrays_are_not_flattened():
+    from rtlprep.array_identities import resolve_array
+    node = {"name": "a", "range": "[2:1]", "members": [{"kind": "InstanceArray"} for _ in range(2)]}
+    with pytest.raises(Unsupported, match="unresolved_array_element"):
+        resolve_array(node, "top", {"a": 1}, {}, {})

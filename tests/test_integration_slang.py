@@ -488,3 +488,42 @@ def test_real_leaf_scopes(tmp_path):
     rows, views = measure(ast, top, "fixture", str, structural_details=True)
     assert len(views["structure"]) == 4
     assert sum(r.get("structure_refusal") == "unresolved_generate_identity" for r in rows["items"]) == 5
+
+
+@pytest.mark.skipif(shutil.which("verilator") is None, reason="Verilator non installé")
+def test_real_array_split_paths(tmp_path):
+    import json
+    from copy import deepcopy
+    from rtlprep.completeness import measure
+    from scripts.check_array_paths import check, TOP
+
+    out = tmp_path / "arrays"
+    check(out)
+    ast = json.loads((out / "slang/elaborated_ast.json").read_bytes())
+
+    def paths(tree):
+        report, views = measure(tree, TOP, "fixture", str, structural_details=True)
+        assert report["families"]["instance"]["observed"] == 7
+        return sorted(f["path"] for f in views["structure"].values())
+
+    def arrays(tree):
+        parent, = [node for node in tree["design"]["members"] if node.get("name") == TOP]
+        return [m for m in parent["body"]["members"] if m["kind"] == "InstanceArray"]
+
+    expected = paths(ast)
+    for node in arrays(ast):
+        node["members"].reverse()
+    assert paths(ast) == expected
+    for mutation in ("duplicate", "absent", "homonym", "broadcast"):
+        tree = deepcopy(ast)
+        down, up = arrays(tree)
+        first, second, _ = [child["connections"][0]["expr"] for child in down["members"]]
+        if mutation == "duplicate":
+            first["selector"] = second["selector"].copy()
+        elif mutation == "absent":
+            del first["selector"]
+        elif mutation == "broadcast":
+            down["members"][0]["connections"][0]["expr"] = first["value"]
+        else:
+            up["name"] = down["name"]
+        assert paths(tree) == ([] if mutation == "homonym" else [p for p in expected if ".up" in p])
