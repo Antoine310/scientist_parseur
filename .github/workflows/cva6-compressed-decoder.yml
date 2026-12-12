@@ -534,6 +534,14 @@ jobs:
           name: rtlprep-index-domains
           if-no-files-found: error
           path: reports/index-domains/
+      - name: Validate nba-concat
+        run: |
+          OBJCACHE='' MAKEFLAGS='CFG_LDFLAGS_VERILATED=' python -m scripts.check_concat_coordinates reports/nba-concat
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-nba-concat
+          if-no-files-found: error
+          path: reports/nba-concat/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''
