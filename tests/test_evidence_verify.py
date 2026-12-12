@@ -71,3 +71,59 @@ def test_reject_ambiguous_source_data(tmp_path):
         verify_catalog(catalog, {38: archive})
     with pytest.raises(ValueError, match="exactly the catalog artifact IDs"):
         verify_catalog(catalog, {39: archive})
+
+
+@pytest.fixture
+def metric_fixture(tmp_path):
+    from rtlprep.evidence_catalog import load_catalog, read_metric
+
+    catalog, data, archive = fixture(tmp_path)
+    data["items"][0]["metrics"]["observations"] = 1
+    catalog.write_text(json.dumps(data))
+    query = {"item_id": "test-item", "metric": "observations", "kind": "simulation_observation",
+             "revision": "b" * 40, "scope": "A test fixture."}
+    return catalog, archive, query, read_metric(load_catalog(catalog), **query)
+
+
+def test_metric_receipt_resolves_its_archived_locator(tmp_path, metric_fixture):
+    from rtlprep.evidence_verify import verify_metric_receipt
+
+    catalog, archive, _, response = metric_fixture
+    receipt = tmp_path / "receipt.json"
+    receipt.write_text(json.dumps(response, sort_keys=True))
+    result = verify_metric_receipt(catalog, receipt, {38: archive})
+    assert (result["state"], result["locator"]["pointer"]) == ("recorded", "/obj~1a/rows/0/~0sample")
+    with pytest.raises(ValueError, match="exactly the catalog artifact IDs"):
+        verify_metric_receipt(catalog, receipt, {})
+    with pytest.raises(ValueError, match="archive SHA-256 mismatch"):
+        verify_metric_receipt(catalog, receipt, {38: receipt})
+
+
+@pytest.mark.parametrize("forgery", ["integer", "boolean", "pointer", "duplicate"])
+def test_metric_receipt_refuses_typed_and_provenance_substitutions(tmp_path, metric_fixture, forgery):
+    from rtlprep.evidence_verify import verify_metric_receipt
+
+    catalog, archive, _, response = metric_fixture
+    receipt = tmp_path / "receipt.json"
+    if forgery == "pointer":
+        response["evidence"]["provenance"]["pointer"] = "/wrong"
+    elif forgery != "duplicate":
+        response["value"] = 2 if forgery == "integer" else True
+    payload = json.dumps(response)
+    if forgery == "duplicate":
+        payload = '{"value":1,' + payload[1:]
+    receipt.write_text(payload)
+    with pytest.raises(ValueError, match="duplicate JSON member|differs from the catalog response"):
+        verify_metric_receipt(catalog, receipt, {38: archive})
+
+
+def test_metric_guard_refusal_has_no_archive_claim(tmp_path, metric_fixture):
+    from rtlprep.evidence_catalog import load_catalog, read_metric
+    from rtlprep.evidence_verify import verify_metric_receipt
+
+    catalog, archive, query, _ = metric_fixture
+    receipt = tmp_path / "receipt.json"
+    receipt.write_text(json.dumps(read_metric(load_catalog(catalog), **{**query, "revision": "a" * 40})))
+    assert verify_metric_receipt(catalog, receipt, {})["locator"] is None
+    with pytest.raises(ValueError, match="exactly the catalog artifact IDs"):
+        verify_metric_receipt(catalog, receipt, {38: archive})

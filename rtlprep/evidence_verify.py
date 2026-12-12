@@ -8,7 +8,7 @@ from zipfile import ZipFile
 
 from .analysis_budgets import DEFAULT_BUDGET, measure_tree
 from .census_query import _stream_sha
-from .evidence_catalog import load_catalog, require
+from .evidence_catalog import MAX_RESPONSE_BYTES, fields, load_catalog, read_metric, require
 
 MAX_ARCHIVE_BYTES = 64 * 1024 * 1024
 MAX_EXPANDED_BYTES = 512 * 1024 * 1024
@@ -42,8 +42,16 @@ def resolve_pointer(value, pointer):
 
 def verify_catalog(path: Path, archives: dict[int, Path]):
     catalog, catalog_hash = load_catalog(path)
+    results = verify_locators(catalog["items"], archives)
+    return {
+        "catalog_sha256": catalog_hash, "scope": "archive_report_and_pointer_integrity",
+        "verified_items": len(results), "items": results,
+    }
+
+
+def verify_locators(entries, archives):
     groups = defaultdict(list)
-    for entry in catalog["items"]:
+    for entry in entries:
         groups[entry["provenance"]["artifact_id"]].append(entry)
     require(groups.keys() == archives.keys(), "supply exactly the catalog artifact IDs")
     results = {}
@@ -87,9 +95,33 @@ def verify_catalog(path: Path, archives: dict[int, Path]):
                         "artifact_id": artifact, "report_sha256": report_hash,
                         "pointer": source["pointer"], "status": "locator_verified",
                     }
+    return results
+
+
+def verify_metric_receipt(path: Path, receipt: Path, archives: dict[int, Path]):
+    """Reconcile a typed response with the pinned catalog and its optional locator."""
+    loaded = load_catalog(path)
+    require(receipt.is_file() and receipt.stat().st_size <= MAX_RESPONSE_BYTES, "invalid metric receipt size or type")
+    with receipt.open("rb") as stream:
+        raw = stream.read(MAX_RESPONSE_BYTES + 1)
+    require(len(raw) <= MAX_RESPONSE_BYTES, "metric receipt byte budget")
+    try:
+        submitted = json.loads(raw.decode("utf-8"), object_pairs_hook=strict_object, parse_constant=invalid_constant)
+    except RecursionError as exc:
+        raise ValueError("Evidence catalog: metric receipt depth budget") from exc
+    measure_tree(submitted, stage="metric_receipt_read", max_values=DEFAULT_BUDGET.max_graph_values,
+                 max_depth=DEFAULT_BUDGET.max_graph_depth)
+    require(isinstance(submitted, dict) and fields(submitted.get("query"), "item_id metric kind revision scope"),
+            "invalid metric receipt query")
+    expected = read_metric(loaded, **submitted["query"])
+    require(json.dumps(submitted, sort_keys=True) == json.dumps(expected, sort_keys=True),
+            "metric receipt differs from the catalog response")
+    key = expected["query"]["item_id"]
+    entries = [{"id": key, **expected["evidence"]}] if "evidence" in expected else []
+    locator = verify_locators(entries, archives).get(key)
     return {
-        "catalog_sha256": catalog_hash, "scope": "archive_report_and_pointer_integrity",
-        "verified_items": len(results), "items": results,
+        "catalog_sha256": loaded[1], "scope": "metric_query_replay_and_locator_integrity",
+        "state": expected["state"], "item_id": key, "locator": locator,
     }
 
 

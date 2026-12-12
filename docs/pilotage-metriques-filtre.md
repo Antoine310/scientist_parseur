@@ -122,3 +122,28 @@ les deux ZIP et le checkout épinglé. `rtlprep evidence-catalog`
 et MCP peuvent consulter le catalogue local. Les deux
 empreintes de ZIP et les pointeurs restent contrôlables hors
 ligne en fournissant les archives exactes.
+
+## Contrat de vérification des reçus
+
+Une requête rejouée sur le catalogue épinglé doit restituer
+le même reçu JSON, y compris les types, les gardes et la
+provenance. Une fiche qualifiée exige le ZIP de son seul
+pointeur. Une réponse sans provenance exige zéro ZIP.
+La vérification contrôle la correspondance avec le
+catalogue et la résolution du pointeur. Le rapprochement
+scientifique entre une métrique projetée et le résultat
+brut appartient au constructeur du catalogue. Le contrôle
+hors ligne ne relance ni simulation ni preuve.
+
+Onze requêtes supplémentaires sur le filtre sont identiques
+en Python, en CLI et sur le vrai serveur MCP stdio.
+Les six champs présents correspondent aux trois comptes
+d'observations et aux trois nombres de témoins. Les cinq
+autres réponses sont deux mesures absentes, deux gardes
+incompatibles et une fiche absente. La commande
+`rtlprep verify-evidence CATALOGUE --metric-receipt REÇU`
+accepte les liaisons `--archive ARTIFACT_ID=CHEMIN`.
+Le Cloud a rejoué les onze reçus, dont huit pointeurs
+résolus dans les deux ZIP. Six tests ciblés couvrent la
+forme JSON typée, les altérations et la portée des
+refus. La qualité des réponses d'un agent LLM reste à mesurer.
