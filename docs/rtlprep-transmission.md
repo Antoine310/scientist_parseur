@@ -1742,3 +1742,8 @@ Références intermédiaires du lot avant #327. Les verdicts définitifs de pré
 
 Axes B/D/F/G/K. Sur b353438ff469c030c89f6804f3b24a2852880e8b, 64 séquences de cinq événements. Les 960 valeurs des trois mots concordent avec Verilator 5.040 et les attentes dirigées. Deux scalaires hors vue. Extension de la négation bit à bit limitée à un signal scalaire direct. Premier essai de mesure externe refusé par la racine du manifeste, corrigé en désignant la racine du corpus. Seize tests ciblés réussis. Revue A–K, limites et suites dans docs/lot-vecteurs-323.md. Aucune nouvelle preuve CPU ni expérience LLM.
 Parent a24e56284d14c20270687ac22a28fa374bb5f47a. CI, archives et certificat à suivre sur la PR.
+
+## #328 — Mesurer les destinations NBA sur OpenTitan et la banque FF du CV32E40P
+
+A/B/G. Voir docs/lot-coordonnees-328.md. Rejeu Slang et cinq tests ciblés réussis. Vue #325 sur prim_count et prim_packer avec 6/6 et 9/11 localisés, deux refus enum. Échec Slang du défaut FF à cinq bits conservé sans population. Sous ADDR_WIDTH=6 et FPU=0, 0/95 localisés dans la vue simple, dont 93 sélections non littérales et deux coordonnées imbriquées. Suite #329 pour séparer genvar et sélecteur d'exécution. Aucun changement de couverture historique.
+Parent d9a733708905e18216d16545c0e3051dbbee2212. CI, archives et certificat à suivre sur la PR.
