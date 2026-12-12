@@ -434,3 +434,27 @@ def test_real_slang_evidence_anchors_are_only_ast_provenance(tmp_path):
     assert all(not x["usable_for_current_snapshot"] for x in response["items"])
     assert not response["hypotheses_available"], response
     assert response["total"] == 3
+
+
+def test_real_port_bindings(tmp_path):
+    import json
+    from rtlprep.completeness import run
+    from scripts.check_structural_details import load, port_map
+
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(json.dumps({"top": "port_bounds", "sources": [str(ROOT / "tests/fixtures/port_bounds.sv")]}))
+    out = tmp_path / "ports"
+    assert run(load_design(manifest), ROOT, out, 60, structural_details=True)[0] == "passed"
+    report, facts = load(out / "completeness.json"), load(out / "rtl_structure.json")
+    assert port_map(report, facts) == {
+        ("port_bounds.a", "data"): ("In", [1, 2, 3], [("port_bounds.bus", (), i) for i in (2, 3, 4)]),
+        ("port_bounds.a", "flag"): ("In", [0], [1]),
+        ("port_bounds.a", "valid"): ("Out", [0], []),
+        ("port_bounds.b", "data"): ("In", [1, 2, 3], [1, 0, 1]),
+        ("port_bounds.b", "flag"): ("In", [0], []),
+        ("port_bounds.b", "valid"): ("Out", [0], [("port_bounds.out", (), 2)]),
+        ("port_bounds.c", "data"): ("In", [1, 2, 3], [("port_bounds.bus", (), i) for i in (1, 2, 3)]),
+        ("port_bounds.c", "valid"): ("Out", [0], [("port_bounds.out", (), 0)]),
+    }
+    assert [r["structure_refusal"] for r in report["items"] if "structure_refusal" in r] == ["nonliteral_selection"]
+    assert sum(f["binding"] == "no_serialized_expression" for f in facts.values()) == 2

@@ -50,6 +50,7 @@ def main() -> int:
     cm.add_argument("--root", type=Path, required=True, help="racine des fichiers RTL de cette configuration")
     cm.add_argument("--out", type=Path, required=True, help="nouveau dossier de résultat")
     cm.add_argument("--timeout", type=int, default=120)
+    cm.add_argument("--structural-details", action="store_true", help="ajouter les faits de structure élaborée")
     diff = sub.add_parser("completeness-diff", help="comparer deux mesures de la même population exacte")
     diff.add_argument("before", type=Path)
     diff.add_argument("after", type=Path)
@@ -359,7 +360,8 @@ def main() -> int:
             return 0
         if args.cmd == "completeness":
             from .completeness import run
-            status, totals = run(load_design(args.manifest), args.root, args.out, args.timeout)
+            status, totals = run(load_design(args.manifest), args.root, args.out, args.timeout,
+                                 structural_details=args.structural_details)
             print(json.dumps({"status": status, "families": totals}, ensure_ascii=False))
             return 0 if status == "passed" else 2
         d = load_design(args.manifest)
