@@ -1603,3 +1603,13 @@ limité aux copies et compléments scalaires directs. Les registres sont
 des frontières. Rejet des cycles, doubles pilotes et processus concurrents.
 Aucune latence inférée. Suite, gardes et priorité PR65-PATH-01.
 Parent 6d04891d15ecd29bc1a39b970bcbc62b21f8daa9. CI, archives et certificat à suivre sur la PR.
+
+## #315 — Composer les gardes et la priorité locale des écritures non bloquantes
+
+Lot 2, PR65-PATH-01. Six chemins syntaxiques confrontés à 64 vecteurs
+binaires. 24 maintiens, 8 compléments et 32 choix du second writer.
+Sur 8 conflits de gardes, 4 distinguent effectivement la priorité inversée.
+Sept tests ciblés réussis. Conditions et RHS scalaires, un seul processus,
+un front positif, aucune concurrence interprocessus acceptée. Prochaine
+étape, confronter les transitions composées aux ports simulés.
+Parent 05fdfaefb66eb91a5c9c19fee330e8fa30c36e37. CI, archives et certificat à suivre sur la PR.
