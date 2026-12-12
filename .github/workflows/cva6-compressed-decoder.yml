@@ -510,6 +510,14 @@ jobs:
           name: rtlprep-slice-conflicts
           if-no-files-found: error
           path: reports/slice-conflicts/
+      - name: Validate apu-transfer
+        run: |
+          OBJCACHE='' MAKEFLAGS='CFG_LDFLAGS_VERILATED=' python -m scripts.check_apu_transfer upstream_cv32e40p_hierarchy reports/apu-transfer
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-apu-transfer
+          if-no-files-found: error
+          path: reports/apu-transfer/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''

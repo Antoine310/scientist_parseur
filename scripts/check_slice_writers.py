@@ -11,11 +11,11 @@ ROOT = Path(__file__).resolve().parents[1]
 FIX = ROOT / "tests/fixtures"
 
 
-def measure(source, out):
+def measure(source, out, *, root=ROOT):
     out.mkdir(parents=True)
     manifest = out / "manifest.json"
     write_json(manifest, {"top": source.stem, "sources": [str(source.resolve())]})
-    run(load_design(manifest), ROOT, out / "slang", 60)
+    run(load_design(manifest), root, out / "slang", 60)
     ast, report, index, _ = inputs(out / "slang")
     result = inventory(ast, report, index)
     write_json(out / "writers.json", result)

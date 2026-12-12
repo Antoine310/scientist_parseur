@@ -1728,3 +1728,17 @@ Parent d40b59459037daeb14ac0f2379ef1b29613995a0. CI, archives et certificat à s
 
 Axes B/D/F. Témoin mixte de #325 avec quatre paires pertinentes. Bits 6 et 7 communs dans un processus, 4 et 5 entre processus, une paire disjointe et une inconnue. Aucun arbitrage interprocessus. Budget de 256 sites. Sur le témoin distinct slice_order, à préétat fixé 0x25, les 1 024 combinaisons de gardes et données concordent avec Verilator 5.040 et les masques indépendants. Inverser les mises à jour change 192 résultats. Cinq tests ciblés réussis. Portée limitée à une activation, entrées binaires stables, liste séquentielle directe de if simples. Aucune preuve de simultanéité. Suite #327 pour le transfert des mots entiers.
 Parent 2351c9217a25e6442f4bbf15fd18b4a9f449c2d0. CI, archives et certificat à suivre sur la PR.
+
+Références intermédiaires du lot avant #327. Les verdicts définitifs de pré-fusion figurent sur GitHub après contrôle des archives.
+
+| PR | Head | Arbre | Run |
+| --- | --- | --- | --- |
+| #323 | 215a39b1f87649fe3d7d8cb1e2e75cbcf8454af0 | 488b5a55dfe67269c038718ddbdc4496c6f2ebde | 49028945267 |
+| #324 | d40b59459037daeb14ac0f2379ef1b29613995a0 | ec822e67e2703b7ed9ef9701b218059379f98333 | 49029157692 |
+| #325 | 2351c9217a25e6442f4bbf15fd18b4a9f449c2d0 | 286cbe8d825b26dcd167370d557faa4b674be1a1 | 49029458227 |
+| #326 | a24e56284d14c20270687ac22a28fa374bb5f47a | 8fa0b12e910325a7b7ed73fbe1b62e75b0f50f19 | 49029592818 |
+
+## #327 — Transférer les transitions vectorielles au répartiteur APU du CV32E40P
+
+Axes B/D/F/G/K. Sur b353438ff469c030c89f6804f3b24a2852880e8b, 64 séquences de cinq événements. Les 960 valeurs des trois mots concordent avec Verilator 5.040 et les attentes dirigées. Deux scalaires hors vue. Extension de la négation bit à bit limitée à un signal scalaire direct. Premier essai de mesure externe refusé par la racine du manifeste, corrigé en désignant la racine du corpus. Seize tests ciblés réussis. Revue A–K, limites et suites dans docs/lot-vecteurs-323.md. Aucune nouvelle preuve CPU ni expérience LLM.
+Parent a24e56284d14c20270687ac22a28fa374bb5f47a. CI, archives et certificat à suivre sur la PR.
