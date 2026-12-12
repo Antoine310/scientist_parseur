@@ -550,6 +550,15 @@ jobs:
           name: rtlprep-guard-pairs
           if-no-files-found: error
           path: reports/guard-pairs/
+      - name: Validate coordinate-mcp
+        run: |
+          python -m pytest -q tests/test_coordinate_snapshot.py tests/test_process_snapshot.py tests/test_mcp_data.py
+          python -m scripts.check_coordinate_mcp reports reports/coordinate-mcp
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-coordinate-mcp
+          if-no-files-found: error
+          path: reports/coordinate-mcp/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''

@@ -1762,3 +1762,17 @@ Parent 6c6abd611811acfe8b74f45706b0a75a10120095. CI, archives et certificat à s
 
 D/F. Six paires sur le témoin. Une exclusion, deux conjonctions satisfaisables et trois non évaluées dont une disjointe. Contrôle du symbole absent. Sur #325, b=c=1 satisfait les deux gardes de processus distincts sans établir leur activation. Dix tests ciblés réussis et 64 simulations sur les deux bits définis du témoin. Garde composée conservée hors contrat, aucune inférence d’atteignabilité ni priorité entre processus. Suite #332 pour MCP.
 Parent c2ddd042e17e350ac164a9acff825c63f1266840. CI, archives et certificat à suivre sur la PR.
+
+Références intermédiaires avant #332. Verdicts après audit dans les certificats des PR.
+
+| PR | Head | Arbre | Run |
+| --- | --- | --- | --- |
+| #328 | 5fd06983e2770797f24d2059a4a9a5cee69f0004 | bfd058644ae320cd6ca8a07bfdefa4c7bbc65d1e | 49040848909 |
+| #329 | 6c6abd611811acfe8b74f45706b0a75a10120095 | 9b317f4b08d326e051a412167a9c8fe675184612 | 49040939558 |
+| #330 | c2ddd042e17e350ac164a9acff825c63f1266840 | 7de0371a05327a635593c18e687873d2f5308a18 | 49041041575 |
+| #331 | 2cf24ea5ae0fe177c709efb2ee37c55c5ae01e00 | 9f8b5993070c123608bac9f79a2bf458d43e656c | 49041150366 |
+
+## #332 — Exposer les destinations NBA et les limites des gardes par site via MCP
+
+C/H/K. 122 reçus sur six configurations lus sur 16 pages stdio, requête exacte du refus enum et trois erreurs attendues. Seize tests ciblés réussis. Chaque site conserve son statut simple et les résultats complémentaires séparés. Aucune exécution déduite ni évaluation LLM. Revue A–K, limites et quatre suites dans docs/lot-coordonnees-328.md.
+Parent 2cf24ea5ae0fe177c709efb2ee37c55c5ae01e00. CI, archives et certificat à suivre sur la PR.

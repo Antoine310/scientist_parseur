@@ -197,6 +197,14 @@ def create_server(snapshot: ReadOnlyRtl):
             """Lire les paires d'écritures et leurs reçus locaux avec une pagination bornée."""
             return snapshot.writer_pairs(target, ast_path, status, limit, offset, guard_status)
 
+    if snapshot.coordinate_snapshot is not None:
+        @server.tool(structured_output=True)
+        def rtl_nba_coordinates(configuration_id: str | None = None, site_id: str | None = None,
+                                offset: int = 0, limit: int = 8) -> dict[str, Any]:
+            """Lister les coordonnées NBA, refus et gardes locales. Aucune exécution déduite."""
+            from .coordinate_snapshot import query
+            return query(snapshot.coordinate_snapshot, configuration_id, site_id, offset, limit)
+
     if snapshot.process_snapshot is not None:
         @server.tool(structured_output=True)
         def rtl_process_receipt(configuration_id: str, target: str) -> dict[str, Any]:
@@ -227,6 +235,7 @@ def serve(*, index_file: Path | None = None, graph_file: Path | None = None,
           knowledge_file: Path | None = None, omission_knowledge_file: Path | None = None,
           non_selection_catalog_file: Path | None = None,
           writer_pair_catalog_file: Path | None = None,
+          coordinate_snapshot: list[str] | None = None,
           process_snapshot: list[str] | None = None,
           evidence_catalog_file: Path | None = None) -> None:
     """Lancer un serveur stdio : aucune écoute HTTP, stdout réservé à MCP."""
@@ -235,5 +244,6 @@ def serve(*, index_file: Path | None = None, graph_file: Path | None = None,
                            knowledge_file=knowledge_file, omission_knowledge_file=omission_knowledge_file,
                            non_selection_catalog_file=non_selection_catalog_file,
                            writer_pair_catalog_file=writer_pair_catalog_file,
+                           coordinate_snapshot=coordinate_snapshot,
                            process_snapshot=process_snapshot, evidence_catalog_file=evidence_catalog_file)
     create_server(snapshot).run(transport="stdio")
