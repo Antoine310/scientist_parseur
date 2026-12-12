@@ -82,3 +82,74 @@ exact du profil. La granularité de citation est propre à chaque
 source. Les scores rapportent séparément les quatre tâches communes
 et les contrôles de disponibilité. Le corpus ne constitue pas un
 test final indépendant.
+
+## Gel de l'exécution 3B
+
+L'exécution reprend la calibration 8/8 de la #279, le même
+GGUF Q4_K_M et llama.cpp b13072 sur CPU. Les couples question
+et modalité sont mélangés avec la graine 282. La température
+est nulle, la limite d'entrée est de 6 000 tokens et la
+sortie de 128. Chaque requête repart sans cache de prompt.
+
+L'exactitude se calcule sur la valeur entière attendue ou
+sur une abstention attendue selon la modalité. L'étayage
+exige aussi toutes les références préenregistrées et aucune
+citation hors support. Les refus, interruptions, sorties mal
+formées et réponses injustifiées restent visibles. Le rapport
+distingue les quatre tâches communes des trois contrôles de
+disponibilité. Les réponses aux sept tâches restent publiques.
+
+## Résultat apparié du pilote
+
+Les 21 essais ont abouti. Les comptes d'entrée proviennent du
+serveur, avec habillage de conversation et cache désactivé.
+
+| Modalité | Tâches communes exactes | Tâches communes exactes et étayées | Tokens d'entrée sur 7 essais |
+| --- | ---: | ---: | ---: |
+| RTL complet | 3/4 | 0/4 | 25 315 |
+| Sélection lexicale | 3/4 | 0/4 | 19 204 |
+| Fiches de preuve | 3/4 | 0/4 | 11 448 |
+
+Le modèle donne l'indice 0 dans les trois modalités pour le
+cas d'un cycle sans requête après le grant de l'indice 0.
+L'oracle attend l'indice 3 car le curseur conserve sa
+position. Les citations vérifiables restent un objectif
+ouvert. Dans l'essai de rétention avec la vue preuve, le
+modèle associe par exemple l'identifiant du reçu et celui
+de l'archive dans une chaîne que le barème ne reconnaît pas.
+Les deux vues RTL citent chacune une ligne alors que l'oracle
+exige les trois groupes de support. Le barème gelé est conservé.
+
+Sur les six essais où l'information attendue est indisponible
+dans la modalité donnée, le modèle répond six fois. Les vues
+RTL trouvent le payload implémenté à requête nulle. La vue
+preuves trouve les trois profils d'induction. Les résultats
+de ces contrôles sont rapportés séparément des tâches
+communes car les modalités livrent des informations différentes.
+
+Les données brutes et les paramètres sont dans le [dossier du
+pilote](../benchmarks/runs/opentitan-rtl-pr282/campaign.json).
+La capacité de composition du modèle et la qualité des citations sont à examiner
+sur un corpus distinct. Ce pilote public sur un modèle et une
+répétition montre une réduction d'entrée, avec l'exactitude
+des quatre tâches communes inchangée dans cette expérience.
+
+```bash
+python -m scripts.prepare_opentitan_arbiter_tasks \
+  --source-root "$OPENTITAN_CHECKOUT" --out /tmp/rtl-ppc-tasks
+python -m scripts.check_opentitan_model_campaign \
+  --packets /tmp/rtl-ppc-tasks \
+  --campaign benchmarks/runs/opentitan-rtl-pr282/campaign.json \
+  --out /tmp/rtl-ppc-scores.json
+```
+
+Le rejeu Python restitue les scores à partir des 21 sorties,
+sans relancer le LLM. Le runner d'inférence reprend le serveur
+local, le GGUF et les budgets du contrat #279.
+
+Les axes C/F/H gagnent des preuves OpenTitan sourcées et I1
+dispose désormais de références RTL et recherche. Les dettes
+A–K de la [revue du lot précédent](pilotage-representation-opentitan.md#revue-ak-après-les-dix-brouillons)
+restent au registre. L'étude suivante peut calibrer la
+citation et l'abstention en isolant leur format, puis utiliser
+un corpus qui n'a servi ni à l'ajustement ni à ce pilote.
