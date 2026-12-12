@@ -27,6 +27,9 @@ async def run():
     for file, design, item_id, verdict in (
         ("cva6-decoder-heldout.json", "CVA6", "cva6.decoder.compressed-oracle", "observed"),
         ("axis-register-pr247.json", "verilog-axis", "verilog-axis.axis-register.skid-queue-safety", "proved"),
+        ("opentitan-arbiters-pr280.json", "OpenTitan", "opentitan.prim_arbiter_ppc.n3.cursor", "proved"),
+        ("opentitan-arbiters-pr280.json", "OpenTitan", "opentitan.prim_arbiter_ppc.n3.stall-witness", "witnessed"),
+        ("opentitan-arbiters-pr280.json", "OpenTitan", "opentitan.prim_arbiter_fixed.n3.ports", "observed"),
         ("shared-cpu-memory-pr268.json", "CV32E40P", "cv32.memory-pr204.branch_taken-direct", "matched"),
         ("shared-cpu-memory-pr268.json", "CVA6", "cva6.memory-pr204.branch_taken-latency32", "matched"),
         ("shared-cpu-memory-pr268.json", "Ibex", "ibex.memory-pr204.branch_taken-latency32", "matched"),
