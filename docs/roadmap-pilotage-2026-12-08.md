@@ -25,6 +25,47 @@ La contribution centrale à étudier est donc la préparation et la représentat
 
 Implication pour le pilotage : pour chaque prochain lot, expliciter en quoi le travail améliore la fidélité, la généricité, la disponibilité, la sélection ou l'efficacité mesurable des représentations destinées aux agents. Les axes A–K, les dettes historiques, les validations CPU, CVA6/Ibex/OpenTitan et les critères de sortie restent inchangés. Cette clarification ne demande ni d'interrompre une PR en cours, ni de modifier les heads déjà publiés, ni de rejouer les validations acquises.
 
+#### Complétude et fidélité sur un périmètre élaboré
+
+La [directive du mainteneur du 10 décembre](https://github.com/Antoine310/scientist_parseur/pull/297#issuecomment-7587603031)
+complète la section 0.1. RTLPrep extrait automatiquement
+les faits et relations du matériel. Le LLM les interprète
+et raisonne à partir de ces informations. Une révision
+et une configuration élaborée fixent le périmètre, avec
+top, paramètres, macros, dépendances et branches actives.
+La généricité se vérifie sur d'autres configurations
+et architectures avec les mêmes règles.
+
+La représentation interne vise la complétude sur ce
+périmètre. Elle conserve notamment identités, types,
+largeurs, expressions, affectations, fonctions et tâches
+pertinentes, conversions, conditions, priorités,
+connexions, dépendances, états, resets, maintiens et
+événements. Les vues destinées aux agents peuvent être
+compactes et ciblées. Toute troncature ou absence
+pertinente est signalée, avec retour aux détails et au RTL.
+
+Les inventaires de référence confrontent le texte, les
+élaborations, l'AST et les résultats du moteur. Leur
+dénominateur ne dépend pas des formes que le moteur
+accepte. Chaque occurrence reçoit une identité, une
+provenance et un état de représentation vérifiables.
+La présence, la qualification sémantique ou temporelle,
+l'exhaustivité du recensement et le raisonnement du LLM
+sont mesurés séparément. Les populations PR102/156/180
+restent des références pour leurs périmètres respectifs.
+Un second frontend peut révéler des angles morts du
+premier lorsque leurs faits sont comparables.
+
+Les oracles, simulations et preuves qualifient les
+informations extraites pour les propriétés et domaines
+étudiés. Les contrôles négatifs, limites et dettes
+restent accessibles. L'évaluation compare aussi le
+RTL brut et la recherche textuelle, avec citations,
+abstention et coûts. Le premier objectif transversal
+est de rendre toute omission explicite, puis de réduire
+les résidus par famille.
+
 **Référence intégrée :** main `9a67b7fb15938e166bfd4dec3f7850fe34236bf7`, arbre `531677ce8ad158132815a0bb45b4b181d4e0cefc` ; [certificat de clôture PR244](https://github.com/Antoine310/scientist_parseur/pull/244#issuecomment-7515792085), 77/77 PR168–244 et 9/9 lots clôturés, CI finale 48037252921. Ce nombre mesure l'intégration de contrats, pas l'avancement global de la thèse.
 
 **Pile candidate :** PR245–254, dix brouillons constatés, tête PR254 `ef50145369b0562ecf83a35cfd3991be10ced9df`. Bilan communiqué : 500/500 jobs pré-fusion, contre-audits partiels, non-régression de 176 cas CPU et 42 958 lignes. Les descriptions des dix PR ont été relues ; pas de nouveau contrôle individuel des 500 jobs dans cette mise à jour. La pile n'est pas intégrée ni entièrement certifiée. Distinguer à chaque mise à jour : prévu, réalisé dans un brouillon, CI réussi, audité indépendamment, intégré, clôturé post-fusion.

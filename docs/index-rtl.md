@@ -258,3 +258,21 @@ Le schéma est une **première version** pour des circuits modestes :
 des références sémantiques du compilateur : écritures, lectures, conditions
 de contrôle, horloges et connexions de ports. Cela demandera de nouveaux
 tests avec de vraies données SystemVerilog, et pas seulement des fixtures.
+
+### Instances dans les boucles generate nommées
+
+Slang 12.1 exporte les corps d'itération avec un nom vide.
+Pour une boucle avec un `Genvar` déclaré et un paramètre
+implicite local lié à sa déclaration, RTLPrep restitue des
+chemins tels que `top.lane[-2].direct.leaf`. Le parent reste
+l'instance du module englobant. Les déclarations locales
+des itérations concernées utilisent le même chemin qualifié
+pour la résolution des ports et signaux. Les indices viennent
+des valeurs élaborées, y compris les pas non unitaires,
+les indices négatifs et un ordre de sérialisation différent.
+Les indices manquants, ambigus et dupliqués restent refusés.
+
+Ce contrat concerne les boucles nommées contenant une
+instance active. Les boucles sans instance et la prise en
+charge de `InstanceArray` restent au périmètre historique.
+[Contrat et validation indépendante](completude-rtl-pr298-303.md#298--première-identité-de-boucle-generate)

@@ -44,7 +44,8 @@ def build_index(ast: dict[str, Any], *, expected_top: str) -> dict[str, Any]:
     sont qualifiés sans changer les chemins historiques des signaux directs.
     """
     validated = summarize_ast(ast, expected_top=expected_top)
-    catalog = instance_catalog(ast)
+    iteration_paths = {}
+    catalog = instance_catalog(ast, iteration_paths=iteration_paths)
     by_path = {item["hierarchy_path"]: item for item in validated["instances"]}
     instances: list[dict[str, Any]] = []
     signals: list[dict[str, Any]] = []
@@ -97,7 +98,7 @@ def build_index(ast: dict[str, Any], *, expected_top: str) -> dict[str, Any]:
                 if not isinstance(nested, list):
                     continue
                 if node["kind"] == "GenerateBlock":
-                    label = generate_scope(node)
+                    label = iteration_paths.get(id(node)) or generate_scope(node)
                     if label is not None and scoped_safe:
                         traverse(nested, parents, (*scopes, label), True)
                     else:
