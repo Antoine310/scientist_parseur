@@ -1708,3 +1708,13 @@ Les deux paramètres de prim_flop restent refusés. Les variables de
 boucle int et initialisations de paramètres sont distinguées uniquement
 dans la vue vectorielle. Suite, résolution locale des paramètres.
 Parent f37082f852ca88259c0e60beff4ddd7499a1e844. CI, archives et certificat à suivre sur la PR.
+
+## #324 — Résoudre les paramètres de reset dans leur instance élaborée
+
+Sur prim_count par défaut, deux déclarations ResetValue distinctes,
+valeurs 0 et 3. 16 résultats de mots confrontés aux ports internes des
+deux prim_flop (quatre chargements et quatre assertions chacun) sous
+Verilator 5.040. Sept tests ciblés réussis. Les déclarations ambiguës,
+hors instance et constantes contradictoires sont refusées. Aucune
+hypothèse de valeur avant reset. Suite, tranches fixes.
+Parent 215a39b1f87649fe3d7d8cb1e2e75cbcf8454af0. CI, archives et certificat à suivre sur la PR.

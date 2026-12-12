@@ -486,6 +486,14 @@ jobs:
           name: rtlprep-vector-boundaries
           if-no-files-found: error
           path: reports/vector-boundaries/
+      - name: Validate word-reset
+        run: |
+          OBJCACHE='' MAKEFLAGS='CFG_LDFLAGS_VERILATED=' python -m scripts.check_word_reset upstream_opentitan_arbiters reports/process-census reports/word-reset
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-word-reset
+          if-no-files-found: error
+          path: reports/word-reset/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''
