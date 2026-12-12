@@ -302,7 +302,7 @@ jobs:
           python -m scripts.run_completeness_transfer --cva6 upstream_cva6 --opentitan upstream_opentitan_arbiters --out reports/completeness-transfer
       - name: Reconcile optional structural facts on unchanged populations
         run: |
-          python -m pytest -q tests/test_completeness_structure.py tests/test_integration_slang.py::test_real_port_bindings
+          python -m pytest -q tests/test_completeness_structure.py tests/test_integration_slang.py::test_real_port_bindings tests/test_integration_slang.py::test_real_leaf_scopes
           python -m scripts.check_structural_details reports/completeness-transfer reports/structure.json
       - name: Preserve occurrence-bound structural facts and refusals
         uses: actions/upload-artifact@v4
