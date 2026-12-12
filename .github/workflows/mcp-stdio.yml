@@ -148,6 +148,27 @@ jobs:
           path: |
             evidence/opentitan-arbiters-pr280.json
             reports/opentitan-evidence.xml
+      - name: Check out the pinned RTL pilot sources
+        uses: actions/checkout@v4
+        with:
+          repository: lowRISC/opentitan
+          ref: fc1fb41c808f8d22a992c6e6240264126e4af788
+          path: upstream_opentitan_pilot
+          sparse-checkout: |
+            /hw/ip/prim/rtl/prim_arbiter_ppc.sv
+            /hw/ip/prim/rtl/prim_leading_one_ppc.sv
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Prepare the paired RTL, search and evidence packets
+        run: |
+          python -m pytest -q tests/test_opentitan_arbiter_tasks.py
+          python -m scripts.prepare_opentitan_arbiter_tasks --source-root upstream_opentitan_pilot --out reports/opentitan-tasks
+      - name: Preserve source line visibility and the paired OpenTitan questions
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-opentitan-tasks
+          if-no-files-found: error
+          path: reports/opentitan-tasks/
       - name: Upload reports if integration fails
         if: failure()
         uses: actions/upload-artifact@v4
