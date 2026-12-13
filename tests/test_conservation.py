@@ -27,3 +27,18 @@ def test_reference_does_not_trust_changed_source(tmp_path):
     source.write_text("// changed")
     with pytest.raises(ValueError, match="source mismatch"):
         reference(ast, report, tmp_path)
+
+
+def test_wrong_type_at_valid_pointer(tmp_path):
+    import shutil
+    from rtlprep.conservation import compare_fields, reference
+    from scripts.check_slice_writers import FIX, ROOT, measure
+    from scripts.prepare_heldout_rtl_views import load
+    if not shutil.which("slang"):
+        pytest.skip("slang unavailable")
+    ast, report, index, _ = measure(FIX / "slice_writers.sv", tmp_path / "run")
+    result = reference(ast, report, ROOT)
+    index["signals"][0]["type"] = "logic[999:0]"
+    compare_fields(ast, report, index, load(tmp_path / "run/slang/rtl_dependencies.json"), result)
+    bad, = [r for r in result["items"] if not r.get("checks", {}).get("type", True)]
+    assert bad["fields"] == "mismatch" and bad["representation"] == "represented"

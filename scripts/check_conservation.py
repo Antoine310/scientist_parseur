@@ -2,7 +2,8 @@
 import argparse
 from pathlib import Path
 
-from rtlprep.conservation import reference
+from rtlprep.conservation import reference, compare_fields
+from scripts.prepare_heldout_rtl_views import load
 from scripts.check_slice_writers import inputs, write_json
 
 CASES = {
@@ -21,6 +22,11 @@ def check(reports, sources, out, stage):
         assert report["configuration"]["top"] == top
         result = reference(ast, report, root)
         assert len(result["items"]) == expected
+        if stage >= 335:
+            compare_fields(ast, report, index, load(base / "rtl_dependencies.json"), result)
+            checked = [x for x in result["items"] if "checks" in x]
+            assert len(checked) == dict(prim_count=102, prim_packer=110, cv32e40p_apu_disp=149)[top]
+            assert all(x["fields"] == "match" for x in checked if x["family"] != "assignment")
         write_json(out / (top + ".json"), result)
 
 
@@ -28,5 +34,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("reports", "sources", "out"):
         parser.add_argument(name, type=Path)
-    parser.add_argument("--stage", type=int, required=True, choices=range(334, 335))
+    parser.add_argument("--stage", type=int, required=True, choices=range(334, 336))
     check(**vars(parser.parse_args()))

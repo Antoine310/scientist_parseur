@@ -53,3 +53,48 @@ def reference(ast, report, root):
         raise ValueError("reference mismatch")
     return dict(configuration_id=report["configuration_id"], ast_sha256=report["ast_sha256"],
                 population=digest(sites), unmapped=unmapped, opened=opened, items=sites)
+
+
+def compare_fields(ast, report, index, graph, result):
+    """Check selected scalar fields, not behavioral equivalence or complete RHS."""
+    from .capture_omissions import at
+    from .completeness_delta import snapshot
+    from .instance_identity import instance_catalog
+    from .symbols import SignalResolver
+
+    rows = snapshot(report)
+    owners = instance_catalog(ast)
+    resolver = SignalResolver(ast, index)
+    views = {"index": index, "graph": graph}
+    for item in result["items"]:
+        row = rows[item["id"]]
+        item.update(representation=row["representation"], locators=row["locators"])
+        if row["representation"] != "represented" or len(row["locators"]) != 1:
+            continue
+        loc, = row["locators"]
+        obj = at(views[loc["view"]], loc["pointer"])
+        node = at(ast, row["ast_path"])
+        owner = owners[id(at(ast, row["instance_ast_path"]))][0]
+        family = row["family"]
+        if family in ("net", "variable"):
+            expected = dict(name=node["name"], type=node["type"], kind=node["kind"], instance_path=owner)
+        elif family == "port":
+            expected = dict(name=node["name"], type=node["type"], direction=node["direction"])
+        elif family == "instance":
+            expected = dict(name=node["name"], path=owner)
+        elif family == "assignment":
+            base = node["left"]
+            while base["kind"] in ("RangeSelect", "ElementSelect"):
+                base = base["value"]
+            target = resolver.resolve_exact(owner, base)
+            if not target:
+                continue
+            expected = dict(target=target)
+        else:
+            continue
+        source = obj.get("source") or {}
+        checks = {k: obj.get(k) == v for k, v in expected.items()}
+        for k in ("file", "line"):
+            value = node.get("source_"+k+"_start", node.get("source_"+k))
+            checks["source_"+k] = value is not None and source.get(k) == value
+        item.update(checks=checks, fields="match" if all(checks.values()) else "mismatch")

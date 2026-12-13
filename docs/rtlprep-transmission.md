@@ -1786,3 +1786,8 @@ Parent 637f45ca1af0bc8917757ee003624ffb763716f1. CI, archives et certificat à s
 
 A/B/G. Rejeu du recensement Slang v1 indépendant des projections. Prim_count 293, prim_packer 314, répartiteur APU 351 occurrences, empreintes et classes non mappées conservées. Deux tests locaux réussis dont altération de source refusée. La référence reste bornée aux AST sérialisés. Suite #335 sur les champs des vues.
 Parent 5fa9c18c12b249e8cc9709549f1c7d30a6d5185d. CI, archives et certificat à suivre sur la PR.
+
+## #335 — Mesurer les discordances de provenance entre AST et vues livrées
+
+B/C. Anomalie RQ1-LOC-01. Sur 165 affectations représentées, 163 désaccords cible ou origine, répartis en 34, 60 et 69. Les 196 autres entrées concordent sur les champs testés. Trois tests locaux réussis dont un type altéré. Résultat négatif conservé avant correction. Ne pas utiliser les pointeurs affectés pour justifier une conclusion. Priorité #336 à la réparation du tri puis à l'audit inverse.
+Parent 7fc107ee69fd7f2e4742b9eadb87f213c5d39093. CI, archives et certificat à suivre sur la PR.
