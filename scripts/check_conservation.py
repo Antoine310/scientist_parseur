@@ -60,6 +60,22 @@ def check(reports, sources, out, stage):
                     task = replay(result, design, root, base / "rtl_index.json")
                     assert asyncio.run(asyncio.wait_for(task, timeout=90)) == result["unique_lines"]
                     assert all(x["mcp_line"] == "verified" for x in result["items"] if not x["outside_reason"])
+        if stage >= 340:
+            from rtlprep.loop_receipts import extract
+            loops = result["loops"] = extract(ast, report, index)
+            if top == "prim_packer":
+                up, down = loops
+                assert up["indices"] == list(range(32)) and down["indices"] == list(reversed(range(32)))
+                assert up["target"]["signal"] == "prim_packer.inmask_ones" and up["guard"] is None
+                assert up["rhs"]["operator"] == "Add" and up["rhs"]["left"] == up["target"]
+                mask = up["rhs"]["right"]["operand"]
+                assert mask["value"]["signal"] == "prim_packer.mask_i" and mask["selector"]["iterator"]
+                assert down["guard"]["operator"] == "Equality" and down["guard"]["left"] == mask
+                assert down["target"]["signal"] == "prim_packer.lod_idx"
+                assert down["rhs"]["operand"]["operand"]["iterator"]
+                assert {l[k] for l in loops for k in ("iterator_id", "assignment_id")} == set(audit["omissions"])
+            else:
+                assert not loops
         write_json(out / (top + ".json"), result)
 
     if stage >= 339:
@@ -80,5 +96,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("reports", "sources", "out"):
         parser.add_argument(name, type=Path)
-    parser.add_argument("--stage", type=int, required=True, choices=range(334, 340))
+    parser.add_argument("--stage", type=int, required=True, choices=range(334, 341))
     check(**vars(parser.parse_args()))
