@@ -1890,3 +1890,8 @@ Parent e4b1ab2e2587b473f5e50735be5dfd28aa81655c. CI, archives et certificat à s
 
 51/51 couples Slang compacts décodés sur les trois configurations. Trois tests et rejeu réussis. Divergence historique à instruire séparément dans integral_conversion_chains.shape qui classe int en quatre états. Ce complément suit bit_widths.integral_shape (int deux états, integer quatre). Aucun oracle antérieur modifié.
 Parent 6d7fba84206cb2ae1fb5f5e0884ee034c60ffdb5. CI, archives et certificat à suivre sur la PR.
+
+## #351 — RQ1 — Qualifier les origines binaires des conversions
+
+Rejeu local et quatre tests réussis. 39 maintiens de largeur, 5 extensions par zéro, 3 troncatures, 4 extensions de signe ambigu refusées. Banc Verilator 5.040 réussi pour 16 mots × 3 sorties, extension signée incluse sur fixture seulement. Aucun engagement X/Z.
+Parent 7cf0cc20468be0def81f9c9ef9ff2b631ea65e29. CI, archives et certificat à suivre sur la PR.
