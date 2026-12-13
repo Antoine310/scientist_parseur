@@ -84,3 +84,24 @@ def test_process_without_unique_anchor_is_rejected():
     from rtlprep.rq_premises import contexts
     with pytest.raises(ValueError, match="ambiguous process"):
         contexts({}, {}, {"signals": []}, None, {}, [{"target": "t.x", "declaration": {"file": "x"}}])
+
+
+def test_supplement_does_not_change_baseline_or_hide_a_refusal():
+    from copy import deepcopy
+    from rtlprep.completeness_reference import digest
+    from rtlprep.rq_enrichment import changes
+
+    before = {"items": {"id": {"status": "partial", "family": "binary_operator"}}}
+    diagnosis = dict(configuration="c", population="p", ast="a", denominator="d",
+                     baseline=digest(before["items"]), affected={"id": ["/x", "/y"]},
+                     facts={"/x": {"reason": "Conversion"}, "/y": {"reason": "reference"}})
+    result = deepcopy(diagnosis)
+    result["facts"]["/x"]["origins"] = dict(lsb_first=[0])
+    result["facts"]["/y"]["parameter"] = dict(refusal="identity")
+    assert changes(before, diagnosis, result)["residual"] == {"id": ["/y"]}
+    result["facts"]["/y"]["parameter"] = dict(declaration="/m")
+    assert changes(before, diagnosis, result)["counts"] == {"supplemented": 1}
+    assert before["items"]["id"]["status"] == "partial"
+    result["affected"]["id"][0] = "/z"
+    with pytest.raises(ValueError):
+        changes(before, diagnosis, result)

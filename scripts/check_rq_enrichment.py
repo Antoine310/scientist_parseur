@@ -17,7 +17,7 @@ BLOCKS = {
 PARTIAL = {"prim_count": 99, "prim_packer": 73, "cv32e40p_apu_disp": 79, CVA6: 266}
 
 
-def check(reports, baselines, out, stage):
+def check(reports, baselines, out, stage, diagnoses=None):
     out.mkdir(parents=True, exist_ok=True)
     cases = dict(CASES)
     if stage >= 355:
@@ -54,9 +54,17 @@ def check(reports, baselines, out, stage):
             assert all("indices_lsb_first" in x["selection"] for x in facts if "selection" in x)
             assert Counter(x["origins"]["mode"] for x in facts if "origins" in x) == dict(same_width=37, truncate_msb=3)
             assert all("refusal" in x["parameter"] for x in facts if "parameter" in x)
+        if stage >= 356:
+            from rtlprep.rq_enrichment import changes
+            diagnosis = load(diagnoses / (top + ".json")) if top != CVA6 else enrich(ast, report, index, graph, before, 349)
+            result["delta"] = changes(before, diagnosis, result)
+            counts = result["delta"]["counts"]
+            assert (counts["supplemented"], counts["partial"]) == {
+                "prim_count": (95, 4), "prim_packer": (54, 19), "cv32e40p_apu_disp": (79, 0), CVA6: (178, 88)}[top]
+            print(top, result["delta"]["counts"])
         print(top, Counter(x["reason"] for x in result["facts"].values()))
         write_json(out / (top + ".json"), result)
 
 
 if __name__ == "__main__":
-    check(*map(Path, sys.argv[1:4]), int(sys.argv[4]))
+    check(*map(Path, sys.argv[1:4]), int(sys.argv[4]), *map(Path, sys.argv[5:]))

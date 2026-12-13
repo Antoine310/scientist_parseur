@@ -206,3 +206,35 @@ def parameter(ast, instance, path):
         return {"refusal": "inconsistent_value"}
     return dict(declaration=pointer, name=name, value=entry[1], type=decl["type"],
                 local=decl["isLocal"])
+
+
+def changes(before, diagnosis, result):
+    """Count only fields covered in the supplement, never rewrite comparison status."""
+    from collections import Counter
+
+    for key in ("configuration", "population", "ast", "denominator", "baseline", "affected"):
+        if diagnosis[key] != result[key]:
+            raise ValueError("changed diagnosis")
+    if diagnosis["facts"] != {p: {"reason": f["reason"]} for p, f in result["facts"].items()}:
+        raise ValueError("changed obstacles")
+    if digest(before["items"]) != result["baseline"]:
+        raise ValueError("changed baseline")
+    required = {"Conversion": "origins", "RangeSelect": "selection", "reference": "parameter"}
+    evidence = {"origins": "lsb_first", "selection": "indices_lsb_first", "parameter": "declaration"}
+    residual, counts, families = {}, Counter(), {}
+    for key, item in before["items"].items():
+        state = item["status"]
+        if state == "partial":
+            missing = []
+            for p in result["affected"][key]:
+                fact = result["facts"][p]
+                field = required.get(fact["reason"])
+                if not field or evidence[field] not in fact.get(field, {}) or "refusal" in fact[field]:
+                    missing.append(p)
+            if missing:
+                residual[key] = missing
+            else:
+                state = "supplemented"
+        counts[state] += 1
+        families.setdefault(item["family"], Counter())[state] += 1
+    return dict(counts=counts, families=families, residual=residual, residual_sha256=digest(residual))
