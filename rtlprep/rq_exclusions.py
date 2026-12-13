@@ -73,25 +73,25 @@ FIELDS = {"symbol": {"Parameter"}, "subroutine": {"Subroutine"},
           **dict.fromkeys(("type", "returnType", "baseType", "target"), TYPE_KINDS)}
 
 
-def references(node, path, targets):
+def references(node, path, targets, *, fields=FIELDS):
     """Emit only explicit, uniquely resolved Slang member handles."""
     if isinstance(node, list):
         for i, child in enumerate(node):
-            yield from references(child, f"{path}/{i}", targets)
+            yield from references(child, f"{path}/{i}", targets, fields=fields)
     elif isinstance(node, dict) and not node.get("isUninstantiated") and node.get("kind") != "Package":
         for key in sorted(node):
             child = node[key]
-            if key in FIELDS and isinstance(child, str):
+            if key in fields and isinstance(child, str):
                 address, _, name = child.partition(" ")
                 if address in targets:
                     target, package, decl = targets[address]
                     simple = decl.get("name")
-                    if (simple and decl["kind"] in FIELDS[key]
+                    if (simple and decl["kind"] in fields[key]
                             and name in (simple, f"{package}::{simple}")):
                         yield dict(path=path, field=key, target=target)
             elif isinstance(child, (list, dict)):
                 escaped = key.replace("~", "~0").replace("/", "~1")
-                yield from references(child, f"{path}/{escaped}", targets)
+                yield from references(child, f"{path}/{escaped}", targets, fields=fields)
 
 
 def qualify(ast, result, *, indirect=False):
