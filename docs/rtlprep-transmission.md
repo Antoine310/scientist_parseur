@@ -2000,3 +2000,14 @@ Parent 08222da45d85ed6b714b13bb8957354081206096. CI, archives et certificat à s
 
 Lot 3, docs/rq1-lot3-372.md. Calcul réutilisable sur un dossier de complétude, avec distances, témoins et partition par famille. Les 2 624 identifiants retenus incluent 1 005 descendants lexicaux. Les six valeurs enum CVA6 confirment des chemins sans réduire les 963 cas indéterminés. Deux configurations Slang opposées conformes, quatre relectures locales conformes. Une relance sur sortie existante refusée, reprise réussie en dossier neuf. 13 tests ciblés, suite isolée 4 173 réussis et 10 ignorés faute de checkouts. Verrou vérifié. Ni simulation ni preuve fonctionnelle pour ce contrat structurel. Prochaine étape prévue sur le cœur CV32E40P complet.
 Parent cd6a4b33c57278e56154994c043d39307e65e018. CI, archives et certificat à suivre sur la PR.
+
+## #373 — RQ1 sur le CV32E40P entier
+
+Lot 4 depuis d3baca37b42c6aaae17d34256b84e10b9d8f9c46, voir docs/rq1-lot4-373.md.
+Slang 12.1, 28 sources épinglées, 24 instances et 23 818 sites. 74 sites
+indéterminés dans la fermeture, 8 omissions conservées avec témoins locaux.
+725 connexions comparées sur 4 816 bits après correction du champ stages de
+l'oracle. 18 tests ciblés et 4 178 réussites en suite isolée, 10 ignorés
+faute de checkouts. Verrou vérifié. Pas de simulation ni preuve fonctionnelle
+nouvelle pour ce contrôle structurel. CI et certification à suivre sur la PR.
+Prochaine étape prévue sur CVA6 en conservant les limites de budget et les refus.

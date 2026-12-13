@@ -903,6 +903,14 @@ jobs:
           name: rtlprep-rq-active-scope
           if-no-files-found: error
           path: reports/rq-active-scope/
+      - name: Check RQ1 on the pinned integer core
+        run: |
+          python -m scripts.check_rq_core upstream_cv32e40p_hierarchy reports/rq-cv32-core
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-cv32-core
+          if-no-files-found: error
+          path: reports/rq-cv32-core/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''
