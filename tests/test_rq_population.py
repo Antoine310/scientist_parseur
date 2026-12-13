@@ -61,3 +61,17 @@ def test_one_altered_event_among_replicas(tmp_path):
     graph["expressions"]["items"][1]["events"][0]["edge"] = "NegEdge"
     processes(ast, report, index, graph, result)
     assert evt["status"] == "mismatch"
+
+
+def test_discovery_rejects_missing_second_page():
+    import asyncio
+    from types import SimpleNamespace
+    from scripts.discover_rq_source import discover
+
+    class Broken:
+        async def call_tool(self, name, args):
+            return SimpleNamespace(is_error=False, structured_content=dict(
+                offset=0, items=[dict(target="m.q", source={})], total=2, next_offset=None))
+
+    with pytest.raises(ValueError, match="missing write"):
+        asyncio.run(discover(Broken(), "m.q"))

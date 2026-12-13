@@ -1848,3 +1848,8 @@ Parent 6b91d922953f568a77672746e5018682ac0c882f. CI, archives et certificat à s
 
 D. Les 16 événements étudiés concordent sur front et signal, et 13 des 15 processus sur genre et caractère bloquant ou non. Deux processus partiels. Quatre tests ciblés réussis dont une seule réplique de front altérée. Cumul 137 concordances de champs, 251 partiels, 147 non vérifiés sur 535. Aucun résultat de causalité. Suite #345 depuis un nom de cible.
 Parent 0d0e28c532ae95568614c6eb1ccdf24e29d1d3ce. CI, archives et certificat à suivre sur la PR.
+
+## #345 — Retrouver les écritures depuis un nom de cible via MCP sans fournir de ligne
+
+H. Trois cibles exactes, sept écritures retrouvées via rtl_expressions puis lignes vérifiées via rtl_source. Trois signaux inexistants refusés, cinq tests ciblés réussis dont troncature de page rejetée. Accès déterministe depuis un nom qualifié connu. Identité source contrôlée côté client. Suite #346 sur le contexte englobant.
+Parent af7ca6e28ceee2ac2617d8a94e2a5badd118b569. CI, archives et certificat à suivre sur la PR.
