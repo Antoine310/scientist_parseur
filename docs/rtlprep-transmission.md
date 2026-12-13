@@ -1776,3 +1776,8 @@ Références intermédiaires avant #332. Verdicts après audit dans les certific
 
 C/H/K. 122 reçus sur six configurations lus sur 16 pages stdio, requête exacte du refus enum et trois erreurs attendues. Seize tests ciblés réussis. Chaque site conserve son statut simple et les résultats complémentaires séparés. Aucune exécution déduite ni évaluation LLM. Revue A–K, limites et quatre suites dans docs/lot-coordonnees-328.md.
 Parent 2cf24ea5ae0fe177c709efb2ee37c55c5ae01e00. CI, archives et certificat à suivre sur la PR.
+
+## #333 — Séparer conservation, fidélité des champs et accès au RTL dans RQ1
+
+A/K. Contrat et oracles du lot dans docs/rq1-333-340.md. Un test local réussi, y compris rejet des doublons et absence de promotion par accès source. Deux mentions anciennes de priorité fournisseur corrigées conformément à #304 révisée. Aucun essai agent. Suite #334 sur les populations v1.
+Parent 637f45ca1af0bc8917757ee003624ffb763716f1. CI, archives et certificat à suivre sur la PR.

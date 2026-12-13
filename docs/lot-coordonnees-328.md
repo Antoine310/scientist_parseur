@@ -59,7 +59,7 @@ dériver un taux global ni les mélanger avec les sites du défaut refusé.
 | F | Deux témoins simulés à 64 vecteurs chacun. Aucune nouvelle preuve formelle. |
 | G | OpenTitan et CV32E40P. Le cas dynamique reste synthétique. |
 | H | Lecture paginée stdio par site. La provenance du digest incombe à l'opérateur. |
-| I | Pas de score agent. Réserver des cas non diffusés pour GPT, Claude et Gemini. |
+| I | Pas de score agent. Réserver des cas non diffusés pour les trois niveaux de capacité sans priorité fournisseur. |
 | J | Contrôles négatifs de cohérence, aucune conclusion de sécurité. |
 | K | Rejeu par scripts. Certificats différentiels et détails Git sur les PR. |
 
