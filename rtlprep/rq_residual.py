@@ -83,6 +83,12 @@ def analyze(ast, report, baseline, previous, stage):
         try:
             if row["family"] == "parameter":
                 facts[key] = parameter(ast, path, declared)
+            elif stage >= 367 and row["family"] == "element_select":
+                from .rq_indices import element
+                facts[key] = element(ast, path, declared, baseline["orders"])
+            elif stage >= 367 and row["family"] in ("generate_loop", "generate_iteration", "generate_scope", "genvar"):
+                from .rq_indices import generated
+                facts[key] = generated(ast, path, declared)
         except Unsupported as exc:
             refusals[key] = str(exc)
     remaining = sorted(sites.keys()-facts.keys())
