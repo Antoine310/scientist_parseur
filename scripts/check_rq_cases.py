@@ -40,6 +40,18 @@ def check(reports, out, stage):
             add_domains(ast, report, index, result)
             from scripts.check_rq_dispatch import tables
             tables(top, result["cases"])
+        if stage >= 365:
+            from rtlprep.rq_if_sites import attach_sites
+            attach_sites(ast, report, index, graph, prior, result)
+            assert result["counts"] == {
+                "prim_count": dict(if_match=3),
+                "prim_packer": dict(label=8, selector=2, if_match=4, incomplete=3),
+                "cv32e40p_apu_disp": dict(if_match=6),
+                CVA6: dict(label=22, selector=10, nested_case=7, if_match=4, if_partial=20)}[top]
+            assert sorted(result["cases"][k]["line"] for k in result["root_cases"]) == {
+                "prim_packer": [80, 185, 248], CVA6: [51]}.get(top, [])
+            assert len(result["remaining"]) == {
+                "prim_count": 43, "prim_packer": 47, "cv32e40p_apu_disp": 29, CVA6: 3}[top]
         print(top, len(result["cases"]), count)
         write_json(out / (top+".json"), result)
 
