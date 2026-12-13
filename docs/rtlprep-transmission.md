@@ -1833,3 +1833,8 @@ Parent 2aed49c86351508b6cb4bab8e62407665b73afb2. CI, archives et certificat à s
 
 A/B. Partition réconciliée par identité dans les trois configurations. Les 152 opérateurs binaires motivent #342. Test Slang de substitution à effectif inchangé réussi. Contrat et critères dans docs/rq1-341-348.md. Aucun changement de v1.
 Parent cf912e8845e872afa5acb32c10f8b17fcad294dc. CI, archives et certificat à suivre sur la PR.
+
+## #342 — Vérifier opérateurs et ordre des opérandes dans les expressions livrées
+
+B. Sur 535 identifiants, 85 concordances syntaxiques, 178 partielles et 272 non vérifiés. Les conversions sans type cible et les références constantes sans identité suffisante limitent le rapprochement. Deux tests réussis, dont permutation des opérandes détectée. Aucune équivalence fonctionnelle. Suite #343 sur conditions et conversions.
+Parent 6fa321bbfc58e3de22bc2388c2e03accfa087d9f. CI, archives et certificat à suivre sur la PR.
