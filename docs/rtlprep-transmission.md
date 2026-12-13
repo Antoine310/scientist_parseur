@@ -1920,3 +1920,8 @@ Parent 192bee6cf456212b6609827b37568858a8922934. CI, archives et certificat à s
 
 Voir docs/rq1-349-356.md. Suppléments sur 228/251 et séparément 178/266 partiels. 23 et 88 résidus, 147 et 121 non examinés. Verrou vérifié, 13 tests ciblés, rejeu des quatre configurations et suite complète sur copie isolée du code du lot, 4 142 réussis et 10 ignorés (checkouts externes absents). Aucun gain LLM mesuré. Les résultats restent pré-fusion.
 Parent c082a98de76c8c1876378ba38358a6926bfc7dae. CI, archives et certificat à suivre sur la PR.
+
+## #357 — RQ1 — Relier les constantes de paquet à leurs usages imbriqués
+
+51 références CVA6 reliées à 12 déclarations de riscv et aux littéraux épinglés. Restent 37 contrôles CVA6. Rejeu des quatre configurations et test de mutations réussis. Contrats et limites dans docs/rq1-357-359.md. Aucun changement de la v1.
+Parent 14643a56ed1661c39ebe807239eb54fddfc8931b. CI, archives et certificat à suivre sur la PR.
