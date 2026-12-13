@@ -1975,3 +1975,8 @@ Parent 82c84ea647963e7e85b5df98fd745b30170bc73a. CI, archives et certificat à s
 
 25 indices élaborés, deux parcours potentiels, 17 sites de génération reliés. Le premier essai refusait 13 sites car Slang distingue le symbole de contrôle du genvar déclaré. Réutilisation des ancres et paramètres implicites de generate_iteration_labels et vérification des deux symboles séparément. Quatre tests et rejeu réussis, 49 sites restants. Aucun ordre exécuté inféré.
 Parent 86f0c3d6ba2fe3cdc6e0779f003bf6164f4c5e9f. CI, archives et certificat à suivre sur la PR.
+
+## #368 — Lot 1 — Qualifier les 49 derniers sites par résultats locaux
+
+35 résultats binaires recalculés, 10 expressions sur 4 448 vecteurs, deux résultats d’appels, un cast de résultat et un alias. 122/122 sites avec un résultat de portée explicite. Les inconnues temporelles, omissions du graphe et statuts historiques sont conservés. Six tests ciblés et rejeu réussis, verrou vérifié, 4 160 tests réussis et 10 ignorés faute de checkouts externes dans la copie isolée. Voir docs/rq1-lot1-366.md.
+Parent 311abc76c473c58b1c7c14ba0fbf3b50f02a3f7f. CI, archives et certificat à suivre sur la PR.

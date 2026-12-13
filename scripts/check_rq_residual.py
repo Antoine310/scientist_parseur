@@ -60,7 +60,11 @@ def check(reports, out, stage):
         ast, report, _, _ = inputs(reports / folder / "slang")
         assert report["configuration"]["top"] == top and len(report["items"]) == total
         baseline, previous = [load(reports / name / (top+".json")) for name in ("rq-unchecked", "rq-if-sites")]
-        result = analyze(ast, report, baseline, previous, stage)
+        provider = None
+        if stage >= 368 and top == "prim_packer":
+            from scripts.check_rq_vectors import vectors
+            provider = vectors
+        result = analyze(ast, report, baseline, previous, stage, provider)
         assert len(result["sites"]) == COUNTS[top]
         params = [v for k, v in result["facts"].items() if result["sites"][k]["family"] == "parameter"]
         if top == CVA6:
@@ -71,6 +75,17 @@ def check(reports, out, stage):
                 (name, value) for name, values in PARAMS[top].items() for value in values)
         if stage >= 367:
             check_indices(top, result)
+        if stage >= 368:
+            from scripts.check_rq_vectors import validate
+            if top == "prim_packer":
+                validate(ast, result)
+                assert [v["hex"] for v in result["facts"].values()
+                        if v["evidence"] in ("call_result", "call_result_cast")] == ["5", "5"]
+            if top == CVA6:
+                call, = [v for v in result["facts"].values() if v["evidence"] == "call_result"]
+                assert all((v["hex"], v["width"]) == (call["hex"], call["width"]) for v in params)
+            assert not result["refusals"] and not result["remaining"]
+            print(Counter(v["evidence"] for v in result["facts"].values()))
         print(top, len(result["facts"]), len(result["remaining"]), Counter(result["refusals"].values()))
         write_json(out / (top+".json"), result)
 
