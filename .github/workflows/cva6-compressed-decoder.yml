@@ -739,6 +739,14 @@ jobs:
           name: rtlprep-rq-premises
           if-no-files-found: error
           path: reports/rq-premises/
+      - name: Validate rq-transfer
+        run: |
+          python -m scripts.check_rq_enrichment reports reports/rq-delta reports/rq-transfer 355
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-transfer
+          if-no-files-found: error
+          path: reports/rq-transfer/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''

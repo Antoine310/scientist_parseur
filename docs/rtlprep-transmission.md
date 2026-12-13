@@ -1910,3 +1910,8 @@ Parent ede28469051f30188c045276f849cbe7b21b4591. CI, archives et certificat à s
 
 Quatre blocs relus dans les sources épinglées. 24 couples bloc–signal liés, dont seulement 2 lignes de déclaration dans les fenêtres larges du bloc. 12 tests et rejeu réussis. Une ligne trouvée ne garantit ni déclaration complète ni cône amont. Les autres ancres sont consultables séparément.
 Parent 0b5d03773ffe4cf22d170bc4f83245720215a32c. CI, archives et certificat à suivre sur la PR.
+
+## #355 — RQ1 — Transférer les compléments au décodeur CVA6
+
+266 partiels distincts. Rejeu local et 12 tests réussis. 136 plages fixes, 37 conversions de largeur inchangée et 3 troncatures. Les 51 références hors identité locale et 37 contrôles restent ouverts. Aucune fenêtre MCP CVA6 dans la référence.
+Parent 192bee6cf456212b6609827b37568858a8922934. CI, archives et certificat à suivre sur la PR.
