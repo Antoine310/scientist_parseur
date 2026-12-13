@@ -1863,3 +1863,20 @@ Parent 360bf32f5a78c86105e52df2b2e69accb63e3d20. CI, archives et certificat à s
 
 G. 474 non évalués sur 2 629 occurrences v1, dont 87 concordances de champs, 266 partielles et 121 non vérifiées dans la vue complémentaire. Aucun événement de signal dans ce périmètre. Sept tests ciblés réussis. Pas de transfert implicite de l’expérience de découverte MCP. Suite #348 pour le delta à population fixe.
 Parent 27aa24b2b00cc96d704ebdf442ab401d2d72d27a. CI, archives et certificat à suivre sur la PR.
+
+Références intermédiaires RQ1 avant #348. Verdicts après audit dans les certificats des PR.
+
+| PR | Head | Arbre | Run |
+| --- | --- | --- | --- |
+| #341 | 6fa321bbfc58e3de22bc2388c2e03accfa087d9f | 07ee5dc4565c5678d670b1c45ba09c0136c16437 | 49097805547 |
+| #342 | 6b91d922953f568a77672746e5018682ac0c882f | 52c9f8784db62e2aa4938013a7b547512f4848d0 | 49097883315 |
+| #343 | 0d0e28c532ae95568614c6eb1ccdf24e29d1d3ce | 697191bcf48b67aaf80e4d819124bc6ae57a9958 | 49097947436 |
+| #344 | af7ca6e28ceee2ac2617d8a94e2a5badd118b569 | 8716cede3ed809c30d28d034a8a2f3aa25f9230b | 49098005507 |
+| #345 | 360bf32f5a78c86105e52df2b2e69accb63e3d20 | 35f3055bda550e0c6e451a180024c162cdc190e5 | 49098086910 |
+| #346 | 27aa24b2b00cc96d704ebdf442ab401d2d72d27a | 7b4885e5509d9c1a310324263ebca97b908a572c | 49098151641 |
+| #347 | aac8a260eadbfd96bb10c9ec4452ca3b7adce051 | d9a2bc69bd71d5654c928e71dbd5750e1083c93a | 49098215571 |
+
+## #348 — Réconcilier les changements de qualification par identifiant sur quatre configurations
+
+A/K. Delta complémentaire sur la même population. Sur 535 sites, 137 concordances de champs et 251 partiels, 147 non vérifiés. Sur 474 sites CVA6 distincts, 87 concordances, 266 partiels, 121 non vérifiés. Huit tests ciblés réussis. Revue A–K, limites et suites dans docs/rq1-341-348.md. Aucun gain fonctionnel ou LLM déduit.
+Parent aac8a260eadbfd96bb10c9ec4452ca3b7adce051. CI, archives et certificat à suivre sur la PR.

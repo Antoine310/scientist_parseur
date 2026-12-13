@@ -23,3 +23,22 @@ def reconcile(report, result):
     if {k: v["family"] for k, v in result["items"].items()} != {
             k: v["family"] for k, v in original["items"].items()}:
         raise ValueError("changed membership")
+
+
+def delta(report, before, after):
+    """Report exact changes and family transitions, never rank the statuses."""
+    reconcile(report, before)
+    reconcile(report, after)
+    states = ("unchecked", "match", "partial", "mismatch")
+    counts, changes = {}, {}
+    for key, old in before["items"].items():
+        new = after["items"][key]
+        pair = old["status"], new["status"]
+        if any(state not in states for state in pair):
+            raise ValueError("invalid comparison state")
+        group = counts.setdefault(old["family"], Counter())
+        group["->".join(pair)] += 1
+        if pair[0] != pair[1]:
+            changes[key] = list(pair)
+    return dict(transitions=counts, changes=changes, before_sha256=digest(before["items"]),
+                after_sha256=digest(after["items"]))
