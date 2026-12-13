@@ -66,3 +66,51 @@ def classify(ast, report):
     return dict(configuration_id=report["configuration_id"], ast_sha256=report["ast_sha256"],
                 reference_population_sha256=report["reference_population_sha256"],
                 counts=dict(Counter(v["role"] for v in items.values())), items=items)
+
+
+TYPE_KINDS = {"TypeAlias", "EnumType"}
+FIELDS = {"symbol": {"Parameter"}, "subroutine": {"Subroutine"},
+          **dict.fromkeys(("type", "returnType", "baseType", "target"), TYPE_KINDS)}
+
+
+def references(node, path, targets):
+    """Emit only explicit, uniquely resolved Slang member handles."""
+    if isinstance(node, list):
+        for i, child in enumerate(node):
+            yield from references(child, f"{path}/{i}", targets)
+    elif isinstance(node, dict) and not node.get("isUninstantiated") and node.get("kind") != "Package":
+        for key in sorted(node):
+            child = node[key]
+            if key in FIELDS and isinstance(child, str):
+                address, _, name = child.partition(" ")
+                if address in targets:
+                    target, package, decl = targets[address]
+                    simple = decl.get("name")
+                    if (simple and decl["kind"] in FIELDS[key]
+                            and name in (simple, f"{package}::{simple}")):
+                        yield dict(path=path, field=key, target=target)
+            elif isinstance(child, (list, dict)):
+                escaped = key.replace("~", "~0").replace("/", "~1")
+                yield from references(child, f"{path}/{escaped}", targets)
+
+
+def qualify(ast, result):
+    from .rq_links import addresses
+
+    locations = addresses(ast)
+    targets = {str(node["addr"]): (path, package, node)
+               for path, package, node in package_members(ast)
+               if "addr" in node and locations[str(node["addr"])] == [path]}
+    edges = [edge for i, node in enumerate(ast["design"]["members"]) if node["kind"] == "Instance"
+             for edge in references(node, f"/design/members/{i}", targets)]
+    direct = {edge["target"] for edge in edges}
+    for item in result["items"].values():
+        if item["role"] != "package":
+            continue
+        owner = item["owner"]
+        item["relation"] = "unresolved"
+        if owner in direct:
+            item["relation"] = "direct" if item["ast_path"] == owner else "inside_direct"
+    result["edges"] = edges
+    result["relations"] = dict(Counter(v["relation"] for v in result["items"].values()
+                                       if v["role"] == "package"))
