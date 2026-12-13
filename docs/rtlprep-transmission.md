@@ -1843,3 +1843,8 @@ Parent 6fa321bbfc58e3de22bc2388c2e03accfa087d9f. CI, archives et certificat à s
 
 B/D. Bilan cumulé des champs syntaxiques sur les 535 sites, 108 concordances, 249 partielles et 178 non vérifiés. Les conversions sans type cible livré ne reçoivent pas de validation intégrale. Trois tests réussis, inversion de branche détectée. Suite #344 sur les processus et les fronts.
 Parent 6b91d922953f568a77672746e5018682ac0c882f. CI, archives et certificat à suivre sur la PR.
+
+## #344 — Comparer les événements et les métadonnées des processus sur chaque écriture
+
+D. Les 16 événements étudiés concordent sur front et signal, et 13 des 15 processus sur genre et caractère bloquant ou non. Deux processus partiels. Quatre tests ciblés réussis dont une seule réplique de front altérée. Cumul 137 concordances de champs, 251 partiels, 147 non vérifiés sur 535. Aucun résultat de causalité. Suite #345 depuis un nom de cible.
+Parent 0d0e28c532ae95568614c6eb1ccdf24e29d1d3ce. CI, archives et certificat à suivre sur la PR.

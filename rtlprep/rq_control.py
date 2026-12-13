@@ -70,3 +70,52 @@ def conditionals(ast, report, index, graph, result):
                     status = "mismatch"
             evidence.append(dict(assignment=k, slot=slot, branch=expected, status=status))
         result["items"][key].update(status=combined([x["status"] for x in evidence]), evidence=evidence)
+
+
+def processes(ast, report, index, graph, result):
+    """Check process kind, assignment scheduling tag and direct event metadata."""
+    rows = snapshot(report)
+    resolver, owners = SignalResolver(ast, index), instance_catalog(ast)
+    event_ids = {id(at(ast, r["ast_path"])): k for k, r in rows.items()
+                 if k in result["items"] and r["family"] == "signal_event"}
+    for key, writes in descendants(rows).items():
+        row = rows[key]
+        if row["family"] != "process" or key not in result["items"]:
+            continue
+        node = at(ast, row["ast_path"])
+        owner = owners[id(at(ast, row["instance_ast_path"]))][0]
+        timing = node["body"].get("timing", {})
+        events = [timing] if timing.get("kind") == "SignalEvent" else timing.get("events", [])
+        states, evidence = [], []
+        for k, _ in writes:
+            obj = projected(graph, rows[k])
+            if not obj:
+                states.append("partial")
+                continue
+            nba = at(ast, rows[k]["ast_path"]).get("isNonBlocking")
+            same = (obj.get("procedure_kind") == node["procedureKind"] and type(nba) is bool
+                    and obj.get("nonblocking") is nba)
+            states.append("match" if same else "mismatch")
+            evidence.append(k)
+        result["items"][key].update(status=combined(states), assignments=evidence,
+                                     procedure_kind=node["procedureKind"])
+        for slot, event in enumerate(events):
+            eid = event_ids.get(id(event))
+            if not eid:
+                continue
+            signal = resolver.resolve_exact(owner, event["expr"])
+            if not signal or event.get("edge") not in ("PosEdge", "NegEdge") or "iff" in event:
+                continue
+            states = []
+            for k, _ in writes:
+                obj = projected(graph, rows[k])
+                if not obj or len(obj.get("events", [])) != len(events):
+                    states.append("partial")
+                    continue
+                delivered = obj["events"][slot]
+                expr = delivered.get("expression", {})
+                same = (delivered.get("edge") == event["edge"] and expr.get("kind") == "signal"
+                        and expr.get("path") == signal)
+                states.append("match" if same else "mismatch")
+            result["items"][eid].update(status=combined(states), process=key, slot=slot,
+                                        signal=signal, edge=event["edge"])
