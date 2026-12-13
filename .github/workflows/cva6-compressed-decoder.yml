@@ -763,6 +763,15 @@ jobs:
           name: rtlprep-rq-package
           if-no-files-found: error
           path: reports/rq-package/
+      - name: Validate rq-packed-values
+        run: |
+          python -m scripts.check_rq_links reports . reports/rq-packed-values 358
+          python -c "from pathlib import Path; from scripts.check_rq_packed import simulate; simulate(Path('reports/rq-packed-values'))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-packed-values
+          if-no-files-found: error
+          path: reports/rq-packed-values/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''

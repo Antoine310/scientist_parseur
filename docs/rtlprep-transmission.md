@@ -1925,3 +1925,8 @@ Parent c082a98de76c8c1876378ba38358a6926bfc7dae. CI, archives et certificat à s
 
 51 références CVA6 reliées à 12 déclarations de riscv et aux littéraux épinglés. Restent 37 contrôles CVA6. Rejeu des quatre configurations et test de mutations réussis. Contrats et limites dans docs/rq1-357-359.md. Aucun changement de la v1.
 Parent 14643a56ed1661c39ebe807239eb54fddfc8931b. CI, archives et certificat à suivre sur la PR.
+
+## #358 — RQ1 — Vérifier les lignes compactées et les casts int explicites
+
+Deux sélections de paramètres et quatre casts confirmés sur RTL épinglé, sous hypothèse binaire. Les six compléments concernent 20 occurrences imbriquées. Trois tests et rejeu réussis, microbanc Verilator 5.040 validé sur 256 couples. Aucune généralisation aux X/Z ni aux conversions implicites.
+Parent 0c6a1dd5fb7b1368c9545e1e946b9243d04bff9a. CI, archives et certificat à suivre sur la PR.
