@@ -78,3 +78,9 @@ def test_parameter_is_lexically_bound():
     scope[1]["rhs"] = ref
     scope.append(decl)
     assert "refusal" in parameter(ast, "", path)
+
+
+def test_process_without_unique_anchor_is_rejected():
+    from rtlprep.rq_premises import contexts
+    with pytest.raises(ValueError, match="ambiguous process"):
+        contexts({}, {}, {"signals": []}, None, {}, [{"target": "t.x", "declaration": {"file": "x"}}])
