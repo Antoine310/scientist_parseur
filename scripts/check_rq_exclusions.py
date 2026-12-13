@@ -20,14 +20,16 @@ def check(reports, out, stage):
         assert report["configuration"]["top"] == top and len(report["items"]) == size
         result = classify(ast, report)
         if stage >= 370:
-            qualify(ast, result)
+            qualify(ast, result, indirect=stage >= 371)
             links = {"prim_count": {"type": 3}, "prim_packer": {"subroutine": 1},
                      CVA6: {"type": 31, "symbol": 79, "subroutine": 1}}
             assert Counter(e["field"] for e in result["edges"]) == links.get(top, {})
             assert result["relations"] == {
                 "prim_count": {"direct": 1, "unresolved": 5},
                 "prim_packer": {"direct": 1, "inside_direct": 6, "unresolved": 23},
-                CVA6: {"direct": 43, "inside_direct": 933, "unresolved": 1049},
+                CVA6: {"direct": 43, "inside_direct": 933, "unresolved": 1049}
+                if stage == 370 else {"direct": 43, "inside_direct": 933, "indirect": 48,
+                                      "inside_indirect": 66, "unresolved": 935},
             }.get(top, {})
             print(top, result["relations"])
         items = result["items"]

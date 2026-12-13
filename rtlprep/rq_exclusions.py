@@ -1,5 +1,5 @@
 """Structural evidence beside the frozen Slang outside-scope population."""
-from collections import Counter
+from collections import Counter, deque
 
 from .capture_omissions import at
 from .completeness_delta import snapshot
@@ -94,7 +94,7 @@ def references(node, path, targets):
                 yield from references(child, f"{path}/{escaped}", targets)
 
 
-def qualify(ast, result):
+def qualify(ast, result, *, indirect=False):
     from .rq_links import addresses
 
     locations = addresses(ast)
@@ -104,6 +104,19 @@ def qualify(ast, result):
     edges = [edge for i, node in enumerate(ast["design"]["members"]) if node["kind"] == "Instance"
              for edge in references(node, f"/design/members/{i}", targets)]
     direct = {edge["target"] for edge in edges}
+    if indirect:
+        distance = dict.fromkeys(sorted(direct), 1)
+        queue = deque(distance)
+        context = []
+        while queue:
+            owner = queue.popleft()
+            for edge in references(at(ast, owner), owner, targets):
+                context.append(dict(owner=owner, **edge))
+                target = edge["target"]
+                if target not in distance:
+                    distance[target] = distance[owner] + 1
+                    queue.append(target)
+        result.update(context=context, distance=distance)
     for item in result["items"].values():
         if item["role"] != "package":
             continue
@@ -111,6 +124,8 @@ def qualify(ast, result):
         item["relation"] = "unresolved"
         if owner in direct:
             item["relation"] = "direct" if item["ast_path"] == owner else "inside_direct"
+        elif indirect and owner in distance:
+            item["relation"] = "indirect" if item["ast_path"] == owner else "inside_indirect"
     result["edges"] = edges
     result["relations"] = dict(Counter(v["relation"] for v in result["items"].values()
                                        if v["role"] == "package"))

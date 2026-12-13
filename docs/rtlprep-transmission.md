@@ -1990,3 +1990,8 @@ Parent 6240252a0eacf09d5ed97133d4cf7c8a6365af34. CI, archives et certificat à s
 
 Lot 2, 115 témoins directs pour 45 déclarations, 939 sites à l’intérieur de ces déclarations et 1 077 indéterminés. Les liens ne démontrent ni exécution ni fidélité. 4 tests ciblés réussis, quatre mesures locales conformes à docs/rq1-lot2-369.md. Suite complète prévue en fin de lot. Aucun changement de comportement RTL à simuler.
 Parent 350806335dc1a9fcdcd87ec823366f165201ee58. CI, archives et certificat à suivre sur la PR.
+
+## #371 — RQ1 — Distinguer les chemins indirects du contexte lexical des packages
+
+Lot 2. Les chemins explicites ajoutent 48 déclarations et 66 descendants sur CVA6. Bilan local des 2 080 exclusions dans docs/rq1-lot2-369.md, avec 963 indéterminées maintenues. Les 5 tests ciblés et les 4 mesures passent. Dépendances verrouillées vérifiées, 4 165 tests réussis, 10 ignorés dans l’arbre isolé sans checkouts externes. Aucune nouvelle simulation ou preuve pour cette analyse de structure. Lot 3 à venir pour le périmètre actif et ses dépendances.
+Parent 08222da45d85ed6b714b13bb8957354081206096. CI, archives et certificat à suivre sur la PR.
