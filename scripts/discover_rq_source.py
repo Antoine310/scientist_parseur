@@ -35,7 +35,7 @@ async def discover(client, target):
     raise ValueError("discovery budget")
 
 
-async def window(client, source, radius, design, root, cfg):
+async def window(client, source, radius, design, root, cfg, *, include_lines=False):
     name = Path(source["file"]).name
     line = source["line"]
     reply = await client.call_tool("rtl_source", dict(filename=name, line=line, radius=radius))
@@ -50,7 +50,8 @@ async def window(client, source, radius, design, root, cfg):
     data = reply.structured_content
     assert data["selected_line"] == line and Path(data["file"]) == path and data["lines"] == expected
     return dict(file=relative, line=line, radius=radius, first=expected[0]["line"], last=expected[-1]["line"],
-                sha256=digest(expected), server_status=data["source_snapshot_status"])
+                sha256=digest(expected), server_status=data["source_snapshot_status"],
+                **({"lines": data["lines"]} if include_lines else {}))
 
 
 def missing(windows, filename, begin, end):

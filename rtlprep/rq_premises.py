@@ -50,3 +50,23 @@ def contexts(ast, rows, index, resolver, owners, windows):
             raise ValueError("unbound target")
         out[target] = dict(process=key, signals=signals, unresolved=unresolved)
     return out
+
+
+def direct_role(ast, path):
+    """Syntactic role for direct references, without inferring data flow."""
+    node = at(ast, path)
+    if node.get("kind") != "NamedValue":
+        return "unknown"
+    parent, field = path.rsplit("/", 1)
+    obj = at(ast, parent)
+    if obj.get("kind") == "Assignment" and not obj.get("op"):
+        return {"left": "write", "right": "read"}.get(field, "unknown")
+    if obj.get("kind") == "SignalEvent" and field == "expr":
+        return "event"
+    if obj.get("kind") == "UnaryOp" and field == "operand":
+        parent, field = parent.rsplit("/", 1)
+    parts = parent.rsplit("/", 2)
+    if (field == "expr" and len(parts) == 3 and parts[1] == "conditions" and parts[2].isdecimal()
+            and at(ast, parts[0]).get("kind") == "Conditional"):
+        return "guard"
+    return "unknown"

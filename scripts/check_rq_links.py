@@ -1,5 +1,7 @@
 """Cross-check supplemental evidence on the fixed RQ1 residual identities."""
+import asyncio
 import sys
+from collections import Counter
 from pathlib import Path
 
 from scripts.check_rq_population import CASES, CVA6, inputs, load, write_json
@@ -35,6 +37,21 @@ def check(reports, sources, out, stage):
                 {0: ["0", "0"], 1: ["1", "1"]} if rows else {})
             assert sorted(v["line"] for v in casts) == ([82, 84, 283, 291] if top == "prim_packer" else [])
             assert all(v["lsb_first"] == list(range(7)) + [None]*25 for v in casts)
+        if stage >= 359:
+            assert (len(result["recovered"]), len(result["residual"])) == {
+                "prim_count": (4, 0), "prim_packer": (16, 3), "cv32e40p_apu_disp": (0, 0), CVA6: (51, 37)}[top]
+            assert set(result["refusals"].values()) <= {"control"}
+            if checkout:
+                from scripts.link_rq_context import retrieve
+                task = retrieve(ast, before["contexts"], top, root, base, report["configuration"])
+                result["contexts"] = asyncio.run(asyncio.wait_for(task, timeout=60))
+                signals = [v for b in result["contexts"].values() for v in b["signals"].values()]
+                counts = Counter(role for v in signals for role in v["roles"].values())
+                assert all(not b["unresolved"] for b in result["contexts"].values())
+                assert (len(signals), sum(not v["inside"] for v in signals), counts) == {
+                    "prim_count": (4, 2, dict(event=2, guard=1, write=2, read=1)),
+                    "prim_packer": (5, 5, dict(event=2, guard=2, write=3, read=1)),
+                    "cv32e40p_apu_disp": (15, 15, dict(event=4, guard=3, write=10, read=5))}[top]
         print(top, len(result["links"]), len(result["residual"]))
         write_json(out / (top + ".json"), result)
 

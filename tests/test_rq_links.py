@@ -59,3 +59,19 @@ def test_cast_requires_bound_text_and_unsigned_input(tmp_path):
     cfg["opened_files_sha256"][path.name] = file_sha(path)
     with pytest.raises(Unsupported, match="explicit_cast"):
         explicit_cast(node, tmp_path, cfg)
+
+
+def test_direct_roles_do_not_promote_indices_to_writes():
+    from rtlprep.rq_premises import direct_role
+    ref = {"kind": "NamedValue"}
+    ast = {"a": dict(kind="Assignment", left=dict(kind="ElementSelect", selector=ref), right=ref),
+           "b": dict(kind="Conditional", conditions=[dict(expr=dict(kind="UnaryOp", operand=ref))]),
+           "c": dict(kind="SignalEvent", expr=ref)}
+    assert direct_role(ast, "/a/left/selector") == "unknown"
+    assert direct_role(ast, "/a/right") == "read"
+    assert direct_role(ast, "/b/conditions/0/expr/operand") == "guard"
+    assert direct_role(ast, "/c/expr") == "event"
+    ast["a"]["left"] = ref
+    assert direct_role(ast, "/a/left") == "write"
+    ast["a"]["op"] = "Add"
+    assert direct_role(ast, "/a/left") == "unknown"

@@ -1930,3 +1930,8 @@ Parent 14643a56ed1661c39ebe807239eb54fddfc8931b. CI, archives et certificat à s
 
 Deux sélections de paramètres et quatre casts confirmés sur RTL épinglé, sous hypothèse binaire. Les six compléments concernent 20 occurrences imbriquées. Trois tests et rejeu réussis, microbanc Verilator 5.040 validé sur 256 couples. Aucune généralisation aux X/Z ni aux conversions implicites.
 Parent 0c6a1dd5fb7b1368c9545e1e946b9243d04bff9a. CI, archives et certificat à suivre sur la PR.
+
+## #359 — RQ1 — Retrouver les déclarations par MCP et mesurer les résidus
+
+24 ancres bloc–signal obtenues via stdio et comparées au RTL épinglé, dont 22 hors fenêtres. 36 usages classés. Sur les 111 partiels de #356, 71 complétés et 40 contrôles ouverts. 268 non examinés inchangés. Quatre tests ciblés et rejeu réussis, verrou vérifié, 4 146 tests réussis et 10 ignorés (checkouts externes absents de la copie isolée). Voir docs/rq1-357-359.md. Aucun gain agent évalué.
+Parent 61ea91d3bc26e1368cc2dc5830d72a1ab8d4c298. CI, archives et certificat à suivre sur la PR.
