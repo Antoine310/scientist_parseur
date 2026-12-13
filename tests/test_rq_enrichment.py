@@ -62,3 +62,19 @@ def test_range_modes(ascending, mode):
     assert "refusal" in selection(dict(node, left=literal(12)), {})
     assert "refusal" in selection(dict(node, type="logic[4:0]"), {})
     assert "refusal" in selection(dict(node, left=dict(kind="NamedValue", constant="2")), {})
+
+
+def test_parameter_is_lexically_bound():
+    from rtlprep.rq_enrichment import parameter
+    decl = dict(kind="Parameter", addr=42, name="i", value="1", type="integer", isLocal=True)
+    ref = dict(symbol="42 i", type="integer", constant="1", kind="NamedValue")
+    scope = [decl, {"rhs": ref}]
+    ast = {"body": {"members": [{"members": [dict(decl, addr=41)]}, {"members": scope}]}}
+    path = "/body/members/1/members/1/rhs"
+    assert parameter(ast, "", path)["declaration"] == "/body/members/1/members/0"
+    for mutation in [dict(symbol="41 i"), dict(symbol="42 j"), dict(type="int"), dict(constant="2")]:
+        scope[1]["rhs"] = dict(ref, **mutation)
+        assert "refusal" in parameter(ast, "", path)
+    scope[1]["rhs"] = ref
+    scope.append(decl)
+    assert "refusal" in parameter(ast, "", path)

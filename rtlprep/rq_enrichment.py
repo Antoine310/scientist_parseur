@@ -83,6 +83,10 @@ def enrich(ast, report, index, graph, before, stage):
                 members = at(ast, scopes[path])["body"]["members"]
                 constants = scope_constants(members, instance_parameters=True)
                 fact["selection"] = selection(at(ast, path), constants)
+    if stage >= 353:
+        for path, fact in facts.items():
+            if fact["reason"] == "reference":
+                fact["parameter"] = parameter(ast, scopes[path], path)
     return dict(stage=stage, baseline=digest(before["items"]), facts=facts, affected=affected,
                 **{k: before[k] for k in ("configuration", "population", "ast", "denominator")})
 
@@ -167,3 +171,34 @@ def selection(node, constants):
         return dict(result, refusal="result_width")
     indices = list(range(lo, hi+1))
     return dict(result, indices_lsb_first=indices[::-1] if a < b else indices)
+
+
+def parameter(ast, instance, path):
+    """Only direct or lexically enclosing parameters, never sibling generate scopes."""
+    from .constant_indices import integer_value, scope_constants
+
+    if not path.startswith(instance + "/body/members/"):
+        return {"refusal": "scope"}
+    node = at(ast, path)
+    parts = node["symbol"].split(maxsplit=1)
+    if len(parts) != 2:
+        return {"refusal": "identity"}
+    address, name = parts
+    candidates = []
+    prefix = instance
+    for field in path[len(instance)+1:].split("/"):
+        prefix += "/" + field
+        if field == "members":
+            for j, member in enumerate(at(ast, prefix)):
+                if str(member.get("addr")) == address:
+                    candidates.append((f"{prefix}/{j}", member))
+    if len(candidates) != 1:
+        return {"refusal": "identity"}
+    pointer, decl = candidates[0]
+    entry = scope_constants([decl], instance_parameters=True).get(address)
+    if not entry or entry[0] != name or decl.get("type") != node.get("type"):
+        return {"refusal": "declaration_or_layout"}
+    if "constant" in node and integer_value(node["constant"]) != entry[1]:
+        return {"refusal": "inconsistent_value"}
+    return dict(declaration=pointer, name=name, value=entry[1], type=decl["type"],
+                local=decl["isLocal"])

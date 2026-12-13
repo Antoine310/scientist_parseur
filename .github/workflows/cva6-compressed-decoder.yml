@@ -723,6 +723,14 @@ jobs:
           name: rtlprep-rq-ranges
           if-no-files-found: error
           path: reports/rq-ranges/
+      - name: Validate rq-constants
+        run: |
+          python -m scripts.check_rq_enrichment reports reports/rq-delta reports/rq-constants 353
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-constants
+          if-no-files-found: error
+          path: reports/rq-constants/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''
