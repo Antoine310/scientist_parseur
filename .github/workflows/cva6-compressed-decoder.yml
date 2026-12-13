@@ -919,6 +919,14 @@ jobs:
           name: rtlprep-rq-core-fields
           if-no-files-found: error
           path: reports/rq-core-fields/
+      - name: Check rq-core-local
+        run: |
+          python -m scripts.check_rq_core_local reports/rq-cv32-core/slang reports/rq-core-fields/fields.json upstream_cv32e40p_hierarchy reports/rq-core-local
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-core-local
+          if-no-files-found: error
+          path: reports/rq-core-local/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''

@@ -2016,3 +2016,8 @@ Prochaine étape prévue sur CVA6 en conservant les limites de budget et les ref
 
 Lots 4A et 4B, docs/rq1-lot4b-374.md. 24 caches de compilation nettoyés. Contrôle sur archive #373 et sources épinglées, 7 tests ciblés réussis. 1 506 accords, 10 662 partiels, 3 divergences case sur 58 copies tronquées et 3 446 sans comparaison. Première tentative historique arrêtée sur MemberAccess, refus isolés dans le nouveau contrôle. Vérification des champs locaux et suite intégrale prévues au jalon suivant. Ni fusion ni promotion des résultats.
 Parent 7126f300048a33ecb6212d5b679096e1640e5a31. CI, archives et certification à suivre sur la PR.
+
+## #375 — RQ1 — Distinguer les fragments RTL et les faits locaux des verdicts de vue
+
+Lot 4B, docs/rq1-lot4b-374.md. 13 970 extraits et 8 498 faits locaux non additifs. 7 119 refus conservés. Une première tentative a rencontré une référence sans type, désormais refusée avant évaluation. 11 tests ciblés, suite isolée 4 184 réussis et 10 ignorés faute de checkouts. Verrou vérifié. Contrat structurel, sans nouvelle simulation ni preuve CPU. Le lot 4C devra traiter les listes tronquées, les refus et les champs manquants sans effacer ces résultats.
+Parent 30bf21191e146b6ef2e3f317ff82171bd75fd893. CI, archives et certification à suivre sur la PR.
