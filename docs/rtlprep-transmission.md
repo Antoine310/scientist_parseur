@@ -1880,3 +1880,8 @@ Références intermédiaires RQ1 avant #348. Verdicts après audit dans les cert
 
 A/K. Delta complémentaire sur la même population. Sur 535 sites, 137 concordances de champs et 251 partiels, 147 non vérifiés. Sur 474 sites CVA6 distincts, 87 concordances, 266 partiels, 121 non vérifiés. Huit tests ciblés réussis. Revue A–K, limites et suites dans docs/rq1-341-348.md. Aucun gain fonctionnel ou LLM déduit.
 Parent aac8a260eadbfd96bb10c9ec4452ca3b7adce051. CI, archives et certificat à suivre sur la PR.
+
+## #349 — RQ1 — Localiser les causes des comparaisons partielles
+
+251/251 partiels expliqués sur les trois configurations. 90 références, 51 conversions, 10 sélections et 3 contrôles distincts. Deux tests et rejeu local réussis. Contrats dans docs/rq1-349-356.md. Aucun changement de statut v1.
+Parent e4b1ab2e2587b473f5e50735be5dfd28aa81655c. CI, archives et certificat à suivre sur la PR.

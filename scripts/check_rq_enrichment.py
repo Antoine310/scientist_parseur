@@ -1,0 +1,28 @@
+"""Publish per-configuration RQ1 field supplements."""
+import sys
+from collections import Counter
+from pathlib import Path
+
+from rtlprep.rq_enrichment import enrich
+from scripts.check_rq_population import CASES, CVA6, inputs, load, write_json
+
+PARTIAL = {"prim_count": 99, "prim_packer": 73, "cv32e40p_apu_disp": 79, CVA6: 266}
+
+
+def check(reports, baselines, out, stage):
+    out.mkdir(parents=True, exist_ok=True)
+    cases = dict(CASES)
+    for top, (folder, _, total) in cases.items():
+        base = reports / folder / "slang"
+        ast, report, index, _ = inputs(base)
+        assert report["configuration"]["top"] == top and len(report["items"]) == total
+        graph = load(base / "rtl_dependencies.json")
+        before = load(baselines / (top + ".json"))
+        result = enrich(ast, report, index, graph, before, stage)
+        assert len(result["affected"]) == PARTIAL[top]
+        print(top, Counter(x["reason"] for x in result["facts"].values()))
+        write_json(out / (top + ".json"), result)
+
+
+if __name__ == "__main__":
+    check(*map(Path, sys.argv[1:4]), int(sys.argv[4]))
