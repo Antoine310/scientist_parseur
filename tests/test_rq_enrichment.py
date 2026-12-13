@@ -45,3 +45,20 @@ def test_binary_maps_against_arithmetic():
     assert "refusal" in mapping("int", "logic[63:0]")
     assert "refusal" in mapping("opaque", "int")
     assert "refusal" in binary_origins(dict(source=dict(type_record("int"), signed=False)))
+
+
+@pytest.mark.parametrize("ascending", [True, False])
+@pytest.mark.parametrize("mode", ["Simple", "IndexedUp", "IndexedDown"])
+def test_range_modes(ascending, mode):
+    from rtlprep.rq_enrichment import selection
+
+    def literal(x):
+        return dict(kind="IntegerLiteral", value=str(x), type="int")
+
+    x, y = {"Simple": (2, 5) if ascending else (5, 2), "IndexedUp": (2, 4), "IndexedDown": (5, 4)}[mode]
+    node = dict(selectionKind=mode, value={"type": "logic[0:7]" if ascending else "logic[7:0]"},
+                left=literal(x), right=literal(y), type="logic[3:0]")
+    assert selection(node, {})["indices_lsb_first"] == ([5, 4, 3, 2] if ascending else [2, 3, 4, 5])
+    assert "refusal" in selection(dict(node, left=literal(12)), {})
+    assert "refusal" in selection(dict(node, type="logic[4:0]"), {})
+    assert "refusal" in selection(dict(node, left=dict(kind="NamedValue", constant="2")), {})

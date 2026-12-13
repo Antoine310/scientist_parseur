@@ -1895,3 +1895,8 @@ Parent 6d7fba84206cb2ae1fb5f5e0884ee034c60ffdb5. CI, archives et certificat à s
 
 Rejeu local et quatre tests réussis. 39 maintiens de largeur, 5 extensions par zéro, 3 troncatures, 4 extensions de signe ambigu refusées. Banc Verilator 5.040 réussi pour 16 mots × 3 sorties, extension signée incluse sur fixture seulement. Aucun engagement X/Z.
 Parent 7cf0cc20468be0def81f9c9ef9ff2b631ea65e29. CI, archives et certificat à suivre sur la PR.
+
+## #352 — RQ1 — Reconstruire les indices des sélections compactées
+
+10/10 sélections fixes OpenTitan rejouées. Dix tests réussis, dont six combinaisons de direction et mode sur exemples synthétiques. Les sélecteurs dynamiques restent ouverts. Indices déclarés ordonnés depuis le bit faible.
+Parent c77dc28c64771e447834b88308ebb03fc97f2cbd. CI, archives et certificat à suivre sur la PR.
