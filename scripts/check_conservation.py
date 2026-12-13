@@ -54,6 +54,12 @@ def check(reports, sources, out, stage):
                 design = authorize(Path(tmp) / "design.json", top, root, report["configuration"])
                 result["unique_lines"] = recover(result, design, root)
                 assert all(x["source_line"] == "verified" for x in result["items"] if not x["outside_reason"])
+                if stage >= 338:
+                    import asyncio
+                    from scripts.replay_source_lines import replay
+                    task = replay(result, design, root, base / "rtl_index.json")
+                    assert asyncio.run(asyncio.wait_for(task, timeout=90)) == result["unique_lines"]
+                    assert all(x["mcp_line"] == "verified" for x in result["items"] if not x["outside_reason"])
         write_json(out / (top + ".json"), result)
 
 
@@ -61,5 +67,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("reports", "sources", "out"):
         parser.add_argument(name, type=Path)
-    parser.add_argument("--stage", type=int, required=True, choices=range(334, 338))
+    parser.add_argument("--stage", type=int, required=True, choices=range(334, 339))
     check(**vars(parser.parse_args()))

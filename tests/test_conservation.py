@@ -92,3 +92,11 @@ def test_no_fallback_to_ambiguous_basename(tmp_path):
     result = dict(opened={p: file_sha(tmp_path / p) for p in paths}, items=[row])
     recover(result, load_design(manifest), tmp_path)
     assert row["source_line"] == "unavailable" and "line_sha256" not in row
+
+
+def test_mcp_text_must_match_even_at_correct_line(tmp_path):
+    from hashlib import sha256
+    from scripts.replay_source_lines import verify
+    reply = dict(selected_line=1, file=str(tmp_path), lines=[dict(line=1, text="old")])
+    with pytest.raises(ValueError, match="excerpt mismatch"):
+        verify(reply, tmp_path, 1, sha256(b"new").hexdigest())
