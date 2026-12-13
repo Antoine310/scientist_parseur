@@ -1885,3 +1885,8 @@ Parent aac8a260eadbfd96bb10c9ec4452ca3b7adce051. CI, archives et certificat à s
 
 251/251 partiels expliqués sur les trois configurations. 90 références, 51 conversions, 10 sélections et 3 contrôles distincts. Deux tests et rejeu local réussis. Contrats dans docs/rq1-349-356.md. Aucun changement de statut v1.
 Parent e4b1ab2e2587b473f5e50735be5dfd28aa81655c. CI, archives et certificat à suivre sur la PR.
+
+## #350 — RQ1 — Restituer les deux types de chaque conversion
+
+51/51 couples Slang compacts décodés sur les trois configurations. Trois tests et rejeu réussis. Divergence historique à instruire séparément dans integral_conversion_chains.shape qui classe int en quatre états. Ce complément suit bit_widths.integral_shape (int deux états, integer quatre). Aucun oracle antérieur modifié.
+Parent 6d7fba84206cb2ae1fb5f5e0884ee034c60ffdb5. CI, archives et certificat à suivre sur la PR.
