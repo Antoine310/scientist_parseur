@@ -90,6 +90,7 @@ def build_expression_index(ast: dict[str, Any], *, expected_top: str,
     constants(ast.get("design", {}))
 
     results: list[dict[str, Any]] = []
+    trace_rows = {}
     stats = {
         "procedural_blocks_skipped": 0,
         "procedural_blocks_visited": 0,
@@ -376,7 +377,7 @@ def build_expression_index(ast: dict[str, Any], *, expected_top: str,
             stats["partial_expressions"] += 1
         if occurrence_trace is not None:
             status = "partial" if state["partial"] else "represented"
-            occurrence_trace[id(node)] = (status, "expression_projection", [f"/expressions/items/{len(results)}"])
+            trace_rows[id(row)] = (id(node), status)
         results.append(row)
 
     def statements(path: str, node: Any, *, procedure_kind: str,
@@ -533,6 +534,11 @@ def build_expression_index(ast: dict[str, Any], *, expected_top: str,
     design = ast.get("design", {})
     visit(design.get("members"))
     results.sort(key=lambda r: (r["target"], (r["source"] or {}).get("line") or 0))
+    if occurrence_trace is not None:
+        # Keep the original occurrence even for equal sort keys and identical rows.
+        for position, row in enumerate(results):
+            identity, status = trace_rows[id(row)]
+            occurrence_trace[identity] = (status, "expression_projection", [f"/expressions/items/{position}"])
     return {
         "schema_version": EXPRESSION_SCHEMA_VERSION,
         "scope": "continuous_and_supported_procedural_assignments",

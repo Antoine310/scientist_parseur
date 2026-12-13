@@ -98,3 +98,19 @@ def compare_fields(ast, report, index, graph, result):
             value = node.get("source_"+k+"_start", node.get("source_"+k))
             checks["source_"+k] = value is not None and source.get(k) == value
         item.update(checks=checks, fields="match" if all(checks.values()) else "mismatch")
+
+
+def inverse(items, index, graph):
+    """Check one-to-one binding for signal, instance, port and expression rows only."""
+    expected = {("index", f"/signals/{i}") for i in range(len(index["signals"]))}
+    for i, instance in enumerate(index["instances"]):
+        expected.add(("index", f"/instances/{i}"))
+        expected.update(("index", f"/instances/{i}/ports/{j}") for j in range(len(instance["ports"])))
+    expected.update(("graph", f"/expressions/items/{i}") for i in range(len(graph["expressions"]["items"])))
+    links = Counter((loc["view"], loc["pointer"]) for r in items
+                    if r["family"] in ("assignment", "variable", "net", "port", "instance")
+                    for loc in r["locators"])
+    return dict(unbound=sorted(expected-links.keys()), unexpected=sorted(links.keys()-expected),
+                reused=sorted(k for k, count in links.items() if count > 1),
+                omissions=[r["id"] for r in items if r["representation"] == "omitted"],
+                partial=[r["id"] for r in items if r["representation"] == "partial"])

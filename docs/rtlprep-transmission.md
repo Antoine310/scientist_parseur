@@ -1791,3 +1791,8 @@ Parent 5fa9c18c12b249e8cc9709549f1c7d30a6d5185d. CI, archives et certificat à s
 
 B/C. Anomalie RQ1-LOC-01. Sur 165 affectations représentées, 163 désaccords cible ou origine, répartis en 34, 60 et 69. Les 196 autres entrées concordent sur les champs testés. Trois tests locaux réussis dont un type altéré. Résultat négatif conservé avant correction. Ne pas utiliser les pointeurs affectés pour justifier une conclusion. Priorité #336 à la réparation du tri puis à l'audit inverse.
 Parent 7fc107ee69fd7f2e4742b9eadb87f213c5d39093. CI, archives et certificat à suivre sur la PR.
+
+## #336 — Rattacher les pointeurs après tri et vérifier la couverture inverse des vues
+
+A/B. RQ1-LOC-01. Le test de deux écritures de même clé et d'une troisième cible échouait avant correction. Les 32 tests locaux de conservation et complétude passent après correction. Reprojection des trois AST identiques, contenu des graphes, index et dénominateurs inchangés. Les 165 cibles et origines concordent désormais. Zéro entrée orpheline dans les quatre collections étudiées. Quatre omissions et huit connexions partielles v1 demeurent. Les anciens reçus ne sont pas corrigés rétroactivement. Suite #337 pour l’accès au RTL.
+Parent 24f5a0b7af13b3693618f0ed9fbe7205e8822271. CI, archives et certificat à suivre sur la PR.

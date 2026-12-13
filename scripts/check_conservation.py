@@ -27,6 +27,15 @@ def check(reports, sources, out, stage):
             checked = [x for x in result["items"] if "checks" in x]
             assert len(checked) == dict(prim_count=102, prim_packer=110, cv32e40p_apu_disp=149)[top]
             assert all(x["fields"] == "match" for x in checked if x["family"] != "assignment")
+        if stage >= 336:
+            from rtlprep.conservation import inverse
+            assert all(x["fields"] == "match" for x in checked)
+            audit = inverse(result["items"], index, load(base / "rtl_dependencies.json"))
+            assert not (audit["unbound"] or audit["reused"] or audit["unexpected"])
+            assert len(audit["partial"]) == (8 if top == "prim_count" else 0)
+            assert sorted(x["source"]["line"] for x in result["items"] if x["id"] in audit["omissions"]) == (
+                [66, 67, 158, 160] if top == "prim_packer" else [])
+            result["inverse"] = audit
         write_json(out / (top + ".json"), result)
 
 
@@ -34,5 +43,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("reports", "sources", "out"):
         parser.add_argument(name, type=Path)
-    parser.add_argument("--stage", type=int, required=True, choices=range(334, 336))
+    parser.add_argument("--stage", type=int, required=True, choices=range(334, 337))
     check(**vars(parser.parse_args()))

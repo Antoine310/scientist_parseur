@@ -42,3 +42,36 @@ def test_wrong_type_at_valid_pointer(tmp_path):
     compare_fields(ast, report, index, load(tmp_path / "run/slang/rtl_dependencies.json"), result)
     bad, = [r for r in result["items"] if not r.get("checks", {}).get("type", True)]
     assert bad["fields"] == "mismatch" and bad["representation"] == "represented"
+
+
+def test_pointer_survives_sort_and_equal_keys(tmp_path):
+    import shutil
+    from rtlprep.capture_omissions import at
+    from scripts.check_slice_writers import measure
+    from scripts.prepare_heldout_rtl_views import load
+    if not shutil.which("slang"):
+        pytest.skip("slang unavailable")
+    source = tmp_path / "sort_test.sv"
+    source.write_text("""module sort_test(input logic clk, x, y, output logic z, a);
+  always_ff @(posedge clk) begin z <= x; z <= y; a <= x; end
+endmodule
+""")
+    ast, report, _, _ = measure(source, tmp_path / "run", root=tmp_path)
+    graph = load(tmp_path / "run/slang/rtl_dependencies.json")
+    sites = [r for r in report["items"] if r["family"] == "assignment"]
+    assert len(sites) == 3
+    for site in sites:
+        assignment = at(ast, site["ast_path"])
+        projected = at(graph, site["locators"][0]["pointer"])
+        assert projected["target"] == "sort_test." + assignment["left"]["symbol"].split()[-1]
+        assert projected["expression"]["name"] == assignment["right"]["symbol"].split()[-1]
+
+
+def test_inverse_distinguishes_unbound_and_duplicate():
+    from rtlprep.conservation import inverse
+    item = dict(family="net", locators=[dict(view="index", pointer="/signals/0")], representation="represented")
+    missing = dict(family="net", locators=[], representation="omitted", id="missing")
+    result = inverse([item, item, missing], dict(signals=[{}, {}], instances=[]), dict(expressions=dict(items=[])))
+    assert result["unbound"] == [("index", "/signals/1")]
+    assert result["reused"] == [("index", "/signals/0")]
+    assert result["omissions"] == ["missing"]
