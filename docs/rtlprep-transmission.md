@@ -2021,3 +2021,8 @@ Parent 7126f300048a33ecb6212d5b679096e1640e5a31. CI, archives et certification �
 
 Lot 4B, docs/rq1-lot4b-374.md. 13 970 extraits et 8 498 faits locaux non additifs. 7 119 refus conservés. Une première tentative a rencontré une référence sans type, désormais refusée avant évaluation. 11 tests ciblés, suite isolée 4 184 réussis et 10 ignorés faute de checkouts. Verrou vérifié. Contrat structurel, sans nouvelle simulation ni preuve CPU. Le lot 4C devra traiter les listes tronquées, les refus et les champs manquants sans effacer ces résultats.
 Parent 30bf21191e146b6ef2e3f317ff82171bd75fd893. CI, archives et certification à suivre sur la PR.
+
+## #376 — RQ1 — Restituer les listes de case tronquées par une table partagée
+
+Lot 4C, docs/rq1-lot4c-376.md. Oracle sur RTL brut conforme pour 359 positions dont 247 au-delà du préfixe. 58 gardes liées à 7 listes complètes, soit 1 093 positions manquantes avec répétitions. 5 tests ciblés réussis. Vue historique et trois divergences #374 préservées. Pas de preuve d’exécution. Suite complète prévue à la fin du lot.
+Parent 171f4fffa4af624cccba217fbece35b2a16b243f. CI, archives et certification à suivre sur la PR.
