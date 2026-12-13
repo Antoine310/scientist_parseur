@@ -1965,3 +1965,8 @@ Parent 86e61ee8bc320430898ab8773ea8cf0735317974. CI, archives et certificat à s
 
 89 sites et quatre case racines séparés. 17 tests de garde concordants en syntaxe, 20 partiels avec compléments, trois sites sans projection. Restent 122 identités sans lien exploitable dans les deux lots. Quatre tests ciblés et rejeu réussis, verrou vérifié, suite locale isolée 4 154 réussis et 10 ignorés faute de checkouts externes. Voir docs/rq1-363-365.md.
 Parent 04109d8fc94e8a9cee15814c02212383490cf017. CI, archives et certificat à suivre sur la PR.
+
+## #366 — Lot 1 — Réconcilier les 122 identités et vérifier les paramètres
+
+Sept lots et oracles dans docs/rq1-lot1-366.md. Les 29 déclarations ont un reçu de valeur élaborée, sans preuve générale des initialiseurs. Verilator 5.040 concorde avec Slang pour les 17 270 positions de SelectedCfg et CVA6Cfg. Deux tests et rejeu réussis, 93 sites restants. Aucun changement de la v1.
+Parent 82c84ea647963e7e85b5df98fd745b30170bc73a. CI, archives et certificat à suivre sur la PR.
