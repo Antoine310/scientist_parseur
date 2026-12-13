@@ -1828,3 +1828,8 @@ Références intermédiaires RQ1 avant #340. Les certificats différentiels des 
 
 B/D/K. Les quatre omissions de prim_packer sont reliées séparément aux deux itérateurs, aux bornes, à la garde et aux écritures bloquantes. Contrôle de portée par substitution d'un itérateur homonyme refusé. Neuf tests ciblés réussis et rejeu des trois configurations avec MCP. Domaines d'en-tête uniquement, sans preuve de valeur finale. La vue v1 conserve quatre omissions. Revue A–K et suites dans docs/rq1-333-340.md.
 Parent 2aed49c86351508b6cb4bab8e62407665b73afb2. CI, archives et certificat à suivre sur la PR.
+
+## #341 — Isoler les 535 occurrences non évaluées de RQ1 par configuration et famille
+
+A/B. Partition réconciliée par identité dans les trois configurations. Les 152 opérateurs binaires motivent #342. Test Slang de substitution à effectif inchangé réussi. Contrat et critères dans docs/rq1-341-348.md. Aucun changement de v1.
+Parent cf912e8845e872afa5acb32c10f8b17fcad294dc. CI, archives et certificat à suivre sur la PR.
