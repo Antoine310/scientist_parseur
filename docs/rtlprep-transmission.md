@@ -1858,3 +1858,8 @@ Parent af7ca6e28ceee2ac2617d8a94e2a5badd118b569. CI, archives et certificat à s
 
 H/C. Quatre processus et neuf écritures depuis des noms qualifiés. Le rayon trois manque la ligne 102 de addr_inflight. Le rayon dix restitue les quatre blocs de référence par union, déclarations lues séparément. Six tests ciblés réussis. Les bornes attendues servent au juge seulement. Ni complétude transitive ni suffisance sémantique. Suite #347 sur CVA6.
 Parent 360bf32f5a78c86105e52df2b2e69accb63e3d20. CI, archives et certificat à suivre sur la PR.
+
+## #347 — Transférer les contrôles de syntaxe et de processus au décodeur CVA6
+
+G. 474 non évalués sur 2 629 occurrences v1, dont 87 concordances de champs, 266 partielles et 121 non vérifiées dans la vue complémentaire. Aucun événement de signal dans ce périmètre. Sept tests ciblés réussis. Pas de transfert implicite de l’expérience de découverte MCP. Suite #348 pour le delta à population fixe.
+Parent 27aa24b2b00cc96d704ebdf442ab401d2d72d27a. CI, archives et certificat à suivre sur la PR.

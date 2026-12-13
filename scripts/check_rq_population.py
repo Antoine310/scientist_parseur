@@ -5,18 +5,23 @@ from pathlib import Path
 from rtlprep.rq_population import partition, reconcile
 from scripts.check_conservation import CASES, inputs, load, write_json
 
-EXPECTED = {"prim_count": 171, "prim_packer": 170, "cv32e40p_apu_disp": 194}
+CVA6 = "rtlprep_cva6_compressed_decoder"
+EXPECTED = {CVA6: 474, "prim_count": 171, "prim_packer": 170, "cv32e40p_apu_disp": 194}
 
 
 def check(reports, sources, out, stage):
     out.mkdir(parents=True, exist_ok=True)
-    for top, (folder, checkout, _) in CASES.items():
+    cases = dict(CASES)
+    if stage >= 347:
+        cases[CVA6] = ("completeness-transfer/cva6", None, 2629)
+    for top, (folder, checkout, total) in cases.items():
         base = reports / folder / "slang"
         ast, report, index, _ = inputs(base)
         assert report["configuration"]["top"] == top
+        assert len(report["items"]) == total
         result = partition(report)
         assert len(result["items"]) == EXPECTED[top]
-        assert result["families"]["binary_operator"] == dict(prim_count=36, prim_packer=35, cv32e40p_apu_disp=81)[top]
+        assert result["families"]["binary_operator"] == {CVA6: 20, "prim_count": 36, "prim_packer": 35, "cv32e40p_apu_disp": 81}[top]
         if stage >= 342:
             from rtlprep.rq_expressions import rhs
             graph = load(base / "rtl_dependencies.json")
@@ -32,10 +37,10 @@ def check(reports, sources, out, stage):
             from rtlprep.rq_control import processes
             processes(ast, report, index, graph, result)
             events = [x for x in result["items"].values() if x["family"] == "signal_event"]
-            assert len(events) == (4 if top == "cv32e40p_apu_disp" else 6)
+            assert len(events) == {CVA6: 0, "cv32e40p_apu_disp": 4, "prim_packer": 6, "prim_count": 6}[top]
             assert all(x["status"] == "match" for x in events)
             assert all(x["status"] != "mismatch" for x in result["items"].values())
-        if stage >= 345:
+        if stage >= 345 and checkout is not None:
             import asyncio
             from scripts.discover_rq_source import probe
             task = probe(top, (sources / checkout).resolve(), base, report, blocks=stage >= 346)
@@ -48,5 +53,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("reports", "sources", "out"):
         parser.add_argument(name, type=Path)
-    parser.add_argument("stage", type=int, choices=range(341, 347))
+    parser.add_argument("stage", type=int, choices=range(341, 348))
     check(**vars(parser.parse_args()))

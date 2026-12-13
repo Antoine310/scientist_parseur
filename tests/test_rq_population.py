@@ -81,3 +81,9 @@ def test_wrong_file_and_gap_do_not_complete_context():
     from scripts.discover_rq_source import missing
     windows = [dict(file=f, first=a, last=b) for f, a, b in [("a", 1, 3), ("b", 1, 9), ("a", 5, 9)]]
     assert missing(windows, "a", 1, 9) == [4]
+
+
+def test_unmodeled_member_is_not_assumed_equal():
+    from rtlprep.rq_expressions import compare_tree
+    status = compare_tree(dict(kind="MemberAccess"), dict(kind="member"), None, lambda *_: None)
+    assert status == "partial"
