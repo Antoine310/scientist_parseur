@@ -1796,3 +1796,8 @@ Parent 7fc107ee69fd7f2e4742b9eadb87f213c5d39093. CI, archives et certificat à s
 
 A/B. RQ1-LOC-01. Le test de deux écritures de même clé et d'une troisième cible échouait avant correction. Les 32 tests locaux de conservation et complétude passent après correction. Reprojection des trois AST identiques, contenu des graphes, index et dénominateurs inchangés. Les 165 cibles et origines concordent désormais. Zéro entrée orpheline dans les quatre collections étudiées. Quatre omissions et huit connexions partielles v1 demeurent. Les anciens reçus ne sont pas corrigés rétroactivement. Suite #337 pour l’accès au RTL.
 Parent 24f5a0b7af13b3693618f0ed9fbe7205e8822271. CI, archives et certificat à suivre sur la PR.
+
+## #337 — Vérifier le retour aux lignes RTL autorisées indépendamment de la couverture
+
+C/H. Les 281, 284 et 343 occurrences dans le périmètre reviennent à 81, 129 et 115 lignes distinctes respectivement. Les quatre omissions restent omises malgré les extraits exacts. Six tests ciblés réussis dont fichiers homonymes refusés. Contrôle du contenu et du manifeste, sans inférer la suffisance du contexte. Suite #338 via MCP.
+Parent 395bee1cb4de16079b3fb797a66c485f9b19622b. CI, archives et certificat à suivre sur la PR.
