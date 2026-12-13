@@ -205,6 +205,21 @@ def create_server(snapshot: ReadOnlyRtl):
             from .coordinate_snapshot import query
             return query(snapshot.coordinate_snapshot, configuration_id, site_id, offset, limit)
 
+    if snapshot.rq_snapshot is not None:
+        @server.tool(structured_output=True)
+        def rtl_rq_sites(family: str | None = None, file: str | None = None, line: int | None = None,
+                         site_id: str | None = None, offset: int = 0, limit: int = 8) -> dict[str, Any]:
+            """Lire les sites RQ1, extraits RTL non fiables, faits locaux et refus. Filtres exacts."""
+            from .rq_delivery import sites
+            return sites(snapshot.rq_snapshot, family, file, line, site_id, offset, limit)
+
+        @server.tool(structured_output=True)
+        def rtl_rq_case_labels(arm_id: str | None = None, guard: str | None = None,
+                               offset: int = 0, limit: int = 16) -> dict[str, Any]:
+            """Lire une liste case restaurée par identifiant de branche ou pointeur de garde."""
+            from .rq_delivery import labels
+            return labels(snapshot.rq_snapshot, arm_id, guard, offset, limit)
+
     if snapshot.process_snapshot is not None:
         @server.tool(structured_output=True)
         def rtl_process_receipt(configuration_id: str, target: str) -> dict[str, Any]:
@@ -236,6 +251,7 @@ def serve(*, index_file: Path | None = None, graph_file: Path | None = None,
           non_selection_catalog_file: Path | None = None,
           writer_pair_catalog_file: Path | None = None,
           coordinate_snapshot: list[str] | None = None,
+          rq_snapshot: list[str] | None = None,
           process_snapshot: list[str] | None = None,
           evidence_catalog_file: Path | None = None) -> None:
     """Lancer un serveur stdio : aucune écoute HTTP, stdout réservé à MCP."""
@@ -244,6 +260,6 @@ def serve(*, index_file: Path | None = None, graph_file: Path | None = None,
                            knowledge_file=knowledge_file, omission_knowledge_file=omission_knowledge_file,
                            non_selection_catalog_file=non_selection_catalog_file,
                            writer_pair_catalog_file=writer_pair_catalog_file,
-                           coordinate_snapshot=coordinate_snapshot,
+                           coordinate_snapshot=coordinate_snapshot, rq_snapshot=rq_snapshot,
                            process_snapshot=process_snapshot, evidence_catalog_file=evidence_catalog_file)
     create_server(snapshot).run(transport="stdio")

@@ -95,8 +95,17 @@ class ReadOnlyRtl:
                  non_selection_catalog_file: Path | None = None,
                  writer_pair_catalog_file: Path | None = None,
                  coordinate_snapshot: list[str] | None = None,
+                 rq_snapshot: list[str] | None = None,
                  process_snapshot: list[str] | None = None,
                  evidence_catalog_file: Path | None = None) -> None:
+        self.rq_snapshot = None
+        if rq_snapshot is not None:
+            if any((index_file, graph_file, manifest_file, reports_dir, census_file, knowledge_file,
+                    omission_knowledge_file, non_selection_catalog_file, writer_pair_catalog_file,
+                    evidence_catalog_file, coordinate_snapshot, process_snapshot)):
+                raise ValueError("RQ snapshot requires a separate server")
+            from .rq_delivery import load_delivery
+            self.rq_snapshot = load_delivery(*rq_snapshot)
         self.coordinate_snapshot = None
         if coordinate_snapshot is not None:
             from .coordinate_snapshot import load_coordinates
@@ -106,7 +115,7 @@ class ReadOnlyRtl:
             from .process_snapshot import load_process_snapshot
             self.process_snapshot = load_process_snapshot(*process_snapshot)
         if not any((index_file, graph_file, reports_dir, census_file, knowledge_file, omission_knowledge_file,
-                    non_selection_catalog_file, writer_pair_catalog_file, evidence_catalog_file, coordinate_snapshot, process_snapshot)):
+                    non_selection_catalog_file, writer_pair_catalog_file, evidence_catalog_file, coordinate_snapshot, process_snapshot, rq_snapshot)):
             raise ValueError("Fournir --index, --graph, --reports-dir, --selection-census, --knowledge --omission-knowledge --non-selection-catalog ou --writer-pair-catalog ou --evidence-catalog")
         artifact_hashes = {}
         if index_file is not None and any(x is not None for x in
@@ -230,6 +239,8 @@ class ReadOnlyRtl:
             "selection_census_versions": [1,2] if self.selection_census_report is not None else [],
             "non_selection_catalog_available": self.non_selection_catalog is not None,
             "coordinate_snapshot_available": self.coordinate_snapshot is not None,
+            **({"rq_snapshot_available": True, "rq_configuration": self.rq_snapshot[1]["configuration"]}
+               if self.rq_snapshot is not None else {}),
             "process_snapshot_available": self.process_snapshot is not None,
             "evidence_catalog_available": self.evidence_catalog is not None,
             "writer_pair_catalog_available": self.writer_pair_catalog is not None,

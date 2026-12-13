@@ -2031,3 +2031,8 @@ Parent 171f4fffa4af624cccba217fbece35b2a16b243f. CI, archives et certification �
 
 Lot 4C, docs/rq1-lot4c-376.md. 987 nouveaux faits locaux sur les 1 189 refus de conversions et sélections. 202 refus conservés, dont les 32 extensions ambiguës. Contrôle indépendant des largeurs et des positions conforme sur l’archive locale. 9 tests ciblés réussis. Pas de nouvelle simulation ni preuve globale. Suite complète au jalon MCP.
 Parent e8907be0770a1a201028d82e004a055bd6b2059e. CI, archives et certification à suivre sur la PR.
+
+## #378 — RQ1 — Livrer les faits, extraits et listes de case au serveur MCP
+
+Lot 4C, docs/rq1-lot4c-376.md. Rejeu local du serveur MCP officiel sur les 15 617 identifiants, 7 listes et 58 références. 9 485 faits locaux et 6 132 refus, sans changement des verdicts #374. Identifiant inconnu refusé comme attendu. 21 tests ciblés, suite isolée 4 191 réussites et 10 ignorés faute de checkouts. Verrou vérifié. Livraison en lecture seule sur empreinte opérateur, sans nouvelle simulation ni mesure LLM.
+Parent 6f4ff64876993d64039aafd6f9660316cc803c97. CI, archives et certification à suivre sur la PR.
