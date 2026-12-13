@@ -52,6 +52,12 @@ def check(reports, out, stage):
                     ("prim_packer.lod_idx", 157, 160, True, tuple(range(31, -1, -1)))}
             else:
                 assert not result["orders"]
+        if stage >= 362:
+            from rtlprep.rq_unchecked import inventory
+            result["inventory"] = inventory(report, before, result)
+            items = result["inventory"]["items"]
+            assert (len(items), sum(v["link"] == "none" for v in items.values())) == {
+                "prim_count": (46, 46), "prim_packer": (66, 64), "cv32e40p_apu_disp": (35, 35), CVA6: (121, 67)}[top]
         print(top, len(fields), len(result["controls"]))
         write_json(out / (top+".json"), result)
 
