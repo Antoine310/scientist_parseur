@@ -1806,3 +1806,8 @@ Parent 395bee1cb4de16079b3fb797a66c485f9b19622b. CI, archives et certificat à s
 
 H/K. Trois serveurs locaux et 325 lectures uniques exactes pour 908 occurrences, six requêtes négatives refusées. 21 tests ciblés réussis. Le statut serveur reste unverifiable car ces index v1 ne portent pas de source_fingerprint. Le contrôle externe par SHA-256 des fichiers et des lignes est distinct. Mesure de transport avec ancre connue, aucune démonstration de découverte autonome. Suite #339 pour le tableau par famille.
 Parent 428daf51dc9a42cc454d6119cb2cd37f1ecf2aed. CI, archives et certificat à suivre sur la PR.
+
+## #339 — Publier les partitions RQ1 par configuration et famille de constructions
+
+G/K. 63 lignes de bilan par configuration et famille dans families.csv. Huit tests réussis, contrôle de toutes les partitions sur les trois unités. Aucune mesure de couverture globale. Tableau et définition des champs dans docs/rq1-333-340.md. Suite #340 pour les quatre omissions du packer.
+Parent 341de107f81aecdec5699e333636e43a9171d7e3. CI, archives et certificat à suivre sur la PR.
