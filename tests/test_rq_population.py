@@ -75,3 +75,9 @@ def test_discovery_rejects_missing_second_page():
 
     with pytest.raises(ValueError, match="missing write"):
         asyncio.run(discover(Broken(), "m.q"))
+
+
+def test_wrong_file_and_gap_do_not_complete_context():
+    from scripts.discover_rq_source import missing
+    windows = [dict(file=f, first=a, last=b) for f, a, b in [("a", 1, 3), ("b", 1, 9), ("a", 5, 9)]]
+    assert missing(windows, "a", 1, 9) == [4]
