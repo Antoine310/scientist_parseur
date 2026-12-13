@@ -1838,3 +1838,8 @@ Parent cf912e8845e872afa5acb32c10f8b17fcad294dc. CI, archives et certificat à s
 
 B. Sur 535 identifiants, 85 concordances syntaxiques, 178 partielles et 272 non vérifiés. Les conversions sans type cible et les références constantes sans identité suffisante limitent le rapprochement. Deux tests réussis, dont permutation des opérandes détectée. Aucune équivalence fonctionnelle. Suite #343 sur conditions et conversions.
 Parent 6fa321bbfc58e3de22bc2388c2e03accfa087d9f. CI, archives et certificat à suivre sur la PR.
+
+## #343 — Confronter les branches des conditions et conserver les limites des conversions
+
+B/D. Bilan cumulé des champs syntaxiques sur les 535 sites, 108 concordances, 249 partielles et 178 non vérifiés. Les conversions sans type cible livré ne reçoivent pas de validation intégrale. Trois tests réussis, inversion de branche détectée. Suite #344 sur les processus et les fronts.
+Parent 6b91d922953f568a77672746e5018682ac0c882f. CI, archives et certificat à suivre sur la PR.

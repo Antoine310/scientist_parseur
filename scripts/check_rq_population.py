@@ -23,6 +23,11 @@ def check(reports, sources, out, stage):
             rhs(ast, report, index, graph, result, conditions=stage >= 343)
             assert any(x["status"] == "match" for x in result["items"].values())
             assert not any(x["status"] == "mismatch" for x in result["items"].values())
+        if stage >= 343:
+            from rtlprep.rq_control import conditionals
+            conditionals(ast, report, index, graph, result)
+            assert all(x["status"] != "mismatch" for x in result["items"].values())
+            assert all(x["status"] != "match" for x in result["items"].values() if x["family"] == "conversion")
         reconcile(report, result)
         write_json(out / (top + ".json"), result)
 
@@ -31,5 +36,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("reports", "sources", "out"):
         parser.add_argument(name, type=Path)
-    parser.add_argument("stage", type=int, choices=range(341, 343))
+    parser.add_argument("stage", type=int, choices=range(341, 344))
     check(**vars(parser.parse_args()))
