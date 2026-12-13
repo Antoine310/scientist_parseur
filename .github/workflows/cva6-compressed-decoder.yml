@@ -780,6 +780,18 @@ jobs:
           name: rtlprep-rq-linked-context
           if-no-files-found: error
           path: reports/rq-linked-context/
+      - name: Validate rq-guard-fields
+        env:
+          OBJCACHE: ''
+          MAKEFLAGS: 'CFG_LDFLAGS_VERILATED='
+        run: |
+          python -m scripts.check_rq_controls reports reports/rq-guard-fields 360
+          python -c "from scripts.check_rq_controls import *; simulate(Path('reports/rq-guard-fields'), Path('upstream_cva6'))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-guard-fields
+          if-no-files-found: error
+          path: reports/rq-guard-fields/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''
