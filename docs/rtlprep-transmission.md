@@ -1980,3 +1980,8 @@ Parent 86f0c3d6ba2fe3cdc6e0779f003bf6164f4c5e9f. CI, archives et certificat à s
 
 35 résultats binaires recalculés, 10 expressions sur 4 448 vecteurs, deux résultats d’appels, un cast de résultat et un alias. 122/122 sites avec un résultat de portée explicite. Les inconnues temporelles, omissions du graphe et statuts historiques sont conservés. Six tests ciblés et rejeu réussis, verrou vérifié, 4 160 tests réussis et 10 ignorés faute de checkouts externes dans la copie isolée. Voir docs/rq1-lot1-366.md.
 Parent 311abc76c473c58b1c7c14ba0fbf3b50f02a3f7f. CI, archives et certificat à suivre sur la PR.
+
+## #369 — RQ1 — Réconcilier les 2 080 exclusions avec leurs propriétaires AST
+
+Lot 2, voir docs/rq1-lot2-369.md. Sur les quatre mesures locales, 2 061 sites de packages en attente de qualification, 12 contrôles d’élaboration et 7 adaptateurs. Chaque site a une ancre avec empreinte de fichier. 3 tests ciblés réussis et oracle des quatre mesures conforme. Aucune promotion v1. Suite complète prévue en fin de lot, simulation et formel non sollicités pour cet inventaire structurel.
+Parent 6240252a0eacf09d5ed97133d4cf7c8a6365af34. CI, archives et certificat à suivre sur la PR.
