@@ -1,0 +1,32 @@
+"""Reconcile RQ1 dimensions on the pinned #318 and #327 measurements."""
+import argparse
+from pathlib import Path
+
+from rtlprep.conservation import reference
+from scripts.check_slice_writers import inputs, write_json
+
+CASES = {
+    "prim_count": ("process-census/prim_count", "upstream_opentitan_arbiters", 293),
+    "prim_packer": ("process-census/prim_packer", "upstream_opentitan_arbiters", 314),
+    "cv32e40p_apu_disp": ("apu-transfer", "upstream_cv32e40p_hierarchy", 351),
+}
+
+
+def check(reports, sources, out, stage):
+    out.mkdir(parents=True, exist_ok=True)
+    for top, (folder, checkout, expected) in CASES.items():
+        base = reports / folder / "slang"
+        root = (sources / checkout).resolve()
+        ast, report, index, _ = inputs(base)
+        assert report["configuration"]["top"] == top
+        result = reference(ast, report, root)
+        assert len(result["items"]) == expected
+        write_json(out / (top + ".json"), result)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("reports", "sources", "out"):
+        parser.add_argument(name, type=Path)
+    parser.add_argument("--stage", type=int, required=True, choices=range(334, 335))
+    check(**vars(parser.parse_args()))

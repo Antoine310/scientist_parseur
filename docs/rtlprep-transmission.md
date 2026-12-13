@@ -1781,3 +1781,8 @@ Parent 2cf24ea5ae0fe177c709efb2ee37c55c5ae01e00. CI, archives et certificat à s
 
 A/K. Contrat et oracles du lot dans docs/rq1-333-340.md. Un test local réussi, y compris rejet des doublons et absence de promotion par accès source. Deux mentions anciennes de priorité fournisseur corrigées conformément à #304 révisée. Aucun essai agent. Suite #334 sur les populations v1.
 Parent 637f45ca1af0bc8917757ee003624ffb763716f1. CI, archives et certificat à suivre sur la PR.
+
+## #334 — Reconstituer les populations v1 et contrôler les fichiers ouverts sur trois configurations
+
+A/B/G. Rejeu du recensement Slang v1 indépendant des projections. Prim_count 293, prim_packer 314, répartiteur APU 351 occurrences, empreintes et classes non mappées conservées. Deux tests locaux réussis dont altération de source refusée. La référence reste bornée aux AST sérialisés. Suite #335 sur les champs des vues.
+Parent 5fa9c18c12b249e8cc9709549f1c7d30a6d5185d. CI, archives et certificat à suivre sur la PR.
