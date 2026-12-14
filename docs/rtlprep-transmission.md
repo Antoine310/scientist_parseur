@@ -2081,3 +2081,8 @@ Parent e7e9f7f17e10a61516b4405c4e4092ed4290552a. CI, archives et certification �
 
 Lot 5D, docs/rq1-lot5d-385.md. Partitions exactes sur 273155 visites RV64 et 23145 CV32E40P. Huit rapports par configuration, aucun score global. 27 tests ciblés réussis. Suite isolée 4212 réussis, 10 ignorés faute de corpus. Les limites de #385 et #386 restent ouvertes. Aucun essai LLM ni preuve CPU.
 Parent a7fb62b76acd236b6456fe26e639d19417e2a0eb. CI, archives et certification à suivre sur la PR.
+
+## #388 — RQ1 — Mesurer les ancres natives face aux tokens du RTL physique
+
+Lot 6A, docs/rq1-lot6-388.md. Jointure bidirectionnelle avec les sources sans prétraitement. 270616 visites RV64 ancrées dont 184145 en collision dans une même instance et famille. 23140 visites CV32E40P ancrées. Trois tests ciblés réussis. Aucun score de conservation globale.
+Parent 7106e68363952d66a60aa3027d63639a514cc65d. CI, archives et certification à suivre sur la PR.
