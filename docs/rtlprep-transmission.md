@@ -2116,3 +2116,8 @@ Parent 6b2c5512400ca6ef01d838906171f13e65a75ec6. CI, archives et certification �
 
 Lot 6G, docs/rq1-lot6d-391.md. 111457 visites examinées RV64 et 9909 CV32E40P. Union de 126396 et 37591 positions lexicales distinctes. Ni perte ni score global déduit. 36 tests ciblés réussis. Suite isolée 4221 réussis, 10 ignorés faute de corpus. Aucun appel LLM ni nouvelle preuve CPU.
 Parent 8dc5705130971390cc43bb3d0da215b563ceafaf. CI, archives et certification à suivre sur la PR.
+
+## #395 — RQ1 — Vérifier les identifiants et les déclarations des champs accédés
+
+Lot 6H, docs/rq1-lot6h-395.md. 25671 identifiants contrôlés RV64, 2639 CV32E40P. Paramètres implicites séparés. Trois tests ciblés réussis. Aucune valeur déduite des noms.
+Parent da5d84f99b8ae54808f82607413f443265534e36. CI, archives et certification à suivre sur la PR.
