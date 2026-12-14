@@ -263,3 +263,24 @@ def serve(*, index_file: Path | None = None, graph_file: Path | None = None,
                            coordinate_snapshot=coordinate_snapshot, rq_snapshot=rq_snapshot,
                            process_snapshot=process_snapshot, evidence_catalog_file=evidence_catalog_file)
     create_server(snapshot).run(transport="stdio")
+
+
+def serve_native(path: str, checksum: str) -> None:
+    """Expose just the explicitly selected native snapshot."""
+    from .native_delivery import Delivery
+    try:
+        from mcp.server import MCPServer
+    except ImportError as exc:
+        raise RuntimeError("Install the optional mcp extra") from exc
+    data = Delivery(path, checksum)
+    server = MCPServer("RTLPrep native")
+
+    @server.tool(structured_output=True)
+    def rtl_native_sites(family: str, instance: str | None = None, slot: int | None = None,
+                         offset: int = 0, limit: int = 32) -> dict[str, Any]:
+        """Page assignment or member_access sites, or supply instance and slot. Syntax only.
+        Source coordinates are file index, line and column. Empty results only mean no match in this view.
+        """
+        return data.query(family, instance, slot, offset, limit)
+
+    server.run(transport="stdio")

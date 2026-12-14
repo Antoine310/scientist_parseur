@@ -157,6 +157,8 @@ def main() -> int:
     mcp_cmd.add_argument("--writer-pair-catalog", type=Path, help="catalogue de paires explicitement autorisé")
     mcp_cmd.add_argument("--coordinate-snapshot", nargs=2, metavar=("FILE", "SHA256"),
                          help="coordonnées NBA et empreinte de confiance")
+    mcp_cmd.add_argument("--native-snapshot", nargs=2, metavar=("FILE", "SHA256"),
+                         help="instantané natif autonome et empreinte de confiance")
     mcp_cmd.add_argument("--rq-snapshot", nargs=2, metavar=("FILE", "SHA256"),
                          help="instantané RQ1 autonome et empreinte de confiance")
     mcp_cmd.add_argument("--process-snapshot", nargs=2, metavar=("FILE", "SHA256"),
@@ -189,6 +191,12 @@ def main() -> int:
     if args.cmd == "mcp":
         try:
             # Import local : les autres commandes n'exigent pas le SDK MCP.
+            if args.native_snapshot:
+                if any(v is not None for k, v in vars(args).items() if k not in ("cmd", "native_snapshot")):
+                    raise ValueError("native snapshot requires a separate server")
+                from .mcp_server import serve_native
+                serve_native(*args.native_snapshot)
+                return 0
             from .mcp_server import serve
             serve(index_file=args.index, graph_file=args.graph,
                   manifest_file=args.manifest, reports_dir=args.reports_dir,
