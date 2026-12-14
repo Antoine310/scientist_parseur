@@ -2036,3 +2036,8 @@ Parent e8907be0770a1a201028d82e004a055bd6b2059e. CI, archives et certification �
 
 Lot 4C, docs/rq1-lot4c-376.md. Rejeu local du serveur MCP officiel sur les 15 617 identifiants, 7 listes et 58 références. 9 485 faits locaux et 6 132 refus, sans changement des verdicts #374. Identifiant inconnu refusé comme attendu. 21 tests ciblés, suite isolée 4 191 réussites et 10 ignorés faute de checkouts. Verrou vérifié. Livraison en lecture seule sur empreinte opérateur, sans nouvelle simulation ni mesure LLM.
 Parent 6f4ff64876993d64039aafd6f9660316cc803c97. CI, archives et certification à suivre sur la PR.
+
+## #379 — RQ1 — Inventorier le cœur CVA6 RV64 par instance sans export AST géant
+
+Lot 5, docs/rq1-lot5-379.md. Calibration des 23 145 sites CV32E40P par instance, famille et ancre. 273 155 visites classées sur CVA6 RV64, deux mesures identiques, 404 instances, 4 121 ports. 8 tests ciblés réussis. Format natif distinct de v1, sans extrapolation de couverture, sans assouplissement du refus RV32. Suite intégrale prévue en fin de lot.
+Parent 7a56c2b9284bc8fd60d0a9e0ec4589c0789b24f8. CI, archives et certification à suivre sur la PR.

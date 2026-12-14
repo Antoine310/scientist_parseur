@@ -19,9 +19,9 @@ MAX_HIERARCHY_BYTES = 16 * 1024 * 1024
 ARTIFACT = "rtl_hierarchy.json"
 
 
-def project(design, *, input_bindings=(), include_buffers=False):
+def elaborate(design):
     try:
-        from pyslang import BufferKind, ast, driver
+        from pyslang import driver
         from pyslang import __version__ as slang_version
     except ImportError as exc:
         raise ValueError("Install the optional RTLPrep hierarchy extra for Python 3.11+") from exc
@@ -45,6 +45,13 @@ def project(design, *, input_bindings=(), include_buffers=False):
     if len(tops) != 1 or tops[0].name != design.top or not tops[0].isModule:
         raise ValueError("Expected exactly the requested module top")
 
+    return frontend, compilation, original
+
+
+def project(design, *, input_bindings=(), include_buffers=False):
+    frontend, compilation, original = elaborate(design)
+    from pyslang import BufferKind, ast, __version__ as slang_version
+    tops = compilation.getRoot().topInstances
     instances = {}
     requested = set(input_bindings)
     if len(requested) != len(input_bindings):

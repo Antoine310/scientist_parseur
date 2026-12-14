@@ -951,6 +951,14 @@ jobs:
           name: rtlprep-rq-core-mcp
           if-no-files-found: error
           path: reports/rq-core-mcp/
+      - name: Check rq-native-census
+        run: |
+          timeout 150 python -m scripts.check_rq_native reports/native-cpu-hierarchy reports/rq-cv32-core/slang upstream_cv32e40p_hierarchy upstream_cva6_core reports/rq-native-census
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-native-census
+          if-no-files-found: error
+          path: reports/rq-native-census/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''
