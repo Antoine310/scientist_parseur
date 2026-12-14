@@ -959,6 +959,14 @@ jobs:
           name: rtlprep-rq-native-census
           if-no-files-found: error
           path: reports/rq-native-census/
+      - name: Check rq-native-ports
+        run: |
+          timeout 150 python -m scripts.check_rq_native_ports reports/native-cpu-hierarchy reports/rq-cv32-core reports/rq-native-census reports/rq-native-ports
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-native-ports
+          if-no-files-found: error
+          path: reports/rq-native-ports/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''

@@ -2041,3 +2041,8 @@ Parent 6f4ff64876993d64039aafd6f9660316cc803c97. CI, archives et certification �
 
 Lot 5, docs/rq1-lot5-379.md. Calibration des 23 145 sites CV32E40P par instance, famille et ancre. 273 155 visites classées sur CVA6 RV64, deux mesures identiques, 404 instances, 4 121 ports. 8 tests ciblés réussis. Format natif distinct de v1, sans extrapolation de couverture, sans assouplissement du refus RV32. Suite intégrale prévue en fin de lot.
 Parent 7a56c2b9284bc8fd60d0a9e0ec4589c0789b24f8. CI, archives et certification à suivre sur la PR.
+
+## #380 — RQ1 — Vérifier les liaisons directes des ports sur deux cœurs
+
+Lot 5, docs/rq1-lot5-379.md. Deux lectures natives des connexions, comparaison des ports à la hiérarchie, des ancrages #258 et des 4 816 positions CV32E40P #373. 3 165 liaisons directes RV64 et 943 refus. 9 tests ciblés réussis. Pas de preuve de valeur ou de temporalité. Suite complète prévue en fin de lot.
+Parent ebb3f9478c80cc396bbee441dc4d6901cf792252. CI, archives et certification à suivre sur la PR.
