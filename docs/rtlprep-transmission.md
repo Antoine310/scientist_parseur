@@ -2056,3 +2056,8 @@ Parent fd001cb678711bfc2b147305955b47d13462766b. CI, archives et certification �
 
 Lot 5B, docs/rq1-lot5b-382.md. 499 nouvelles liaisons CVA6 RV64 sur 943 refus, 444 résiduelles. 5 gains CV32E40P. Contrôle indépendant des positions et des champs, 10 tests ciblés réussis. Aucun crédit de valeur. Suite complète prévue en fin de lot.
 Parent 52653bb35c6fc35d51a8434b624709ee119c9c17. CI, archives et certification à suivre sur la PR.
+
+## #383 — RQ1 — Distinguer indices littéraux et fenêtres conditionnelles
+
+Lot 5C, docs/rq1-lot5b-382.md. 2949 indices CVA6 réconciliés, 204 positions fixes, 65 refus hors plage, 2680 relations conditionnelles vérifiées par énumération. CV32E40P 110 fixes et 17 conditionnelles. 12 tests ciblés réussis. Aucune exécution inférée.
+Parent abd7b9d0ee4fcec59e8fdad6e0364992c5d5f750. CI, archives et certification à suivre sur la PR.
