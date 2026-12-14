@@ -2066,3 +2066,8 @@ Parent abd7b9d0ee4fcec59e8fdad6e0364992c5d5f750. CI, archives et certification �
 
 Lot 5C, docs/rq1-lot5b-382.md. 898 déclarations directes et 95 transitives RV64, 493 directes CV32E40P. Contrôle lexical de 1486 déclarations. 237 usages RV64 sans ancre. Fermeture limitée aux propriétés visitées. 13 tests ciblés réussis, suite isolée 4204 réussis et 10 ignorés (corpus externes). Aucun essai LLM, simulation ni preuve formelle supplémentaire.
 Parent a08c940ff2653746e389ee23720bf94b567e59a8. CI, archives et certification à suivre sur la PR.
+
+## #385 — RQ1 — Réconcilier les ports résiduels par contrat de bits et de constantes
+
+Lot 5D, docs/rq1-lot5d-385.md. 444 refus RV64 répartis entre 191 correspondances binaires, 55 constantes, 88 sorties sans expression et 110 refus maintenus. 3 tests ciblés réussis et 256 vecteurs Verilator 5.040 sur fixture. Aucun changement de la vue stricte #382.
+Parent 39b51de6917fe2722b97e84d7bc0ece972cd7871. CI, archives et certification à suivre sur la PR.
