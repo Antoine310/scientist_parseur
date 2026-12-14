@@ -2141,3 +2141,8 @@ Parent 79775b0dea6c9e5a784ab2233c60c13f6adb3126. CI, archives et certification �
 
 Lot 6L, docs/rq1-lot6l-399.md. 1773 liens directs et 123 via macros, soit 1896/1896 résidus RV64. Aucun ajout CV32E40P. Cinq tests ciblés réussis. Portée nominale uniquement.
 Parent 0af7930fe4c44e901a4dc7b8a323f87f927a17ad. CI, archives et certification à suivre sur la PR.
+
+## #400 — RQ1 — Reconstruire les corps de macros de registres et leurs affectations
+
+Lot 6M, docs/rq1-lot6l-399.md. 140 expansions et 278 écritures RV64 comparées aux tokens élaborés. Cinq tests ciblés réussis. Aucun candidat CV32E40P. Conservation des statuts physiques historiques.
+Parent c7e260919302c13bc09bd4e65d1adab920e15344. CI, archives et certification à suivre sur la PR.
