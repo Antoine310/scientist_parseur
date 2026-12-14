@@ -2106,3 +2106,8 @@ Parent 988a7cad815b22a52f1dee23737f587f833f2f51. CI, archives et certification �
 
 Lot 6E, docs/rq1-lot6d-391.md. 6445/6778 alternatives RV64 et 1103/1113 CV32E40P. Quatre tests ciblés réussis. Les qualificatifs et l’ordre lexical ne prouvent ni exclusivité ni priorité globale.
 Parent d6de7a5da886cd9cf2dd20b77431a6c8b38c8366. CI, archives et certification à suivre sur la PR.
+
+## #393 — RQ1 — Relier les événements et les affectations aux processus élaborés
+
+Lot 6F, docs/rq1-lot6d-391.md. 733 processus et 704 événements RV64 qualifiés, 126 et 120 CV32E40P. Contrôle séparé des inclusions physiques. Cinq tests ciblés et sept observations Verilator sur fixture réussis. Aucune preuve temporelle globale.
+Parent 6b2c5512400ca6ef01d838906171f13e65a75ec6. CI, archives et certification à suivre sur la PR.

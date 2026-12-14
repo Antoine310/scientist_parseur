@@ -23,7 +23,7 @@ def bounds(syntax, locate):
     return [start, end]
 
 
-def project(design, root, reference, families, describe, schema):
+def project(design, root, reference, families, describe, schema, *, observe=None):
     from pyslang.parsing import Token
     rows = defaultdict(list)
     budget = 5000000
@@ -39,6 +39,8 @@ def project(design, root, reference, families, describe, schema):
 
     def visit(path, slot, family, node, locate):
         nonlocal budget
+        if observe is not None:
+            observe(path, slot, family, node)
         if family not in families:
             return
         row = dict(slot=slot)
