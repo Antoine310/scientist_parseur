@@ -1039,6 +1039,14 @@ jobs:
           name: rtlprep-rq-native-operators
           if-no-files-found: error
           path: reports/rq-native-operators/
+      - name: Check rq-native-lookup
+        run: |
+          timeout 150 python -m scripts.check_rq_native_lookup reports/rq-native-census reports/rq-native-operators reports/rq-native-lookup
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-native-lookup
+          if-no-files-found: error
+          path: reports/rq-native-lookup/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''
