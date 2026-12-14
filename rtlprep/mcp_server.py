@@ -283,4 +283,13 @@ def serve_native(path: str, checksum: str) -> None:
         """
         return data.query(family, instance, slot, offset, limit)
 
+    from .native_compact import compact, LEGEND
+
+    def rtl_native_compact(family: str, instance: str | None = None, slot: int | None = None,
+                           offset: int = 0, limit: int = 32) -> dict[str, Any]:
+        return compact(data.query(family, instance, slot, offset, limit))
+
+    rtl_native_compact.__doc__ = (rtl_native_sites.__doc__ or "") + LEGEND
+    server.tool(structured_output=True)(rtl_native_compact)
+
     server.run(transport="stdio")

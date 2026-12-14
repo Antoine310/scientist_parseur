@@ -2156,3 +2156,8 @@ Parent 7513340814eb4792750b4db4c75756731515eab5. CI, archives et certification �
 
 Lot 6O, docs/rq1-lot6l-399.md. Régression conservée sur 23444 paires. +2,53 % de tokens structurés CV32E40P et +5,41 % RV64 selon cl100k_base à provenance identique. Deux passages locaux concordants. Trois tests ciblés et 4234 tests isolés réussis, 10 ignorés faute de corpus. Aucun appel LLM ni coût API.
 Parent 5513c3dad93b108405db186392c647bc8196d9e7. CI, archives et certification à suivre sur la PR.
+
+## #403 — RQ2 — Compacter les réponses MCP et le témoin RTL à provenance constante
+
+6P · docs/rq2-lot6p-403.md. Six tests ciblés réussis, SDK stdio 569 pages, 36 246 sites réversibles. Sur 23 444 paires le surcoût agrégé par configuration reste positif (+1,22 % CV32, +1,79 % RV64). Suite complète locale différée en fin de lot. Ni inférence ni nouvelle preuve RTL.
+Parent 57fdec907604694330648dab82e18f1401ae9ec4. CI, archives et certification à suivre sur la PR.
