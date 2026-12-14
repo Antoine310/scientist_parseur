@@ -33,7 +33,7 @@ def identity(family, node, locate):
     return dict(name=symbol.name, declaration=anchor, **detail)
 
 
-def identifiers(design, root, reference):
+def identifiers(design, root, reference, *, observe_source=None):
     rows, requests = defaultdict(list), defaultdict(list)
 
     def visit(path, slot, family, node, locate):
@@ -51,7 +51,7 @@ def identifiers(design, root, reference):
                 file, line, col = row[key]
                 requests[file].append((row, (line, col), "." if key == "dot" else row["name"]))
 
-    if census(design, root, observe_location=visit) != reference:
+    if census(design, root, observe_location=visit, observe_source=observe_source) != reference:
         raise ValueError("changed identifier reference")
     for file, group in requests.items():
         name = reference["files"][file]

@@ -2136,3 +2136,8 @@ Parent 711be6411e21473317049541098ab53db4d55e84. CI, archives et certification �
 
 Lot 6K, docs/rq1-lot6h-395.md. Réconciliation des 23145 visites CV32E40P et 273155 RV64 en 27 et 29 familles. Pourcentages par contrat et statut, sans score global. 42 tests ciblés réussis. Suite isolée 4227 réussis et 10 ignorés faute de corpus. Les prérequis RQ1 à RQ3 restent documentés. Aucune inférence ni dépense.
 Parent 79775b0dea6c9e5a784ab2233c60c13f6adb3126. CI, archives et certification à suivre sur la PR.
+
+## #399 — RQ1 — Relier les accès membres résiduels à leur déclaration physique
+
+Lot 6L, docs/rq1-lot6l-399.md. 1773 liens directs et 123 via macros, soit 1896/1896 résidus RV64. Aucun ajout CV32E40P. Cinq tests ciblés réussis. Portée nominale uniquement.
+Parent 0af7930fe4c44e901a4dc7b8a323f87f927a17ad. CI, archives et certification à suivre sur la PR.
