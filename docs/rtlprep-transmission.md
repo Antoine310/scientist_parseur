@@ -2086,3 +2086,8 @@ Parent a7fb62b76acd236b6456fe26e639d19417e2a0eb. CI, archives et certification �
 
 Lot 6A, docs/rq1-lot6-388.md. Jointure bidirectionnelle avec les sources sans prétraitement. 270616 visites RV64 ancrées dont 184145 en collision dans une même instance et famille. 23140 visites CV32E40P ancrées. Trois tests ciblés réussis. Aucun score de conservation globale.
 Parent 7106e68363952d66a60aa3027d63639a514cc65d. CI, archives et certification à suivre sur la PR.
+
+## #389 — RQ1 — Vérifier l’identité des opérateurs élaborés contre le RTL brut
+
+Lot 6B, docs/rq1-lot6-388.md. Identité locale de 80229 opérateurs sur 80764 RV64 et 4380 sur 4380 CV32E40P. 535 cas RV64 non qualifiés. Cinq tests ciblés réussis. Aucun crédit de fidélité des valeurs, opérandes ou comportements.
+Parent 1eb06e8296caa1074a119bbd76570ea96bdca578. CI, archives et certification à suivre sur la PR.
