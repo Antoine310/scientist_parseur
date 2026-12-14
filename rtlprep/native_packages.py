@@ -7,7 +7,7 @@ from .native_hierarchy import elaborate
 from .runner import fingerprint
 
 
-def packages(design, root, reference):
+def packages(design, root, reference, *, inspect_types=None):
     from pyslang import ast
     if census(design, root) != reference:
         raise ValueError("unmatched package census")
@@ -88,6 +88,8 @@ def packages(design, root, reference):
         symbol = queue.popleft()
         owner, ordinal = symbol.hierarchicalPath, -1
         symbol.visit(scan)
+    if inspect_types is not None:
+        inspect_types(catalog, known, anchor)
     if fingerprint(design) != original:
         raise ValueError("changed package design")
     return dict(schema="native_package_references_v1", configuration_id=reference["configuration_id"],

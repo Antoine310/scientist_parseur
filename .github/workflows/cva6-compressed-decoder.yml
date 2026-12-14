@@ -1007,6 +1007,14 @@ jobs:
           name: rtlprep-rq-native-residual
           if-no-files-found: error
           path: reports/rq-native-residual/
+      - name: Check rq-native-types
+        run: |
+          timeout 150 python -m scripts.check_rq_native_types reports/native-cpu-hierarchy upstream_cv32e40p_hierarchy upstream_cva6_core reports/rq-native-census reports/rq-native-packages reports/rq-native-types
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-native-types
+          if-no-files-found: error
+          path: reports/rq-native-types/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''
