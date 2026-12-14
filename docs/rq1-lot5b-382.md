@@ -53,3 +53,36 @@ RV64 gagne 204 positions fixes. 62 occurrences de 1 sur [0:0] et trois de 2
 sur [1:0] restent refusées. Ces constats locaux ne démontrent aucun défaut
 exécuté. 2680 relations conditionnelles restent séparées du crédit fixe.
 CV32E40P gagne 110 positions fixes et 17 relations conditionnelles.
+
+## 5C — Dépendances de packages #384
+
+Le parcours direct du top sans generate inactif donne, par identité de
+symbole de package, 9531 types alias, 2127 constantes d'énumération,
+599 paramètres et 459 sous-programmes RV64. Pour CV32E40P, les nombres
+correspondants sont 910, 1135, 628 et 0. Le second parcours doit retrouver
+ces multiplicités par corps d'instance et connexion. Vérifier la fermeture
+par point fixe indépendant, et sur une fixture vérifier le masquage d'un
+nom, le chaînage entre deux packages et l'exclusion d'une branche inactive.
+
+Exécuter scripts.check_rq_native_packages avec les manifestes, les deux
+racines, le répertoire #379 et une sortie neuve. L'archive
+rtlprep-rq-native-packages contient les déclarations, usages et références
+entre déclarations. Chaque ordinal repart de zéro dans le parcours brut
+du corps puis des expressions de connexion d'une instance, ou dans celui
+d'une déclaration. Ces ordinaux ne sont pas ceux des sites filtrés #379.
+Les ancres utilisent sa table de fichiers. Le contrôle confronte les noms
+de déclaration aux tokens bruts à ces coordonnées.
+
+Seules les propriétés symbol, subroutine et type pointant par identité
+vers des paramètres, sous-programmes, alias de types et leurs énumérateurs
+de packages non standard sont suivies. La fermeture est relative à ces
+arêtes. Elle n'inclut pas systématiquement les dimensions, types sous-jacents,
+imports, branches écartées ou contrôles de generate ajoutés par #379.
+Une référence peut provenir d'un type propagé, sans nom écrit sur place.
+
+RV64 compte 12716 usages dont 237 sans ancre, 898 déclarations directes
+et 95 supplémentaires via 926 références dans dix packages. CV32E40P
+compte 2673 usages et 493 déclarations dans trois packages, sans arête
+supplémentaire observée dans ce contrat. Les 1486 déclarations cumulées
+ont une ancre contrôlée. Pas de crédit de conservation globale ni d'usage
+à l'exécution. Les dettes antérieures, notamment le refus RV32, restent ouvertes.
