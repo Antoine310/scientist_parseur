@@ -2161,3 +2161,8 @@ Parent 5513c3dad93b108405db186392c647bc8196d9e7. CI, archives et certification �
 
 6P · docs/rq2-lot6p-403.md. Six tests ciblés réussis, SDK stdio 569 pages, 36 246 sites réversibles. Sur 23 444 paires le surcoût agrégé par configuration reste positif (+1,22 % CV32, +1,79 % RV64). Suite complète locale différée en fin de lot. Ni inférence ni nouvelle preuve RTL.
 Parent 57fdec907604694330648dab82e18f1401ae9ec4. CI, archives et certification à suivre sur la PR.
+
+## #404 — RQ2 — Mesurer la recherche de déclarations entre fichiers RTL
+
+6Q · docs/rq2-lot6q-404.md. Test ciblé réussi et deux mesures identiques hors timings. Suite isolée 4241 réussites, 10 ignorés (corpus absents). CV32E40P 37/37 cibles externes uniques après filtre. CVA6 7332/8813 recherches encore ambiguës. Coût des lignes candidates uniquement. Aucune campagne LLM ni nouvelle preuve CPU.
+Parent 081e86a4dd25e2202626c53291ec22457d8c017a. CI, archives et certification à suivre sur la PR.
