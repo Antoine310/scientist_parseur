@@ -76,3 +76,40 @@ Départ a=1, clk=0, rst_n=1. À une unité de chaque changement vérifier y
 après montée clk, descente puis montée rst_n, descente puis montée clk,
 passage de a à 0, enfin descente puis montée clk. Les sept lectures
 donnent 1,0,0,0,1,1,0 comme prévu. Aucune extrapolation au processeur.
+
+## 6G — Contrat de synthèse avant jointure
+
+Les familles #389 et #391 à #393 doivent partitionner 111457 visites
+parmi les 160021 extérieures aux deux contrats #387 en RV64, avec
+107755 correspondances de portée variable. Attendre 9909 visites dont
+9529 correspondances sur les 14407 CV32E40P. Recalculer les empreintes
+par ordinal et l'union des positions de tokens physiques. Un token
+présent dans plusieurs plages ou instances compte une fois. Vérifier
+l'intersection avec les ancres #388. Le reste de la population physique
+inclut des branches inactives. Aucun score d'information ne peut être
+déduit de la longueur d'une plage ou du nombre de visites.
+
+Exécuter scripts.check_rq_native_fidelity avec les deux racines, le parent
+des rapports rq-native-{census,ledger,anchors,operators,writes,branches,processes}
+et une sortie neuve. L'archive rtlprep-rq-native-fidelity contient les
+empreintes des entrées en plus de l'identité #379, les motifs par famille
+et l'empreinte des indices physiques triés par fichier (base zéro).
+
+| Mesure | CV32E40P | CVA6 RV64 |
+| --- | ---: | ---: |
+| Visites totales #379 | 23145 | 273155 |
+| Connexions et positions #387, statuts conservés | 8738 | 113134 |
+| Visites examinées par #389 et #391–393 | 9909 | 111457 |
+| Dont correspondances locales | 9529 | 107755 |
+| Dont non qualifiées | 380 | 3702 |
+| Autres visites hors de ces contrats | 4498 | 48564 |
+| Tokens physiques distincts des plages et opérateurs vérifiés | 37591 | 126396 |
+| Dont débuts déjà pointés par #379 | 9285 | 29056 |
+| Ensemble physique #388 | 69273 | 452547 |
+
+Les 48564 autres visites RV64 incluent notamment 10264 accès membres,
+8309 paramètres et 6129 variables. Des faits peuvent déjà exister dans
+des vues spécialisées. La prochaine mesure doit relier ces vues aux
+ordinaux avant de conclure à une omission. Une séquence physique
+retrouvable ne qualifie pas toute sa sémantique interne. La récupération
+par agent hors opérateurs, les coûts RQ2 et l'effet RQ3 restent ouverts.
