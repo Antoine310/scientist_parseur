@@ -2076,3 +2076,8 @@ Parent 39b51de6917fe2722b97e84d7bc0ece972cd7871. CI, archives et certification �
 
 Lot 5D, docs/rq1-lot5d-385.md. Contrôle de 72 alias et 441 champs RV64, 12 alias et 21 champs CV32E40P. 39 chemins RV64 et 2 CV32E40P sans crédit de déclaration additionnelle. Deux tests ciblés réussis, avec mutation et fermeture inter-package.
 Parent e7e9f7f17e10a61516b4405c4e4092ed4290552a. CI, archives et certification à suivre sur la PR.
+
+## #387 — RQ1 — Réconcilier les dénominateurs natifs et les statuts par famille
+
+Lot 5D, docs/rq1-lot5d-385.md. Partitions exactes sur 273155 visites RV64 et 23145 CV32E40P. Huit rapports par configuration, aucun score global. 27 tests ciblés réussis. Suite isolée 4212 réussis, 10 ignorés faute de corpus. Les limites de #385 et #386 restent ouvertes. Aucun essai LLM ni preuve CPU.
+Parent a7fb62b76acd236b6456fe26e639d19417e2a0eb. CI, archives et certification à suivre sur la PR.
