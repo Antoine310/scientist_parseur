@@ -2168,3 +2168,7 @@ Parent 57fdec907604694330648dab82e18f1401ae9ec4. CI, archives et certification �
 Parent 081e86a4dd25e2202626c53291ec22457d8c017a. CI, archives et certification à suivre sur la PR.
 
 Correctif #404 · CI 49307779083 sur 5dfa2a3 en échec. Le test lexical nécessitait pyslang absent du job sans EDA. Fixture intégrale déplacée dans scripts/integration_native_search.py et explicitement obligatoire dans le job CVA6 avec la dépendance hierarchy. Test de coordonnées sans lexer ajouté. Un test local avec PYTHONPATH réduit puis les deux avec le lexer réussis. Aucune modification du calcul. Nouvelle CI et certification à suivre.
+
+## #405 — RQ2 · Chaînes locales et branches d'écriture
+
+6R sur #404 (989ade8). Voir docs/rq2-lot6r-405.md. Quatre tests réussis dont une fixture Slang 12.1.0, deux relectures CPU identiques après correction de la dernière instance. 2115 et 26402 chemins simples à deux arcs. 114 et 6 désaccords de branches isolés. Aucune conclusion fonctionnelle, temporelle ou LLM. Suite complète, CI, contre-audit et certification à suivre sur la PR. Prochaine dette ciblée, distinguer les branches répétées par portée élaborée.

@@ -1167,6 +1167,15 @@ jobs:
           name: rtlprep-rq-native-search
           if-no-files-found: error
           path: reports/rq-native-search/
+      - name: Check rq-native-chains
+        run: |
+          timeout 30 python -m pytest -q tests/test_native_chains.py scripts/integration_native_chains.py
+          timeout 150 python -m scripts.check_rq_native_chains reports/native-cpu-hierarchy upstream_cv32e40p_hierarchy upstream_cva6_core reports/rq-native-census reports/rq-native-writes reports/rq-native-branches reports/rq-native-chains
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-native-chains
+          if-no-files-found: error
+          path: reports/rq-native-chains/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''
