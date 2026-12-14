@@ -2166,3 +2166,5 @@ Parent 57fdec907604694330648dab82e18f1401ae9ec4. CI, archives et certification �
 
 6Q · docs/rq2-lot6q-404.md. Test ciblé réussi et deux mesures identiques hors timings. Suite isolée 4241 réussites, 10 ignorés (corpus absents). CV32E40P 37/37 cibles externes uniques après filtre. CVA6 7332/8813 recherches encore ambiguës. Coût des lignes candidates uniquement. Aucune campagne LLM ni nouvelle preuve CPU.
 Parent 081e86a4dd25e2202626c53291ec22457d8c017a. CI, archives et certification à suivre sur la PR.
+
+Correctif #404 · CI 49307779083 sur 5dfa2a3 en échec. Le test lexical nécessitait pyslang absent du job sans EDA. Fixture intégrale déplacée dans scripts/integration_native_search.py et explicitement obligatoire dans le job CVA6 avec la dépendance hierarchy. Test de coordonnées sans lexer ajouté. Un test local avec PYTHONPATH réduit puis les deux avec le lexer réussis. Aucune modification du calcul. Nouvelle CI et certification à suivre.
