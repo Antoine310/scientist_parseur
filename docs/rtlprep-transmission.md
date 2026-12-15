@@ -1,5 +1,19 @@
 # RTLPrep — Point de reprise
 
+## 15 décembre 2026 — Lot 7D
+
+[Notation du pilote](rq3-scoring.md) sur la base #420
+`482524c87fa48f5bf2655982ff96214d366e2a00`. Les certifications
+[#419](https://github.com/Antoine310/scientist_parseur/pull/419#issuecomment-7742916237)
+et [#420](https://github.com/Antoine310/scientist_parseur/pull/420#issuecomment-7742917197)
+confirment chacune 50/50 et les archives pré-fusion. Contrat 7D figé
+avant implémentation au commit 45715d3. Verilator 5.040 rejoué,
+132 observations, quatre rapports identiques à #415. 17 tests ciblés
+réussis dont neuf du correcteur. CI complète et audit à suivre sur la PR.
+Aucune inférence. Les cas synthétiques publics restent exclus du futur
+corpus indépendant 7E. Préserver les limites A–K, la séparation entre
+observation et preuve, les résultats négatifs et la suite différée #418.
+
 ## 15 décembre 2026 — Lot 7, accès modèles
 
 Suite de #419 (`3840b8573d9ab75eafd9bc88cd58225805d5e335`), CI parente en cours lors de la rédaction.
