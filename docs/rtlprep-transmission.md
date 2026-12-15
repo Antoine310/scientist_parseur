@@ -1811,3 +1811,20 @@ Parent 428daf51dc9a42cc454d6119cb2cd37f1ecf2aed. CI, archives et certificat à s
 
 G/K. 63 lignes de bilan par configuration et famille dans families.csv. Huit tests réussis, contrôle de toutes les partitions sur les trois unités. Aucune mesure de couverture globale. Tableau et définition des champs dans docs/rq1-333-340.md. Suite #340 pour les quatre omissions du packer.
 Parent 341de107f81aecdec5699e333636e43a9171d7e3. CI, archives et certificat à suivre sur la PR.
+
+Références intermédiaires RQ1 avant #340. Les certificats différentiels des PR portent les verdicts après audit.
+
+| PR | Head | Arbre | Run |
+| --- | --- | --- | --- |
+| #333 | 5fa9c18c12b249e8cc9709549f1c7d30a6d5185d | 99157a9b7b2b3773b3ab280a7487540393983eb2 | 49044517120 |
+| #334 | 7fc107ee69fd7f2e4742b9eadb87f213c5d39093 | a7dbca7228b7609dc2a1ecaf194b397b74329970 | 49044568635 |
+| #335 | 24f5a0b7af13b3693618f0ed9fbe7205e8822271 | bc238dd550b0d7eba7d7ecfd6d57d8dd6fed90e2 | 49044684348 |
+| #336 | 395bee1cb4de16079b3fb797a66c485f9b19622b | 978ad9170e1d6cb85c8f5bab9ecad04f60b6809e | 49044764744 |
+| #337 | 428daf51dc9a42cc454d6119cb2cd37f1ecf2aed | 66590902379205c2051564ac4001d62a9fbff81f | 49044840227 |
+| #338 | 341de107f81aecdec5699e333636e43a9171d7e3 | 566ae8d50450c79d3fbe3e5221b658aa1cd513bc | 49044888713 |
+| #339 | 2aed49c86351508b6cb4bab8e62407665b73afb2 | f56a58ad7fb03eef0c71745ddf6a4afdb48673ee | 49044960739 |
+
+## #340 — Restituer les déclarations et écritures locales de boucles omises en v1
+
+B/D/K. Les quatre omissions de prim_packer sont reliées séparément aux deux itérateurs, aux bornes, à la garde et aux écritures bloquantes. Contrôle de portée par substitution d'un itérateur homonyme refusé. Neuf tests ciblés réussis et rejeu des trois configurations avec MCP. Domaines d'en-tête uniquement, sans preuve de valeur finale. La vue v1 conserve quatre omissions. Revue A–K et suites dans docs/rq1-333-340.md.
+Parent 2aed49c86351508b6cb4bab8e62407665b73afb2. CI, archives et certificat à suivre sur la PR.

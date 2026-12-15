@@ -113,3 +113,27 @@ def test_table_excludes_inactive_access_and_duplicate_configurations():
     row["source_line"] = "verified"
     with pytest.raises(ValueError, match="outside scope"):
         family_table([sample])
+
+
+def test_local_loop_iterator_must_bind_to_its_own_scope(tmp_path):
+    import shutil
+    from rtlprep.capture_omissions import at
+    from rtlprep.loop_receipts import extract
+    from scripts.check_slice_writers import measure
+    if not shutil.which("slang"):
+        pytest.skip("slang unavailable")
+    source = tmp_path / "loops.sv"
+    source.write_text("""module loops(input logic [3:0] x, output logic y, z);
+ always_comb begin
+    for (int i=0; i<4; i++) begin y = x[i]; end
+    for (int i=3; i>=0; i--) begin z = x[i]; end
+ end
+endmodule
+""")
+    ast, report, index, _ = measure(source, tmp_path / "run", root=tmp_path)
+    first, second = extract(ast, report, index)
+    assert first["indices"] == [0, 1, 2, 3] and second["indices"] == [3, 2, 1, 0]
+    loops = [at(ast, r["ast_path"]) for r in report["items"] if r["family"] == "procedural_loop"]
+    loops[0]["steps"][0]["operand"]["symbol"] = loops[1]["steps"][0]["operand"]["symbol"]
+    bad, good = extract(ast, report, index)
+    assert bad["refusal"] == "iterator_identity" and "indices" not in bad and good == second
