@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## 15 décembre 2026 — Lot 7C
+
+Base intégrée `46caa134e00ea9f50bb59f0e41407214f4a7de7f`. [Accès au pilote](rq3-access.md)
+vérifié sur quatre variantes, deux serveurs MCP et 44 fichiers identiques à #416.
+Cinq tests ciblés réussis. Écart initial de borne de littéral corrigé dans
+le nouvel oracle. CI et audit à suivre sur la PR. Aucun changement de workflow
+ni inférence. Inventaire des modèles puis notation et corpus réservé à préparer.
+La consultation unifiée #418 reste distincte. Dettes A–K et limites #417 conservées.
+
 ## 2 décembre 2026
 
 La #146 est certifiée post-fusion sur `69e6a7409ea7f2d55ae4813b554da8b352fb7286`, arbre `5e09399bbfc1eed2d4d83cbbfde99fd800862a94`, avec 50/50 jobs sur le [run 46914368986](https://github.com/Antoine310/scientist_parseur/actions/runs/46914368986). Les archives 15622823939 et 15624548182 ont été contrôlées par CRC et SHA256. L'audit indépendant a reconstruit 18 occurrences, 30 reçus et l'union des 34 producteurs historiques, 98/98 ALU et 384/384 cœur. Les 39 résumés formels archivés donnent `passed`. La [certification permanente #146](https://github.com/Antoine310/scientist_parseur/pull/146#issuecomment-7350808522) consigne les empreintes et les limites.
