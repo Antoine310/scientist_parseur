@@ -2198,3 +2198,8 @@ Parent d6422694a9f7f3dc29c57ff676e7f7fdb5e1f09a. CI, archives et certification �
 
 6W · docs/rq1-lot6w-410.md. 23145 visites sur 27 familles et 273155 sur 29. Deux tests locaux et réconciliation des deux CPU réussis. Pas de score global. Suite complète locale en fin de lot.
 Parent 0b5fa2728d6bf1bb5f49a377eebebcdab6b82e99. CI, archives et certification à suivre sur la PR.
+
+## #411 — RQ2 — Rejouer les chemins et prédicats locaux via MCP en lecture seule
+
+6X · docs/rq2-lot6x-411.md. Deux rejeux SDK identiques, 3633 adresses et 28517 chemins locaux. Test du verrou SHA et des adresses réussi. Aucune inférence. Validation complète et bilan des CI dans les certifications.
+Parent 4044f53a10fed4fb4f7298fcdb5a9f2e6252e75d. CI, archives et certification à suivre sur la PR.
