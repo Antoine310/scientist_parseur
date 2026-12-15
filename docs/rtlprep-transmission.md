@@ -2193,3 +2193,8 @@ Parent 82fbc6ed92d7b6e62a0c1dd56761f90a1852a458. CI, archives et certification �
 
 6V · docs/rq1-lot6v-409.md. 1642 racines de sortie sur 2218 refus. Restent 11 et 565 refus du corps. Aucun changement de dénominateur historique ni de statut #401. Deux tests dont une fixture Slang et deux parcours CPU concordants. Suite complète locale en fin de lot.
 Parent d6422694a9f7f3dc29c57ff676e7f7fdb5e1f09a. CI, archives et certification à suivre sur la PR.
+
+## #410 — RQ1 — Consolider les bilans par famille sans confondre les niveaux de preuve
+
+6W · docs/rq1-lot6w-410.md. 23145 visites sur 27 familles et 273155 sur 29. Deux tests locaux et réconciliation des deux CPU réussis. Pas de score global. Suite complète locale en fin de lot.
+Parent 0b5fa2728d6bf1bb5f49a377eebebcdab6b82e99. CI, archives et certification à suivre sur la PR.
