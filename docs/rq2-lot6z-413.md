@@ -1,0 +1,5 @@
+# 6Z — Deux ports successifs
+
+Avant mesure. Reprendre les 782 et 4108 reçus #408. Considérer chaque paire ordonnée de deux ports directs distincts si le récepteur du premier et l'émetteur du second sont dans la même instance. Accepter deux témoins disjoints par nature, une déclaration commune ou une affectation physique #405 lisant la première déclaration et ciblant la seconde. Conserver les deux si la même déclaration fait aussi l'objet d'une auto-référence. Ne pas identifier les signaux par leurs noms. Un retour à l'instance initiale reste signalé. Compter séparément les chemins ayant des sites aux deux extrémités, sans assimiler absence de paire et absence de chemin.
+
+Oracle synthétique. Un enfant émet un signal du parent lu par son frère. Le parent peut aussi lire ce signal pour en écrire un autre. Ces deux possibilités doivent rester distinctes. Un port exclu, un ordinal identique dans un autre parent et un port isolé ne peuvent créer de liaison. Vérification CPU par produit de jointure inversé et égalité exacte des ensembles. Limite à deux ports. Ce calcul ne démontre ni influence ni simultanéité ni ordre d'écriture.
