@@ -2178,3 +2178,8 @@ Correctif #404 · CI 49307779083 sur 5dfa2a3 en échec. Le test lexical nécessi
 Parent #405 27b88f9 certifié pré-fusion, CI 49325020052 (50/50), quatre archives, commentaire 7717614859. Suite locale 4244 réussites, 10 ignorés.
 
 6S · docs/rq2-lot6s-406.md. Les 114 et 6 désaccords historiques restent intacts dans #405. Résolution séparée de 243 liens sur ces 120 écritures par processus. Premier test en mémoire en échec sur tuples et listes après sérialisation, corrigé et testé sous les deux formes. Cinq tests ciblés réussis et deux rapports CPU identiques avant et après correction. Suite finale, CI et certification à suivre. Prochaine mesure envisagée sur le contexte des chaînes et prédicats, sans inférence ni hypothèse de priorité.
+
+## #407 — RQ2 — Mesurer le contexte des chaînes locales avec prédicats
+
+6T · docs/rq2-lot6t-407.md. #406 certifiée, CI 49421401478 à 50/50, commentaire 7717938832. Trois tests ciblés réussis. 3633 requêtes appariées, 28517 chemins résolus. Gain de contexte nul sur CV32E40P et 0,86 % sur RV64 face au témoin lexical dans la même instance. Aucune inférence. Suite complète locale prévue en fin de lot.
+Parent 9147d3b484b671298be83ab72889d532f63e6cb6. CI, archives et certification à suivre sur la PR.
