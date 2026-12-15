@@ -2026,3 +2026,8 @@ Parent 30bf21191e146b6ef2e3f317ff82171bd75fd893. CI, archives et certification �
 
 Lot 4C, docs/rq1-lot4c-376.md. Oracle sur RTL brut conforme pour 359 positions dont 247 au-delà du préfixe. 58 gardes liées à 7 listes complètes, soit 1 093 positions manquantes avec répétitions. 5 tests ciblés réussis. Vue historique et trois divergences #374 préservées. Pas de preuve d’exécution. Suite complète prévue à la fin du lot.
 Parent 171f4fffa4af624cccba217fbece35b2a16b243f. CI, archives et certification à suivre sur la PR.
+
+## #377 — RQ1 — Résoudre les types de packages et les indices constants du cœur
+
+Lot 4C, docs/rq1-lot4c-376.md. 987 nouveaux faits locaux sur les 1 189 refus de conversions et sélections. 202 refus conservés, dont les 32 extensions ambiguës. Contrôle indépendant des largeurs et des positions conforme sur l’archive locale. 9 tests ciblés réussis. Pas de nouvelle simulation ni preuve globale. Suite complète au jalon MCP.
+Parent e8907be0770a1a201028d82e004a055bd6b2059e. CI, archives et certification à suivre sur la PR.

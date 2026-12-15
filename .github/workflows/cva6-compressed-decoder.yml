@@ -935,6 +935,14 @@ jobs:
           name: rtlprep-rq-case-repair
           if-no-files-found: error
           path: reports/rq-case-repair/
+      - name: Check rq-typed-recovery
+        run: |
+          python -m scripts.check_rq_typed_recovery reports/rq-cv32-core/slang reports/rq-core-fields/fields.json reports/rq-core-local/local.json reports/rq-typed-recovery
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-typed-recovery
+          if-no-files-found: error
+          path: reports/rq-typed-recovery/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''
