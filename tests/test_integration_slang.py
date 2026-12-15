@@ -680,3 +680,19 @@ def test_order_requires_direct_unguarded_sequence(tmp_path):
     at(ast, proc["ast_path"])["body"]["stmt"]["blockKind"] = "JoinAll"
     with pytest.raises(ValueError, match="direct_sequence"):
         ordered(ast, report, index, pid)
+
+
+def test_concat_site_preserves_collision_as_refusal(tmp_path):
+    from copy import deepcopy
+    from rtlprep.capture_omissions import at
+    from rtlprep.concat_coordinates import analyze
+    from scripts.check_slice_writers import FIX, measure
+    a, r, i, _ = measure(FIX / "concat_coordinates.sv", tmp_path / "copy")
+    site, = analyze(a, r, i)["items"]
+    assert [b["bit"] for b in site["copy_lsb_first"]] == [8, 9, 1, 2, 6, 7]
+    row, = [x for x in r["items"] if x["id"] == site["id"]]
+    operands = at(a, row["ast_path"])["left"]["operands"]
+    operands[-1] = deepcopy(operands[0])
+    refused, = analyze(a, r, i)["items"]
+    assert refused["id"] == site["id"] and refused["copy_refusal"] == "overlapping_target_coordinates"
+    assert "copy_lsb_first" not in refused

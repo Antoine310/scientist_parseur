@@ -1752,3 +1752,8 @@ Parent d9a733708905e18216d16545c0e3051dbbee2212. CI, archives et certificat à s
 
 B/D/G. Sur les 95 sites de #328, les 93 références de paramètres locaux et deux littéraux donnent chacun un mot précis de 32 bits. Le statut #325 reste intact. Le mutant de constante contradictoire est refusé. Sur dyn[selector], huit indices possibles, aucun certain. Six tests ciblés réussis et rejeu des deux AST. Hypothèse binaire conditionnelle à l'écriture, au plus huit bits non signés pour les données dynamiques. Pas de conclusion sur les états atteignables. Suite #330 pour les concaténations.
 Parent 5fd06983e2770797f24d2059a4a9a5cee69f0004. CI, archives et certificat à suivre sur la PR.
+
+## #330 — Relier les tranches concaténées à une source nommée par site NBA
+
+B/D/F. Réutilisation des coordonnées #109 avec source directe. Une occurrence, six positions sur deux cibles, 64 mots vérifiés en simulation Verilator 5.040 et par permutation indépendante. Collision interne refusée sans perdre le parent. Douze tests ciblés réussis et un ignoré (rxuart externe absent). Hors domaine pour les conversions et imbrications. Aucune priorité ou couverture globale déduite. Suite #331 pour les gardes.
+Parent 6c6abd611811acfe8b74f45706b0a75a10120095. CI, archives et certificat à suivre sur la PR.
