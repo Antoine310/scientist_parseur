@@ -2096,3 +2096,8 @@ Parent 1eb06e8296caa1074a119bbd76570ea96bdca578. CI, archives et certification �
 
 Lot 6C, docs/rq1-lot6-388.md. Consultation déterministe hors ligne. Sur RV64 4344 questions ambiguës par ligne, aucune par colonne parmi les opérateurs qualifiés. 4554 consensus ne distinguent pas les occurrences. 535 abstentions par ordinal. 32 tests ciblés et 4217 tests isolés réussis, 10 ignorés faute de corpus. Aucun appel LLM ni nouvelle preuve CPU.
 Parent 38aad0344a0086b6b76cc974c40dd45d5d1e3865. CI, archives et certification à suivre sur la PR.
+
+## #391 — RQ1 — Vérifier les affectations et les bornes des opérandes sur le RTL physique
+
+Lot 6D, docs/rq1-lot6d-391.md. 19644/21771 correspondances syntaxiques RV64 et 3800/4169 CV32E40P. Quatre tests ciblés réussis. Valeurs et exécution hors contrat.
+Parent 988a7cad815b22a52f1dee23737f587f833f2f51. CI, archives et certification à suivre sur la PR.
