@@ -1723,3 +1723,8 @@ Parent 215a39b1f87649fe3d7d8cb1e2e75cbcf8454af0. CI, archives et certificat à s
 
 Axes B/D. Cinq sites actifs explicites sur le témoin slice_writers. Quatre destinations localisées, un sélecteur dynamique inconnu avec base conservée. Le mutant sans symbole conserve son occurrence sans cible résolue. Deux tests Slang ciblés réussis et oracle scripts.check_slice_writers validé. Pas de valeur, ordre, faisabilité ni exhaustivité des autres modes d’écriture. Le bilan v1 reste distinct. Suite #326 pour les intersections et l’ordre local.
 Parent d40b59459037daeb14ac0f2379ef1b29613995a0. CI, archives et certificat à suivre sur la PR.
+
+## #326 — Distinguer recouvrements potentiels et ordre des NBA dans un processus
+
+Axes B/D/F. Témoin mixte de #325 avec quatre paires pertinentes. Bits 6 et 7 communs dans un processus, 4 et 5 entre processus, une paire disjointe et une inconnue. Aucun arbitrage interprocessus. Budget de 256 sites. Sur le témoin distinct slice_order, à préétat fixé 0x25, les 1 024 combinaisons de gardes et données concordent avec Verilator 5.040 et les masques indépendants. Inverser les mises à jour change 192 résultats. Cinq tests ciblés réussis. Portée limitée à une activation, entrées binaires stables, liste séquentielle directe de if simples. Aucune preuve de simultanéité. Suite #327 pour le transfert des mots entiers.
+Parent 2351c9217a25e6442f4bbf15fd18b4a9f449c2d0. CI, archives et certificat à suivre sur la PR.
