@@ -39,3 +39,35 @@ RV64 concordent ainsi que 278/278 écritures non bloquantes, hors de
 la vue physique stricte. CV32E40P n'a aucun candidat. Le contrat porte
 sur la portion depuis always_ff, pas sur les directives précédentes
 ni la sémantique du préprocesseur général. Pas de preuve d'exécution.
+
+## 6N — Contrat de récupération
+
+Exposer un instantané autonome par configuration, scellé par SHA-256
+externe au lancement. Inventorier tous les accès membres et affectations
+par instance et ordinal, refus compris. Conserver les deux opérandes
+comme listes de tokens, pas comme expressions réinterprétées. Vérifier
+sur stdio MCP officiel la restitution exhaustive par pages, la recherche
+unitaire et les refus. Ne permettre aucun chemin de fichier en requête.
+
+Exécuter scripts.check_rq_native_delivery avec les deux racines, le parent
+des rapports #379, #391, #395, #399 et #400, puis une sortie neuve. Utiliser
+le fichier de rtlprep-rq-native-delivery et le SHA-256 de confiance du
+rejeu certifié. Par exemple pour RV64, depuis le dossier extrait :
+
+```sh
+python -m rtlprep mcp --native-snapshot cva6-rv64.json 7ddd209a8ba4ed6cbdbd1bef727757002f71b3a12966be49cd095f589ba76ce0
+```
+
+rtl_native_sites attend family (assignment ou member_access), offset et
+limit (1 à 64), ou instance et slot ensemble. Le serveur isolé ne lit
+pas de RTL et ne lance pas d'EDA. La table files résout les coordonnées
+[fichier, ligne, colonne]. Les statuts physical et expanded distinguent
+les écritures. field et macro_field distinguent les origines de déclaration.
+Un résultat vide ne démontre aucune absence dans le matériel.
+Réponses structurées bornées à 256 Kio hors enveloppe MCP.
+
+Les 67 pages CV32E40P et 502 pages RV64 restituent respectivement 4211
+et 32035 visites, dont 369 et 1849 refus. Les requêtes unitaires de bord,
+l'instance inexistante et la limite excessive sont vérifiées séparément.
+La restitution intégrale d'un instantané n'établit pas sa complétude
+matérielle, ni la capacité d'un agent à découvrir le bon ordinal.

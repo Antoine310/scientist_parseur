@@ -2146,3 +2146,8 @@ Parent 0af7930fe4c44e901a4dc7b8a323f87f927a17ad. CI, archives et certification �
 
 Lot 6M, docs/rq1-lot6l-399.md. 140 expansions et 278 écritures RV64 comparées aux tokens élaborés. Cinq tests ciblés réussis. Aucun candidat CV32E40P. Conservation des statuts physiques historiques.
 Parent c7e260919302c13bc09bd4e65d1adab920e15344. CI, archives et certification à suivre sur la PR.
+
+## #401 — RQ1 — Exposer les champs et opérandes par MCP natif en lecture seule
+
+Lot 6N, docs/rq1-lot6l-399.md. 569 pages rejouées sur stdio MCP 2.3.0, 36246 visites dont 2218 refus. 15 tests ciblés réussis. Pas de modèle ni d’accès aux sources pendant la consultation.
+Parent 7513340814eb4792750b4db4c75756731515eab5. CI, archives et certification à suivre sur la PR.
