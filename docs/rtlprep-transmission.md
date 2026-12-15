@@ -2188,3 +2188,8 @@ Parent 9147d3b484b671298be83ab72889d532f63e6cb6. CI, archives et certification �
 
 6U · docs/rq2-lot6u-408.md. Deux tests dont fixture Slang et deux parcours CPU identiques. 2814 paires structurelles via 598 connexions, 965 exclusions documentées. Aucune priorité ou influence prouvée. Suite complète locale en fin de lot.
 Parent 82fbc6ed92d7b6e62a0c1dd56761f90a1852a458. CI, archives et certification à suivre sur la PR.
+
+## #409 — RQ1 — Distinguer les adaptateurs de sortie des refus du corps RTL
+
+6V · docs/rq1-lot6v-409.md. 1642 racines de sortie sur 2218 refus. Restent 11 et 565 refus du corps. Aucun changement de dénominateur historique ni de statut #401. Deux tests dont une fixture Slang et deux parcours CPU concordants. Suite complète locale en fin de lot.
+Parent d6422694a9f7f3dc29c57ff676e7f7fdb5e1f09a. CI, archives et certification à suivre sur la PR.

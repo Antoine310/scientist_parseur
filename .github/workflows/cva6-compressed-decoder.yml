@@ -1202,6 +1202,15 @@ jobs:
           name: rtlprep-rq-native-crossings
           if-no-files-found: error
           path: reports/rq-native-crossings/
+      - name: Check rq-native-adapters
+        run: |
+          timeout 30 python -m pytest -q tests/test_native_adapters.py scripts/integration_native_adapters.py
+          timeout 150 python -m scripts.check_rq_native_adapters reports/native-cpu-hierarchy upstream_cv32e40p_hierarchy upstream_cva6_core reports/rq-native-census reports/rq-native-ports reports/rq-native-delivery reports/rq-native-adapters
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-native-adapters
+          if-no-files-found: error
+          path: reports/rq-native-adapters/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''
