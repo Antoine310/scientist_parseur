@@ -1,5 +1,18 @@
 # RTLPrep — Point de reprise
 
+## 16 décembre 2026 — Lot 7F, répétition sans modèle
+
+Base [#422 certifiée](https://github.com/Antoine310/scientist_parseur/pull/422#issuecomment-7753415080)
+`0456b51664a1f1c9376cac168043e392fb3635f0`. Contrat bbf6c8e.
+[Protocole et résultats 7F](rq3-dry-run.md). 45 tests ciblés réussis.
+Six ordres sur les données publiques, 288 reçus contrôlés et rejetés
+comme réponses par 7D. C préchargé représente 3,51 fois le volume de A
+en octets. Bubblewrap indisponible pour les espaces de noms, filtre
+seccomp contrôlé sur la sonde Linux. CI et audit à suivre sur la PR.
+Aucune exposition de la réserve 7E aux sondes. Avant 7G, qualifier le
+canal, les limites, l'isolation réelle et obtenir l'autorisation d'inférence.
+Conserver FUT-AGENT-01, PR16-BENCH-01, les limites A–K et la suite différée #418.
+
 ## 16 décembre 2026 — Lot 7E, premier gel
 
 Base [#421 certifiée](https://github.com/Antoine310/scientist_parseur/pull/421#issuecomment-7745128089)
