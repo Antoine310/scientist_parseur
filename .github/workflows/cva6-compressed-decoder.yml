@@ -577,6 +577,14 @@ jobs:
           name: rtlprep-rq-inventory
           if-no-files-found: error
           path: reports/rq-inventory/
+      - name: Validate rq-fields
+        run: |
+          python -m scripts.check_conservation reports . reports/rq-fields --stage 335
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-fields
+          if-no-files-found: error
+          path: reports/rq-fields/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''
