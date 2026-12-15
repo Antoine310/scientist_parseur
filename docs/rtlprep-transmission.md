@@ -1718,3 +1718,8 @@ Verilator 5.040. Sept tests ciblés réussis. Les déclarations ambiguës,
 hors instance et constantes contradictoires sont refusées. Aucune
 hypothèse de valeur avant reset. Suite, tranches fixes.
 Parent 215a39b1f87649fe3d7d8cb1e2e75cbcf8454af0. CI, archives et certificat à suivre sur la PR.
+
+## #325 — Inventorier les destinations partielles des NBA par coordonnées déclarées
+
+Axes B/D. Cinq sites actifs explicites sur le témoin slice_writers. Quatre destinations localisées, un sélecteur dynamique inconnu avec base conservée. Le mutant sans symbole conserve son occurrence sans cible résolue. Deux tests Slang ciblés réussis et oracle scripts.check_slice_writers validé. Pas de valeur, ordre, faisabilité ni exhaustivité des autres modes d’écriture. Le bilan v1 reste distinct. Suite #326 pour les intersections et l’ordre local.
+Parent d40b59459037daeb14ac0f2379ef1b29613995a0. CI, archives et certificat à suivre sur la PR.
