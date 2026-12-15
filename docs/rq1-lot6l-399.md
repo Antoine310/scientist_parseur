@@ -18,3 +18,24 @@ déclarations physiques directes et 123 avec origine de macro. Les 8368
 liens précédents restent distincts. Aucun résidu CV32E40P. Le frontend
 fournit les identités de symboles et les origines de macro. Le contrôle
 lexical ne valide pas toute l'expansion ni le type du récepteur.
+
+## 6M — Oracle de substitution
+
+Sur les 140 en-têtes #397, #393 donne 278 affectations, toutes refusées
+pour bornes non physiques par #391. À partir du texte physique de la
+définition (depuis always_ff) et de l'appel, substituer les paramètres
+positionnels et les seuls défauts de signal déjà justifiés. Exiger une
+égalité token par token avec la syntaxe développée, puis contrôler pour
+chaque affectation son ordre et ses deux opérandes autour de <=.
+Refuser les directives dans le corps, concaténations de tokens et
+substitutions non prises en charge. La séquence reconstruite n'est pas
+une plage physique contiguë.
+
+Exécuter scripts.check_rq_native_bodies avec les manifestes, les deux
+racines, le parent des rapports #379, #391, #393, #397 et une sortie
+neuve. L'archive rtlprep-rq-native-bodies conserve les tokens développés
+et les intervalles [début, fin exclue] des affectations. 140/140 corps
+RV64 concordent ainsi que 278/278 écritures non bloquantes, hors de
+la vue physique stricte. CV32E40P n'a aucun candidat. Le contrat porte
+sur la portion depuis always_ff, pas sur les directives précédentes
+ni la sémantique du préprocesseur général. Pas de preuve d'exécution.
