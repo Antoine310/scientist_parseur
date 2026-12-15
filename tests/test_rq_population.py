@@ -29,3 +29,21 @@ def test_operand_order_matters():
     assert compare_tree(src, dst, None, lambda *_: None) == "match"
     dst["left"], dst["right"] = dst["right"], dst["left"]
     assert compare_tree(src, dst, None, lambda *_: None) == "mismatch"
+
+
+def test_changed_guard_branch_and_untyped_conversion(tmp_path):
+    from rtlprep.rq_control import conditionals
+    from rtlprep.rq_expressions import compare_tree
+    from scripts.check_conservation import load
+    ast, report, index, _ = measure(FIX / "guard_pairs.sv", tmp_path / "run")
+    graph = load(tmp_path / "run/slang/rtl_dependencies.json")
+    result = partition(report)
+    conditionals(ast, report, index, graph, result)
+    assert sum(r["status"] == "match" for r in result["items"].values()) == 4
+    graph["expressions"]["items"][0]["guards"][0]["branch"] = "else"
+    conditionals(ast, report, index, graph, result)
+    assert sum(r["status"] == "mismatch" for r in result["items"].values()) == 1
+    src = dict(kind="Conversion", operand=dict(kind="IntegerLiteral", value="1"))
+    dst = dict(kind="conversion", ast_kind="Conversion",
+               operand=dict(kind="literal", literal_kind="IntegerLiteral", value="1"))
+    assert compare_tree(src, dst, None, lambda *_: None) == "partial"
