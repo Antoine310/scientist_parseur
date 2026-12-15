@@ -1111,6 +1111,15 @@ jobs:
           name: rtlprep-rq-native-baseline
           if-no-files-found: error
           path: reports/rq-native-baseline/
+      - name: Check rq-native-members
+        run: |
+          python -m pytest -q tests/test_native_member_origin.py
+          timeout 150 python -m scripts.check_rq_native_members reports/native-cpu-hierarchy upstream_cv32e40p_hierarchy upstream_cva6_core reports/rq-native-census reports/rq-native-identifiers reports/rq-native-members
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-native-members
+          if-no-files-found: error
+          path: reports/rq-native-members/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''
