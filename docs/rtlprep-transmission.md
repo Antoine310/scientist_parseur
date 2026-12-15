@@ -2061,3 +2061,8 @@ Parent 52653bb35c6fc35d51a8434b624709ee119c9c17. CI, archives et certification �
 
 Lot 5C, docs/rq1-lot5b-382.md. 2949 indices CVA6 réconciliés, 204 positions fixes, 65 refus hors plage, 2680 relations conditionnelles vérifiées par énumération. CV32E40P 110 fixes et 17 conditionnelles. 12 tests ciblés réussis. Aucune exécution inférée.
 Parent abd7b9d0ee4fcec59e8fdad6e0364992c5d5f750. CI, archives et certification à suivre sur la PR.
+
+## #384 — RQ1 — Suivre les symboles de packages et leurs références transitives
+
+Lot 5C, docs/rq1-lot5b-382.md. 898 déclarations directes et 95 transitives RV64, 493 directes CV32E40P. Contrôle lexical de 1486 déclarations. 237 usages RV64 sans ancre. Fermeture limitée aux propriétés visitées. 13 tests ciblés réussis, suite isolée 4204 réussis et 10 ignorés (corpus externes). Aucun essai LLM, simulation ni preuve formelle supplémentaire.
+Parent a08c940ff2653746e389ee23720bf94b567e59a8. CI, archives et certification à suivre sur la PR.
