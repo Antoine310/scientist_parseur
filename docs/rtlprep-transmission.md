@@ -1995,3 +1995,8 @@ Parent 350806335dc1a9fcdcd87ec823366f165201ee58. CI, archives et certificat à s
 
 Lot 2. Les chemins explicites ajoutent 48 déclarations et 66 descendants sur CVA6. Bilan local des 2 080 exclusions dans docs/rq1-lot2-369.md, avec 963 indéterminées maintenues. Les 5 tests ciblés et les 4 mesures passent. Dépendances verrouillées vérifiées, 4 165 tests réussis, 10 ignorés dans l’arbre isolé sans checkouts externes. Aucune nouvelle simulation ou preuve pour cette analyse de structure. Lot 3 à venir pour le périmètre actif et ses dépendances.
 Parent 08222da45d85ed6b714b13bb8957354081206096. CI, archives et certificat à suivre sur la PR.
+
+## #372 — RQ1 — Calculer le périmètre structurel et les références transitives par configuration
+
+Lot 3, docs/rq1-lot3-372.md. Calcul réutilisable sur un dossier de complétude, avec distances, témoins et partition par famille. Les 2 624 identifiants retenus incluent 1 005 descendants lexicaux. Les six valeurs enum CVA6 confirment des chemins sans réduire les 963 cas indéterminés. Deux configurations Slang opposées conformes, quatre relectures locales conformes. Une relance sur sortie existante refusée, reprise réussie en dossier neuf. 13 tests ciblés, suite isolée 4 173 réussis et 10 ignorés faute de checkouts. Verrou vérifié. Ni simulation ni preuve fonctionnelle pour ce contrat structurel. Prochaine étape prévue sur le cœur CV32E40P complet.
+Parent cd6a4b33c57278e56154994c043d39307e65e018. CI, archives et certificat à suivre sur la PR.

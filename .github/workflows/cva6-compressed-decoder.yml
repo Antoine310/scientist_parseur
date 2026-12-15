@@ -895,6 +895,14 @@ jobs:
           name: rtlprep-rq-package-context
           if-no-files-found: error
           path: reports/rq-package-context/
+      - name: Validate configured structural scope
+        run: |
+          python -m scripts.check_rq_active reports reports/rq-active-scope
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-active-scope
+          if-no-files-found: error
+          path: reports/rq-active-scope/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''
