@@ -2111,3 +2111,8 @@ Parent d6de7a5da886cd9cf2dd20b77431a6c8b38c8366. CI, archives et certification �
 
 Lot 6F, docs/rq1-lot6d-391.md. 733 processus et 704 événements RV64 qualifiés, 126 et 120 CV32E40P. Contrôle séparé des inclusions physiques. Cinq tests ciblés et sept observations Verilator sur fixture réussis. Aucune preuve temporelle globale.
 Parent 6b2c5512400ca6ef01d838906171f13e65a75ec6. CI, archives et certification à suivre sur la PR.
+
+## #394 — RQ1 — Consolider la fidélité locale et dédupliquer les plages physiques
+
+Lot 6G, docs/rq1-lot6d-391.md. 111457 visites examinées RV64 et 9909 CV32E40P. Union de 126396 et 37591 positions lexicales distinctes. Ni perte ni score global déduit. 36 tests ciblés réussis. Suite isolée 4221 réussis, 10 ignorés faute de corpus. Aucun appel LLM ni nouvelle preuve CPU.
+Parent 8dc5705130971390cc43bb3d0da215b563ceafaf. CI, archives et certification à suivre sur la PR.

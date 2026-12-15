@@ -1071,6 +1071,14 @@ jobs:
           name: rtlprep-rq-native-processes
           if-no-files-found: error
           path: reports/rq-native-processes/
+      - name: Check rq-native-fidelity
+        run: |
+          timeout 150 python -m scripts.check_rq_native_fidelity upstream_cv32e40p_hierarchy upstream_cva6_core reports reports/rq-native-fidelity
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-native-fidelity
+          if-no-files-found: error
+          path: reports/rq-native-fidelity/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''
