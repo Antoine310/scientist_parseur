@@ -2091,3 +2091,8 @@ Parent 7106e68363952d66a60aa3027d63639a514cc65d. CI, archives et certification �
 
 Lot 6B, docs/rq1-lot6-388.md. Identité locale de 80229 opérateurs sur 80764 RV64 et 4380 sur 4380 CV32E40P. 535 cas RV64 non qualifiés. Cinq tests ciblés réussis. Aucun crédit de fidélité des valeurs, opérandes ou comportements.
 Parent 1eb06e8296caa1074a119bbd76570ea96bdca578. CI, archives et certification à suivre sur la PR.
+
+## #390 — RQ1 — Mesurer l’accès aux opérateurs par ligne, colonne et ordinal
+
+Lot 6C, docs/rq1-lot6-388.md. Consultation déterministe hors ligne. Sur RV64 4344 questions ambiguës par ligne, aucune par colonne parmi les opérateurs qualifiés. 4554 consensus ne distinguent pas les occurrences. 535 abstentions par ordinal. 32 tests ciblés et 4217 tests isolés réussis, 10 ignorés faute de corpus. Aucun appel LLM ni nouvelle preuve CPU.
+Parent 38aad0344a0086b6b76cc974c40dd45d5d1e3865. CI, archives et certification à suivre sur la PR.
