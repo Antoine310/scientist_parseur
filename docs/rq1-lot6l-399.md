@@ -71,3 +71,49 @@ et 32035 visites, dont 369 et 1849 refus. Les requêtes unitaires de bord,
 l'instance inexistante et la limite excessive sont vérifiées séparément.
 La restitution intégrale d'un instantané n'établit pas sa complétude
 matérielle, ni la capacité d'un agent à découvrir le bon ordinal.
+
+## 6O — Protocole RQ2 fixé avant mesure
+
+Question locale : quels tokens constituent les deux opérandes et le signe
+d'une affectation dont l'adresse est déjà connue ? Inclure chaque ordinal
+physical de #401, même si plusieurs instances réutilisent les mêmes lignes.
+Exclure et dénombrer les expansions et les refus. Ne pas fournir une
+recherche gratuite à une seule condition. Prendre comme témoin les lignes
+physiques minimales entières de début à fin, indentation et commentaires
+inclus, fin LF du dernier segment exclue. Dans la même enveloppe structurée
+(instance, ordinal, coordonnées, identités et provenance identiques),
+remplacer uniquement lhs, operator et rhs par ces lignes. La provenance du
+témoin inclut donc elle aussi l'identité de la paire d'essai.
+
+Compter les octets et tokens de chaque réponse unitaire JSON compacte,
+hors transport, avec cl100k_base figé comme convention et sans inférence.
+Mesurer séparément le contenu seul, l'effet apparié, les égalités, la
+construction de l'instantané depuis les rapports déjà produits, sa taille,
+son chargement et les temps de consultation en mémoire. Les mesures de
+temps sont descriptives, sans test de supériorité. Ni coût API, ni nombre
+de tokens d'un modèle particulier, ni coût total de génération des rapports
+amont. Ne pas extrapoler aux questions multi-fichiers ou à la qualité
+du raisonnement. Conserver toute régression.
+
+Exécuter scripts.check_rq_native_cost avec les deux racines, le parent
+des rapports, js-tiktoken-1.0.21.tgz obtenu par npm pack --ignore-scripts,
+et une sortie neuve. Utiliser tiktoken 0.12.0 isolé. Le téléchargement
+direct du vocabulaire a été refusé (HTTP 403). La table reconstruite à
+partir des données npm sans exécuter de JavaScript possède le SHA-256
+officiel 223921b76ee99bde995b7ff738513eef100fb51d18c93597a113bcffe865b2a7.
+Le script vérifie aussi le SHA-512 de l'archive avant lecture.
+
+| Cœur | Paires | Tokens témoin | Tokens structurés | Écart | Moins / égal / plus |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| CV32E40P | 3800 | 1093882 | 1121550 | +2,53 % | 403 / 53 / 3344 |
+| CVA6 RV64 | 19644 | 6134395 | 6466241 | +5,41 % | 959 / 186 / 18499 |
+
+Hors enveloppe, lignes seules et objets JSON des opérandes comptent
+respectivement 69786 et 113376 tokens sur CV32E40P, 587972 et 1007093
+sur RV64. Les deux exécutions locales ont les mêmes empreintes par paire
+et les mêmes totaux. Les durées locales varient, elles sont publiées à
+part dans rtlprep-rq-native-cost. Sont exclus 369 refus CV32E40P et
+1849 refus plus 278 expansions RV64. Il s'agit de requêtes unitaires
+répétées, pas du coût d'une conversation avec mise en cache. Les données
+ne justifient pas de promettre une compression. Reste à tester la
+recherche de prémisses dispersées à budget égal sur corpus indépendant.

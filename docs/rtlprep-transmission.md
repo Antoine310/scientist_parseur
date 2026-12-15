@@ -2151,3 +2151,8 @@ Parent c7e260919302c13bc09bd4e65d1adab920e15344. CI, archives et certification �
 
 Lot 6N, docs/rq1-lot6l-399.md. 569 pages rejouées sur stdio MCP 2.3.0, 36246 visites dont 2218 refus. 15 tests ciblés réussis. Pas de modèle ni d’accès aux sources pendant la consultation.
 Parent 7513340814eb4792750b4db4c75756731515eab5. CI, archives et certification à suivre sur la PR.
+
+## #402 — RQ2 — Mesurer le coût du contexte sur des affectations à adresse connue
+
+Lot 6O, docs/rq1-lot6l-399.md. Régression conservée sur 23444 paires. +2,53 % de tokens structurés CV32E40P et +5,41 % RV64 selon cl100k_base à provenance identique. Deux passages locaux concordants. Trois tests ciblés et 4234 tests isolés réussis, 10 ignorés faute de corpus. Aucun appel LLM ni coût API.
+Parent 5513c3dad93b108405db186392c647bc8196d9e7. CI, archives et certification à suivre sur la PR.
