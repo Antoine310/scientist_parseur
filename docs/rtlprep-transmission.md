@@ -2233,3 +2233,17 @@ Parent 86b40907419fa3372e87d6c78545b2fb2e3aedbc. Terminal Cloud indisponible (50
 7B · docs/rq3-conditions-416.md. Même RTL et mêmes questions, dossiers distincts, contrôle des contenus partagés et rejeu des deux serveurs MCP. Aucun modèle lancé.
 
 Parent 9cebf43a4fd5f358284b65c5fccbf9a2131535d0. Terminal Cloud indisponible (502). Aucun résultat local annoncé. CI, archives et certification à suivre. Aucune fusion ni inférence.
+
+## #417 — Contre-auditer les ZIP de la campagne 6Y à 7B
+
+Reprise depuis #411. Les 50 jobs de chacune des #412 à #414 ont réussi. #412 (49432611715) retrouve les tokens sur 574/576 refus du corps, dont 142 flux exacts et 432 contrôles individuels. Deux sites RV64 restent sans syntaxe. Aucune promotion vers #401. #413 (49432814573) recense 693 et 2191 chemins à deux ports, 128 et 354 avec extrémités. #414 (49433076773) distingue 1435 et 1790 alternatives opposées, 47332 et 32823 ordres inconnus, aucune priorité adjacente admise sur les CPU. #415 (49433444730) et #416 (49433738430) ont produit quatre séries de 33 observations Verilator et les quatre rejeux MCP du pilote. Statuts finaux dans les commentaires de certification.
+
+Audit ponctuel séparé de la CI historique. Voir docs/audit-412-416.md. Script indépendant, manifeste épinglé, lecture seule. Ne pas utiliser le pilote public pour une évaluation indépendante. Restent le corpus réservé, les priorités non établies, les refus et dettes A–K. Aucune inférence autorisée.
+
+Parent 9fd06c72f6af9f9c022a010deaf2965e24cae222. Terminal Cloud indisponible (502). Aucun résultat local annoncé. CI, archives et certification à suivre. Aucune fusion ni inférence.
+
+### Bilan #412 à #417
+
+Les #412 à #416 ont chacune réussi 50/50 jobs sur leur head. Certifications pré-fusion [#412](https://github.com/Antoine310/scientist_parseur/pull/412#issuecomment-7719656686), [#413](https://github.com/Antoine310/scientist_parseur/pull/413#issuecomment-7719659660), [#414](https://github.com/Antoine310/scientist_parseur/pull/414#issuecomment-7719662495), [#415](https://github.com/Antoine310/scientist_parseur/pull/415#issuecomment-7719664338), [#416](https://github.com/Antoine310/scientist_parseur/pull/416#issuecomment-7719671186).
+
+Le [contre-audit](https://github.com/Antoine310/scientist_parseur/actions/runs/49435876075) sur 62c3ba655d11b5a772081429f65f19c55e8f86fb confirme les dix ZIP, les partitions et les 132 observations. Aucun modèle lancé. La CI historique de cette première version #417 (49435875981) a refusé la présence d'un workflow indépendant dans deux tests d'orchestration. Le lanceur ponctuel est retiré après usage, sans modifier les tests ni le graphe CI. Script et manifeste identiques au contrôle exécuté. Validation du nouveau head à suivre. Terminal Cloud toujours indisponible.
