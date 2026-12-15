@@ -414,6 +414,15 @@ jobs:
           name: rtlprep-scalar-cones
           if-no-files-found: error
           path: reports/scalar-cones/
+      - name: Validate guard-table
+        run: |
+          python -m pytest -q tests/test_integration_slang.py::test_guarded_priority_and_missing_premises
+          python -m scripts.check_guard_table reports/guard-table
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-guard-table
+          if-no-files-found: error
+          path: reports/guard-table/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''

@@ -585,3 +585,25 @@ def test_scalar_chain_rejects_concurrent_process(tmp_path):
     members.append(deepcopy(block))
     with pytest.raises(ValueError, match="concurrent_processes"):
         extract(ast, TOP, "negative", str)
+
+
+def test_guarded_priority_and_missing_premises(tmp_path):
+    from copy import deepcopy
+    from rtlprep.guarded_transfers import compile_transfer, step
+    from scripts.check_guard_table import controls, verify
+
+    transfer = verify(tmp_path / "table")
+    with pytest.raises(ValueError, match="mismatched_register_flow"):
+        compile_transfer(transfer["model"], {})
+    with pytest.raises(ValueError, match="missing_or_extra"):
+        step(transfer, {}, 0)
+    with pytest.raises(ValueError, match="unavailable_binary"):
+        step(transfer, controls(0), 2)
+    mutant = deepcopy(transfer)
+    for path in mutant["paths"]:
+        path["writes"].reverse()
+    assert sum(step(mutant, controls(n), n >> 5)["post"] != step(transfer, controls(n), n >> 5)["post"]
+               for n in range(64)) == 4
+    transfer["paths"] *= 2
+    with pytest.raises(ValueError, match="partition_not_unique"):
+        step(transfer, controls(0), 0)
