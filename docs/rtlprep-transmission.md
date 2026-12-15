@@ -2071,3 +2071,8 @@ Parent a08c940ff2653746e389ee23720bf94b567e59a8. CI, archives et certification �
 
 Lot 5D, docs/rq1-lot5d-385.md. 444 refus RV64 répartis entre 191 correspondances binaires, 55 constantes, 88 sorties sans expression et 110 refus maintenus. 3 tests ciblés réussis et 256 vecteurs Verilator 5.040 sur fixture. Aucun changement de la vue stricte #382.
 Parent 39b51de6917fe2722b97e84d7bc0ece972cd7871. CI, archives et certification à suivre sur la PR.
+
+## #386 — RQ1 — Reconstruire les types empaquetés et les chemins entre alias de packages
+
+Lot 5D, docs/rq1-lot5d-385.md. Contrôle de 72 alias et 441 champs RV64, 12 alias et 21 champs CV32E40P. 39 chemins RV64 et 2 CV32E40P sans crédit de déclaration additionnelle. Deux tests ciblés réussis, avec mutation et fermeture inter-package.
+Parent e7e9f7f17e10a61516b4405c4e4092ed4290552a. CI, archives et certification à suivre sur la PR.
