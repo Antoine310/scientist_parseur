@@ -1900,3 +1900,8 @@ Parent 7cf0cc20468be0def81f9c9ef9ff2b631ea65e29. CI, archives et certificat à s
 
 10/10 sélections fixes OpenTitan rejouées. Dix tests réussis, dont six combinaisons de direction et mode sur exemples synthétiques. Les sélecteurs dynamiques restent ouverts. Indices déclarés ordonnés depuis le bit faible.
 Parent c77dc28c64771e447834b88308ebb03fc97f2cbd. CI, archives et certificat à suivre sur la PR.
+
+## #353 — RQ1 — Relier les paramètres aux déclarations lexicales
+
+88/90 références liées et valeurs vérifiées par rejeu local. Deux ResetValues multidimensionnels refusés. Onze tests réussis, avec mutations de portée, adresse, nom, type et valeur. Aucun appariement par nom seul.
+Parent ede28469051f30188c045276f849cbe7b21b4591. CI, archives et certificat à suivre sur la PR.

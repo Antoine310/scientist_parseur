@@ -28,6 +28,8 @@ def check(reports, baselines, out, stage):
             print(Counter(f["origins"].get("mode", "refused") for f in result["facts"].values() if "origins" in f))
         if stage >= 352:
             print(Counter(f["selection"].get("refusal", "fixed") for f in result["facts"].values() if "selection" in f))
+        if stage >= 353:
+            print(Counter(f["parameter"].get("refusal", "bound") for f in result["facts"].values() if "parameter" in f))
         print(top, Counter(x["reason"] for x in result["facts"].values()))
         write_json(out / (top + ".json"), result)
 
