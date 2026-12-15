@@ -2221,3 +2221,9 @@ Parent 0bac007680779b36f41ee7c16553d8234dde73e5. Terminal Cloud indisponible (50
 6Z · docs/rq2-lot6z-priorites-414.md. Paires de cibles entières dans un processus. Oracle synthétique Slang et dénominateur indépendant par groupes.
 
 Parent 86c8f6812440e1b1244d913fd8cf7983e832a76b. Terminal Cloud indisponible (502). Aucun résultat local annoncé. CI, archives et certification à suivre. Aucune fusion ni inférence.
+
+## #415 — RQ3 — Préparer un pilote de développement avec oracle de transition et Verilator
+
+7A · docs/rq3-pilot-415.md. Quatre variantes publiques réservées au développement et exclues de l’évaluation finale. Questions de valeur, priorité, maintien et abstention. Contrôle prévu de 132 observations.
+
+Parent 86b40907419fa3372e87d6c78545b2fb2e3aedbc. Terminal Cloud indisponible (502). Aucun résultat local annoncé. CI, archives et certification à suivre. Aucune fusion ni inférence.
