@@ -34,7 +34,7 @@ def package_link(ast, node, declarations, packages):
     return dict(kind="package", declaration=paths[0], **value)
 
 
-def supplement(ast, report, before, stage):
+def supplement(ast, report, before, stage, root=None):
     reference = partition(report)
     for field in ("configuration", "population", "ast", "denominator"):
         if before[field] != reference[field]:
@@ -52,7 +52,13 @@ def supplement(ast, report, before, stage):
         reason = before["facts"][path]["reason"]
         node = at(ast, path)
         try:
-            if reason == "reference":
+            if stage >= 358 and reason == "Conversion":
+                from .rq_packed import explicit_cast
+                links[path] = explicit_cast(node, root, report["configuration"])
+            elif stage >= 358 and reason == "reference" and path.endswith("/value") and node["symbol"].split()[0] not in packages:
+                from .rq_packed import packed_row
+                links[path] = packed_row(ast, path, declarations)
+            elif reason == "reference":
                 links[path] = package_link(ast, node, declarations, packages)
             else:
                 refusals[path] = reason
