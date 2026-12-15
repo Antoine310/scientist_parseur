@@ -1574,3 +1574,13 @@ Verilator 5.040. Deux découpages désalignés rejetés, leurs voisins conservé
 largeur 2 à 64, bus parent depuis zéro. Index local et graphe indisponible
 restent distincts. Aucune généralisation aux agrégats. Suite, polarités.
 Parent 584b0f014a36ad44d5a83598ebebd18c90311ff0. CI, archives et certificat à suivre sur la PR.
+
+## #312 — Distinguer complément, copie et constantes à entrées appariées
+
+Lot 1, axes B/F. Rejeu Verilator 5.040 de #301 puis check_polarity.
+Sur 256 couples, 128 paires ne diffèrent que par a[5]. joined[7]
+change 128 fois. Discordances complément 0, copie 256, constantes 128
+chacune. Sur C.J bit 15 fixe, aucune paire, ambiguïté conservée.
+18 tests ciblés réussis. Une seule propriété de port, sans conclusion
+sur les chemins internes. Suite, matrice des dispositions et fidélités.
+Parent 868b6a0b752f62a6557c930eb9f128a18f2a284d. CI, archives et certificat à suivre sur la PR.

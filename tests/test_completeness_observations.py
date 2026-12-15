@@ -91,3 +91,16 @@ def test_event_oracle_refuses_bad_phase(old, new, reason):
         samples_and_oracle(b"".join(phases()).replace(old, new, 1))
     with pytest.raises(ValueError, match="incomplete"):
         samples_and_oracle(b"".join(list(phases())[:-1]))
+
+
+def test_polarity_requires_fixed_other_pins():
+    from rtlprep.completeness_observations import polarity_pairs
+    unpaired = polarity_pairs([(0, 1), (3, 0)], 0)
+    assert unpaired["matched_pairs"] == 0 and unpaired["unpaired"] == 2
+    cj = polarity_pairs([(0xa001 | i << 2, 0) for i in range(2048)], 15)
+    assert cj["mismatches"]["zero"] == cj["mismatches"]["complement"] == cj["matched_pairs"] == 0
+    assert polarity_pairs([(0, 1), (1, 0)], 0)["changed_pairs"] == 1
+    assert polarity_pairs([(0, 1), (1, 1)], 0)["changed_pairs"] == 0
+    for bad in ([], [(1, 1), (1, 1)], [(1, 2)], [(True, 1)]):
+        with pytest.raises(ValueError):
+            polarity_pairs(bad, 0)
