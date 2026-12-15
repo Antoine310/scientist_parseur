@@ -41,7 +41,7 @@ def reconcile(raw, bodies):
         raise ValueError("native traversals disagree")
 
 
-def census(design, root):
+def census(design, root, *, observe=None):
     frontend, compilation, original = elaborate(design)
     from pyslang import ast, BufferKind
     top, = compilation.getRoot().topInstances
@@ -85,6 +85,8 @@ def census(design, root):
         if sites > MAX_SITES:
             raise ValueError("native site budget")
         rows.append([family, role, anchor(node)])
+        if observe is not None:
+            observe(path, len(rows) - 1, family, node)
         totals[family] += 1
 
     def visit(node, role="body"):

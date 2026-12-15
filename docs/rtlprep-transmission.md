@@ -2046,3 +2046,8 @@ Parent 7a56c2b9284bc8fd60d0a9e0ec4589c0789b24f8. CI, archives et certification �
 
 Lot 5, docs/rq1-lot5-379.md. Deux lectures natives des connexions, comparaison des ports à la hiérarchie, des ancrages #258 et des 4 816 positions CV32E40P #373. 3 165 liaisons directes RV64 et 943 refus. 9 tests ciblés réussis. Pas de preuve de valeur ou de temporalité. Suite complète prévue en fin de lot.
 Parent ebb3f9478c80cc396bbee441dc4d6901cf792252. CI, archives et certification à suivre sur la PR.
+
+## #381 — CVA6 — Vérifier les positions binaires locales des conversions et sélections
+
+Lot 5, voir docs/rq1-lot5-379.md. 105422/109026 positions locales RV64 et 7797/7956 CV32E40P. 3604 refus RV64 dont gppn_i[28:0] sur [26:0] sous garde RVH. Aucun crédit de conservation globale ni d’exécution. Essai initial avec indice X refusé par Slang strict, conservé en test négatif. 9 tests ciblés réussis. Suite isolée 4200 réussis, 10 ignorés (corpus externes). Aucun essai LLM, simulation ou preuve formelle supplémentaire.
+Parent fd001cb678711bfc2b147305955b47d13462766b. CI, archives et certification à suivre sur la PR.
