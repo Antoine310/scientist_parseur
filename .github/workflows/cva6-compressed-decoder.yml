@@ -526,6 +526,14 @@ jobs:
           name: rtlprep-nba-census
           if-no-files-found: error
           path: reports/nba-census/
+      - name: Validate index-domains
+        run: |
+          python -m scripts.check_index_domains reports/nba-census reports/slice-writers reports/index-domains
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-index-domains
+          if-no-files-found: error
+          path: reports/index-domains/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''
