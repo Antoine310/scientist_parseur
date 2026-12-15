@@ -25,3 +25,23 @@ def test_conversion_types_are_distinct():
     for raw in (None, "bit[0:7]", "opaque", "x"*129):
         assert "refusal" in type_record(raw)
     assert type_record("integer")["four_state"] is True
+
+
+def test_binary_maps_against_arithmetic():
+    from rtlprep.rq_enrichment import binary_origins, type_record
+
+    def mapping(a, b):
+        return binary_origins(dict(source=type_record(a), destination=type_record(b)))
+
+    for a, b, mod, sign in [
+        ("logic signed[3:0]", "logic signed[5:0]", 64, True),
+        ("bit[3:0]", "logic[5:0]", 64, False),
+        ("logic[3:0]", "logic[1:0]", 4, False),
+    ]:
+        positions = mapping(a, b)["lsb_first"]
+        for x in range(16):
+            y = sum(((x >> i) & 1) << j for j, i in enumerate(positions) if i is not None)
+            assert y == (x-16 if sign and x >= 8 else x) % mod
+    assert "refusal" in mapping("int", "logic[63:0]")
+    assert "refusal" in mapping("opaque", "int")
+    assert "refusal" in binary_origins(dict(source=dict(type_record("int"), signed=False)))

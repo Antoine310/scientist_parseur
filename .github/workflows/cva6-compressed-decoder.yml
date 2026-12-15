@@ -706,6 +706,15 @@ jobs:
           name: rtlprep-rq-types
           if-no-files-found: error
           path: reports/rq-types/
+      - name: Validate rq-widths
+        run: |
+          python -m scripts.check_rq_enrichment reports reports/rq-delta reports/rq-widths 351
+          python -c "from pathlib import Path; from scripts.check_rq_widths import simulate; simulate(Path('reports/rq-widths'))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-widths
+          if-no-files-found: error
+          path: reports/rq-widths/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''

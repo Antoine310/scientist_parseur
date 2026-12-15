@@ -72,6 +72,8 @@ def enrich(ast, report, index, graph, before, stage):
         for path, fact in facts.items():
             if fact["reason"] == "Conversion":
                 fact["types"] = conversion(at(ast, path))
+                if stage >= 351:
+                    fact["origins"] = binary_origins(fact["types"])
     return dict(stage=stage, baseline=digest(before["items"]), facts=facts, affected=affected,
                 **{k: before[k] for k in ("configuration", "population", "ast", "denominator")})
 
@@ -92,3 +94,27 @@ def type_record(raw):
 def conversion(node):
     return {"source": type_record(node["operand"].get("type")),
             "destination": type_record(node.get("type"))}
+
+
+def binary_origins(types):
+    """Relative positions for known binary inputs only. None denotes zero fill."""
+    from .bit_widths import conversion_mode, integral_shape, width
+
+    shapes = []
+    for side in ("source", "destination"):
+        record = types[side]
+        if "refusal" in record or record != type_record(record.get("raw")):
+            return {"refusal": "unqualified_type"}
+        shape = integral_shape(record["raw"])
+        if width(shape) > 256:
+            return {"refusal": "budget"}
+        # Over {0,1} a change of state domain preserves the input bits.
+        shapes.append((*shape[:3], False))
+    source, dest = shapes
+    try:
+        mode = conversion_mode(source, dest)
+    except ValueError:
+        return {"refusal": "ambiguous_extension"}
+    fill = width(source)-1 if mode == "sign_extend" else None
+    return dict(domain="binary", mode=mode, lsb_first=[
+        i if i < width(source) else fill for i in range(width(dest))])
