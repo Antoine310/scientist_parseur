@@ -943,6 +943,14 @@ jobs:
           name: rtlprep-rq-typed-recovery
           if-no-files-found: error
           path: reports/rq-typed-recovery/
+      - name: Check rq-core-mcp
+        run: |
+          python -m scripts.check_rq_delivery reports reports/rq-core-mcp
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-core-mcp
+          if-no-files-found: error
+          path: reports/rq-core-mcp/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''
