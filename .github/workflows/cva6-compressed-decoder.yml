@@ -518,6 +518,14 @@ jobs:
           name: rtlprep-apu-transfer
           if-no-files-found: error
           path: reports/apu-transfer/
+      - name: Validate nba-census
+        run: |
+          python -m scripts.check_nba_census upstream_cv32e40p_hierarchy reports/process-census reports/nba-census
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-nba-census
+          if-no-files-found: error
+          path: reports/nba-census/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''
