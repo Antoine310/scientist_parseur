@@ -20,6 +20,8 @@ PARTIAL = {"prim_count": 99, "prim_packer": 73, "cv32e40p_apu_disp": 79, CVA6: 2
 def check(reports, baselines, out, stage):
     out.mkdir(parents=True, exist_ok=True)
     cases = dict(CASES)
+    if stage >= 355:
+        cases[CVA6] = ("completeness-transfer/cva6", None, 2629)
     for top, (folder, _, total) in cases.items():
         base = reports / folder / "slang"
         ast, report, index, _ = inputs(base)
@@ -28,7 +30,7 @@ def check(reports, baselines, out, stage):
         before = load(baselines / (top + ".json"))
         result = enrich(ast, report, index, graph, before, stage)
         assert len(result["affected"]) == PARTIAL[top]
-        if stage >= 350:
+        if stage >= 350 and top != CVA6:
             types = [x["types"] for x in result["facts"].values() if x["reason"] == "Conversion"]
             assert len(types) == {"prim_count": 7, "prim_packer": 34, "cv32e40p_apu_disp": 10}[top]
             assert all("width" in t for pair in types for t in pair.values())
@@ -38,7 +40,7 @@ def check(reports, baselines, out, stage):
             print(Counter(f["selection"].get("refusal", "fixed") for f in result["facts"].values() if "selection" in f))
         if stage >= 353:
             print(Counter(f["parameter"].get("refusal", "bound") for f in result["facts"].values() if "parameter" in f))
-        if stage >= 354:
+        if stage >= 354 and top != CVA6:
             assert len(result["contexts"]) == (2 if top == "cv32e40p_apu_disp" else 1)
             for target, block in result["contexts"].items():
                 expected = set(BLOCKS[target.split(".")[-1]].split()) | {"clk_i", "rst_ni"}
@@ -46,6 +48,12 @@ def check(reports, baselines, out, stage):
                 assert not block["unresolved"]
                 assert sum(s["inside"] for s in block["signals"].values()) == (2 if target == "prim_count.err_q" else 0)
                 print(target, sum(s["inside"] for s in block["signals"].values()), len(expected))
+        if top == CVA6:
+            facts = result["facts"].values()
+            assert Counter(x["reason"] for x in facts) == dict(RangeSelect=136, Conversion=40, reference=51, control=37)
+            assert all("indices_lsb_first" in x["selection"] for x in facts if "selection" in x)
+            assert Counter(x["origins"]["mode"] for x in facts if "origins" in x) == dict(same_width=37, truncate_msb=3)
+            assert all("refusal" in x["parameter"] for x in facts if "parameter" in x)
         print(top, Counter(x["reason"] for x in result["facts"].values()))
         write_json(out / (top + ".json"), result)
 

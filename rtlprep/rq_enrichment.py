@@ -88,7 +88,7 @@ def enrich(ast, report, index, graph, before, stage):
             if fact["reason"] == "reference":
                 fact["parameter"] = parameter(ast, scopes[path], path)
     extra = {}
-    if stage >= 354:
+    if stage >= 354 and "discovery" in before:
         from .rq_premises import contexts
         extra["contexts"] = contexts(ast, rows, index, resolver, owners, before["discovery"]["contexts"])
     return dict(stage=stage, baseline=digest(before["items"]), facts=facts, affected=affected, **extra,
