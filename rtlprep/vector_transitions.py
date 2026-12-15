@@ -12,11 +12,32 @@ from .symbols import SignalResolver
 from .typed_layout import raw_layouts
 
 
-def compile_vectors(ast, report, index, flow):
+def parameter_source(rhs, members, identities, layout):
+    token = rhs.get("symbol")
+    require(isinstance(token, str) and token.count(" ") == 1, "invalid_parameter_reference")
+    addr, name = token.split(" ")
+    matches = [m for m in members if str(m.get("addr")) == addr]
+    require(len(matches) == 1 and addr.isdecimal(), "ambiguous_local_parameter")
+    param = matches[0]
+    init = param.get("initializer")
+    require(param["kind"] == "Parameter" and param["name"] == name and param.get("isPort") is True
+            and param.get("isLocal") is False and param.get("isBody") is False
+            and isinstance(init, dict) and param["type"] == rhs["type"] == init.get("type")
+            and id(param) in identities, "unqualified_parameter")
+    bits = literal_bits(param.get("value"), layout)
+    require(bits == literal_bits(init.get("constant"), layout), "parameter_value_mismatch")
+    if "constant" in rhs:
+        require(bits == literal_bits(rhs["constant"], layout), "parameter_reference_mismatch")
+    return {"constant": sum(int(b) << i for i, b in enumerate(bits)), "parameter_id": identities[id(param)]}
+
+
+def compile_vectors(ast, report, index, flow, *, parameters=False):
     rows = snapshot(report)
     population = isolate(ast, report, index, flow, vectors=True)
     catalog, resolver = instance_catalog(ast), SignalResolver(ast, index)
     types = raw_layouts(index)
+    identities = {id(at(ast, r["ast_path"])): key for key, r in rows.items()
+                  if parameters and r["family"] == "parameter" and not r["outside_reason"]}
     for record in population["items"]:
         if record["status"] == "refused":
             continue
@@ -36,9 +57,13 @@ def compile_vectors(ast, report, index, flow):
                 else:
                     require(rhs["kind"] == "NamedValue", "vector_rhs_form")
                     name = resolver.resolve_exact(owner, rhs)
-                    require(name is not None, "unresolved_vector_source")
-                    require(types.get(name) == types[target], "vector_source_type")
-                    source = {"signal": name}
+                    if name is None and parameters:
+                        body = at(ast, row["instance_ast_path"])["body"]
+                        source = parameter_source(rhs, body["members"], identities, layout)
+                    else:
+                        require(name is not None, "unresolved_vector_source")
+                        require(types.get(name) == types[target], "vector_source_type")
+                        source = {"signal": name}
                 sources[row["source"]["line"]] = {"id": key, **source}
             paths = []
             for p in item["paths"]:
