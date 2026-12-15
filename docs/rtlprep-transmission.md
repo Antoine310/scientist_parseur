@@ -2172,3 +2172,9 @@ Correctif #404 · CI 49307779083 sur 5dfa2a3 en échec. Le test lexical nécessi
 ## #405 — RQ2 · Chaînes locales et branches d'écriture
 
 6R sur #404 (989ade8). Voir docs/rq2-lot6r-405.md. Quatre tests réussis dont une fixture Slang 12.1.0, deux relectures CPU identiques après correction de la dernière instance. 2115 et 26402 chemins simples à deux arcs. 114 et 6 désaccords de branches isolés. Aucune conclusion fonctionnelle, temporelle ou LLM. Suite complète, CI, contre-audit et certification à suivre sur la PR. Prochaine dette ciblée, distinguer les branches répétées par portée élaborée.
+
+## #406 — RQ2 · Branches répétées et processus élaborés
+
+Parent #405 27b88f9 certifié pré-fusion, CI 49325020052 (50/50), quatre archives, commentaire 7717614859. Suite locale 4244 réussites, 10 ignorés.
+
+6S · docs/rq2-lot6s-406.md. Les 114 et 6 désaccords historiques restent intacts dans #405. Résolution séparée de 243 liens sur ces 120 écritures par processus. Premier test en mémoire en échec sur tuples et listes après sérialisation, corrigé et testé sous les deux formes. Cinq tests ciblés réussis et deux rapports CPU identiques avant et après correction. Suite finale, CI et certification à suivre. Prochaine mesure envisagée sur le contexte des chaînes et prédicats, sans inférence ni hypothèse de priorité.

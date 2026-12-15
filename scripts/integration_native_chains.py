@@ -32,3 +32,16 @@ endmodule
     assert not result["guards"]
     assert [s for s, _, _ in result["disagreements"]] == [a, b, e, f]
     assert [actual[0][1] for _, _, actual in result["disagreements"]] == ["yes", "no"] * 2
+
+    from rtlprep.native_processes import processes
+    from rtlprep.native_scopes import build as scoped
+    import json
+    args = (design, tmp_path, ref, writes, branches, processes(design, tmp_path, ref))
+    chains = build(design, tmp_path, ref, writes, branches)
+    receipts = scoped(*args, chains)["items"]["t"]
+    replay = scoped(*args, json.loads(json.dumps(chains)))["items"]["t"]
+    assert json.dumps(receipts) == json.dumps(replay)
+    assert [r["slot"] for r in receipts] == [a, b, e, f]
+    assert [r["links"][0][1] for r in receipts] == ["yes", "no"] * 2
+    first, second, third, fourth = [r["process"] for r in receipts]
+    assert first == second != third == fourth
