@@ -927,6 +927,14 @@ jobs:
           name: rtlprep-rq-core-local
           if-no-files-found: error
           path: reports/rq-core-local/
+      - name: Check rq-case-repair
+        run: |
+          python -m scripts.check_rq_case_repair reports/rq-cv32-core/slang upstream_cv32e40p_hierarchy reports/rq-case-repair
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-case-repair
+          if-no-files-found: error
+          path: reports/rq-case-repair/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''
