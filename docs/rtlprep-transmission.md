@@ -1584,3 +1584,12 @@ chacune. Sur C.J bit 15 fixe, aucune paire, ambiguïté conservée.
 18 tests ciblés réussis. Une seule propriété de port, sans conclusion
 sur les chemins internes. Suite, matrice des dispositions et fidélités.
 Parent 868b6a0b752f62a6557c930eb9f128a18f2a284d. CI, archives et certificat à suivre sur la PR.
+
+## #313 — Croiser présence et fidélité par famille et configuration élaborée
+
+Bilan du lot 1. Six configurations séparées, populations 21, 75, 82,
+82, 2 629, 293. Matrice des dispositions rapportées, statut partial
+conservé. Refus des doubles comptes, des populations modifiées sans
+empreinte cohérente et des observations mal rattachées. 35 tests ciblés
+réussis. Aucun rejeu implicite des preuves. Suite, composition binaire.
+Parent e6cb94f7d95af18adb9bbd989b1035df4f731c17. CI, archives et certificat à suivre sur la PR.

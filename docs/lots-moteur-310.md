@@ -35,3 +35,24 @@ simulation de plusieurs fronts. Détecter polarité ou priorité mutée, entrée
 absente, cycle combinatoire, alias ambigu et concurrence interprocessus.
 Les cycles annoncés devront distinguer valeurs pré-front et post-NBA.
 Budget borné, refus explicites. Aucune inférence de causalité globale.
+
+## Revue intermédiaire
+
+Les deux jalons d'index ont partagé le contrôle d'isolation de #310.
+Les deux largeurs en #311 complètent la plage scalaire. #312 fournit
+un contrôle à deux polarités, sans changer l'observation C.J.
+La matrice recalcule les effectifs et contrôle les rattachements déclarés.
+Elle ne rejoue ni le frontend ni les simulations. Une référence opaque
+reste refusée pour cette comparaison, une vue partielle reste identifiée.
+
+```bash
+python -m rtlprep completeness-matrix a/completeness.json b/completeness.json --out matrice.json
+```
+
+Six configurations locales, dont deux pour array_words. Les rapports
+CVA6 et OpenTitan de transfert restent ceux de référence sans option.
+Pas de somme interarchitecture ni de score unique. Pour une même
+configuration, utiliser completeness-diff. Poursuivre la composition
+sur les ports et les gardes avec une validation dynamique distincte.
+Les axes E/H/I/J conservent leurs limites de #309. Les axes A/B/C/D/F/G/K
+progressent sur les seuls contrats ci-dessus.

@@ -51,6 +51,9 @@ def main() -> int:
     cm.add_argument("--out", type=Path, required=True, help="nouveau dossier de résultat")
     cm.add_argument("--timeout", type=int, default=120)
     cm.add_argument("--structural-details", action="store_true", help="ajouter les faits de structure élaborée")
+    matrix = sub.add_parser("completeness-matrix", help="croiser présence et fidélité par configuration")
+    matrix.add_argument("reports", nargs="+", type=Path)
+    matrix.add_argument("--out", type=Path, required=True)
     diff = sub.add_parser("completeness-diff", help="comparer deux mesures de la même population exacte")
     diff.add_argument("before", type=Path)
     diff.add_argument("after", type=Path)
@@ -351,6 +354,13 @@ def main() -> int:
             print(f"[hierarchy] {result['status']}")
             print(f"Rapports : {out}")
             return 0 if result["status"] == "passed" else 2
+        if args.cmd == "completeness-matrix":
+            from .family_matrix import matrix
+            from .completeness import write_json
+            if args.out.exists():
+                raise ValueError("matrix output must be new")
+            write_json(args.out, matrix(args.reports))
+            return 0
         if args.cmd == "completeness-diff":
             from .completeness_delta import compare_files
             result = compare_files(args.before, args.after)
