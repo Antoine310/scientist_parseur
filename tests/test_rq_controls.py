@@ -36,3 +36,28 @@ def test_serialized_member_is_scoped_and_unambiguous():
     node["constant"] = "1'bx"
     with pytest.raises(Unsupported):
         bind()
+
+
+def test_order_requires_signed_descending_stop_and_exact_iterator():
+    from rtlprep.static_loops import Unsupported as LoopError
+    from rtlprep.rq_loop_order import iterator_values
+
+    def literal(x):
+        return dict(kind="IntegerLiteral", type="int", value=str(x))
+
+    decl = dict(kind="Variable", type="int", lifetime="Automatic", addr=7, name="i", initializer=literal(3))
+    var = dict(kind="NamedValue", type="int", symbol="7 i")
+    step = dict(kind="UnaryOp", op="Postdecrement", operand=var)
+    stop = dict(kind="BinaryOp", op="GreaterThanEqual", left=var, right=literal(0))
+    loop = dict(initializers=[], steps=[step], stopExpr=stop)
+    assert iterator_values(loop, decl, {}) == [3, 2, 1, 0]
+    for changed in [dict(stopExpr=dict(stop, right=dict(literal(0), type="int unsigned"))),
+                    dict(steps=[dict(step, operand=dict(var, symbol="8 i"))]),
+                    dict(steps=[dict(step, op="Postincrement")]), dict(steps=[step, step])]:
+        with pytest.raises(LoopError):
+            iterator_values(dict(loop, **changed), decl, {})
+    with pytest.raises(LoopError):
+        iterator_values(loop, dict(decl, initializer=literal(100)), {})
+    step["op"] = "Postincrement"
+    stop.update(op="LessThan", right=literal(6))
+    assert iterator_values(loop, decl, {}) == [3, 4, 5]

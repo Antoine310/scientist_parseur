@@ -41,6 +41,17 @@ def check(reports, out, stage):
                     assert value["parameter"] == "CVA6Cfg" and CONFIG[value["member"]] == value["value"]
                 elif value["kind"] == "Conversion":
                     assert value["mode"] == "same_width"
+        if stage >= 361:
+            from rtlprep.rq_loop_order import attach_orders
+            attach_orders(ast, report, index, result)
+            if top == "prim_packer":
+                assert len(result["orders"]) == 2, result["orders"]
+                assert {(v["target"], v["default_line"], v["write_line"], bool(v["guard"]),
+                         tuple(v["potential_order"])) for v in result["orders"].values()} == {
+                    ("prim_packer.inmask_ones", 65, 67, False, tuple(range(32))),
+                    ("prim_packer.lod_idx", 157, 160, True, tuple(range(31, -1, -1)))}
+            else:
+                assert not result["orders"]
         print(top, len(fields), len(result["controls"]))
         write_json(out / (top+".json"), result)
 

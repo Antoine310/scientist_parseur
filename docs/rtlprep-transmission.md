@@ -1940,3 +1940,8 @@ Parent 61ea91d3bc26e1368cc2dc5830d72a1ab8d4c298. CI, archives et certificat à s
 
 37 conditions et 105 projections reliées à 54 sites de champ. Verilator 5.040 lit 001000 sur les six membres de l’instance réelle. Deux tests et rejeu réussis. L’identité de membre dépend des métadonnées sérialisées, sans preuve d’offset ni de faisabilité des branches. Voir docs/rq1-360-362.md.
 Parent 1ed046ad767681efc2339b748e7f5a381a0d646f. CI, archives et certificat à suivre sur la PR.
+
+## #361 — RQ1 — Reconstruire l’ordre potentiel des écritures de boucle
+
+Deux processus always_comb de prim_packer, parcours 0 à 31 et 31 à 0. Trois tests et rejeu réussis. Première compilation Verilator en échec, dépendance prim_count_pkg ajoutée explicitement au banc. 530 masques sur le module épinglé concordent avec les oracles de population et d’indice minimal. Les deux écritures restent omises du graphe, aucune conclusion générale sur les priorités.
+Parent 1f06895d80f8f16afb5d245961fe6f012dc95a17. CI, archives et certificat à suivre sur la PR.
