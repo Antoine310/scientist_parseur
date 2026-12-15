@@ -74,9 +74,12 @@ def population(report, baseline, previous):
     return sites
 
 
-def analyze(ast, report, baseline, previous, stage):
+def analyze(ast, report, baseline, previous, stage, vector_provider=None):
     sites = population(report, baseline, previous)
     declared = addresses(ast)
+    if stage >= 368:
+        from .typed_layout import Types
+        types = Types(ast)
     facts, refusals = {}, {}
     for key, row in sites.items():
         path = row["ast_path"]
@@ -89,6 +92,15 @@ def analyze(ast, report, baseline, previous, stage):
             elif stage >= 367 and row["family"] in ("generate_loop", "generate_iteration", "generate_scope", "genvar"):
                 from .rq_indices import generated
                 facts[key] = generated(ast, path, declared)
+            elif stage >= 368:
+                from .rq_evaluate import folded, runtime
+                node = at(ast, path)
+                if (vector_provider and row["family"] in ("binary_operator", "conversion", "unary_operator")
+                        and "constant" not in node):
+                    vectors = vector_provider(row, node)
+                    facts[key], _ = runtime(ast, path, declared, types, baseline["orders"], vectors)
+                else:
+                    facts[key] = folded(ast, path, row["instance_ast_path"], declared, types)
         except Unsupported as exc:
             refusals[key] = str(exc)
     remaining = sorted(sites.keys()-facts.keys())

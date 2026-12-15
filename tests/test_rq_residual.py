@@ -41,3 +41,32 @@ def test_selector_does_not_bind_sibling_parameter():
     ast = dict(members=[base, dict(members=[index]), dict(members=[expr])])
     with pytest.raises(Unsupported, match="index_scope"):
         element(ast, "/members/2/members/0", addresses(ast), {})
+
+
+def test_binary_recomputation_rejects_bad_tag_and_signed_result():
+    from rtlprep.rq_evaluate import calculate
+
+    def literal(x):
+        return dict(kind="IntegerLiteral", type="bit[1:0]", value=f"2'd{x}")
+
+    node = dict(kind="BinaryOp", op="Add", left=literal(3), right=literal(2), type="bit[1:0]")
+    assert calculate({}, node, {}, None, {}) == 1
+    for change in (dict(constant="2'b11"), dict(type="bit signed[1:0]"), dict(op="Divide")):
+        with pytest.raises(Unsupported):
+            calculate({}, dict(node, **change), {}, None, {})
+
+
+def test_runtime_inputs_are_bound_to_the_loop():
+    from rtlprep.rq_evaluate import runtime
+    decl = dict(kind="Variable", name="i", addr=1, type="int")
+    ref = dict(kind="NamedValue", symbol="1 i", type="int")
+    ast = dict(decl=decl, loop=dict(steps=[dict(kind="UnaryOp", op="Postdecrement", operand=ref, type="int")]))
+    order = dict(loop="/loop", iterator=["1", "i"], potential_order=[1, 0])
+
+    def run(vector):
+        return runtime(ast, "/loop/steps/0", addresses(ast), None, {"a": order}, [vector])[1]
+
+    assert run({"i": 0}) == [[0, -1]]
+    for vector in ({"i": 2}, {"j": 1}, {"i": 0, "j": 1}):
+        with pytest.raises(Unsupported):
+            run(vector)
