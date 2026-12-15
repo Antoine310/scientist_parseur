@@ -75,3 +75,20 @@ def test_inverse_distinguishes_unbound_and_duplicate():
     assert result["unbound"] == [("index", "/signals/1")]
     assert result["reused"] == [("index", "/signals/0")]
     assert result["omissions"] == ["missing"]
+
+
+def test_no_fallback_to_ambiguous_basename(tmp_path):
+    from rtlprep.census_query import file_sha
+    from rtlprep.manifest import load_design
+    from rtlprep.source_recovery import recover
+    from scripts.check_slice_writers import write_json
+    paths = ["a/x.sv", "b/x.sv"]
+    for name in paths:
+        (tmp_path / name).parent.mkdir()
+        (tmp_path / name).write_text(name)
+    manifest = tmp_path / "design.json"
+    write_json(manifest, {"top": "x", "sources": paths})
+    row = dict(source=dict(file=paths[0], line=1), outside_reason=None)
+    result = dict(opened={p: file_sha(tmp_path / p) for p in paths}, items=[row])
+    recover(result, load_design(manifest), tmp_path)
+    assert row["source_line"] == "unavailable" and "line_sha256" not in row

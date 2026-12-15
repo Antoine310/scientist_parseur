@@ -1,9 +1,10 @@
 """Reconcile RQ1 dimensions on the pinned #318 and #327 measurements."""
 import argparse
+from tempfile import TemporaryDirectory
 from pathlib import Path
 
 from rtlprep.conservation import reference, compare_fields
-from scripts.prepare_heldout_rtl_views import load
+from scripts.prepare_heldout_rtl_views import load, load_design, UNITS, PRIM
 from scripts.check_slice_writers import inputs, write_json
 
 CASES = {
@@ -11,6 +12,17 @@ CASES = {
     "prim_packer": ("process-census/prim_packer", "upstream_opentitan_arbiters", 314),
     "cv32e40p_apu_disp": ("apu-transfer", "upstream_cv32e40p_hierarchy", 351),
 }
+
+
+def authorize(path, top, root, config):
+    names = list(UNITS[top][2]) if top in UNITS else ["rtl/cv32e40p_apu_disp.sv"]
+    includes = [PRIM.rstrip("/")] if top in UNITS else []
+    defines = ["SYNTHESIS"] if top in UNITS else []
+    if (config["declared_sources"], config["include_dirs"], config["defines"]) != (names, includes, defines):
+        raise ValueError("manifest configuration mismatch")
+    write_json(path, dict(top=top, sources=[str(root / s) for s in names],
+                          include_dirs=[str(root / d) for d in includes], defines=defines))
+    return load_design(path)
 
 
 def check(reports, sources, out, stage):
@@ -36,6 +48,12 @@ def check(reports, sources, out, stage):
             assert sorted(x["source"]["line"] for x in result["items"] if x["id"] in audit["omissions"]) == (
                 [66, 67, 158, 160] if top == "prim_packer" else [])
             result["inverse"] = audit
+        if stage >= 337:
+            from rtlprep.source_recovery import recover
+            with TemporaryDirectory() as tmp:
+                design = authorize(Path(tmp) / "design.json", top, root, report["configuration"])
+                result["unique_lines"] = recover(result, design, root)
+                assert all(x["source_line"] == "verified" for x in result["items"] if not x["outside_reason"])
         write_json(out / (top + ".json"), result)
 
 
@@ -43,5 +61,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("reports", "sources", "out"):
         parser.add_argument(name, type=Path)
-    parser.add_argument("--stage", type=int, required=True, choices=range(334, 337))
+    parser.add_argument("--stage", type=int, required=True, choices=range(334, 338))
     check(**vars(parser.parse_args()))

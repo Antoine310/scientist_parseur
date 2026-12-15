@@ -593,6 +593,14 @@ jobs:
           name: rtlprep-rq-rebind
           if-no-files-found: error
           path: reports/rq-rebind/
+      - name: Validate rq-source
+        run: |
+          python -m scripts.check_conservation reports . reports/rq-source --stage 337
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-source
+          if-no-files-found: error
+          path: reports/rq-source/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''
