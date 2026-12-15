@@ -35,6 +35,11 @@ def check(reports, sources, out, stage):
             assert len(events) == (4 if top == "cv32e40p_apu_disp" else 6)
             assert all(x["status"] == "match" for x in events)
             assert all(x["status"] != "mismatch" for x in result["items"].values())
+        if stage >= 345:
+            import asyncio
+            from scripts.discover_rq_source import probe
+            task = probe(top, (sources / checkout).resolve(), base, report)
+            result["discovery"] = asyncio.run(asyncio.wait_for(task, timeout=60))
         reconcile(report, result)
         write_json(out / (top + ".json"), result)
 
@@ -43,5 +48,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("reports", "sources", "out"):
         parser.add_argument(name, type=Path)
-    parser.add_argument("stage", type=int, choices=range(341, 345))
+    parser.add_argument("stage", type=int, choices=range(341, 346))
     check(**vars(parser.parse_args()))
