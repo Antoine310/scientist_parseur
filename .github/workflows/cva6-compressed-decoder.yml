@@ -823,6 +823,18 @@ jobs:
           name: rtlprep-rq-case-arms
           if-no-files-found: error
           path: reports/rq-case-arms/
+      - name: Validate rq-case-domain
+        env:
+          OBJCACHE: ''
+          MAKEFLAGS: 'CFG_LDFLAGS_VERILATED='
+        run: |
+          python -m scripts.check_rq_cases reports reports/rq-case-domain 364
+          python -c "from scripts.check_rq_dispatch import *; simulate(Path('reports/rq-case-domain'), Path('upstream_cva6'))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-case-domain
+          if-no-files-found: error
+          path: reports/rq-case-domain/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''

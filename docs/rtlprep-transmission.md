@@ -1955,3 +1955,8 @@ Parent c967c36cc41c438123f5c4cf69886c9384306ae8. CI, archives et certificat à s
 
 11 case ordinaires unique, 272 liens de garde dont 246 CVA6 et 26 OpenTitan. Test des permutations, troncatures et défauts et rejeu des quatre configurations réussis. Une écriture imbriquée peut avoir plusieurs liens. Qualification syntaxique, valeurs et atteignabilité distinctes. Voir docs/rq1-363-365.md.
 Parent 999e1929f05dc4f41301f7688c48b60cf2e85f85. CI, archives et certificat à suivre sur la PR.
+
+## #364 — RQ1 — Calculer les tables binaires des sélecteurs case
+
+11 tables sur OpenTitan et CVA6. Microbanc Verilator 5.040 et paquet riscv épinglé, 65 536 mots × 8 sélecteurs concordants. Aucun test de faisabilité des chemins ou de X/Z. Premier test synthétique en échec sur un pointeur racine invalide, fixture replacée sous /inst. Trois tests et rejeu réussis.
+Parent 86e61ee8bc320430898ab8773ea8cf0735317974. CI, archives et certificat à suivre sur la PR.

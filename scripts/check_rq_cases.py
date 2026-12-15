@@ -35,6 +35,11 @@ def check(reports, out, stage):
             assert {v["arm"] for v in case["links"].values()} == arms
         count = sum(len(c["links"]) for c in result["cases"].values())
         assert count == {"prim_packer": 26, CVA6: 246}.get(top, 0)
+        if stage >= 364:
+            from rtlprep.rq_case_domain import add_domains
+            add_domains(ast, report, index, result)
+            from scripts.check_rq_dispatch import tables
+            tables(top, result["cases"])
         print(top, len(result["cases"]), count)
         write_json(out / (top+".json"), result)
 

@@ -18,3 +18,34 @@ def test_arm_checks_every_label_and_default():
     for bad in ["items/00/stmt", "items/1/stmt", "items/0/expressions/0", "defaultCase2"]:
         with pytest.raises(ValueError):
             compare_arm(case, bad, guard, None)
+
+
+def test_binary_dispatch_refuses_overlaps_and_preserves_no_default():
+    from rtlprep.rq_case_domain import dispatch, Unsupported
+    assert dispatch(2, [[2, 0], [1]], False) == [0, 1, 0, "unmatched"]
+    assert dispatch(2, [[2, 0], [1]], True) == [0, 1, 0, "default"]
+    for bad in [[[0], [0]], [[0, 0]], [[4]], [[-1]], [[True]], [[]]]:
+        with pytest.raises(Unsupported):
+            dispatch(2, bad, True)
+
+
+def test_local_scalar_enum_requires_exact_alias_and_codes():
+    from rtlprep.rq_case_domain import scalar_enum, Unsupported
+    from rtlprep.rq_links import addresses
+    values = [dict(kind="EnumValue", name=name, value=f"1'b{i}", addr=i+3)
+              for i, name in enumerate(["Idle", "Run"])]
+    enum = dict(kind="EnumType", name="e", addr=1, baseType="logic", members=values)
+    alias = dict(kind="TypeAlias", name="e", addr=2, target="1 top.e")
+    ast = {"inst": dict(body=dict(name="top", members=[enum, alias]))}
+
+    def bind():
+        return scalar_enum(ast, "/inst", "2 top.e", addresses(ast))
+
+    assert bind()["codes"] == {"3 Idle": 0, "4 Run": 1}
+    alias["target"] = "1 other.e"
+    with pytest.raises(Unsupported):
+        bind()
+    alias["target"] = "1 top.e"
+    values[0]["value"] = "1'b1"
+    with pytest.raises(Unsupported):
+        bind()
