@@ -1501,3 +1501,18 @@ dépréciation XML, désactivation ciblée de cet avertissement dans la fixture,
 puis 12 tests ciblés réussis et transfert vérifié. Les blocs absents de
 l'AST ne sont pas dénombrés. Aucun changement de fidélité ni de graphe.
 CI différentielle à suivre. Suite, tableaux d'instances.
+
+## #307 — tableaux directs à découpage scalaire
+
+Parent #306 4135daa, oracle 7d00519. Deux plages [5:3] et [2:4], six
+éléments rapprochés avec les six alias d'entrée du XML Verilator aplati.
+L'indice est déduit du bit de découpage synthétique depuis la borne droite,
+sans dépendre de l'ordre des objets. Rapprochement limité aux tableaux directs
+du top à une dimension, entrée logique scalaire unique, bus [N-1:0],
+découpage complet bijectif. Aucune admission pour les tableaux imbriqués,
+le broadcast sans témoin ou les identités ambiguës. L'index et le graphe
+restent indisponibles pour cette fixture, statut partial délibéré.
+14 tests ciblés réussis. XML initial groupé insuffisant, avertissement
+ASCRANGE conservé dans native.stderr.log et non fatal pour cet essai de
+plage croissante. CI et certification à suivre. Prochaine étape, données
+de valeur et d'événement rattachées à leurs occurrences exactes.
