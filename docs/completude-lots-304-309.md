@@ -73,3 +73,16 @@ Contrôler aussi les six connexions du décodeur CVA6 et les huit du compteur
 OpenTitan contre le câblage source. Garder les arêtes historiques séparées,
 les refus et la fidélité non évaluée. Budget du composeur existant, aucun
 nouveau job ni simulation nécessaire pour cette question structurelle.
+
+## #306 — oracle préalable des branches actives
+
+Sur active_scopes, attendre neuf chemins sous le top sans aucune
+instance enfant. odd, odd[3], odd[1], leurs deux blocs live,
+even, even.lane, even.lane[0], even.lane[2]. Aucun dead actif.
+Sur prim_count attendre gen_cnts, ses itérations 0 et 1,
+respectivement gen_up_cnt et gen_dn_cnt sous celles-ci. Comparer les
+ensembles et cardinalités à Verilator XML. Rejeter doublons, branches
+inactives, indice perdu ou ambigu. Sur les deux d_i d'OpenTitan,
+exiger l'identité lexicale du paramètre implicite et son accord avec
+la constante du sélecteur. Attendre cnt_d_committed[k][0,1] pour k
+dans {0,1}. Aucun autre changement de liaison attendu.

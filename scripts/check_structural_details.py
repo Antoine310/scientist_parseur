@@ -1,5 +1,6 @@
 """Cross-check opt-in structure against hand-enumerated source wiring."""
 import argparse
+from xml.etree import ElementTree as ET
 from pathlib import Path
 
 from rtlprep.capture_omissions import at
@@ -42,8 +43,25 @@ def expected(top):
             inst = scope + ".u_cnt_flop"
             for port in ("clk_i", "rst_ni"):
                 result[inst, port] = "In", [0], [("prim_count." + port, (), 0)]
+            result[inst, "d_i"] = "In", [0, 1], [("prim_count.cnt_d_committed", (k,), i) for i in (0, 1)]
             result[inst, "q_o"] = "Out", [0, 1], [(scope + ".cnt_unforced_q", (), i) for i in (0, 1)]
     return result
+
+
+def scope_paths(xml, top, facts, expected_paths):
+    module, = ET.parse(xml).findall(f"./netlist/module[@origName='{top}']")
+    native = []
+
+    def descend(node, path):
+        for block in node.findall("begin[@name]"):
+            child = path + "." + block.attrib["name"]
+            native.append(child)
+            descend(block, child)
+
+    descend(module, top)
+    observed = [f["path"] for f in facts.values() if f.get("owner") == top]
+    assert sorted(observed) == sorted(native) == sorted(top + "." + p for p in expected_paths)
+    return sorted(native)
 
 
 def check(directory):
@@ -63,9 +81,14 @@ def check(directory):
     for row in after["items"]:
         if row["family"] == "connection" and row["id"] not in facts:
             refused.append((at(ast, row["ast_path"])["port"]["name"], row["structure_refusal"]))
-    assert refused == ([] if design.top == TOP else [("d_i", "nonliteral_selection")] * 2)
+    assert not refused
+    paths = []
+    if design.top == "prim_count":
+        paths = scope_paths(directory / "native.xml", design.top, facts, {
+            "gen_cnts", "gen_cnts[0]", "gen_cnts[1]", "gen_cnts[0].gen_up_cnt", "gen_cnts[1].gen_dn_cnt"})
+        assert sorted(f["selector"]["index"] for f in facts.values() if "selector" in f) == [0, 1]
     assert {x["id"] for x in delta["changes"]} == set(facts)
-    return {"delta": delta, "facts": facts, "refused": refused, "ast_sha256": before["ast_sha256"]}
+    return {"native_scopes": paths, "delta": delta, "facts": facts, "refused": refused, "ast_sha256": before["ast_sha256"]}
 
 
 if __name__ == "__main__":
