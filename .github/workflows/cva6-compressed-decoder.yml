@@ -467,6 +467,16 @@ jobs:
           name: rtlprep-count-edges
           if-no-files-found: error
           path: reports/count-edges/
+      - name: Validate process-mcp
+        run: |
+          python -m pip install -e '.[mcp]'
+          python -m pytest -q tests/test_process_snapshot.py tests/test_mcp_data.py
+          python -m scripts.check_process_mcp reports/process-census reports/local-writers reports/count-edges reports/process-mcp
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-process-mcp
+          if-no-files-found: error
+          path: reports/process-mcp/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''
