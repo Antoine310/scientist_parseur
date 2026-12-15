@@ -20,6 +20,10 @@ def check(reports, baselines, out, stage):
         before = load(baselines / (top + ".json"))
         result = enrich(ast, report, index, graph, before, stage)
         assert len(result["affected"]) == PARTIAL[top]
+        if stage >= 350:
+            types = [x["types"] for x in result["facts"].values() if x["reason"] == "Conversion"]
+            assert len(types) == {"prim_count": 7, "prim_packer": 34, "cv32e40p_apu_disp": 10}[top]
+            assert all("width" in t for pair in types for t in pair.values())
         print(top, Counter(x["reason"] for x in result["facts"].values()))
         write_json(out / (top + ".json"), result)
 

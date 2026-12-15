@@ -68,5 +68,27 @@ def enrich(ast, report, index, graph, before, stage):
         for pointer, reason in causes:
             if facts.setdefault(pointer, {"reason": reason})["reason"] != reason:
                 raise ValueError("conflicting cause")
+    if stage >= 350:
+        for path, fact in facts.items():
+            if fact["reason"] == "Conversion":
+                fact["types"] = conversion(at(ast, path))
     return dict(stage=stage, baseline=digest(before["items"]), facts=facts, affected=affected,
                 **{k: before[k] for k in ("configuration", "population", "ast", "denominator")})
+
+
+def type_record(raw):
+    """Retain compact Slang spelling even when the layout is outside our subset."""
+    from .bit_widths import integral_shape, width
+
+    if not isinstance(raw, str) or not raw or len(raw) > 128:
+        return {"refusal": "missing_or_large_type", "sha256": digest(raw)}
+    shape = integral_shape(raw)
+    if shape is None:
+        return {"raw": raw, "refusal": "layout"}
+    hi, lo, signed, four = shape
+    return dict(raw=raw, bounds=[hi, lo], width=width(shape), signed=signed, four_state=four)
+
+
+def conversion(node):
+    return {"source": type_record(node["operand"].get("type")),
+            "destination": type_record(node.get("type"))}
