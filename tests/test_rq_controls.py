@@ -61,3 +61,11 @@ def test_order_requires_signed_descending_stop_and_exact_iterator():
     step["op"] = "Postincrement"
     stop.update(op="LessThan", right=literal(6))
     assert iterator_values(loop, decl, {}) == [3, 4, 5]
+
+
+def test_lexical_context_uses_segments_and_excludes_self():
+    from rtlprep.rq_unchecked import context
+    anchors = {"/m/1": ("a", "case"), "/m/10": ("b", "process"), "/m/10/x": ("c", "assignment")}
+    assert context("/m/10/x/right/operand", anchors) == dict(id="c", family="assignment", field="right")
+    assert context("/m/10/x", anchors) == dict(id="b", family="process", field="x")
+    assert context("/m/11/x", anchors) is None

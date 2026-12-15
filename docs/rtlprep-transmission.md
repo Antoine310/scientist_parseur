@@ -1945,3 +1945,8 @@ Parent 1ed046ad767681efc2339b748e7f5a381a0d646f. CI, archives et certificat à s
 
 Deux processus always_comb de prim_packer, parcours 0 à 31 et 31 à 0. Trois tests et rejeu réussis. Première compilation Verilator en échec, dépendance prim_count_pkg ajoutée explicitement au banc. 530 masques sur le module épinglé concordent avec les oracles de population et d’indice minimal. Les deux écritures restent omises du graphe, aucune conclusion générale sur les priorités.
 Parent 1f06895d80f8f16afb5d245961fe6f012dc95a17. CI, archives et certificat à suivre sur la PR.
+
+## #362 — RQ1 — Inventorier les 268 sites non examinés par contexte
+
+268 identités réconciliées. 54 liens de garde et deux ordres potentiels de boucle, 212 sans lien dans le lot. Aucun reclassement historique. Quatre tests ciblés et rejeu réussis, verrou vérifié, suite locale isolée 4 150 réussis et 10 ignorés faute de checkouts externes. Résultats, limites et suite dans docs/rq1-360-362.md.
+Parent c967c36cc41c438123f5c4cf69886c9384306ae8. CI, archives et certificat à suivre sur la PR.
