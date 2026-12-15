@@ -45,6 +45,12 @@ def check(reports, sources, out, stage):
             from scripts.discover_rq_source import probe
             task = probe(top, (sources / checkout).resolve(), base, report, blocks=stage >= 346)
             result["discovery"] = asyncio.run(asyncio.wait_for(task, timeout=60))
+        if stage >= 348:
+            from rtlprep.rq_population import delta
+            before = partition(report) if top == CVA6 else load(reports / "rq-partition" / (top + ".json"))
+            result["delta"] = delta(report, before, result)
+            assert len(result["delta"]["changes"]) == {
+                "prim_count": 125, "prim_packer": 104, "cv32e40p_apu_disp": 159, CVA6: 353}[top]
         reconcile(report, result)
         write_json(out / (top + ".json"), result)
 
@@ -53,5 +59,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("reports", "sources", "out"):
         parser.add_argument(name, type=Path)
-    parser.add_argument("stage", type=int, choices=range(341, 348))
+    parser.add_argument("stage", type=int, choices=range(341, 349))
     check(**vars(parser.parse_args()))

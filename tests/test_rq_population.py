@@ -87,3 +87,16 @@ def test_unmodeled_member_is_not_assumed_equal():
     from rtlprep.rq_expressions import compare_tree
     status = compare_tree(dict(kind="MemberAccess"), dict(kind="member"), None, lambda *_: None)
     assert status == "partial"
+
+
+def test_delta_rejects_configuration_drift_and_keeps_regressions(tmp_path):
+    from rtlprep.rq_population import delta
+    _, report, _, _ = measure(FIX / "guard_pairs.sv", tmp_path / "run")
+    before, after = partition(report), partition(report)
+    key = next(iter(before["items"]))
+    before["items"][key]["status"] = "match"
+    after["items"][key]["status"] = "mismatch"
+    assert delta(report, before, after)["changes"] == {key: ["match", "mismatch"]}
+    after["configuration"] = "other"
+    with pytest.raises(ValueError, match="changed reference"):
+        delta(report, before, after)
