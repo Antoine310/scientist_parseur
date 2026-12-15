@@ -7,7 +7,10 @@ Base [#421 certifiée](https://github.com/Antoine310/scientist_parseur/pull/421#
 figé au commit fa3efdd. Huit familles synthétiques, 32 questions dont huit
 abstentions, 8 192 transitions concordantes par simulateur. Reçu public
 dans benchmarks/rq3-reserve-v1.json. Sources, oracles et banc hors dépôt.
-Validation des refus et CI en préparation. Aucune inférence ni fusion.
+39 tests ciblés réussis dont 22 du nouveau vérificateur. CI et certificat
+à suivre sur la PR. Aucun modèle lancé ni fusion. Livrer le paquet privé
+séparément au mainteneur. Revue indépendante et extension CPU encore ouvertes.
+Tester la future orchestration 7F uniquement sur des données disjointes.
 
 ## 15 décembre 2026 — Lot 7D
 
