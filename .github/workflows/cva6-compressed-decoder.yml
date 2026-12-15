@@ -843,6 +843,18 @@ jobs:
           name: rtlprep-rq-if-sites
           if-no-files-found: error
           path: reports/rq-if-sites/
+      - name: Validate rq-parameters
+        env:
+          OBJCACHE: ''
+          MAKEFLAGS: 'CFG_LDFLAGS_VERILATED='
+        run: |
+          python -m scripts.check_rq_residual reports reports/rq-parameters 366
+          python -c "from scripts.check_rq_config import *; simulate(Path('reports/rq-parameters'), Path('upstream_cva6'))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-parameters
+          if-no-files-found: error
+          path: reports/rq-parameters/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''
