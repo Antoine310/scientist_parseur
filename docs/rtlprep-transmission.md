@@ -2203,3 +2203,9 @@ Parent 0b5fa2728d6bf1bb5f49a377eebebcdab6b82e99. CI, archives et certification �
 
 6X · docs/rq2-lot6x-411.md. Deux rejeux SDK identiques, 3633 adresses et 28517 chemins locaux. Test du verrou SHA et des adresses réussi. Aucune inférence. Validation complète et bilan des CI dans les certifications.
 Parent 4044f53a10fed4fb4f7298fcdb5a9f2e6252e75d. CI, archives et certification à suivre sur la PR.
+
+## #412 — RQ1 — Vérifier les tokens écrits des 576 affectations résiduelles
+
+6Y · docs/rq1-lot6y-412.md. Comparer les tokens physiques individuels au flux lexical contigu. Conserver les refus et les divergences d’origine sans modifier #401.
+
+Parent 1cb627b83d9047442e2bbce125872a69bd497a05. Terminal Cloud indisponible (502). Aucun résultat local annoncé. CI, archives et certification à suivre. Aucune fusion ni inférence.
