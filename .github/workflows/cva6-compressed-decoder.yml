@@ -1149,6 +1149,15 @@ jobs:
           name: rtlprep-rq-native-cost
           if-no-files-found: error
           path: reports/rq-native-cost/
+      - name: Check rq-native-compact
+        run: |
+          python -m pytest -q tests/test_native_compact.py
+          PYTHONPATH="$RUNNER_TEMP/cost-python:${PYTHONPATH:-}" timeout 150 python -m scripts.check_rq_native_compact upstream_cv32e40p_hierarchy upstream_cva6_core reports/rq-native-delivery reports/rq-native-cost "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" reports/rq-native-compact
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-native-compact
+          if-no-files-found: error
+          path: reports/rq-native-compact/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''
