@@ -1950,3 +1950,8 @@ Parent 1f06895d80f8f16afb5d245961fe6f012dc95a17. CI, archives et certificat à s
 
 268 identités réconciliées. 54 liens de garde et deux ordres potentiels de boucle, 212 sans lien dans le lot. Aucun reclassement historique. Quatre tests ciblés et rejeu réussis, verrou vérifié, suite locale isolée 4 150 réussis et 10 ignorés faute de checkouts externes. Résultats, limites et suite dans docs/rq1-360-362.md.
 Parent c967c36cc41c438123f5c4cf69886c9384306ae8. CI, archives et certificat à suivre sur la PR.
+
+## #363 — RQ1 — Relier les alternatives case aux écritures projetées
+
+11 case ordinaires unique, 272 liens de garde dont 246 CVA6 et 26 OpenTitan. Test des permutations, troncatures et défauts et rejeu des quatre configurations réussis. Une écriture imbriquée peut avoir plusieurs liens. Qualification syntaxique, valeurs et atteignabilité distinctes. Voir docs/rq1-363-365.md.
+Parent 999e1929f05dc4f41301f7688c48b60cf2e85f85. CI, archives et certificat à suivre sur la PR.
