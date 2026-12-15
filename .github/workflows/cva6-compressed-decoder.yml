@@ -1220,6 +1220,15 @@ jobs:
           name: rtlprep-rq-native-balance
           if-no-files-found: error
           path: reports/rq-native-balance/
+      - name: Check rq-native-packets
+        run: |
+          timeout 30 python -m pytest -q tests/test_native_packets.py
+          timeout 150 python -m scripts.check_rq_native_packets upstream_cv32e40p_hierarchy upstream_cva6_core reports reports/rq-native-packets
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-native-packets
+          if-no-files-found: error
+          path: reports/rq-native-packets/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''
