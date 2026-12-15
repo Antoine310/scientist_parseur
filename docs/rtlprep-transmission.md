@@ -2209,3 +2209,9 @@ Parent 4044f53a10fed4fb4f7298fcdb5a9f2e6252e75d. CI, archives et certification �
 6Y · docs/rq1-lot6y-412.md. Comparer les tokens physiques individuels au flux lexical contigu. Conserver les refus et les divergences d’origine sans modifier #401.
 
 Parent 1cb627b83d9047442e2bbce125872a69bd497a05. Terminal Cloud indisponible (502). Aucun résultat local annoncé. CI, archives et certification à suivre. Aucune fusion ni inférence.
+
+## #413 — RQ2 — Composer deux ports par symbole commun ou affectation locale
+
+6Z · docs/rq2-lot6z-413.md. Contrôle croisé par jointure inverse, alternatives et retours conservés. Indices first et second dans le tableau #408 lié par empreinte.
+
+Parent 0bac007680779b36f41ee7c16553d8234dde73e5. Terminal Cloud indisponible (502). Aucun résultat local annoncé. CI, archives et certification à suivre. Aucune fusion ni inférence.
