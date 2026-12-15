@@ -2233,3 +2233,11 @@ Parent 86b40907419fa3372e87d6c78545b2fb2e3aedbc. Terminal Cloud indisponible (50
 7B · docs/rq3-conditions-416.md. Même RTL et mêmes questions, dossiers distincts, contrôle des contenus partagés et rejeu des deux serveurs MCP. Aucun modèle lancé.
 
 Parent 9cebf43a4fd5f358284b65c5fccbf9a2131535d0. Terminal Cloud indisponible (502). Aucun résultat local annoncé. CI, archives et certification à suivre. Aucune fusion ni inférence.
+
+## #417 — Contre-auditer les ZIP de la campagne 6Y à 7B
+
+Reprise depuis #411. Les 50 jobs de chacune des #412 à #414 ont réussi. #412 (49432611715) retrouve les tokens sur 574/576 refus du corps, dont 142 flux exacts et 432 contrôles individuels. Deux sites RV64 restent sans syntaxe. Aucune promotion vers #401. #413 (49432814573) recense 693 et 2191 chemins à deux ports, 128 et 354 avec extrémités. #414 (49433076773) distingue 1435 et 1790 alternatives opposées, 47332 et 32823 ordres inconnus, aucune priorité adjacente admise sur les CPU. #415 (49433444730) et #416 (49433738430) ont produit quatre séries de 33 observations Verilator et les quatre rejeux MCP du pilote. Statuts finaux dans les commentaires de certification.
+
+Audit ponctuel séparé de la CI historique. Voir docs/audit-412-416.md. Script indépendant, manifeste épinglé, lecture seule. Ne pas utiliser le pilote public pour une évaluation indépendante. Restent le corpus réservé, les priorités non établies, les refus et dettes A–K. Aucune inférence autorisée.
+
+Parent 9fd06c72f6af9f9c022a010deaf2965e24cae222. Terminal Cloud indisponible (502). Aucun résultat local annoncé. CI, archives et certification à suivre. Aucune fusion ni inférence.
