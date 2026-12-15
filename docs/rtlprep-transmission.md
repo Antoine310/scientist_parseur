@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## 16 décembre 2026 — Lot 7E, premier gel
+
+Base [#421 certifiée](https://github.com/Antoine310/scientist_parseur/pull/421#issuecomment-7745128089)
+`4684ad78c422bbff168fb2b1dadfc82fd7cfef13`, 50/50. Contrat du [lot 7E](rq3-reserved.md)
+figé au commit fa3efdd. Huit familles synthétiques, 32 questions dont huit
+abstentions, 8 192 transitions concordantes par simulateur. Reçu public
+dans benchmarks/rq3-reserve-v1.json. Sources, oracles et banc hors dépôt.
+Validation des refus et CI en préparation. Aucune inférence ni fusion.
+
 ## 15 décembre 2026 — Lot 7D
 
 [Notation du pilote](rq3-scoring.md) sur la base #420
