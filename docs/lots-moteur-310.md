@@ -78,3 +78,60 @@ paires parmi 32. Au second front les contrôles sont inversés, ce qui
 interdit d'attribuer une différence à la seule donnée du premier front.
 Contrôler séparément le maintien en remplaçant seulement le deuxième jeu
 par cinq zéros dans le modèle, sans compter cette substitution comme simulée.
+
+## Contre-épreuve formelle du second lot
+
+Écart justifié par les 8 conflits de gardes, dont 4 observables dans
+la table. Vérifier indépendamment avec le solveur SAT de Yosys la loi
+de transition posée avant l'extraction sur guard_chain non modifié.
+Q initial libre, contrôles libres à chaque pas, modèle synchrone binaire
+à horloge commune. Après deux transitions, exiger zéro discordance
+au premier et au deuxième résultat. Un oracle mutant donnant priorité
+au premier writer doit fournir une divergence sur un conflit réel.
+Aucune assertion de complétude du moteur par cette preuve bornée.
+
+## Revue A–K après les deux lots
+
+Les numéros du plan ont été regroupés selon les oracles partagés.
+Les quatre premières PR traitent les cinq objectifs structurels.
+Les quatre suivantes traitent les cinq objectifs de composition, dont
+une contre-épreuve formelle séparée. Le contrôle #317 porte sur le
+RTL de test et sa spécification. Il ne prouve pas l'implémentation Python.
+
+| Axe | Résultat et limite |
+| --- | --- |
+| A | Refus isolés pour les branches directes. Extension sous hiérarchie complexe ouverte. |
+| B | Index et origine de mots, copies et compléments scalaires. Agrégats et expressions générales ouverts. |
+| C | Matrice présence × fidélité par configuration. Elle suppose les producteurs de preuves de confiance. |
+| D | Six chemins, priorité locale et deux transitions. Pas de course, CDC ou multiwriter concurrent admis. |
+| E | C.J reste le témoin à polarité unique. Aucun retrait CPU ajouté. |
+| F | 320 observations et SAT borné sur la chaîne. Aucun théorème CPU. |
+| G | Deux largeurs et deux sens de tableaux. Transfert des nouveaux chemins à des IP réelles à établir. |
+| H | Origines et prédicats sérialisés. Aucun nouvel outil MCP évalué. |
+| I | Aucune inférence. Protocole multi-capacité de #305 inchangé. |
+| J | Aucune conclusion de sécurité déduite des circuits jouets. |
+| K | Oracles préalables, scripts et journaux CI. Recevoir chaque certification sur le head exact. |
+
+Environnement des workflows épinglés. Depuis la racine, dossiers neufs,
+chaque commande produit un rapport local indépendant.
+
+```bash
+python -m scripts.check_word_arrays reports/words
+python -m scripts.check_polarity reports/packed-complement reports/polarity
+python -m scripts.check_chain_trace reports/chain-trace
+python -m scripts.prove_guard_chain reports/chain-formal
+```
+
+Le deuxième appel utilise le résultat du rejeu #301 décrit dans
+completude-lots-304-309.md. Le troisième inclut extraction et table.
+Le dernier utilise la suite OSS CAD du 18 novembre 2026.
+
+**Suite proposée après revue.** (1) Recenser les refus du modèle scalaire
+sur prim_count et une seconde IP épinglée, sans les confondre avec des
+absences. (2) Isoler un cône local au milieu des autres processus, avec
+inventaire indépendant des writers et mutant de concurrence. (3) Étendre
+le modèle aux gardes composées et au reset asynchrone sous prémisses
+explicites. (4) Rendre les reçus interrogeables avec vérification de leur
+source, de leur domaine et des contre-exemples. Aucun changement de
+dénominateur historique ni clôture des dettes PR52-HIER-01,
+PR127-GEN-ARRAY-01, PR65-PATH-01 et PR31-EVENT-01.
