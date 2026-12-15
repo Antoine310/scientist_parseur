@@ -2126,3 +2126,8 @@ Parent da5d84f99b8ae54808f82607413f443265534e36. CI, archives et certification �
 
 Lot 6I, docs/rq1-lot6h-395.md. 5800 et 546 associations vérifiées par identité et indice. Plages de 15074 constructions RV64 et 1312 CV32E40P vérifiées indépendamment du lien. Cinq tests ciblés réussis.
 Parent bcc2421ef6abb2b7588f9b9e764dee4214e8a062. CI, archives et certification à suivre sur la PR.
+
+## #397 — RQ1 — Retrouver les fronts issus de macros et isoler les assertions concurrentes
+
+Lot 6J, docs/rq1-lot6h-395.md. 278 événements RV64 avec provenance de macro, 140 en-têtes partiels, 268 assertions contrôlées syntaxiquement. Six tests ciblés réussis. Aucun nouveau crédit de corps complet ou de preuve formelle.
+Parent 711be6411e21473317049541098ab53db4d55e84. CI, archives et certification à suivre sur la PR.

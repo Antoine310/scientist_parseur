@@ -23,7 +23,7 @@ def bounds(syntax, locate):
     return [start, end]
 
 
-def project(design, root, reference, families, describe, schema, *, observe=None):
+def project(design, root, reference, families, describe, schema, *, observe=None, observe_source=None):
     from pyslang.parsing import Token
     rows = defaultdict(list)
     budget = 5000000
@@ -75,7 +75,7 @@ def project(design, root, reference, families, describe, schema, *, observe=None
         except Refused as exc:
             row.update(status=str(exc))
 
-    if census(design, root, observe_location=visit) != reference:
+    if census(design, root, observe_location=visit, observe_source=observe_source) != reference:
         raise ValueError("changed span census")
     return dict(schema=schema, configuration_id=reference["configuration_id"],
                 population_sha256=reference["population_sha256"], items=dict(rows),

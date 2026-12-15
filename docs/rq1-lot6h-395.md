@@ -39,3 +39,24 @@ visites RV64 et 1312/1312 CV32E40P. Le résidu RV64 contient 62 séquences
 différentes, 30 tokens non physiques, six formes non admises et deux
 absences de syntaxe. Un appel conserve le nom appelé et le texte du site,
 sans preuve du corps ni des effets de la fonction.
+
+## 6J — Oracle des événements issus de macros
+
+Geler les refus #393. Le sondage RV64 donne 278 événements issus de
+macros de registres et 140 processus correspondants. Contrôler dans
+les tokens physiques le mot-clé, le nom de macro, le front, la position
+du paramètre formel et l'argument explicite ou la définition de son
+défaut simple. Exiger le nom de la déclaration élaborée. Une fixture
+doit distinguer les deux chemins et refuser une substitution de front.
+Séparer les assertions concurrentes des processus matériels. N'accorder
+aucun crédit de corps complet au seul mot-clé de processus.
+
+Exécuter scripts.check_rq_native_macro comme #395 avec les processus
+#393 avant la sortie. rtlprep-rq-native-macro conserve les statuts
+antérieurs. RV64 retrouve 34 arguments explicites et 244 par défaut.
+Les 140 en-têtes always_ff restent partiels. Les 268 assertions ont une
+séquence physique concordante (265 assert property, trois assume property).
+Cela ne démontre ni leur activation ni leur satisfaction. Restent 21
+processus RV64 et un CV32E40P sans récupération supplémentaire.
+Slang fournit les origines après expansion. La lecture physique contrôle
+les noms et positions, sans rejouer toutes les directives du préprocesseur.

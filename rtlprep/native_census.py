@@ -41,7 +41,7 @@ def reconcile(raw, bodies):
         raise ValueError("native traversals disagree")
 
 
-def census(design, root, *, observe=None, observe_location=None):
+def census(design, root, *, observe=None, observe_location=None, observe_source=None):
     frontend, compilation, original = elaborate(design)
     from pyslang import ast, BufferKind
     top, = compilation.getRoot().topInstances
@@ -92,6 +92,8 @@ def census(design, root, *, observe=None, observe_location=None):
             observe(path, len(rows) - 1, family, node)
         if observe_location is not None:
             observe_location(path, len(rows) - 1, family, node, locate)
+        if observe_source is not None:
+            observe_source(path, len(rows) - 1, family, node, locate, manager)
         totals[family] += 1
 
     def visit(node, role="body"):
