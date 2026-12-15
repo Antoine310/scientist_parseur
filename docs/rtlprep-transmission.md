@@ -2215,3 +2215,9 @@ Parent 1cb627b83d9047442e2bbce125872a69bd497a05. Terminal Cloud indisponible (50
 6Z · docs/rq2-lot6z-413.md. Contrôle croisé par jointure inverse, alternatives et retours conservés. Indices first et second dans le tableau #408 lié par empreinte.
 
 Parent 0bac007680779b36f41ee7c16553d8234dde73e5. Terminal Cloud indisponible (502). Aucun résultat local annoncé. CI, archives et certification à suivre. Aucune fusion ni inférence.
+
+## #414 — RQ2 — Borner les priorités locales et conserver les ordres inconnus
+
+6Z · docs/rq2-lot6z-priorites-414.md. Paires de cibles entières dans un processus. Oracle synthétique Slang et dénominateur indépendant par groupes.
+
+Parent 86c8f6812440e1b1244d913fd8cf7983e832a76b. Terminal Cloud indisponible (502). Aucun résultat local annoncé. CI, archives et certification à suivre. Aucune fusion ni inférence.
