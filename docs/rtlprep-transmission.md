@@ -1915,3 +1915,8 @@ Parent 0b5d03773ffe4cf22d170bc4f83245720215a32c. CI, archives et certificat à s
 
 266 partiels distincts. Rejeu local et 12 tests réussis. 136 plages fixes, 37 conversions de largeur inchangée et 3 troncatures. Les 51 références hors identité locale et 37 contrôles restent ouverts. Aucune fenêtre MCP CVA6 dans la référence.
 Parent 192bee6cf456212b6609827b37568858a8922934. CI, archives et certificat à suivre sur la PR.
+
+## #356 — RQ1 — Mesurer les champs récupérés à population constante
+
+Voir docs/rq1-349-356.md. Suppléments sur 228/251 et séparément 178/266 partiels. 23 et 88 résidus, 147 et 121 non examinés. Verrou vérifié, 13 tests ciblés, rejeu des quatre configurations et suite complète sur copie isolée du code du lot, 4 142 réussis et 10 ignorés (checkouts externes absents). Aucun gain LLM mesuré. Les résultats restent pré-fusion.
+Parent c082a98de76c8c1876378ba38358a6926bfc7dae. CI, archives et certificat à suivre sur la PR.
