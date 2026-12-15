@@ -28,3 +28,21 @@ CV32E40P donne 3370 signes = et 430 signes <=, 358 absences de syntaxe
 et 11 origines non concordantes. Seul le premier motif est retenu.
 Les bornes rendent le texte récupérable avec le checkout. Ni la valeur
 des opérandes ni l'identité de chaque symbole ne sont prouvées.
+
+## 6E — Oracle des alternatives
+
+Geler les 2625 if, 3919 ternaires et 234 case RV64, puis les 665, 316
+et 132 correspondants CV32E40P. Exiger une séquence physique complète,
+les deux branches en ordre lexical si présentes, la garde et l'origine
+élaborée dans la plage correspondante. Sur case, conserver chaque liste
+d'étiquettes et le défaut à sa position écrite, vérifier le mode de
+comparaison et unique, unique0 ou priority. Contrôler une fixture avec
+défaut intercalé et plusieurs étiquettes. Ne déduire aucune priorité
+globale des écritures ni l'exclusivité effective du seul qualificatif.
+
+Même protocole avec scripts.check_rq_native_branches et l'archive
+rtlprep-rq-native-branches. Une liste d'étiquettes vide indique le
+défaut. Les débuts élaborés doivent appartenir aux intervalles rapportés.
+RV64 retrouve 2477 if, 3758 ternaires et 210 case. Parmi les 333 refus,
+292 bornes non physiques et 41 suites non identiques. CV32E40P retrouve
+659 if, 316 ternaires et 128 case, avec 10 suites non identiques.

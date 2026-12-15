@@ -2101,3 +2101,8 @@ Parent 38aad0344a0086b6b76cc974c40dd45d5d1e3865. CI, archives et certification �
 
 Lot 6D, docs/rq1-lot6d-391.md. 19644/21771 correspondances syntaxiques RV64 et 3800/4169 CV32E40P. Quatre tests ciblés réussis. Valeurs et exécution hors contrat.
 Parent 988a7cad815b22a52f1dee23737f587f833f2f51. CI, archives et certification à suivre sur la PR.
+
+## #392 — RQ1 — Vérifier les gardes et l’ordre des branches sur les sources physiques
+
+Lot 6E, docs/rq1-lot6d-391.md. 6445/6778 alternatives RV64 et 1103/1113 CV32E40P. Quatre tests ciblés réussis. Les qualificatifs et l’ordre lexical ne prouvent ni exclusivité ni priorité globale.
+Parent d6de7a5da886cd9cf2dd20b77431a6c8b38c8366. CI, archives et certification à suivre sur la PR.
