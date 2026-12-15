@@ -2227,3 +2227,9 @@ Parent 86c8f6812440e1b1244d913fd8cf7983e832a76b. Terminal Cloud indisponible (50
 7A · docs/rq3-pilot-415.md. Quatre variantes publiques réservées au développement et exclues de l’évaluation finale. Questions de valeur, priorité, maintien et abstention. Contrôle prévu de 132 observations.
 
 Parent 86b40907419fa3372e87d6c78545b2fb2e3aedbc. Terminal Cloud indisponible (502). Aucun résultat local annoncé. CI, archives et certification à suivre. Aucune fusion ni inférence.
+
+## #416 — RQ3 — Séparer les conditions RTL, index et MCP du pilote
+
+7B · docs/rq3-conditions-416.md. Même RTL et mêmes questions, dossiers distincts, contrôle des contenus partagés et rejeu des deux serveurs MCP. Aucun modèle lancé.
+
+Parent 9cebf43a4fd5f358284b65c5fccbf9a2131535d0. Terminal Cloud indisponible (502). Aucun résultat local annoncé. CI, archives et certification à suivre. Aucune fusion ni inférence.
