@@ -2241,3 +2241,9 @@ Reprise depuis #411. Les 50 jobs de chacune des #412 à #414 ont réussi. #412 (
 Audit ponctuel séparé de la CI historique. Voir docs/audit-412-416.md. Script indépendant, manifeste épinglé, lecture seule. Ne pas utiliser le pilote public pour une évaluation indépendante. Restent le corpus réservé, les priorités non établies, les refus et dettes A–K. Aucune inférence autorisée.
 
 Parent 9fd06c72f6af9f9c022a010deaf2965e24cae222. Terminal Cloud indisponible (502). Aucun résultat local annoncé. CI, archives et certification à suivre. Aucune fusion ni inférence.
+
+### Bilan #412 à #417
+
+Les #412 à #416 ont chacune réussi 50/50 jobs sur leur head. Certifications pré-fusion [#412](https://github.com/Antoine310/scientist_parseur/pull/412#issuecomment-7719656686), [#413](https://github.com/Antoine310/scientist_parseur/pull/413#issuecomment-7719659660), [#414](https://github.com/Antoine310/scientist_parseur/pull/414#issuecomment-7719662495), [#415](https://github.com/Antoine310/scientist_parseur/pull/415#issuecomment-7719664338), [#416](https://github.com/Antoine310/scientist_parseur/pull/416#issuecomment-7719671186).
+
+Le [contre-audit](https://github.com/Antoine310/scientist_parseur/actions/runs/49435876075) sur 62c3ba655d11b5a772081429f65f19c55e8f86fb confirme les dix ZIP, les partitions et les 132 observations. Aucun modèle lancé. La CI historique de cette première version #417 (49435875981) a refusé la présence d'un workflow indépendant dans deux tests d'orchestration. Le lanceur ponctuel est retiré après usage, sans modifier les tests ni le graphe CI. Script et manifeste identiques au contrôle exécuté. Validation du nouveau head à suivre. Terminal Cloud toujours indisponible.
