@@ -47,3 +47,17 @@ def test_changed_guard_branch_and_untyped_conversion(tmp_path):
     dst = dict(kind="conversion", ast_kind="Conversion",
                operand=dict(kind="literal", literal_kind="IntegerLiteral", value="1"))
     assert compare_tree(src, dst, None, lambda *_: None) == "partial"
+
+
+def test_one_altered_event_among_replicas(tmp_path):
+    from rtlprep.rq_control import processes
+    from scripts.check_conservation import load
+    ast, report, index, _ = measure(FIX / "guard_pairs.sv", tmp_path / "run")
+    graph = load(tmp_path / "run/slang/rtl_dependencies.json")
+    result = partition(report)
+    processes(ast, report, index, graph, result)
+    evt, = [r for r in result["items"].values() if r["family"] == "signal_event"]
+    assert evt["status"] == "match" and evt["signal"] == "guard_pairs.clk"
+    graph["expressions"]["items"][1]["events"][0]["edge"] = "NegEdge"
+    processes(ast, report, index, graph, result)
+    assert evt["status"] == "mismatch"

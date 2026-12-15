@@ -28,6 +28,13 @@ def check(reports, sources, out, stage):
             conditionals(ast, report, index, graph, result)
             assert all(x["status"] != "mismatch" for x in result["items"].values())
             assert all(x["status"] != "match" for x in result["items"].values() if x["family"] == "conversion")
+        if stage >= 344:
+            from rtlprep.rq_control import processes
+            processes(ast, report, index, graph, result)
+            events = [x for x in result["items"].values() if x["family"] == "signal_event"]
+            assert len(events) == (4 if top == "cv32e40p_apu_disp" else 6)
+            assert all(x["status"] == "match" for x in events)
+            assert all(x["status"] != "mismatch" for x in result["items"].values())
         reconcile(report, result)
         write_json(out / (top + ".json"), result)
 
@@ -36,5 +43,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("reports", "sources", "out"):
         parser.add_argument(name, type=Path)
-    parser.add_argument("stage", type=int, choices=range(341, 344))
+    parser.add_argument("stage", type=int, choices=range(341, 345))
     check(**vars(parser.parse_args()))
