@@ -2131,3 +2131,8 @@ Parent bcc2421ef6abb2b7588f9b9e764dee4214e8a062. CI, archives et certification �
 
 Lot 6J, docs/rq1-lot6h-395.md. 278 événements RV64 avec provenance de macro, 140 en-têtes partiels, 268 assertions contrôlées syntaxiquement. Six tests ciblés réussis. Aucun nouveau crédit de corps complet ou de preuve formelle.
 Parent 711be6411e21473317049541098ab53db4d55e84. CI, archives et certification à suivre sur la PR.
+
+## #398 — RQ1 — Publier les pourcentages par famille et les limites avant essais LLM
+
+Lot 6K, docs/rq1-lot6h-395.md. Réconciliation des 23145 visites CV32E40P et 273155 RV64 en 27 et 29 familles. Pourcentages par contrat et statut, sans score global. 42 tests ciblés réussis. Suite isolée 4227 réussis et 10 ignorés faute de corpus. Les prérequis RQ1 à RQ3 restent documentés. Aucune inférence ni dépense.
+Parent 79775b0dea6c9e5a784ab2233c60c13f6adb3126. CI, archives et certification à suivre sur la PR.
