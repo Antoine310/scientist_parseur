@@ -2183,3 +2183,8 @@ Parent #405 27b88f9 certifié pré-fusion, CI 49325020052 (50/50), quatre archiv
 
 6T · docs/rq2-lot6t-407.md. #406 certifiée, CI 49421401478 à 50/50, commentaire 7717938832. Trois tests ciblés réussis. 3633 requêtes appariées, 28517 chemins résolus. Gain de contexte nul sur CV32E40P et 0,86 % sur RV64 face au témoin lexical dans la même instance. Aucune inférence. Suite complète locale prévue en fin de lot.
 Parent 9147d3b484b671298be83ab72889d532f63e6cb6. CI, archives et certification à suivre sur la PR.
+
+## #408 — RQ2 — Franchir les ports directs entre écritures et lectures locales
+
+6U · docs/rq2-lot6u-408.md. Deux tests dont fixture Slang et deux parcours CPU identiques. 2814 paires structurelles via 598 connexions, 965 exclusions documentées. Aucune priorité ou influence prouvée. Suite complète locale en fin de lot.
+Parent 82fbc6ed92d7b6e62a0c1dd56761f90a1852a458. CI, archives et certification à suivre sur la PR.
