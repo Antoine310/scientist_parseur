@@ -45,3 +45,31 @@ déclaration sur ces deux configurations. Les dépendances des expressions
 de dimensions, les valeurs des énumérations et les types non empaquetés
 restent hors de cette fermeture limitée. Les unions décrivent des vues
 superposées, sans hypothèse sur le champ utilisé.
+
+## #387 — Contrat de réconciliation
+
+Avant jointure, RV64 doit présenter 4108 connexions, 109026 positions
+candidates (105626 fixes, 2680 conditionnelles, 720 refus) et 160021
+autres visites hors de ces deux mesures. CV32E40P doit présenter 782
+connexions, 7956 positions (7907 fixes, 17 conditionnelles, 32 refus)
+et 14407 autres visites. Contre-vérifier les partitions par ensembles
+d'ordinaux et par cardinalités. Les usages de packages, déclarations,
+types et champs ont leurs propres unités et ne s'ajoutent pas aux sites.
+
+Exécuter scripts.check_rq_native_ledger avec le parent des huit dossiers
+rq-native-{census,ports,positions,slices,domains,packages,residual,types}
+puis une sortie neuve. L'archive rtlprep-rq-native-ledger contient leurs
+empreintes de contenu (identités de configuration et population pour le
+recensement), les effectifs par famille et statut et les SHA-256 des listes
+triées de couples [instance, ordinal] sérialisées en JSON canonique compact.
+La jointure vérifie les partitions, elle suppose les faits des producteurs
+déjà contrôlés et ne requalifie pas leur sémantique.
+
+Les deux bilans attendus sont retrouvés exactement. Les littéraux de #383
+restent distincts des positions initiales dans le rapport. Le statut
+outside_two_contracts signale uniquement que ni le contrat des connexions
+ni celui des positions ne mesure la visite. Il ne signifie ni omission ni
+inactivité. Les 110 refus RV64 et 12 CV32E40P de #385 restent ventilés
+par motif. Pour le lot 6, comparer séparément conservation des ancres,
+récupérabilité des faits et fidélité sur des questions indépendantes.
+Aucun dénominateur de quantité totale d'information n'est établi ici.
