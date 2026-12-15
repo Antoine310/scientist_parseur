@@ -43,6 +43,7 @@ def enrich(ast, report, index, graph, before, stage):
     rows = snapshot(report)
     resolver, owners = SignalResolver(ast, index), instance_catalog(ast)
     facts, affected = {}, {}
+    scopes = {}
     for key, item in before["items"].items():
         if item["status"] != "partial":
             continue
@@ -66,6 +67,7 @@ def enrich(ast, report, index, graph, before, stage):
             raise ValueError("unexplained partial")
         affected[key] = sorted(p for p, _ in causes)
         for pointer, reason in causes:
+            scopes[pointer] = row["instance_ast_path"]
             if facts.setdefault(pointer, {"reason": reason})["reason"] != reason:
                 raise ValueError("conflicting cause")
     if stage >= 350:
@@ -74,6 +76,13 @@ def enrich(ast, report, index, graph, before, stage):
                 fact["types"] = conversion(at(ast, path))
                 if stage >= 351:
                     fact["origins"] = binary_origins(fact["types"])
+    if stage >= 352:
+        from .constant_indices import scope_constants
+        for path, fact in facts.items():
+            if fact["reason"] == "RangeSelect":
+                members = at(ast, scopes[path])["body"]["members"]
+                constants = scope_constants(members, instance_parameters=True)
+                fact["selection"] = selection(at(ast, path), constants)
     return dict(stage=stage, baseline=digest(before["items"]), facts=facts, affected=affected,
                 **{k: before[k] for k in ("configuration", "population", "ast", "denominator")})
 
@@ -118,3 +127,43 @@ def binary_origins(types):
     fill = width(source)-1 if mode == "sign_extend" else None
     return dict(domain="binary", mode=mode, lsb_first=[
         i if i < width(source) else fill for i in range(width(dest))])
+
+
+def selection(node, constants):
+    """Fixed packed indices in result LSB order, not relative signal positions."""
+    from .array_dependencies import layout
+    from .constant_indices import evaluate, integer_value
+
+    mode = node.get("selectionKind")
+    result = {"mode": mode}
+    shape = layout(node["value"].get("type"))
+    output = layout(node.get("type"))
+    if not shape or len(shape[1]) != 1 or shape[2]:
+        return dict(result, refusal="base_layout")
+    (a, b), = shape[1]
+    result.update(bounds=[a, b], ascending=a < b)
+    left, right = node["left"], node["right"]
+    x, y = evaluate(left, constants), evaluate(right, constants)
+    if x is None or y is None or any(
+        "constant" in expr and integer_value(expr["constant"]) != v
+        for expr, v in ((left, x), (right, y))
+    ):
+        return dict(result, refusal="selector")
+    if mode == "Simple":
+        if (x != y and (x < y) != (a < b)):
+            return dict(result, refusal="direction")
+        lo, hi = sorted((x, y))
+    elif mode in ("IndexedUp", "IndexedDown") and y:
+        lo = x if mode == "IndexedUp" else x-y+1
+        hi = lo+y-1
+    else:
+        return dict(result, refusal="mode_or_width")
+    if not min(a, b) <= lo <= hi <= max(a, b):
+        return dict(result, refusal="bounds")
+    if not output or output[2] or len(output[1]) != 1:
+        return dict(result, refusal="result_layout")
+    u, v = output[1][0]
+    if abs(u-v) != hi-lo:
+        return dict(result, refusal="result_width")
+    indices = list(range(lo, hi+1))
+    return dict(result, indices_lsb_first=indices[::-1] if a < b else indices)

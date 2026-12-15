@@ -26,6 +26,8 @@ def check(reports, baselines, out, stage):
             assert all("width" in t for pair in types for t in pair.values())
         if stage >= 351:
             print(Counter(f["origins"].get("mode", "refused") for f in result["facts"].values() if "origins" in f))
+        if stage >= 352:
+            print(Counter(f["selection"].get("refusal", "fixed") for f in result["facts"].values() if "selection" in f))
         print(top, Counter(x["reason"] for x in result["facts"].values()))
         write_json(out / (top + ".json"), result)
 
