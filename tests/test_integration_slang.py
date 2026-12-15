@@ -634,3 +634,19 @@ def test_guard_chain_two_edge_controls(tmp_path):
     assert compare(transfer, raw)["first_edge_pairs"]["changed_pairs"] == 4
     with pytest.raises(ValueError, match="counterexample"):
         compare(transfer, raw.replace(b"0 4 1 11111 1", b"0 4 1 11111 0", 1))
+
+
+def test_local_writer_rejects_untrusted_paths(tmp_path):
+    from scripts.check_guard_chain import check
+    from scripts.check_local_writers import inputs
+    from rtlprep.local_writers import isolate
+
+    out = tmp_path / "chain"
+    check(out)
+    ast, report, index, flow = inputs(out / "slang")
+    item, = isolate(ast, report, index, flow)["items"]
+    assert item["status"] == "isolated_assignment_population"
+    flow["items"][0]["source"]["line"] += 1
+    assert isolate(ast, report, index, flow)["items"][0]["reason"] == "process_source_mismatch"
+    flow["items"] *= 2
+    assert isolate(ast, report, index, flow)["items"][0]["reason"] == "unavailable_flow"

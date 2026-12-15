@@ -1651,3 +1651,14 @@ et 314 de prim_packer, trois always_ff chacun, 6 et 11 écritures NBA.
 Premier refus global unsupported_scalar_member sur les deux IP, sans
 inférence d'absence. Six tests ciblés réussis. Suite, isolation des writers.
 Parent 4e18ffe40684591150c115aca94c089c7108e905. CI, archives et certificat à suivre sur la PR.
+
+## #319 — Isoler les écritures scalaires dans une population multiprocessus
+
+PR65-PATH-01. Sept cibles rapprochées, six refus de type.
+Seul prim_count.err_q satisfait le contrat des affectations et
+adaptateurs sérialisés. Premier essai bloqué par $bits et réduction
+ET, reconnus comme lectures sans effet de bord. Mutants de concurrence
+et de symbole non résolu refusés, 4 tests ciblés réussis. Aucune
+garantie sur les mécanismes externes de pilotage ou la valeur de err_d.
+Suite, prédicats composés.
+Parent 69301249498ebd4abe9cdb3c3cc2a91aa6b7e17c. CI, archives et certificat à suivre sur la PR.

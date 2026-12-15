@@ -441,6 +441,15 @@ jobs:
           name: rtlprep-process-census
           if-no-files-found: error
           path: reports/process-census/
+      - name: Validate local-writers
+        run: |
+          python -m pytest -q tests/test_integration_slang.py::test_local_writer_rejects_untrusted_paths
+          python -m scripts.check_local_writers reports/process-census reports/local-writers
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-local-writers
+          if-no-files-found: error
+          path: reports/local-writers/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''
