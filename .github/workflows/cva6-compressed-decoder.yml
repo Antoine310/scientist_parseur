@@ -634,6 +634,14 @@ jobs:
           name: rtlprep-rq-partition
           if-no-files-found: error
           path: reports/rq-partition/
+      - name: Validate rq-operators
+        run: |
+          python -m scripts.check_rq_population reports . reports/rq-operators 342
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-operators
+          if-no-files-found: error
+          path: reports/rq-operators/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''
