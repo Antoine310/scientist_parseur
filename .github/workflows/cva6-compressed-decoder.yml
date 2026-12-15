@@ -432,6 +432,15 @@ jobs:
           name: rtlprep-chain-trace
           if-no-files-found: error
           path: reports/chain-trace/
+      - name: Validate process-census
+        run: |
+          python -m pytest -q tests/test_process_census.py
+          python -m scripts.check_process_census upstream_opentitan_arbiters reports/process-census
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-process-census
+          if-no-files-found: error
+          path: reports/process-census/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''
