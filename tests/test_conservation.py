@@ -100,3 +100,16 @@ def test_mcp_text_must_match_even_at_correct_line(tmp_path):
     reply = dict(selected_line=1, file=str(tmp_path), lines=[dict(line=1, text="old")])
     with pytest.raises(ValueError, match="excerpt mismatch"):
         verify(reply, tmp_path, 1, sha256(b"new").hexdigest())
+
+
+def test_table_excludes_inactive_access_and_duplicate_configurations():
+    from rtlprep.conservation import family_table
+    row = dict(id="x", family="port", representation="outside_scope", outside_reason="inactive")
+    sample = dict(configuration_id="c", population="p", items=[row])
+    entry, = family_table([sample])
+    assert entry["observed"] == 1 and entry["fields_unassessed"] == entry["in_scope"] == 0
+    with pytest.raises(ValueError, match="duplicate configuration"):
+        family_table([sample, sample])
+    row["source_line"] = "verified"
+    with pytest.raises(ValueError, match="outside scope"):
+        family_table([sample])

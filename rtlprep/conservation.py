@@ -114,3 +114,30 @@ def inverse(items, index, graph):
                 reused=sorted(k for k, count in links.items() if count > 1),
                 omissions=[r["id"] for r in items if r["representation"] == "omitted"],
                 partial=[r["id"] for r in items if r["representation"] == "partial"])
+
+
+def family_table(results):
+    """Flat records for machine and human review. Access uses the active denominator."""
+    table, configurations = [], set()
+    for result in results:
+        config = result["configuration_id"]
+        if config in configurations:
+            raise ValueError("duplicate configuration")
+        configurations.add(config)
+        groups = summarize(result["items"])
+        for family, counts in sorted(groups.items()):
+            baseline = counts["representation"]
+            total = sum(baseline.values())
+            active = total - baseline["outside_scope"]
+            entry = dict(configuration_id=config, population=result["population"], family=family,
+                         observed=total, in_scope=active, **baseline)
+            for axis, states in counts.items():
+                if axis == "representation":
+                    continue
+                for state, value in states.items():
+                    entry[axis+"_"+state] = value - (baseline["outside_scope"] if state == "unassessed" else 0)
+            table.append(entry)
+        if any(x["outside_reason"] and any(x.get(k, "unassessed") != "unassessed"
+               for k in ("fields", "source_line", "mcp_line")) for x in result["items"]):
+            raise ValueError("assessment outside scope")
+    return table

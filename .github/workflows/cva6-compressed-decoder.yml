@@ -609,6 +609,14 @@ jobs:
           name: rtlprep-rq-stdio
           if-no-files-found: error
           path: reports/rq-stdio/
+      - name: Validate rq-table
+        run: |
+          python -m scripts.check_conservation reports . reports/rq-table --stage 339
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-table
+          if-no-files-found: error
+          path: reports/rq-table/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''

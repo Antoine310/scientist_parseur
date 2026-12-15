@@ -62,10 +62,23 @@ def check(reports, sources, out, stage):
                     assert all(x["mcp_line"] == "verified" for x in result["items"] if not x["outside_reason"])
         write_json(out / (top + ".json"), result)
 
+    if stage >= 339:
+        import csv
+        from rtlprep.conservation import family_table
+        table = family_table([load(out / (name + ".json")) for name in CASES])
+        assert sum(r["in_scope"] for r in table) == 908
+        for row in table:
+            assert row["mcp_line_verified"] == row["source_line_verified"] == row["in_scope"]
+            assert row["fields_match"] == row["represented"]
+        with (out / "families.csv").open("w", newline="", encoding="utf-8") as stream:
+            writer = csv.DictWriter(stream, fieldnames=table[0].keys())
+            writer.writeheader()
+            writer.writerows(table)
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("reports", "sources", "out"):
         parser.add_argument(name, type=Path)
-    parser.add_argument("--stage", type=int, required=True, choices=range(334, 339))
+    parser.add_argument("--stage", type=int, required=True, choices=range(334, 340))
     check(**vars(parser.parse_args()))
