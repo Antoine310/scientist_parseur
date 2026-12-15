@@ -696,3 +696,14 @@ def test_concat_site_preserves_collision_as_refusal(tmp_path):
     refused, = analyze(a, r, i)["items"]
     assert refused["id"] == site["id"] and refused["copy_refusal"] == "overlapping_target_coordinates"
     assert "copy_lsb_first" not in refused
+
+
+def test_guard_exclusivity_requires_exact_signal(tmp_path):
+    from rtlprep.capture_omissions import at
+    from scripts.check_guard_pairs import FIX, analyze, measure, verify
+    a, r, i, _ = measure(FIX / "guard_pairs.sv", tmp_path / "guards")
+    verify(analyze(a, r, i))
+    proc, = [x for x in r["items"] if x["family"] == "process"]
+    guard = at(a, proc["ast_path"])["body"]["stmt"]["body"]["list"][0]["conditions"][0]["expr"]
+    guard["symbol"] = "0 missing"
+    assert not any(p["conjunction"] == "exclusive" for p in analyze(a, r, i)["pairs"])
