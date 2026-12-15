@@ -405,6 +405,15 @@ jobs:
           name: rtlprep-family-matrix
           if-no-files-found: error
           path: reports/family-matrix/
+      - name: Validate scalar-cones
+        run: |
+          python -m pytest -q tests/test_scalar_cones.py tests/test_integration_slang.py::test_scalar_chain_rejects_concurrent_process
+          python -m scripts.check_guard_chain reports/scalar-cones
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-scalar-cones
+          if-no-files-found: error
+          path: reports/scalar-cones/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''

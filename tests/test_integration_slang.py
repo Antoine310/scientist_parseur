@@ -568,3 +568,20 @@ def test_local_array_index_isolates_failed_siblings(tmp_path):
 def test_array_word_aliases(tmp_path, width):
     from scripts.check_word_arrays import check
     check(tmp_path / "words", width)
+
+
+def test_scalar_chain_rejects_concurrent_process(tmp_path):
+    import json
+    from copy import deepcopy
+    from rtlprep.scalar_cones import extract
+    from scripts.check_guard_chain import check, TOP
+    out = tmp_path / "chain"
+    check(out)
+    ast = json.loads((out / "slang/elaborated_ast.json").read_bytes())
+    top, = [m for m in ast["design"]["members"] if m.get("name") == TOP]
+    stage, = [m for m in top["body"]["members"] if m.get("name") == "post"]
+    members = stage["body"]["members"]
+    block, = [m for m in members if m["kind"] == "ProceduralBlock"]
+    members.append(deepcopy(block))
+    with pytest.raises(ValueError, match="concurrent_processes"):
+        extract(ast, TOP, "negative", str)

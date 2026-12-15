@@ -1593,3 +1593,13 @@ conservé. Refus des doubles comptes, des populations modifiées sans
 empreinte cohérente et des observations mal rattachées. 35 tests ciblés
 réussis. Aucun rejeu implicite des preuves. Suite, composition binaire.
 Parent e6cb94f7d95af18adb9bbd989b1035df4f731c17. CI, archives et certificat à suivre sur la PR.
+
+## #314 — Composer les origines binaires entre modules et affectations continues
+
+Lot 2, oracle 32c2918. Slang 12.1 et 4 tests ciblés réussis.
+Cinq occurrences liées de source à post.d, inversion vérifiée sur les
+deux valeurs, copie de post.q vers result. Modèle combinatoire binaire
+limité aux copies et compléments scalaires directs. Les registres sont
+des frontières. Rejet des cycles, doubles pilotes et processus concurrents.
+Aucune latence inférée. Suite, gardes et priorité PR65-PATH-01.
+Parent 6d04891d15ecd29bc1a39b970bcbc62b21f8daa9. CI, archives et certificat à suivre sur la PR.
