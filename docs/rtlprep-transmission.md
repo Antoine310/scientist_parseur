@@ -1905,3 +1905,8 @@ Parent c77dc28c64771e447834b88308ebb03fc97f2cbd. CI, archives et certificat à s
 
 88/90 références liées et valeurs vérifiées par rejeu local. Deux ResetValues multidimensionnels refusés. Onze tests réussis, avec mutations de portée, adresse, nom, type et valeur. Aucun appariement par nom seul.
 Parent ede28469051f30188c045276f849cbe7b21b4591. CI, archives et certificat à suivre sur la PR.
+
+## #354 — RQ1 — Vérifier les déclarations accessibles autour des processus
+
+Quatre blocs relus dans les sources épinglées. 24 couples bloc–signal liés, dont seulement 2 lignes de déclaration dans les fenêtres larges du bloc. 12 tests et rejeu réussis. Une ligne trouvée ne garantit ni déclaration complète ni cône amont. Les autres ancres sont consultables séparément.
+Parent 0b5d03773ffe4cf22d170bc4f83245720215a32c. CI, archives et certificat à suivre sur la PR.
