@@ -2121,3 +2121,8 @@ Parent 8dc5705130971390cc43bb3d0da215b563ceafaf. CI, archives et certification �
 
 Lot 6H, docs/rq1-lot6h-395.md. 25671 identifiants contrôlés RV64, 2639 CV32E40P. Paramètres implicites séparés. Trois tests ciblés réussis. Aucune valeur déduite des noms.
 Parent da5d84f99b8ae54808f82607413f443265534e36. CI, archives et certification à suivre sur la PR.
+
+## #396 — RQ1 — Relier les paramètres implicites aux itérations et vérifier les constructions restantes
+
+Lot 6I, docs/rq1-lot6h-395.md. 5800 et 546 associations vérifiées par identité et indice. Plages de 15074 constructions RV64 et 1312 CV32E40P vérifiées indépendamment du lien. Cinq tests ciblés réussis.
+Parent bcc2421ef6abb2b7588f9b9e764dee4214e8a062. CI, archives et certification à suivre sur la PR.
