@@ -1516,3 +1516,17 @@ restent indisponibles pour cette fixture, statut partial délibéré.
 ASCRANGE conservé dans native.stderr.log et non fatal pour cet essai de
 plage croissante. CI et certification à suivre. Prochaine étape, données
 de valeur et d'événement rattachées à leurs occurrences exactes.
+
+## #308 — fidélité d'une propriété de valeur
+
+Parent #307 3cb4535, oracle b3ebeba. Rejeu local de run_packed_complement
+puis scripts.qualify_value sur la mesure CVA6 épinglée. Les 2 048
+observations de C.J concordent sur instr_o[7] avec l'oracle JAL x0
+et le complément statique ligne 719. Le modèle sans inversion diverge
+2 048 fois, la constante zéro est indiscernable. Une seule transition
+de fidélité observed_consistent, présence inchangée. Aucun témoignage
+d'exécution interne ou d'influence. Simulation Verilator 5.040 et
+fixture de 256 vecteurs de #301 réussies. Contre-exemple observé sur
+trace mutée de test uniquement. L'attache générique suppose un adaptateur
+de confiance, elle ne certifie pas une trace arbitraire. CI à suivre.
+22 tests Python ciblés réussis.
