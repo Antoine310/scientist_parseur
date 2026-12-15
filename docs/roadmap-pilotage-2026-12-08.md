@@ -10,6 +10,10 @@ Objectif doctoral : construire un moteur déterministe, générique et reproduct
 
 ### 0.1. Finalité scientifique — clarification du 9 décembre 2026
 
+**Précision du 12 décembre 2026** ([directive du 11 révisée](https://github.com/Antoine310/scientist_parseur/pull/304#issuecomment-7625632274)).
+Le RTL original reste la référence. L'hypothèse à tester est qu'une représentation déterministe, fidèle et vérifiable facilite le raisonnement sur du matériel inconnu, avec des effets potentiellement différents selon la capacité initiale, la tâche et les ressources. Aucun fournisseur ni niveau de capacité ne reçoit de priorité scientifique. La complétude du moteur sur le périmètre élaboré reste prioritaire.
+
+
 **RTLPrep vise à transformer le code RTL original en représentations de l'information matérielle potentiellement plus efficaces pour les LLM que la lecture directe du code source.** Le RTL reste la référence de vérité et le point de retour pour toute vérification. Il n'est pas nécessairement la représentation la plus adaptée aux tâches de compréhension et de raisonnement d'un modèle de langage.
 
 La contribution centrale à étudier est donc la préparation et la représentation des connaissances matérielles pour les agents, et non le seul développement d'un analyseur, d'un simulateur, d'un catalogue de preuves ou d'un serveur MCP. Les analyses déterministes, l'élaboration, les simulations, les preuves formelles et la généralisation servent à produire et valider des informations fiables, transférables et utiles. MCP est un canal de consultation, pas une preuve d'efficacité ni une représentation imposée.
@@ -143,6 +147,14 @@ les résidus par famille.
 - I2 campagne finale seulement après gel version/contrats, G/H suffisamment validés et protocole indépendant. Évaluer les ablations de la roadmap historique : RTL brut, recherche textuelle, index/AST, flux, faits sémantiques, dynamique/formel, accès MCP. Ajouter condition avec mêmes preuves accessibles en texte sans MCP afin d'isoler contenu vs interface. Distinguer agent statique et agent interactif, information disponible vs raisonnement nouveau. Ne jamais donner au modèle de test son gold par le catalogue ou par les annotations de validation ; stratifier faits accessibles, déduction nouvelle, inconnus.
 - Même modèle/version, questions appariées, budgets documentés (tokens, outils, temps), règles d'arrêt, seeds/répétitions, notation en aveugle, oracles indépendants gelés. Préenregistrer métriques : exactitude, citations vérifiables, abstention calibrée, erreurs causales, hallucinations, coût/latence/tokens, appels d'outils ; résultats par architecture et type de question, incertitude sur écarts appariés (méthode adaptée, pas de pseudo-réplication).
 - Sortie : protocole et résultats reproductibles avec un ou plusieurs modèles calibrés selon règle fixée, corpus indépendant, résultats négatifs inclus. Aucune promesse de gain, aucune conclusion générale sur MCP à partir de 0/7, pas de faux benchmark final. FUT-AGENT-01 / PR16-BENCH-01.
+
+#### I1 et I2 — populations et comparaisons (révision du 12 décembre)
+
+Le pilote Qwen2.5-Coder-3B de #279 reste une référence I1 de calibration, avec ses échecs. Aucune extrapolation à une autre configuration. Geler les critères d'éligibilité avant mesure du gain, conserver les gains nuls ou négatifs.
+
+En I2, stratifier par capacité mesurée indépendamment, contexte, ressources, coût et outils. Le nombre de paramètres seul est insuffisant, notamment pour les MoE. Commencer si nécessaire avec un modèle de pointe et un intermédiaire, étendre aux compacts selon faisabilité. GPT, Claude, Gemini, Qwen et le modèle de développement si identifiable sont des candidats. Vérifier versions et disponibilité à la date des essais, accès, budget et confidentialité. Privilégier API officielles ou exécution locale reproductible. Distinguer modèle, interface, agent et configuration de raisonnement.
+
+Mesurer d'abord les effets appariés par modèle, puis l'interaction représentation × capacité. Tester si un intermédiaire ou compact équipé rejoint un modèle de pointe sur RTL brut à ressources documentées. Isoler contenu, format compact et interface directe/MCP. Réserver de nouvelles tâches et architectures à l'écart de l'adaptation, déclarer les expositions du modèle de développement. Mesurer l'acquisition du contexte et amortir préparation et maintenance. Les modifications RTL exigent des oracles indépendants et des contrôles de non-régression.
 
 ### J — Applications de sécurité matérielle
 - J1 : propriétés défensives sur RTL autorisé : isolation et non-interférence, privilèges, verrouillages, transitions interdites, reset et alertes ; distinguer dépendance syntaxique, influence faisable, politique de sécurité et vulnérabilité démontrée. Cas positifs, négatifs, mutants/contre-exemples et oracles indépendants.
