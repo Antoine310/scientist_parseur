@@ -36,7 +36,7 @@ def direct(port, expr, parent):
                 signed=port.type.isSigned, four_state=port.type.isFourState)
 
 
-def bindings(design, hierarchy, census):
+def bindings(design, hierarchy, census, *, observe=None):
     frontend, compilation, original = elaborate(design)
     from pyslang import ast
     if (original != census["source_fingerprint"] or original != hierarchy["source_fingerprint"]
@@ -63,6 +63,8 @@ def bindings(design, hierarchy, census):
                     or con.port != port or (port.name, port.direction.name) != (formal["name"], formal["direction"])
                     or (port.type.bitWidth if port.type.isIntegral else None) != formal["packed_width"]):
                 raise ValueError("unmatched child port")
+            if observe is not None:
+                observe(path, slot, port, con.expression, record["parent"])
             rows.append(dict(instance=path, slot=slot, parent=record["parent"], port=port.name,
                              direction=port.direction.name, source=sites[slot][2],
                              **direct(port, con.expression, record["parent"])))
