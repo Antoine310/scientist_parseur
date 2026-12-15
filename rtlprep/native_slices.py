@@ -38,6 +38,11 @@ def resolve(port, expr, parent):
         expr = expr.left  # direct() already checked the empty output adapter
     if not port.type.isIntegral or not port.type.isMatching(expr.type):
         raise Refusal("type_mismatch")
+    return signal_path(port, expr, parent)
+
+
+def signal_path(port, expr, parent):
+    from pyslang import ast
     steps = []
     while expr.kind.name in KINDS:
         if len(steps) >= 32:
@@ -65,10 +70,12 @@ def resolve(port, expr, parent):
                 offset=sum(s.get("offset", 0) for s in steps), steps=steps[::-1])
 
 
-def slices(design, hierarchy, census, reference):
+def slices(design, hierarchy, census, reference, *, inspect=None):
     delta = {}
 
     def observe(path, slot, port, expr, parent):
+        if inspect is not None:
+            inspect(path, slot, port, expr, parent)
         reason = direct(port, expr, parent).get("refusal")
         if reason in {"expression_" + k for k in KINDS}:
             try:
