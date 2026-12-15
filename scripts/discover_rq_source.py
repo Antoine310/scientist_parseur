@@ -53,7 +53,32 @@ async def window(client, source, radius, design, root, cfg):
                 sha256=digest(expected), server_status=data["source_snapshot_status"])
 
 
-async def probe(top, root, base, report):
+def missing(windows, filename, begin, end):
+    remaining = set(range(begin, end+1))
+    for w in windows:
+        if w["file"] == filename:
+            remaining.difference_update(range(w["first"], w["last"]+1))
+    return sorted(remaining)
+
+
+async def context(client, target, design, root, cfg, sources, windows):
+    top, name = target.rsplit(".", 1)
+    reply = await client.call_tool("rtl_signal", dict(instance_path=top, name=name))
+    assert not reply.is_error
+    decl, = reply.structured_content["declarations"]
+    assert decl["name"] == name and decl["instance_path"] == top
+    origin = await window(client, decl["source"], 0, design, root, cfg)
+    wide = [await window(client, s, 10, design, root, cfg) for s in sources]
+    begin, end = {"err_q": (151, 157), "pos_q": (89, 97), "apu_lat": (152, 160),
+                  "addr_inflight": (102, 114)}[name]
+    short_gap = missing(windows, origin["file"], begin, end)
+    wide_gap = missing(wide, origin["file"], begin, end)
+    assert short_gap == ([102] if name == "addr_inflight" else []) and not wide_gap
+    return dict(target=target, declaration=origin, narrow=windows, wide=wide, span=[begin, end],
+                missing_narrow=short_gap, missing_wide=wide_gap)
+
+
+async def probe(top, root, base, report, *, blocks=False):
     from mcp import Client, StdioServerParameters
     target = top + "." + QUESTIONS[top]
     cfg = report["configuration"]
@@ -67,4 +92,13 @@ async def probe(top, root, base, report):
             windows = [await window(client, s, 3, design, root, cfg) for s in sources]
             assert sorted(x["line"] for x in windows) == EXPECTED[top]
             assert (await client.call_tool("rtl_expressions", dict(signal=target+"_absent"))).is_error
-            return dict(target=target, windows=windows)
+            result = dict(target=target, windows=windows)
+            if blocks:
+                result["contexts"] = [await context(client, target, design, root, cfg, sources, windows)]
+                if top == "cv32e40p_apu_disp":
+                    other = top + ".addr_inflight"
+                    extra = await discover(client, other)
+                    narrow = [await window(client, s, 3, design, root, cfg) for s in extra]
+                    assert sorted(x["line"] for x in narrow) == [106, 111]
+                    result["contexts"].append(await context(client, other, design, root, cfg, extra, narrow))
+            return result

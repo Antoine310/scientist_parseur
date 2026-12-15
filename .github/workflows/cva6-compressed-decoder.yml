@@ -666,6 +666,14 @@ jobs:
           name: rtlprep-rq-discovery
           if-no-files-found: error
           path: reports/rq-discovery/
+      - name: Validate rq-context
+        run: |
+          python -m scripts.check_rq_population reports . reports/rq-context 346
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-context
+          if-no-files-found: error
+          path: reports/rq-context/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''

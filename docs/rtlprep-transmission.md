@@ -1853,3 +1853,8 @@ Parent 0d0e28c532ae95568614c6eb1ccdf24e29d1d3ce. CI, archives et certificat à s
 
 H. Trois cibles exactes, sept écritures retrouvées via rtl_expressions puis lignes vérifiées via rtl_source. Trois signaux inexistants refusés, cinq tests ciblés réussis dont troncature de page rejetée. Accès déterministe depuis un nom qualifié connu. Identité source contrôlée côté client. Suite #346 sur le contexte englobant.
 Parent af7ca6e28ceee2ac2617d8a94e2a5badd118b569. CI, archives et certificat à suivre sur la PR.
+
+## #346 — Mesurer les lignes manquantes du processus et retrouver les déclarations via MCP
+
+H/C. Quatre processus et neuf écritures depuis des noms qualifiés. Le rayon trois manque la ligne 102 de addr_inflight. Le rayon dix restitue les quatre blocs de référence par union, déclarations lues séparément. Six tests ciblés réussis. Les bornes attendues servent au juge seulement. Ni complétude transitive ni suffisance sémantique. Suite #347 sur CVA6.
+Parent 360bf32f5a78c86105e52df2b2e69accb63e3d20. CI, archives et certificat à suivre sur la PR.
