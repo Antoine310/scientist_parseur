@@ -1801,3 +1801,8 @@ Parent 24f5a0b7af13b3693618f0ed9fbe7205e8822271. CI, archives et certificat à s
 
 C/H. Les 281, 284 et 343 occurrences dans le périmètre reviennent à 81, 129 et 115 lignes distinctes respectivement. Les quatre omissions restent omises malgré les extraits exacts. Six tests ciblés réussis dont fichiers homonymes refusés. Contrôle du contenu et du manifeste, sans inférer la suffisance du contexte. Suite #338 via MCP.
 Parent 395bee1cb4de16079b3fb797a66c485f9b19622b. CI, archives et certificat à suivre sur la PR.
+
+## #338 — Mesurer par MCP stdio la restitution exacte des lignes RTL
+
+H/K. Trois serveurs locaux et 325 lectures uniques exactes pour 908 occurrences, six requêtes négatives refusées. 21 tests ciblés réussis. Le statut serveur reste unverifiable car ces index v1 ne portent pas de source_fingerprint. Le contrôle externe par SHA-256 des fichiers et des lignes est distinct. Mesure de transport avec ancre connue, aucune démonstration de découverte autonome. Suite #339 pour le tableau par famille.
+Parent 428daf51dc9a42cc454d6119cb2cd37f1ecf2aed. CI, archives et certificat à suivre sur la PR.
