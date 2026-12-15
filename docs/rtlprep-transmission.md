@@ -1970,3 +1970,8 @@ Parent 04109d8fc94e8a9cee15814c02212383490cf017. CI, archives et certificat à s
 
 Sept lots et oracles dans docs/rq1-lot1-366.md. Les 29 déclarations ont un reçu de valeur élaborée, sans preuve générale des initialiseurs. Verilator 5.040 concorde avec Slang pour les 17 270 positions de SelectedCfg et CVA6Cfg. Deux tests et rejeu réussis, 93 sites restants. Aucun changement de la v1.
 Parent 82c84ea647963e7e85b5df98fd745b30170bc73a. CI, archives et certificat à suivre sur la PR.
+
+## #367 — Lot 1 — Lier les sélections et les portées générées
+
+25 indices élaborés, deux parcours potentiels, 17 sites de génération reliés. Le premier essai refusait 13 sites car Slang distingue le symbole de contrôle du genvar déclaré. Réutilisation des ancres et paramètres implicites de generate_iteration_labels et vérification des deux symboles séparément. Quatre tests et rejeu réussis, 49 sites restants. Aucun ordre exécuté inféré.
+Parent 86f0c3d6ba2fe3cdc6e0779f003bf6164f4c5e9f. CI, archives et certificat à suivre sur la PR.

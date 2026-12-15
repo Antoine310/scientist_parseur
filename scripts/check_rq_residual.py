@@ -16,6 +16,44 @@ PARAMS = {
 }
 
 
+def check_indices(top, result):
+    facts = result["facts"]
+    expected = {
+        "prim_count": ["gen_cnts[0]", "gen_cnts[1]"],
+        APU: [f"gen_{kind}_deps[{i}]" for kind, n in (("read", 3), ("write", 2)) for i in range(n)],
+    }.get(top, [])
+    iterations = []
+    for key, row in result["sites"].items():
+        if row["family"] == "generate_iteration":
+            iterations.append(facts[key]["iterations"][row["ast_path"]])
+        if row["family"] in ("generate_loop", "genvar"):
+            assert facts[key]["evidence"] == "generate_members"
+    assert sorted(iterations) == sorted(expected)
+    assert {v["scope"]: v["condition"] for v in facts.values() if "scope" in v} == {
+        "prim_count": {"gen_up_cnt": 1, "gen_dn_cnt": 0},
+        "prim_packer": {"g_pos_nodup": 1, "gen_mask_assert": 1}}.get(top, {})
+    fixed = Counter()
+    for key, row in result["sites"].items():
+        if row["family"] != "element_select":
+            continue
+        v = facts[key]
+        if top == "prim_packer":
+            assert v["signal"] == "mask_i" and v["element_width"] == 1
+            assert v["indices"] == v["offsets_lsb"] == {
+                67: list(range(32)), 159: list(range(31, -1, -1))}[row["source"]["line"]]
+        else:
+            i, = v["indices"]
+            stride = 2 if top == "prim_count" else 1
+            assert v["element_width"] == stride and v["offsets_lsb"] == [stride*i]
+            fixed[v["signal"], i] += 1
+    assert fixed == {
+        "prim_count": Counter((name, i) for name in ("cnt_d", "cnt_d_committed", "cnt_d_committed",
+                                                     "ResetValues", "cnt_q") for i in range(2)),
+        APU: Counter((f"{kind}_deps_{suffix}", i) for kind, n in (("read", 3), ("write", 2))
+                     for suffix in ("req", "inflight", "waiting") for i in range(n)),
+    }.get(top, {})
+
+
 def check(reports, out, stage):
     out.mkdir(parents=True, exist_ok=True)
     for top, (folder, _, total) in {**CASES, CVA6: ("completeness-transfer/cva6", None, 2629)}.items():
@@ -31,6 +69,8 @@ def check(reports, out, stage):
         else:
             assert Counter((v["name"], int(v["hex"], 16)) for v in params) == Counter(
                 (name, value) for name, values in PARAMS[top].items() for value in values)
+        if stage >= 367:
+            check_indices(top, result)
         print(top, len(result["facts"]), len(result["remaining"]), Counter(result["refusals"].values()))
         write_json(out / (top+".json"), result)
 

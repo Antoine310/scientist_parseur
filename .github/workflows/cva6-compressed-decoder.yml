@@ -855,6 +855,14 @@ jobs:
           name: rtlprep-rq-parameters
           if-no-files-found: error
           path: reports/rq-parameters/
+      - name: Validate rq-indices
+        run: |
+          python -m scripts.check_rq_residual reports reports/rq-indices 367
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-indices
+          if-no-files-found: error
+          path: reports/rq-indices/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''
