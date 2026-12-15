@@ -54,7 +54,7 @@ de conformité au protocole d'un système complet.
 | F | 564 frontières calculées, 16 observations de prim_flop, 1 024 transitions du témoin et 960 valeurs APU simulées. Aucune nouvelle preuve formelle. |
 | G | Le même compilateur de mots traite OpenTitan et CV32E40P. Le transfert des conflits reste à tester sur IP. |
 | H | Contrat MCP de #322 inchangé. Les nouveaux reçus restent hors des réponses. |
-| I | Aucun essai agent. GPT, Claude et Gemini restent prioritaires selon la directive #304. |
+| I | Aucun essai agent. Selon la directive #304 révisée, comparer par capacité sans priorité de fournisseur. |
 | J | Inversion synthétique de priorité, aucune conclusion de sécurité. |
 | K | Rejeu par les cinq étapes Validate du workflow, ZIP séparés et certificats sur les PR après audit. |
 
