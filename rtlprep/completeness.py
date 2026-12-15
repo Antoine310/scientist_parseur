@@ -18,7 +18,7 @@ FAMILY_VIEW = {
 }
 STATUSES = ("represented", "partial", "unsupported", "outside_scope", "omitted", "unassessed")
 VIEW_FILES = {"index": "rtl_index.json", "graph": "rtl_dependencies.json",
-              "structure": "rtl_structure.json"}
+              "local_index": "rtl_local_index.json", "structure": "rtl_structure.json"}
 
 
 def reconcile(reference, objects, views, traces):
@@ -91,7 +91,7 @@ def measure(ast, top, configuration_id, normalize, *, structural_details=False):
     rows, families, unmatched = reconcile(reference, objects, views, traces)
     if structural_details:
         from .completeness_structure import supplement
-        supplement(ast, objects, rows, families, views)
+        supplement(ast, objects, rows, families, views, errors)
     result = {
         "scope": "serialized_slang_elaboration_v1", "schema_version": 1,
         "reference_population_sha256": digest(reference),

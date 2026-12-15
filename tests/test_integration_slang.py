@@ -527,3 +527,37 @@ def test_real_array_split_paths(tmp_path):
         else:
             up["name"] = down["name"]
         assert paths(tree) == ([] if mutation == "homonym" else [p for p in expected if ".up" in p])
+
+
+def test_local_array_index_isolates_failed_siblings(tmp_path):
+    import json
+    from rtlprep.completeness import measure, run
+    from rtlprep.index import get_signal_info
+    from scripts.check_array_paths import TOP
+
+    manifest = tmp_path / "design.json"
+    manifest.write_text(json.dumps({"top": TOP, "sources": [str(ROOT / "tests/fixtures/array_bounds.sv")]}))
+    out = tmp_path / "static"
+    assert run(load_design(manifest), ROOT, out, 60, structural_details=True)[0] == "partial"
+    ast = json.loads((out / "elaborated_ast.json").read_bytes())
+    original = json.dumps(ast)
+    before, _ = measure(ast, TOP, "fixture", str)
+    full, views = measure(ast, TOP, "fixture", str, structural_details=True)
+    assert before["reference_population_sha256"] == full["reference_population_sha256"]
+    assert json.dumps(ast) == original
+    index = views["local_index"]
+    assert len(index["occurrence_pointers"]) == len(set(index["occurrence_pointers"].values())) == 37
+    assert get_signal_info(index, TOP + ".up[2]", "q")["name"] == "q"
+    down, = [m for m in ast["design"]["members"] if m.get("name") == TOP]
+    array, = [m for m in down["body"]["members"] if m.get("name") == "down"]
+    array["range"] = "[6:3]"
+    for opaque in (False, True):
+        if opaque:
+            del array["members"][0]["body"]
+        report, views = measure(ast, TOP, "fixture", str, structural_details=True)
+        index = views["local_index"]
+        assert {i["path"] for i in index["instances"]} == {TOP, *(TOP + f".up[{i}]" for i in (2, 3, 4))}
+        assert len(index["excluded"]) == 1
+        assert bool(report["opaque_scopes"]) == opaque
+        assert report["view_errors"]["graph"] == "index_unavailable"
+        assert len(index["occurrence_pointers"]) == 22

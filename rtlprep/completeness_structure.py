@@ -110,7 +110,7 @@ def connections(ast, objects, rows, index, catalog, selectors):
             yield row, fact, "elaborated_port_binding"
 
 
-def supplement(ast, objects, rows, families, views):
+def supplement(ast, objects, rows, families, views, errors):
     facts = views["structure"] = {}
 
     def record(row, fact, reason):
@@ -130,6 +130,27 @@ def supplement(ast, objects, rows, families, views):
     if "instance_array" in families:
         for disposition in direct_arrays(ast, objects, rows):
             record(*disposition)
+    if "index" not in views:
+        from .local_index import local_index
+        try:
+            index = local_index(ast, objects, facts)
+        except ValueError as exc:
+            errors["local_index"] = str(exc)
+            return
+        views["local_index"] = index
+        for row in rows:
+            pointer = index["occurrence_pointers"].get(row["id"])
+            if pointer is None:
+                continue
+            at(index, pointer)
+            if row["outside_reason"]:
+                raise ValueError("excluded local index occurrence")
+            if row["representation"] != "represented":
+                counts = families[row["family"]]["representation"]
+                counts[row["representation"]] -= 1
+                counts["represented"] += 1
+                row.update(representation="represented", reason="local_index")
+            row["locators"].append({"view": "local_index", "pointer": pointer})
     if "index" in views:
         catalog = instance_catalog(ast)
         scopes, selectors = hierarchy(ast, catalog, objects)

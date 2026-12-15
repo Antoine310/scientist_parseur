@@ -1552,3 +1552,15 @@ dettes et quatre suites dans completude-lots-304-309.md.
 | #306 | a042a2dbe2594d16f8a7afdb73c4947c7c713291 | 4135daabab197333e946ca0c68adbbda571f9d35 | 63fe4bdf0dd5a0efdc6c91af2a718f9ea255f4d3 | 48994582040 |
 | #307 | 4135daabab197333e946ca0c68adbbda571f9d35 | 3cb4535d02a75b5b01d0fc9452441ada1cb7bb5d | 4513d3e493a518dab755e697f8aa25c40f8958c2 | 48994872422 |
 | #308 | 3cb4535d02a75b5b01d0fc9452441ada1cb7bb5d | df10d79b6338aa71289d22bb89d62d4487d43bbc | 41e6d9bce7818882812b7ef50e48b94acb381eed | 48995222565 |
+
+## #310 — Indexer les tableaux résolus et isoler les branches directes refusées
+
+Lot 1, jalons index et isolation réunis sur le même oracle (65e0960).
+Option --structural-details. Slang 12.1, XML Verilator 5.040 et 68 tests
+ciblés réussis. 37 localisateurs distincts sur 75 occurrences, dont les
+7 instances. Après corruption de down, 22 restent consultables, y compris
+en présence d'un corps opaque. Les erreurs globales et le statut partial
+persistent. Portée limitée aux branches directes, sans garantie de reprise
+sous un second défaut imbriqué. PR127-GEN-ARRAY-01 et PR52-HIER-01
+restent ouvertes. Suite, mots vectoriels.
+Parent origin/rtlprep/event-observations. CI, archives et certificat à suivre sur la PR.
