@@ -38,3 +38,14 @@ def test_reset_binding_refuses_ambiguous_missing_or_changed_values():
     decl["initializer"]["constant"] = "2'b01"
     with pytest.raises(ValueError, match="mismatch"):
         resolve([decl])
+
+
+def test_word_guard_inverts_only_direct_scalar():
+    from rtlprep.vector_transitions import word_guard
+    expr = {"kind": "unary", "operator": "BitwiseNot", "operand": {"kind": "signal", "path": "rst"}}
+    for b in (0, 1):
+        assert word_guard(expr, {"rst": b}, {"rst"}) == 1-b
+    with pytest.raises(ValueError, match="scalar_inversion"):
+        word_guard(expr, {"rst": 1}, set())
+    with pytest.raises(ValueError):
+        word_guard(expr, {"rst": None}, {"rst"})

@@ -31,3 +31,48 @@ promotion des six refus historiques. Même budget v1 et 50 jobs.
 
 Contrôle négatif supplémentaire avant #325. Dans le processus de dyn,
 écrire aussi le bit 0. La paire avec dyn[selector] reste indéterminée.
+
+Plan de stimulation #327. Après initialisation, balayer les 64 adresses,
+latence égale aux deux bits faibles. À chaque tour, requête non accordée,
+requête accordée, seconde adresse complémentaire à latence zéro,
+tentative sur file pleine puis reset asynchrone. Sans retour ni dépendances.
+Attendre valid_req sur les trois premières étapes, ancien mot en attente
+après la troisième, maintien à la quatrième, zéro à la cinquième. La
+latence est capturée même sans accord. Vérifier séparément les frontières
+internes et les sorties des trois registres. Stimuli locaux, sans hypothèse
+de conformité au protocole d'un système complet.
+
+## Revue A–K et sorties du lot
+
+| Axe | Résultat et limite |
+| --- | --- |
+| A | Entrées identifiées par configuration et pointeurs. Les six refus scalaires de #319 demeurent. |
+| B | Modèles conditionnels de cinq mots OpenTitan sur une vue séparée. flush_st reste hors domaine. |
+| C | Sources des resets liées aux deux déclarations élaborées. Coordonnées déclarées des tranches, inconnues conservées. |
+| D | Ordre limité à la liste directe. Pas de priorité entre processus, ni de clôture de PR65-PATH-01 ou PR31-EVENT-01. |
+| E | Unité APU autonome. Ni exécution CPU complète ni qualification supplémentaire de RVFI. |
+| F | 564 frontières calculées, 16 observations de prim_flop, 1 024 transitions du témoin et 960 valeurs APU simulées. Aucune nouvelle preuve formelle. |
+| G | Le même compilateur de mots traite OpenTitan et CV32E40P. Le transfert des conflits reste à tester sur IP. |
+| H | Contrat MCP de #322 inchangé. Les nouveaux reçus restent hors des réponses. |
+| I | Aucun essai agent. GPT, Claude et Gemini restent prioritaires selon la directive #304. |
+| J | Inversion synthétique de priorité, aucune conclusion de sécurité. |
+| K | Rejeu par les cinq étapes Validate du workflow, ZIP séparés et certificats sur les PR après audit. |
+
+Les modèles supposent les données connues et stables à l'activation.
+Les adresses suivantes de l'APU sont échantillonnées, sans reconstruction
+générique des cônes combinatoires. Les simulations n'établissent ni
+l'exhaustivité des états ni l'absence de pilotes non sérialisés.
+L'inventaire #325 compte les sites NBA explicites dans le périmètre v1.
+Une paire disjointe porte sur ces deux sites uniquement. Aucune inférence
+d'absence sur les alias, les écritures bloquantes ou les tâches appelées.
+
+### Suites proposées
+
+1. Mesurer les refus de coordonnées sur les IP épinglées, y compris les
+   sélecteurs variables et les concaténations. Conserver les bases inconnues.
+2. Sur les cas fréquents, calculer des ensembles de bits possibles et
+   certains puis vérifier les intersections par énumération indépendante.
+3. Relier gardes et faisabilité des conflits avec des témoins ou des
+   preuves locales, sans introduire d'ordre interprocessus.
+4. Exposer via MCP les reçus de mots et les refus. Réserver avant diffusion
+   des cas indépendants pour comparer RTL brut, index et MCP à budget égal.

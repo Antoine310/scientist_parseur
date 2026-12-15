@@ -84,6 +84,16 @@ def word(value, size):
     return value
 
 
+def word_guard(node, values, scalar):
+    """Bitwise inversion is Boolean only on a proven one-bit operand here."""
+    if isinstance(node, dict) and node.get("kind") == "unary" and node.get("operator") == "BitwiseNot":
+        operand = node.get("operand")
+        require(isinstance(operand, dict) and operand.get("kind") == "signal"
+                and operand.get("path") in scalar, "not_scalar_inversion")
+        return 1 - predicate(operand, values, scalar)
+    return predicate(node, values, scalar)
+
+
 def predict_word(population, target, values):
     matches = [r for r in population["items"] if r["target"] == target]
     require(len(matches) == 1 and matches[0]["status"] == "conditional_word_model", "unavailable_word_model")
@@ -94,7 +104,7 @@ def predict_word(population, target, values):
         enabled = True
         for guard in path["guards"]:
             require(guard["kind"] == "if" and guard["branch"] in ("then", "else"), "unsupported_guard")
-            enabled &= predicate(guard["condition"], values, scalar) == int(guard["branch"] == "then")
+            enabled &= word_guard(guard["condition"], values, scalar) == int(guard["branch"] == "then")
         if enabled:
             selected.append(path["write"])
     require(len(selected) == 1, "ambiguous_word_path")
