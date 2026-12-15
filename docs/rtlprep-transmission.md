@@ -1985,3 +1985,8 @@ Parent 311abc76c473c58b1c7c14ba0fbf3b50f02a3f7f. CI, archives et certificat à s
 
 Lot 2, voir docs/rq1-lot2-369.md. Sur les quatre mesures locales, 2 061 sites de packages en attente de qualification, 12 contrôles d’élaboration et 7 adaptateurs. Chaque site a une ancre avec empreinte de fichier. 3 tests ciblés réussis et oracle des quatre mesures conforme. Aucune promotion v1. Suite complète prévue en fin de lot, simulation et formel non sollicités pour cet inventaire structurel.
 Parent 6240252a0eacf09d5ed97133d4cf7c8a6365af34. CI, archives et certificat à suivre sur la PR.
+
+## #370 — RQ1 — Relier les instances aux membres de packages par identité Slang
+
+Lot 2, 115 témoins directs pour 45 déclarations, 939 sites à l’intérieur de ces déclarations et 1 077 indéterminés. Les liens ne démontrent ni exécution ni fidélité. 4 tests ciblés réussis, quatre mesures locales conformes à docs/rq1-lot2-369.md. Suite complète prévue en fin de lot. Aucun changement de comportement RTL à simuler.
+Parent 350806335dc1a9fcdcd87ec823366f165201ee58. CI, archives et certificat à suivre sur la PR.

@@ -29,3 +29,22 @@ def test_control_needs_observed_iteration():
         return role(ast, "/g/stopExpression/right", "elaboration_time_generate_control", {}, active)
     assert check(set()) == {"role": "unknown"}
     assert check({"/g/members/0"})["iterations"] == ["/g/members/0"]
+
+
+def test_direct_reference_is_not_a_name_match_or_body_admission():
+    from rtlprep.rq_exclusions import qualify
+
+    decl = {"kind": "TypeAlias", "addr": 22, "name": "T"}
+    body = [{"type": "22 pkg::T"}, {"type": "23 T"}, {"type": "22 other::T"},
+            {"subroutine": "22 T"}, {"type": "22 T", "isUninstantiated": True}]
+    ast = {"design": {"members": [{"kind": "CompilationUnit", "members": [
+        {"kind": "Package", "name": "pkg", "members": [decl]}]}, {"kind": "Instance", "body": body}]}}
+    p = "/design/members/0/members/0/members/0"
+    result = {"items": {i: dict(role="package", owner=p, ast_path=p + suffix)
+                        for i, suffix in enumerate(["", "/target"])}}
+    qualify(ast, result)
+    assert result["edges"] == [dict(path="/design/members/1/body/0", field="type", target=p)]
+    assert result["relations"] == {"direct": 1, "inside_direct": 1}
+    body.append({"addr": 22})
+    qualify(ast, result)
+    assert result["relations"] == {"unresolved": 2}

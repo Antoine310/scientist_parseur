@@ -879,6 +879,14 @@ jobs:
           name: rtlprep-rq-exclusions
           if-no-files-found: error
           path: reports/rq-exclusions/
+      - name: Validate rq-package-refs
+        run: |
+          python -m scripts.check_rq_exclusions reports reports/rq-package-refs 370
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-package-refs
+          if-no-files-found: error
+          path: reports/rq-package-refs/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''
