@@ -29,6 +29,10 @@ La contribution centrale à étudier est donc la préparation et la représentat
 
 Implication pour le pilotage : pour chaque prochain lot, expliciter en quoi le travail améliore la fidélité, la généricité, la disponibilité, la sélection ou l'efficacité mesurable des représentations destinées aux agents. Les axes A–K, les dettes historiques, les validations CPU, CVA6/Ibex/OpenTitan et les critères de sortie restent inchangés. Cette clarification ne demande ni d'interrompre une PR en cours, ni de modifier les heads déjà publiés, ni de rejouer les validations acquises.
 
+#### Consultation unifiée et état de l'art — orientation du 15 décembre 2026
+
+Après l'intégration 305–417, compléter les axes C/H/I/K par une [comparaison de l'état de l'art](etat-art-2026-12-15.md) et un [programme de consultation unifiée](roadmap-consultation-llm-2026-12-15.md). Faciliter l'accès du LLM aux informations, comme dans hdl-kgraph, tout en exploitant l'ensemble des familles de connaissances qualifiées de RTLPrep. Sélection, jointures, indexation, divulgation progressive et budgets seront évalués séparément de la fidélité sémantique et temporelle. Reproduire les concurrents sur des références communes et mesurer les coûts de bout en bout ; aucune supériorité ni gain agentique n'est présumé. La complétude du moteur et les dettes A–K restent valides. Aucun changement d'IR, de workflow ou lancement d'inférence sans justification/autorisation appropriée.
+
 #### Complétude et fidélité sur un périmètre élaboré
 
 La [directive du mainteneur du 10 décembre](https://github.com/Antoine310/scientist_parseur/pull/297#issuecomment-7587603031)
