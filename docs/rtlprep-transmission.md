@@ -1960,3 +1960,8 @@ Parent 999e1929f05dc4f41301f7688c48b60cf2e85f85. CI, archives et certificat à s
 
 11 tables sur OpenTitan et CVA6. Microbanc Verilator 5.040 et paquet riscv épinglé, 65 536 mots × 8 sélecteurs concordants. Aucun test de faisabilité des chemins ou de X/Z. Premier test synthétique en échec sur un pointeur racine invalide, fixture replacée sous /inst. Trois tests et rejeu réussis.
 Parent 86e61ee8bc320430898ab8773ea8cf0735317974. CI, archives et certificat à suivre sur la PR.
+
+## #365 — RQ1 — Vérifier les copies des conditions if et réconcilier les 89 sites
+
+89 sites et quatre case racines séparés. 17 tests de garde concordants en syntaxe, 20 partiels avec compléments, trois sites sans projection. Restent 122 identités sans lien exploitable dans les deux lots. Quatre tests ciblés et rejeu réussis, verrou vérifié, suite locale isolée 4 154 réussis et 10 ignorés faute de checkouts externes. Voir docs/rq1-363-365.md.
+Parent 04109d8fc94e8a9cee15814c02212383490cf017. CI, archives et certificat à suivre sur la PR.

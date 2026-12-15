@@ -49,3 +49,28 @@ def test_local_scalar_enum_requires_exact_alias_and_codes():
     values[0]["value"] = "1'b1"
     with pytest.raises(Unsupported):
         bind()
+
+
+def test_repeated_if_checks_each_copy_and_keeps_missing():
+    from rtlprep.rq_if_sites import guard_evidence
+
+    expr = dict(kind="UnaryOp", op="LogicalNot", operand=dict(kind="NamedValue", symbol="1 q"))
+    ast = dict(test=dict(conditions=[dict(expr=expr)]))
+    rows, views = {}, []
+    for i, branch in enumerate(["ifTrue", "ifFalse"]):
+        loc = dict(view="graph", pointer=f"/expressions/items/{i}")
+        rows[i] = dict(ast_path=f"/test/{branch}/expr", representation="represented", locators=[loc])
+        output = dict(kind="unary", operator="LogicalNot", operand=dict(kind="signal", name="q", path="t.q"))
+        views.append(dict(guards=[dict(kind="if", branch="else" if i else "then", expression=output)]))
+    graph = dict(expressions=dict(items=views))
+
+    def check():
+        return guard_evidence(ast, graph, rows, [(0, 0), (1, 0)], "/test", "/test/conditions/0/expr",
+                              lambda _: "t.q", {})
+
+    assert [v["status"] for v in check().values()] == ["match", "match"]
+    views[1]["guards"][0]["expression"]["operand"]["path"] = "other.q"
+    with pytest.raises(ValueError):
+        check()
+    rows[1]["representation"] = "omitted"
+    assert check()[1]["status"] == "missing"
