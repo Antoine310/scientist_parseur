@@ -1613,3 +1613,13 @@ Sept tests ciblés réussis. Conditions et RHS scalaires, un seul processus,
 un front positif, aucune concurrence interprocessus acceptée. Prochaine
 étape, confronter les transitions composées aux ports simulés.
 Parent 05fdfaefb66eb91a5c9c19fee330e8fa30c36e37. CI, archives et certificat à suivre sur la PR.
+
+## #316 — Vérifier la propagation intermodule sur deux fronts successifs
+
+Lot 2, PR31-EVENT-01. Oracle b9e1e48, Slang 12.1 et Verilator 5.040.
+64 essais, 320 observations concordantes dont 128 fronts montants.
+Sur 32 paires, 4 différences au premier front. Les 64 maintiens
+supplémentaires sont uniquement modélisés. Trois tests ciblés réussis,
+dont mutation du second front. Pas de conclusion sur les délais physiques
+ni sur le writer exécuté. Suite, contrôle formel local indépendant.
+Parent a449c2570b5b163d31ee0f143ddf117e8169fdab. CI, archives et certificat à suivre sur la PR.

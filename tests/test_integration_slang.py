@@ -607,3 +607,30 @@ def test_guarded_priority_and_missing_premises(tmp_path):
     transfer["paths"] *= 2
     with pytest.raises(ValueError, match="partition_not_unique"):
         step(transfer, controls(0), 0)
+
+
+def test_guard_chain_two_edge_controls(tmp_path):
+    from rtlprep.guarded_transfers import unroll
+    from scripts.check_chain_trace import OUTPUT, compare
+    from scripts.check_guard_table import controls, verify
+
+    transfer = verify(tmp_path / "chain")
+    with pytest.raises(ValueError, match="edge_budget"):
+        unroll(transfer, [], 0, OUTPUT)
+    with pytest.raises(ValueError, match="state_projection"):
+        unroll(transfer, [controls(0)], 0, "guard_chain.source")
+    trace = []
+    for n in range(64):
+        q = n >> 5
+        for phase in range(5):
+            word = (n & 31) ^ (31 if phase >= 3 else 0)
+            if phase in (1, 4):
+                if word >> 3 == 3:
+                    q = 1 - (word >> 1 & 1)
+                if word & 4:
+                    q = word & 1
+            trace.append(f"EDGE {n} {phase} {int(phase in (1, 4))} {word:05b} {q}\n")
+    raw = "".join(trace).encode()
+    assert compare(transfer, raw)["first_edge_pairs"]["changed_pairs"] == 4
+    with pytest.raises(ValueError, match="counterexample"):
+        compare(transfer, raw.replace(b"0 4 1 11111 1", b"0 4 1 11111 0", 1))

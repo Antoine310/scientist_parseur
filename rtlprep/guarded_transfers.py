@@ -71,3 +71,18 @@ def step(transfer, controls, state):
     scheduled = [evaluate(model["cones"][w["pin"]], values) for w in writes]
     return {"pre": state, "post": scheduled[-1] if scheduled else state, "path_index": path["path_index"],
             "scheduled": scheduled, "orders": [w["order"] for w in writes]}
+
+
+def unroll(transfer, controls_by_edge, initial_state, output):
+    """Propagate a single state bit across an ordered sequence of isolated edges."""
+    require(1 <= len(controls_by_edge) <= 256, "edge_budget")
+    model = transfer["model"]
+    cone = model["cones"].get(output)
+    require(cone is not None and cone["source"] == transfer["target"], "not_a_state_projection")
+    records, state = [], initial_state
+    for ordinal, controls in enumerate(controls_by_edge, start=1):
+        transition = step(transfer, controls, state)
+        state = transition["post"]
+        records.append({**transition, "edge": ordinal,
+                        "output": evaluate(cone, {transfer["target"]: state})})
+    return records

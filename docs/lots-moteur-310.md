@@ -68,3 +68,13 @@ override_i, source et alt. Attendre 32 choix alt dont 8 conflits,
 contrôles inversés, à partir de la sortie du premier. Observer également
 le front descendant intermédiaire. Aucun reset supposé, initialiser par
 une écriture explicite. Refuser les chemins non couverts par le contrat.
+
+### Contrôle temporel supplémentaire
+
+Conserver cinq échantillons par essai (avant front, après, après descente,
+après changement de données, après second front). Les paires ne différant
+que par source au premier front ont une différence observable sur quatre
+paires parmi 32. Au second front les contrôles sont inversés, ce qui
+interdit d'attribuer une différence à la seule donnée du premier front.
+Contrôler séparément le maintien en remplaçant seulement le deuxième jeu
+par cinq zéros dans le modèle, sans compter cette substitution comme simulée.

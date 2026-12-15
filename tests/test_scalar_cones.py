@@ -20,3 +20,11 @@ def test_composition_and_polarity_mutant():
     connect(drivers, "x", "z", False, "cycle")
     with pytest.raises(ValueError, match="cycle"):
         compose(drivers, set(), "z")
+
+
+def test_invalid_trace_phases():
+    from scripts.check_chain_trace import phases
+    for line in (b"EDGE 0 0 0 00000 x", b"EDGE 0 1 1 00000 0", b"EDGE 0 0 1 00000 0",
+                 b"EDGE 0 0 0 00001 0", b"EDGE 0 0 0 00000 0"):
+        with pytest.raises(ValueError):
+            phases(line)
