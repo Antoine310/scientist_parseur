@@ -379,6 +379,14 @@ jobs:
           name: rtlprep-event-observation
           if-no-files-found: error
           path: reports/event-observation/
+      - name: Validate word-arrays
+        run: |
+          python -m scripts.check_word_arrays reports/word-arrays
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-word-arrays
+          if-no-files-found: error
+          path: reports/word-arrays/
       - name: Transfer packed bit origins to the pinned CVA6 compressed decoder
         env:
           OBJCACHE: ''

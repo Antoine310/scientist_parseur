@@ -1563,4 +1563,14 @@ en présence d'un corps opaque. Les erreurs globales et le statut partial
 persistent. Portée limitée aux branches directes, sans garantie de reprise
 sous un second défaut imbriqué. PR127-GEN-ARRAY-01 et PR52-HIER-01
 restent ouvertes. Suite, mots vectoriels.
-Parent origin/rtlprep/event-observations. CI, archives et certificat à suivre sur la PR.
+Parent f4af1b2271781e784e82cffcbdc624f14ab4f9ac. CI, archives et certificat à suivre sur la PR.
+
+## #311 — Résoudre les mots vectoriels des tableaux dans les deux sens
+
+Lot 1, PR127-GEN-ARRAY-01. Deux configurations élaborées de array_words,
+12 chemins et 30 coordonnées confrontés aux sélections et alias XML
+Verilator 5.040. Deux découpages désalignés rejetés, leurs voisins conservés.
+70 tests ciblés réussis. Une seule entrée logique, mots descendants de
+largeur 2 à 64, bus parent depuis zéro. Index local et graphe indisponible
+restent distincts. Aucune généralisation aux agrégats. Suite, polarités.
+Parent 584b0f014a36ad44d5a83598ebebd18c90311ff0. CI, archives et certificat à suivre sur la PR.

@@ -561,3 +561,10 @@ def test_local_array_index_isolates_failed_siblings(tmp_path):
         assert bool(report["opaque_scopes"]) == opaque
         assert report["view_errors"]["graph"] == "index_unavailable"
         assert len(index["occurrence_pointers"]) == 22
+
+
+@pytest.mark.skipif(shutil.which("verilator") is None, reason="Verilator non installé")
+@pytest.mark.parametrize("width", (2, 3))
+def test_array_word_aliases(tmp_path, width):
+    from scripts.check_word_arrays import check
+    check(tmp_path / "words", width)
