@@ -1,5 +1,11 @@
 # RTLPrep — Point de reprise
 
+## Lot 7J — Essai public numéroté
+
+Base #426 certifiée dfc7605. [Contrat 7J](rq3-numbered.md) avant
+génération. Témoin A historique, 32 nouvelles demandes locales N/P
+prévues. Résultats et certification en attente. Aucun accès à 7E.
+
 ## 16 décembre 2026 — Lot 7I, grammaire et coordonnées
 
 Base #425 certifiée `6a7a2c3809b0c4bfe51840e40b0e532b27067be3`.
