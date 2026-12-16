@@ -1,5 +1,15 @@
 # RTLPrep — Point de reprise
 
+## Lot 7L — Transport portable
+
+Base #428 certifiée 48ad7fb. [Contrat](rq3-portable.md). CLI connectée,
+confinement Codex non qualifié. Gel d6d0dfd. Export unitaire,
+64/64 reçus de la sonde fixe, 12 appels MCP mutualisés et 48 restitutions
+D par passage. 73 tests ciblés réussis. Aucun appel de génération, dépense
+API ou accès 7E. À qualifier séparément sur un adaptateur réel avec
+restrictions vérifiables. Maintenir FUT-AGENT-01 et PR16-BENCH-01.
+Voir la PR pour la CI et le certificat du head final.
+
 ## Lot 7K — Canal agent
 
 Base #427 certifiée 110183e. [Protocole](rq3-agent-isolation.md).
