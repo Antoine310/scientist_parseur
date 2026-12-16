@@ -1,0 +1,28 @@
+RTLPrep 7M — Pilote manuel public
+
+1. Ouvrir la page HTML dans un navigateur local. Saisir le nom affiché
+   du modèle. Choisir une conversation temporaire vierge, sans outils,
+   instructions personnalisées ni fichiers. Si ces conditions sont
+   impossibles à respecter, arrêter et consigner la difficulté.
+2. Copier uniquement le message courant. Ne pas envoyer la page, le
+   journal, le ZIP, les résultats ni les autres messages. Une conversation
+   différente pour chaque exercice, sans reformulation ni relance.
+3. Coller la première réponse intégrale dans la page, y compris les
+   éventuelles balises Markdown. Choisir le statut approprié. Conserver
+   le préfixe en cas de troncature. Une réponse complète mais incorrecte
+   ou mal formée reste une réponse. Valider chaque essai une seule fois.
+4. Télécharger régulièrement le journal JSON. La page conserve les données
+   en mémoire seulement. Pour reprendre, charger le dernier journal dans
+   une page vierge. Un préfixe incomplet peut être évalué. Un exercice
+   absent reste dans le dénominateur. Le mécanisme vérifie l'ordre et les
+   identifiants des messages, sans authentifier les réponses ou leur auteur.
+5. Pour une correction différée, transmettre le journal à l'évaluateur.
+   Le contrôle hors ligne refuse les entrées en double ou permutées.
+   Les scores sont exploratoires. Les messages ne portent pas de nom
+   de bras mais leur contenu rend leur nature perceptible.
+
+Les fichiers texte numérotés de 01 à 48 contiennent les mêmes messages
+que la page. En l'absence de navigateur compatible, conserver séparément
+pour chaque numéro le nom du modèle, la réponse brute et le statut.
+La page HTML reste le moyen prévu pour produire le journal automatiquement.
+
