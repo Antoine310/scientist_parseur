@@ -1,0 +1,8 @@
+{
+  "abstentions": 8,
+  "families": 8,
+  "questions": 32,
+  "schema": "rq3_reserve_v1",
+  "sha256": "28a83b18bbbba2321f2cb19660ccddc9361f98988a871843d6e59bced702d117",
+  "transitions_per_simulator": 8192
+}
