@@ -1,0 +1,72 @@
+name: RTLPrep RQ3 public pilot
+run-name: RQ3-7P-${{ inputs.mode }}
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Check secret presence only, or authorize six generations after price review
+        type: choice
+        required: true
+        default: check
+        options:
+          - check
+          - pilot-110592000-nUSD
+
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: rq3-public-7p
+  cancel-in-progress: false
+
+jobs:
+  public-pilot:
+    if: >-
+      github.repository == 'Antoine310/scientist_parseur' &&
+      github.actor == 'Antoine310' && github.ref == 'refs/heads/main' &&
+      github.run_attempt == 1
+    environment: rtlprep-rq3
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check presence without contacting OpenAI
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          test -n "$OPENAI_API_KEY" || { echo "Missing OPENAI_API_KEY"; exit 1; }
+          echo "OPENAI_API_KEY available"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify public inputs and dispatch history
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          set -euo pipefail
+          if [[ "$MODE" == pilot-110592000-nUSD ]]; then
+            gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/rq3-pilot.yaml/runs?per_page=100" \
+              --jq '.workflow_runs[] | select(.display_title=="RQ3-7P-pilot-110592000-nUSD") | .id' > runs.txt
+            test "$(cat runs.txt)" = "$GITHUB_RUN_ID"
+          fi
+          for id in 17019296871 17019451528; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$id.zip"
+          done
+          python3 -S -m scripts.rq3_dispatch prepare
+      - name: Paid pilot only
+        if: inputs.mode == 'pilot-110592000-nUSD'
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python3 -S -m scripts.rq3_dispatch pilot
+      - name: Export public measurements offline
+        if: always() && inputs.mode == 'pilot-110592000-nUSD' && hashFiles('pilot-start.json') != ''
+        run: python3 -S -m scripts.rq3_dispatch export
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && inputs.mode == 'pilot-110592000-nUSD' && hashFiles('pilot-start.json') != ''
+        with:
+          name: public-rq3-7p-${{ github.run_id }}
+          path: |
+            pilot-start.json
+            public-results/*.json
+          if-no-files-found: error
+          retention-days: 30
