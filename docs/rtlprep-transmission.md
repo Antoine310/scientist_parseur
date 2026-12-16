@@ -1,5 +1,16 @@
 # RTLPrep — Point de reprise
 
+## 16 décembre 2026 — Lot 7H, diagnostic hors ligne
+
+Base #424 certifiée `1e3146bd978609ab1441a92100f314168430da56`.
+[Diagnostic et reprise](rq3-diagnostics.md). 34 tests ciblés réussis.
+Recompte séparé des 48 reçus publiés contre le RTL. Aucun décalage
+uniforme ne répare les 46 listes complètes. Dix contradictions historique
+inconnu / valeur 2, deux troncatures. Aucune nouvelle génération, aucun
+accès à 7E. Prochain contrôle proposé sur la grammaire de sortie avant
+nouvelle expérience. Conserver FUT-AGENT-01 et PR16-BENCH-01.
+Voir la PR pour la CI et le certificat du head final.
+
 ## 16 décembre 2026 — Lot 7G, calibration locale
 
 Base [#423 certifiée](https://github.com/Antoine310/scientist_parseur/pull/423#issuecomment-7754069836)
