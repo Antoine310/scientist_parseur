@@ -1,5 +1,11 @@
 # RTLPrep — Point de reprise
 
+## Lot 7L — Transport portable
+
+Base #428 certifiée 48ad7fb. [Contrat](rq3-portable.md). CLI connectée,
+confinement natif non qualifié. Répétition contrôlée en préparation
+sur le pilote public, sans génération.
+
 ## Lot 7K — Canal agent
 
 Base #427 certifiée 110183e. [Protocole](rq3-agent-isolation.md).
