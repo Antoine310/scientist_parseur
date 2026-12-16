@@ -1,5 +1,11 @@
 # RTLPrep — Point de reprise
 
+## Lot 7N — Banc API
+
+Base #430 certifiée 26725cf. [Contrat et oracle comptable](rq3-api.md).
+Répétition prévue avec fournisseur simulé uniquement. Aucun modèle réel,
+tarif ou plafond de dépense autorisé. Conserver la réserve 7E fermée.
+
 ## Lot 7M — Sonde CLI et pilote manuel
 
 Base #429 certifiée 6b81608. [Protocole](rq3-manual.md). Serveur
