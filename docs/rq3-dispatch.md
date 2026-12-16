@@ -6,6 +6,16 @@ déclenchements manuels. Les 50 jobs de CI en .yml restent inchangés.
 Aucun déclenchement sur push ou PR. GitHub exige la présence de ce
 workflow sur la branche par défaut avant son premier lancement.
 
+## Reprise unique après le 429 du 16 décembre
+
+Le [premier essai](https://github.com/Antoine310/scientist_parseur/actions/runs/49870322163)
+a échoué à la première génération Sol après comptage. Le mainteneur a
+signalé un solde initial nul, un rechargement et demandé un nouvel essai.
+Le sous-code initial et la consommation facturée restent inconnus.
+L'archive 17033267085 contient une réservation non vérifiée. Le contrôle
+de reprise vérifie son identité et son empreinte annoncée contre le
+[rapport initial](https://github.com/Antoine310/scientist_parseur/pull/433#issuecomment-7781160221).
+
 ## Avant utilisation
 
 - Réserver l'environnement GitHub `rtlprep-rq3` à main dans ses règles
@@ -23,11 +33,15 @@ workflow sur la branche par défaut avant son premier lancement.
   six générations au maximum, sans reprise automatique. Estimation haute
   conditionnelle de 0,110592 USD pour les générations. Aucun plafond bancaire.
   Une question publique w4-0-B, bras A/B/C pour Sol puis Terra.
-- Les relances GitHub sont exclues. Le premier lancement payant doit
-  être le seul visible dans l'historique du workflow, même en cas d'échec.
-  Ne pas supprimer cet historique. Cette protection dépend de sa rétention.
-  En cas d'interruption, rapprocher la consommation du compte avant toute
-  nouvelle décision. Aucun lancement des 45 autres messages par modèle.
+- Les relances GitHub restent exclues. Un seul nouveau déclenchement
+  manuel payant est prévu. Le contrôle exige exactement l'échec initial
+  et la reprise courante dans l'historique hors contrôles gratuits.
+  Conserver impérativement cet historique. Toute nouvelle tentative,
+  incohérence ou expiration du justificatif bloque les envois.
+  Le plafond de génération s'applique à cette nouvelle exécution.
+  En cas de nouveau 429, seuls les codes insufficient_quota et
+  rate_limit_exceeded peuvent être repris dans le diagnostic.
+  Aucun renvoi automatique ni lancement des 45 autres messages par modèle.
 
 ## Conservation et limites
 

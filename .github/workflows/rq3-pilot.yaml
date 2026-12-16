@@ -1,10 +1,10 @@
 name: RTLPrep RQ3 public pilot
-run-name: RQ3-7P-${{ inputs.mode }}
+run-name: RQ3-7P-retry-49870322163-${{ inputs.mode }}
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Check secret presence only, or authorize six generations after price review
+        description: Check only, or authorize one retry after run 49870322163
         type: choice
         required: true
         default: check
@@ -46,7 +46,9 @@ jobs:
           set -euo pipefail
           if [[ "$MODE" == pilot-110592000-nUSD ]]; then
             gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/rq3-pilot.yaml/runs?per_page=100" \
-              --jq '.workflow_runs[] | select(.display_title=="RQ3-7P-pilot-110592000-nUSD") | .id' > runs.txt
+              --jq '.workflow_runs[] | @json' > history.jsonl
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17033267085" > incident.json
+            python3 -S -m scripts.rq3_retry > runs.txt
             test "$(cat runs.txt)" = "$GITHUB_RUN_ID"
           fi
           for id in 17019296871 17019451528; do
