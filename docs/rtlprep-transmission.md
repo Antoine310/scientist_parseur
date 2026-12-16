@@ -1,5 +1,11 @@
 # RTLPrep — Point de reprise
 
+## Lot 7M — Sonde CLI et pilote manuel
+
+Base #429 certifiée 6b81608. [Protocole](rq3-manual.md). Serveur
+factice local, un outil résiduel observé. Préparation de 48 essais
+manuels publics A/B/C. Aucun envoi de question à un modèle.
+
 ## Lot 7L — Transport portable
 
 Base #428 certifiée 48ad7fb. [Contrat](rq3-portable.md). CLI connectée,
