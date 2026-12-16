@@ -1,5 +1,12 @@
 # RTLPrep — Point de reprise
 
+## Lot 7K — Canal agent
+
+Base #427 certifiée 110183e. [Protocole](rq3-agent-isolation.md).
+Lecture réussie du fichier témoin hors paquet par un sous-agent sans
+historique transmis. Canal partagé refusé pour l'aveugle. Préparation
+publique A/B/C/D en cours. Aucun essai modèle RTL ni accès à 7E.
+
 ## Lot 7J — Essai public numéroté
 
 Base #426 certifiée dfc7605. [Contrat et résultats 7J](rq3-numbered.md).
