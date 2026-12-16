@@ -1,5 +1,16 @@
 # RTLPrep — Point de reprise
 
+## Lot 7O — Sol et Terra
+
+Base #431 certifiée 35fe1d8. [Contrat synchrone](rq3-standard.md).
+Gel 0176279. 138 tests ciblés réussis dont 23 nouveaux. Répétition
+HTTP locale et relecture de 96 reçus factices, messages rapprochés
+de 7M, coûts simulés recalculés séparément. CI et archives à vérifier
+sur la PR. Aucun résultat de modèle. Avant le pilote public de six
+générations, revérifier accès et tarifs et obtenir un accord de dépense.
+Aucun appel payant autorisé. Conserver
+7E fermée et les résultats antérieurs.
+
 ## Lot 7N — Banc API
 
 Base #430 certifiée 26725cf. [Contrat et oracle comptable](rq3-api.md).
