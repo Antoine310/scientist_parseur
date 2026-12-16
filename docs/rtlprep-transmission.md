@@ -1,5 +1,15 @@
 # RTLPrep — Point de reprise
 
+## 16 décembre 2026 — Lot 7G, calibration locale
+
+Base [#423 certifiée](https://github.com/Antoine310/scientist_parseur/pull/423#issuecomment-7754069836)
+`32a88a7a2d04438d61abf6c226324f61e46806ed`. [Protocole](rq3-local.md)
+préenregistré au commit 8591121. 0,5B exclu après le 3/8 de #250.
+Poids 3B disponibles en mémoire temporaire et vérifiés. Serveur local
+b13072 sur socket Unix contrôlé avant génération. Huit longueurs d'entrée
+entre 57 et 83 tokens. Cinq tests du lanceur réussis. Calibration à venir.
+Aucun accès à la réserve 7E, aucun service payant ni fusion.
+
 ## 16 décembre 2026 — Lot 7F, répétition sans modèle
 
 Base [#422 certifiée](https://github.com/Antoine310/scientist_parseur/pull/422#issuecomment-7753415080)
