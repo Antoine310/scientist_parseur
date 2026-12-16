@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## 15 décembre 2026 — Lot 7, accès modèles
+
+Suite de #419 (`3840b8573d9ab75eafd9bc88cd58225805d5e335`), CI parente en cours lors de la rédaction.
+[Inventaire hors ligne](rq3-model-access.md) et huit tests ciblés réussis.
+Archive b13072 et poids Qwen Coder 0.5B vérifiés, 3B limité aux métadonnées.
+Aucun modèle qualifié pour l’évaluation finale. Aucun appel de génération.
+CI et contrôle d’archives à suivre sur cette PR. Prochaine étape 7D,
+notation indépendante des réponses, avant gel du corpus et toute inférence.
+
 ## 15 décembre 2026 — Lot 7C
 
 Base intégrée `46caa134e00ea9f50bb59f0e41407214f4a7de7f`. [Accès au pilote](rq3-access.md)
