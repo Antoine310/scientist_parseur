@@ -1,5 +1,16 @@
 # RTLPrep — Point de reprise
 
+## Lot 7M — Sonde CLI et pilote manuel
+
+Base #429 certifiée 6b81608. [Protocole](rq3-manual.md). Serveur
+factice local, profil renforcé avec request_user_input encore annoncé.
+Gel manuel 8c9ec75. 48 messages A/B/C, page opérateur et correcteur
+hors ligne préparés. 85 tests ciblés réussis. Relecture témoin des
+16 réponses A de 7G, aucune génération nouvelle. Chromium testé en
+mémoire après blocage de la navigation file://. Confinement réel,
+identité servie et coûts toujours inconnus. Préserver 7E, FUT-AGENT-01
+et PR16-BENCH-01. Voir la PR pour la CI et le certificat final.
+
 ## Lot 7L — Transport portable
 
 Base #428 certifiée 48ad7fb. [Contrat](rq3-portable.md). CLI connectée,
