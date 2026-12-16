@@ -15,10 +15,12 @@ from rtlprep.native_packets import build as packets
 from rtlprep.native_spans import project, assignment
 from rtlprep.operator_lookup import encode
 from rtlprep.pilot_conditions import CONDITIONS, verify
+from scripts.pilot_access import audit
 from scripts.rtlprep_pilot import generate
 
 
 async def replay(folder, manifest):
+    replies = []
     from mcp import Client, StdioServerParameters
     for name, args in (("delivery.json", ["rtlprep", "mcp", "--native-snapshot"]),
                        ("chains.json", ["rtlprep.native_packets"])):
@@ -28,6 +30,7 @@ async def replay(folder, manifest):
             if name == "delivery.json":
                 page = await client.call_tool("rtl_native_sites", dict(family="assignment"))
                 assert not page.is_error
+                sites = page.structured_content
                 rows = page.structured_content["items"]
                 assert len(rows) == 6 and all(r["status"] == "physical" for r in rows)
                 assert [r["operator"] for r in rows].count("<=") == 3
@@ -37,6 +40,7 @@ async def replay(folder, manifest):
                     page = await client.call_tool("rtl_native_chain", address)
                     assert not page.is_error
                     result = page.structured_content
+                    replies.append(result)
                     count += len(result["paths"])
                     for write in result["writes"]:
                         if write["lhs"] == ["q"] and write["rhs"] == ["result"]:
@@ -46,6 +50,7 @@ async def replay(folder, manifest):
                                 [(8, "no"), (10, "yes")], [(8, "no"), (11, "yes")])
                             guarded += 1
                 assert count == 2 and guarded == 1
+    print("ACCESS", encode(audit(folder, sites, replies)).decode())
 
 
 def build(root, dest, width, clear_last):
