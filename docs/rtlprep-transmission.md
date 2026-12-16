@@ -1,5 +1,16 @@
 # RTLPrep — Point de reprise
 
+## Lot 7P — Déclenchement manuel
+
+[Protocole](rq3-dispatch.md) sur #432 certifiée (2c7e80a,
+[CI 50/50](https://github.com/Antoine310/scientist_parseur/actions/runs/49835859340),
+[certificat](https://github.com/Antoine310/scientist_parseur/pull/432#issuecomment-7776924229)).
+Environnement rtlprep-rq3 trouvé, aucune restriction de branche observée.
+Liste des secrets inaccessible (403). 146 tests ciblés, actionlint et
+répétition synthétique réussis. CI de branche à contrôler. Pas de fusion,
+de dispatch réel ni de dépense. Après intégration, vérifier d'abord
+le mode check. Conserver les limites 7O et les dettes A–K.
+
 ## Lot 7O — Sol et Terra
 
 Base #431 certifiée 35fe1d8. [Contrat synchrone](rq3-standard.md).
