@@ -1,5 +1,17 @@
 # RTLPrep — Point de reprise
 
+## 16 décembre 2026 — Lot 7I, grammaire et coordonnées
+
+Base #425 certifiée `6a7a2c3809b0c4bfe51840e40b0e532b27067be3`.
+[Protocole, résultats et reprise](rq3-grammar-compact.md). 44 tests
+ciblés réussis. Sonde native locale sur 88 chaînes, null accepté 10/10
+au niveau caractère. Correspondances exactes avec des identifiants
+internes dans 16/16 B et 12/14 C, causalité inconnue. 16 paires N/P
+contrôlées contre le RTL. Aucun score modèle pour N/P. Prochaine étape
+proposée, figer les témoins et mesurer les tokens avant comparaison.
+Conserver FUT-AGENT-01, PR16-BENCH-01, réserve 7E et résultats 7G.
+Aucune inférence ni fusion. Voir la PR pour la CI et le certificat.
+
 ## 16 décembre 2026 — Lot 7H, diagnostic hors ligne
 
 Base #424 certifiée `1e3146bd978609ab1441a92100f314168430da56`.
