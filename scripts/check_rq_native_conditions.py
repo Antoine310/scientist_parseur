@@ -51,6 +51,7 @@ async def replay(folder, manifest):
                             guarded += 1
                 assert count == 2 and guarded == 1
     print("ACCESS", encode(audit(folder, sites, replies)).decode())
+    return [sites, *replies]
 
 
 def build(root, dest, width, clear_last):
