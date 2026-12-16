@@ -5,9 +5,15 @@
 Base [#423 certifiée](https://github.com/Antoine310/scientist_parseur/pull/423#issuecomment-7754069836)
 `32a88a7a2d04438d61abf6c226324f61e46806ed`. [Protocole](rq3-local.md)
 préenregistré au commit 8591121. 0,5B exclu après le 3/8 de #250.
-Poids 3B disponibles en mémoire temporaire et vérifiés. Serveur local
-b13072 sur socket Unix contrôlé avant génération. Huit longueurs d'entrée
-entre 57 et 83 tokens. Cinq tests du lanceur réussis. Calibration à venir.
+Lanceur f55bf35. [#424 et reçus](https://github.com/Antoine310/scientist_parseur/pull/424#issuecomment-7754383938).
+Qwen2.5-Coder-3B Q4_K_M local b13072 qualifié 8/8. Bloc public BCA
+terminé, 48 essais, 46 évaluables, deux troncatures C. A/B/C donnent
+4/0/2 réponses exactes sur 16 et zéro succès conjoint. 77 551 tokens
+hors calibration. Recompte séparé des sorties et des lignes, 52 tests
+ciblés réussis. Serveur de confiance avec restriction réseau uniquement.
+Pour 7H examiner les citations hors fichier et les abstentions manquées
+sans modifier les oracles. Conserver les dettes FUT-AGENT-01 et PR16-BENCH-01.
+CI et certificat à consulter sur la PR pour le SHA final.
 Aucun accès à la réserve 7E, aucun service payant ni fusion.
 
 ## 16 décembre 2026 — Lot 7F, répétition sans modèle
