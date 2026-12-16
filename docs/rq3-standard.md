@@ -45,3 +45,45 @@ Ces bornes supposent le respect des limites, des tarifs et du profil
 par le service. Hors coûts éventuels du comptage, change, frais annexes
 et construction RTLPrep. Une vérification postérieure ne peut annuler
 une dépense. Revérifier modèle, tarif, cache et accès avant tout envoi réel.
+
+## Reproduction hors ligne
+
+Depuis la racine, avec les archives publiques décompressées dans
+`conditions` et `pilot`, choisir un nouveau répertoire de répétition.
+
+```bash
+python -m scripts.rehearse_rq3_standard conditions repetition
+for model in gpt-6.2-sol gpt-6.1-terra
+do
+  python -m scripts.rq3_standard quote "$model"
+  python -m scripts.rq3_standard audit-mock "$model" --conditions conditions --campaign "repetition/$model" --oracle pilot
+done
+```
+
+138 tests ciblés réussis dont 23 nouveaux. Sur la boucle locale,
+96 comptages et 96 générations synthétiques en deux phases par modèle
+(3 puis 45). Relecture des deux journaux, comparaison des entrées au
+support 7M et recalcul séparé des montants pour 1 000 tokens d'entrée,
+100 de sortie dont 40 de raisonnement par réponse. Totaux fictifs
+de 0,144 USD pour Sol et 0,072 USD pour Terra. Réponses volontairement
+hors schéma scientifique. Aucun score de modèle ni coût réel mesuré.
+
+## Conditions d'une exécution réelle ultérieure
+
+Après accord explicite seulement, injecter OPENAI_API_KEY par variable
+d'environnement privée. Ne jamais déposer de clé dans le dépôt ou le chat.
+Garder un dossier neuf par modèle, séparé des simulations. Les modes
+`pilot` et `continue` de scripts.rq3_standard prennent le modèle,
+`--conditions`, `--campaign` et `--authorize-nusd` égal au montant exact
+de la phase fourni par `quote`. Le journal réserve la capacité totale,
+mais le pilote limite les envois aux trois premiers. Avant toute suite,
+relire les reçus hors ligne avec `audit` et `--oracle pilot`, vérifier les
+compteurs et obtenir une autorisation distincte pour le total incluant
+le pilote. La reprise requiert au moins trois reçus valides et conserve
+les messages déjà traités.
+
+Chaque génération est précédée d'un comptage. Pas de redirection ni de
+renvoi automatique. En cas d'incertitude sur un envoi, conserver le journal
+et rapprocher les consommations du compte avant toute décision. Un champ
+d'écriture de cache absent reste inconnu. Compatibilité du schéma réel,
+disponibilité des modèles et facturation restent à vérifier.
