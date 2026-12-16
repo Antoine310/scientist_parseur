@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>RTLPrep · Pilote manuel 7M</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px 18px 45px;max-width:860px;background:#f4f6fb;color:#142744;font:16px/1.5 system-ui}
+header,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:1.55rem;margin:0}h2{font-size:1.12rem;margin:0}p{margin:8px 0}
+section{padding:18px;margin:16px 0;border:1px solid #d5deed;background:white;border-radius:12px}
+input,textarea,select,button,.file{font:inherit;border:1px solid #bcc8dd;border-radius:7px;padding:8px;background:white;color:inherit;max-width:100%}
+textarea{margin-top:10px;width:100%;font:14px/1.45 monospace;overflow-wrap:anywhere;resize:vertical}
+button,.file{cursor:pointer;font-weight:600}button.primary{background:#124a87;color:white;border:1px solid #124a87}
+button:disabled{opacity:.55;cursor:default}#notice{color:#804000;font-weight:600}progress{width:100%;accent-color:#147667}
+small{color:#41536a}#step{font-weight:bold;color:#126557}
+</style>
+<header><h1>RTLPrep · Pilote manuel</h1><span id="step"></span></header>
+<progress id="progress" max="48" value="0"></progress>
+<p>Ouvrez une nouvelle conversation temporaire sans outils ni fichiers pour chaque essai.
+Utilisez le même modèle. Copiez uniquement le message courant. Ne partagez jamais cette page avec le modèle.</p>
+<section class="bar"><label>Modèle affiché <input id="model" maxlength="120" placeholder="Nom exact à l’écran"></label>
+<label class="file">Reprendre un journal<input type="file" id="resume" accept=".json" hidden></label></section>
+<div id="active">
+<section><div class="bar"><h2>1 · Envoyer le message</h2><button id="copy">Copier le message</button></div>
+<textarea id="prompt" readonly rows="8" aria-label="Message à transmettre"></textarea></section>
+<section><div class="bar"><h2>2 · Conserver le premier résultat</h2>
+<select id="status" aria-label="Statut"><option value="response">Réponse obtenue</option><option value="service_refusal">Refus</option><option value="budget_exceeded">Sortie tronquée</option><option value="timeout">Délai dépassé</option><option value="integration_error">Erreur technique</option></select></div>
+<textarea id="raw" rows="5" aria-label="Réponse brute" placeholder="Collez la réponse complète sans la corriger, même si le format est incorrect."></textarea>
+<button id="record" class="primary">Enregistrer et passer à la suite</button></section>
+</div>
+<p id="notice" role="status"></p>
+<div class="bar"><button id="save">Télécharger le journal</button><small>La correction se fait séparément.</small></div>
+<p>Les données restent en mémoire dans cet onglet. Téléchargez le journal avant de fermer ou de recharger la page. Un journal partiel est accepté.</p>
+<script>
+"use strict";
+const trials=__TRIAL_DATA__;
+const el=id=>document.getElementById(id);
+let log={schema:"rq3_manual_v1",model:"",entries:[]},dirty=false;
+function tell(s){el("notice").textContent=s}
+function show(){
+ const n=log.entries.length;
+ el("progress").value=n;
+ el("step").textContent=n===48?"48 essais enregistrés":"Essai "+(n+1)+" / 48";
+ el("active").hidden=n===48;
+ el("prompt").value=n<48?trials[n].text:"";
+ el("model").disabled=n>0;
+ el("resume").disabled=n>0;
+ el("save").disabled=n===0;
+ el("raw").value="";el("status").value="response";
+}
+el("copy").onclick=async()=>{
+ const p=el("prompt");
+ try{await navigator.clipboard.writeText(p.value);tell("Message copié.")}
+ catch{p.select();tell("Message sélectionné. Copiez-le avec Ctrl+C ou Cmd+C.")}
+};
+el("record").onclick=()=>{
+ const model=el("model").value.trim(),raw=el("raw").value,status=el("status").value;
+ if(!model || (status==="response"&&!raw.trim()) || raw.length>65536)return tell("Vérifiez le modèle, le statut et la réponse (65 536 caractères maximum).");
+ log.model=model;
+ log.entries.push({id:trials[log.entries.length].id,status,raw});
+ dirty=true;show();tell("Essai conservé. Téléchargez le journal pour le sauvegarder.");
+};
+el("save").onclick=()=>{
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(log)],{type:"application/json"}));
+ a.download="RTLPrep-7M-"+log.entries.length+".json";a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),10000);dirty=false;tell("Vérifiez le téléchargement avant de fermer.");
+};
+el("resume").onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+  if(log.entries.length||el("raw").value||file.size>20000000)throw Error();
+  const data=JSON.parse(await file.text());
+  const ok=Object.keys(data).sort().join()==="entries,model,schema"&&data.schema===log.schema&&
+   typeof data.model==="string"&&data.model.trim()&&data.model.length<=120&&
+   Array.isArray(data.entries)&&data.entries.length<=48&&data.entries.every((r,i)=>
+   Object.keys(r).sort().join()==="id,raw,status"&&r.id===trials[i].id&&
+   Array.from(el("status").options).some(o=>o.value===r.status)&&typeof r.raw==="string"&&
+   r.raw.length<=65536&&(r.status!=="response"||r.raw.trim()));
+  if(!ok||log.entries.length||el("raw").value)throw Error();
+  log=data;el("model").value=log.model;show();tell("Journal chargé.");
+ }catch{tell("Reprise refusée. Vérifiez le fichier et utilisez une page vierge.")}
+ e.target.value="";
+};
+window.onbeforeunload=e=>{if(dirty||el("raw").value){e.preventDefault();e.returnValue=""}};
+show();
+</script></html>
