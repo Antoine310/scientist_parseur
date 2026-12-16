@@ -2,9 +2,15 @@
 
 ## Lot 7J — Essai public numéroté
 
-Base #426 certifiée dfc7605. [Contrat 7J](rq3-numbered.md) avant
-génération. Témoin A historique, 32 nouvelles demandes locales N/P
-prévues. Résultats et certification en attente. Aucun accès à 7E.
+Base #426 certifiée dfc7605. [Contrat et résultats 7J](rq3-numbered.md).
+Gel f92cf6a, lanceur 75449e9. [Reçus #427](https://github.com/Antoine310/scientist_parseur/pull/427#issuecomment-7767470690).
+A historique vérifié et 32 générations locales N/P terminées. 49 tests
+ciblés réussis. Mêmes 4/16 valeurs exactes, 0/16 conjoint par bras.
+Huit réponses N refusées par 7D malgré acceptation grammaticale.
+Recompte indépendant du correcteur et sonde native sur 32 sorties.
+Étudier le contrat de sortie sans réviser les notes. Conserver les dettes
+A–K, FUT-AGENT-01 et PR16-BENCH-01. Aucun accès à 7E, dépense API
+ou fusion. Voir la PR pour la CI et le certificat du head final.
 
 ## 16 décembre 2026 — Lot 7I, grammaire et coordonnées
 

@@ -33,3 +33,39 @@ def test_refuse_gap(tmp_path):
     (tmp_path/"b").mkdir()
     with pytest.raises(ValueError, match="non-prefix"):
         run.completed(tmp_path, bodies)
+
+
+def test_paired_results_keep_truncation_and_missing():
+    import json
+    from scripts.audit_rq3_numbered import evaluate
+
+    ref = dict(value=None, cause="unknown_history", load_trace=None, writes=[], lines=5, evidence=[3])
+    records = {}
+    for arm in "ANP":
+        answer = dict(value=None, cause="unknown_history", load_trace=None, writes=[],
+                      citations=[3, 10] if arm == "A" else [3])
+        choice = dict(finish_reason="length" if arm == "P" else "stop",
+                      message=dict(content=json.dumps(answer)))
+        response = dict(choices=[choice], id=arm, usage=dict(completion_tokens=10))
+        records["w4-1-D-"+arm] = dict(response=response, token_count=12, latency_ns=100)
+    refs = {("w4-1", "D"): ref}
+    report = evaluate(records, refs)
+    assert report["conditions"]["A"]["outside_file"] == 1
+    assert report["conditions"]["N"]["justified_abstentions"] == 1
+    assert report["conditions"]["P"]["statuses"] == {"budget_exceeded": 1}
+    assert report["paired"]["AN"]["joint"] == {"N": 1}
+    assert report["paired"]["AN"]["answer_exact"] == {"AN": 1}
+    assert report["paired"]["NP"]["answer_exact"] == {"N": 1}
+    records["w4-1-D-P"]["response"]["id"] = "A"
+    with pytest.raises(ValueError, match="duplicate response"):
+        evaluate(records, refs)
+    records.pop("w4-1-D-P")
+    with pytest.raises(ValueError, match="trial set"):
+        evaluate(records, refs)
+
+
+def test_long_trace_is_a_schema_failure_even_with_right_value():
+    from scripts.score_rq3_pilot import grade
+
+    raw = '{"cause":"load","value":5,"writes":[],"citations":[1],"load_trace":[1,2,3,4]}'
+    assert grade(raw, {"value": 5}) == {"status": "invalid_schema"}
