@@ -1,5 +1,16 @@
 # RTLPrep — Point de reprise
 
+## Lot 7N — Banc API
+
+Base #430 certifiée 26725cf. [Contrat et oracle comptable](rq3-api.md).
+Gel 3306102. Répétition hors réseau complète, 7 puis 41 demandes
+synthétiques, 48 reçus distincts. Recompte SQLite contre la page 7M.
+115 tests ciblés réussis, dont 30 du banc API. Aucun modèle réel,
+tarif ou plafond de dépense autorisé. Aucun appel de génération. Vérifier
+ensuite le modèle, ses limites, le transport HTTP et la tarification avant
+activation. Conserver 7E fermée, FUT-AGENT-01 et PR16-BENCH-01.
+Voir la PR pour la CI et le certificat du head final.
+
 ## Lot 7M — Sonde CLI et pilote manuel
 
 Base #429 certifiée 6b81608. [Protocole](rq3-manual.md). Serveur
