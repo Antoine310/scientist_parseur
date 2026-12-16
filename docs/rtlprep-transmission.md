@@ -4,8 +4,13 @@
 
 Base #427 certifiée 110183e. [Protocole](rq3-agent-isolation.md).
 Lecture réussie du fichier témoin hors paquet par un sous-agent sans
-historique transmis. Canal partagé refusé pour l'aveugle. Préparation
-publique A/B/C/D en cours. Aucun essai modèle RTL ni accès à 7E.
+historique transmis. Canal partagé refusé pour l'aveugle. Contrat 856b1ef.
+64 messages publics A/B/C/D préparés. 59 tests ciblés, 12 appels MCP
+de contrôle et 2 105 344 comparaisons binaires Python réussis. B dépasse
+A de 37,6 % en octets. Aucun essai modèle RTL ni accès à 7E. Révision
+servie, coût, isolation et routage interactif restent à qualifier.
+Conserver FUT-AGENT-01, PR16-BENCH-01 et la portée locale du gabarit.
+Voir la PR pour la CI et le certificat du head final.
 
 ## Lot 7J — Essai public numéroté
 
