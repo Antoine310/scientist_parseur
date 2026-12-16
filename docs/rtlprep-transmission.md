@@ -1,5 +1,11 @@
 # RTLPrep — Point de reprise
 
+## Lot 7O — Sol et Terra
+
+Base #431 certifiée 35fe1d8. [Contrat synchrone](rq3-standard.md).
+Répétition HTTP locale prévue. Aucun appel payant autorisé. Conserver
+7E fermée et les résultats antérieurs.
+
 ## Lot 7N — Banc API
 
 Base #430 certifiée 26725cf. [Contrat et oracle comptable](rq3-api.md).
