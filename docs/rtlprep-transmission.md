@@ -1,5 +1,18 @@
 # RTLPrep — Point de reprise
 
+## Q9 — Contexte partagé réversible
+
+Base [#448 certifiée](https://github.com/Antoine310/scientist_parseur/pull/448#issuecomment-7818614844).
+Branche rtlprep/q-shared-context. [Contrat et mesures](objectif-8-contexte-partage.md).
+Premiers tests et protocole en 54bcbe5. 52 tests ciblés réussis, suite
+locale 4 576 réussis et 10 ignorés, actionlint réussi. Deux exports
+identiques hors durées. Reconstruction exacte des 16 C et 16 R.
+D réduit de 25,8 % les entrées de C et reste plus volumineux que T.
+CI et certification à suivre sur la PR. Aucune inférence. Étudier
+ensuite la redondance des faits entre chemins et sorties sans perdre
+les identités locales, en préservant les témoins et la RQ4 différée.
+
+
 ## Q8 — Projection du contrôle à front unique
 
 Base [#447 certifiée](https://github.com/Antoine310/scientist_parseur/pull/447#issuecomment-7817139996).

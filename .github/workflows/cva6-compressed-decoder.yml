@@ -1346,6 +1346,17 @@ jobs:
           name: rtlprep-rq-q8-single-edge
           if-no-files-found: error
           path: reports/rq-q8-single-edge/
+      - name: Reconstruct Q8 messages from Q9 shared context
+        run: |
+          timeout 45 python -m pytest -q tests/test_shared_context.py
+          export PYTHONPATH="$RUNNER_TEMP/cost-python:${PYTHONPATH:-}"
+          timeout 45 python -m scripts.q9_shared_context reports/rq-q8-single-edge reports/rq-q9-shared "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz"
+          timeout 45 python -m scripts.audit_q9_shared_context reports/rq-q8-single-edge reports/rq-q9-shared "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-q9-shared
+          if-no-files-found: error
+          path: reports/rq-q9-shared/
       - name: Compare CVA6 sibling port context offline
         env:
           PYTHONHASHSEED: "0"
