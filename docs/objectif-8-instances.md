@@ -61,3 +61,26 @@ avec Slang. L'archive rtlprep-rq-o8-inverse ne conserve que les champs
 portables contrôlés et les empreintes des RTL. Deux puis trois occurrences
 actives, une puis deux coordonnées, conformes à l'oracle. Le test négatif
 de changement de profil interdit la reprise entre ces deux index.
+
+## B2 — Ancêtres d'une occurrence
+
+`rtlprep.inverse_hierarchy.structural_impact(index, module, depth=8)`
+suit les parents actifs sur 1 à 128 niveaux. Chaque relation livre
+l'origine, l'enfant, son ancrage disponible, l'ancêtre, la distance et
+la frontière. Le tri est par origine puis distance. La profondeur mesure
+des liens entre instances, sans compter les scopes generate.
+
+- `root` indique la racine atteinte, `continues` une relation suivante dans
+  le parcours et `depth_limit` un parent encore à explorer.
+- `known` compte les relations dans la profondeur demandée. Deux origines
+  qui atteignent la même racine donnent deux témoins. `distinct_ancestors`
+  ne compte cette racine qu'une fois. `depth_frontiers` compte les branches
+  coupées par la profondeur, indépendamment de la pagination.
+- La fin des pages peut donc laisser des branches ouvertes. Pour approfondir,
+  refaire la requête depuis zéro avec une profondeur supérieure. Une racine
+  indexée et un module inconnu ont zéro lien mais des statuts distincts.
+
+`python -m scripts.check_structural_impact` retrouve les quatre ensembles
+de l'oracle et les lignes de chaque traversée sur les deux profils.
+L'impact est limité à la contenance hiérarchique. Les imports, includes,
+effets fonctionnels, temps et domaines d'horloge ne sont pas analysés ici.
