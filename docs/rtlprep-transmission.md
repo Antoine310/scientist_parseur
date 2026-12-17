@@ -1,5 +1,16 @@
 # RTLPrep — Point de reprise
 
+## Lot 7S — Benchmark CVA6 à six niveaux
+
+Base #436 certifiée [50/50](https://github.com/Antoine310/scientist_parseur/pull/436#issuecomment-7802341877).
+[Contrat, coûts et reproduction](rq3-cva6-halt.md) gel initial 020874e.
+Douze questions, trois vues, deux modèles proposés. 197 tests ciblés
+réussis après correction du marqueur de test « unique » également
+présent dans « uniquement ». Actionlint et douze observations Verilator
+locales réussies. CI à contrôler sur la PR. Aucun appel de modèle.
+Prévoir un profil de comptage adapté avant envoi. Réserve 7E fermée.
+Le bras R inclut un complément manuel de gardes temporelles.
+
 ## Lot 7R — Entrée, sortie et total entre modules
 
 #435 fusionnée sur c1578f0, [résultats 7Q](https://github.com/Antoine310/scientist_parseur/pull/435#issuecomment-7791341046).
