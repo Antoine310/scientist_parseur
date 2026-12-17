@@ -1386,3 +1386,6 @@ Les identifiants ci-dessous complètent les dettes historiques.
 - [x] **O8-B2** — [Impact structurel potentiel](objectif-8-instances.md)
   par contenance active. Les dépendances de packages, includes et paramètres
   restent hors de ce calcul. Ne pas étendre le résultat à une influence.
+- [x] **O8-B3** — [Parité Python, CLI et MCP](objectif-8-instances.md) sur
+  deux profils. O8-B reste partiel pour la couverture des autres familles
+  et la généralisation CPU. Reprendre O8-C-INV avant les résumés.

@@ -84,3 +84,41 @@ des liens entre instances, sans compter les scopes generate.
 de l'oracle et les lignes de chaque traversée sur les deux profils.
 L'impact est limité à la contenance hiérarchique. Les imports, includes,
 effets fonctionnels, temps et domaines d'horloge ne sont pas analysés ici.
+
+## B3 — Accès Python, CLI et MCP
+
+Depuis la racine avec Slang 12.1, préparer une fois l'index puis interroger
+sa copie en lecture seule. La commande impact décrit uniquement la hiérarchie.
+
+```sh
+python -m rtlprep index benchmarks/o8a/design.json --out reports/o8
+python -m rtlprep query reports/o8/rtl_index.json instances-of store_bit
+python -m rtlprep query reports/o8/rtl_index.json impact store_bit --depth 2 --limit 1
+```
+
+Le premier lien de la dernière commande relie audit_top.a.cell_i à
+audit_top.a. Pour obtenir le suivant, ajouter `--offset 1 --snapshot SHA`
+en remplaçant SHA par snapshot_sha256. L'empreinte fixe l'index, sans
+lier le nom ni la profondeur. Garder la même requête pour parcourir
+une suite de pages. Un changement de vue repart de la première page.
+
+En MCP utiliser le même index avec `python -m rtlprep mcp --index reports/o8/rtl_index.json`.
+Appel de `rtl_module` pour la première page de la même requête.
+
+```json
+{"name":"store_bit","view":"impact","depth":2,"limit":1}
+```
+
+La vue `instances` correspond à instances-of, sans depth. La vue
+`summary` par défaut préserve le contrat historique. Le client fournit
+offset et snapshot_sha256 pour continuer les deux nouvelles vues. Aucun
+chemin de fichier ou outil EDA additionnel n'est exposé par cet appel.
+En Python, utiliser instances_of ou structural_impact sur l'index chargé.
+
+`python -m scripts.check_inverse_interfaces` compare le JSON canonique
+des trois interfaces, avec un serveur stdio et le SDK MCP. Deux profils,
+deux vues et trois noms (store_bit, audit_top, ghost), à une ligne par page.
+Les profils donnent 10 puis 12 réponses comparées, y compris les résultats
+vides. Quatre refus d'empreinte sont contrôlés par la CLI et MCP et deux
+refus de profondeur par MCP. Le SDK journalise ces erreurs attendues.
+Ces mesures ne quantifient pas le coût d'un agent ou sa compréhension.

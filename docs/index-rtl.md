@@ -276,3 +276,9 @@ Ce contrat concerne les boucles nommées contenant une
 instance active. Les boucles sans instance et la prise en
 charge de `InstanceArray` restent au périmètre historique.
 [Contrat et validation indépendante](completude-rtl-pr298-303.md#298--première-identité-de-boucle-generate)
+
+## Consultation inverse
+
+Les commandes `query INDEX instances-of MODULE` et
+`query INDEX impact MODULE` exploitent les occurrences actives de cet
+index v1. Voir [contrat, exemples et limites](objectif-8-instances.md).

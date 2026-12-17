@@ -6,7 +6,7 @@ L'opérateur sélectionne explicitement les artefacts au démarrage.
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from .mcp_data import ReadOnlyRtl
 
@@ -38,9 +38,15 @@ def create_server(snapshot: ReadOnlyRtl):
         return snapshot.instances(limit, offset)
 
     @server.tool(structured_output=True)
-    def rtl_module(name: str, limit: int = 50, offset: int = 0) -> dict[str, Any]:
-        """Afficher la définition et les occurrences d'un module."""
-        return snapshot.module(name, limit, offset)
+    def rtl_module(name: str, limit: int = 50, offset: int = 0,
+                   view: Literal["summary", "instances", "impact"] = "summary",
+                   depth: int | None = None, snapshot_sha256: str | None = None) -> dict[str, Any]:
+        """Module exact. instances montre les occurrences actives, impact leurs ancêtres
+        (depth 1–128, défaut 8), sans effet fonctionnel déduit. Pour ces deux vues,
+        reprendre avec next_offset comme offset et le même snapshot_sha256.
+        """
+        return snapshot.module(name, limit, offset, view=view, depth=depth,
+                               snapshot_sha256=snapshot_sha256)
 
     @server.tool(structured_output=True)
     def rtl_instance(path: str) -> dict[str, Any]:

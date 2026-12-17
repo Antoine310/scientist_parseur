@@ -1373,6 +1373,7 @@ jobs:
           mkdir -p reports/rq-o8-inverse
           timeout 60 python -m scripts.check_inverse_hierarchy >reports/rq-o8-inverse/instances.json
           timeout 60 python -m scripts.check_structural_impact >reports/rq-o8-inverse/impact.json
+          timeout 90 python -m scripts.check_inverse_interfaces >reports/rq-o8-inverse/interfaces.json
       - uses: actions/upload-artifact@v4
         with:
           name: rtlprep-rq-o8-inverse
