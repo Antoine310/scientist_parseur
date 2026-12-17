@@ -1344,3 +1344,9 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 Dettes liées `PR35-CVA6-01`, `FUT-CVA6-01`, `PR27-IMPORT-01`,
 `PR123-PERF-OBS-01` et `PR145-PERF-OBS-01`.
 [Contrat, mesures et limites](cva6-core-native-elaboration.md).
+
+## Piste différée — Objectif 9 et RQ4
+
+[Évaluer la pertinence d'un aiguillage entre représentations](objectif-9-aiguillage.md)
+après les comparaisons de l'objectif 8. Aucun développement d'aiguillage
+engagé. Conserver les cas où le RTL brut l'emporte et les résultats nuls.
