@@ -1,5 +1,20 @@
 # RTLPrep — Point de reprise
 
+## O8-A — Audit des fonctions de consultation
+
+Base [#450 certifiée](https://github.com/Antoine310/scientist_parseur/pull/450#issuecomment-7820596035)
+au SHA 02288ed6a4f44fad34b31dcfd48535c7e8025be8. Branche rtlprep/o8-audit.
+[Oracle 0a6921c, observations et reproduction](objectif-8-audit.md).
+Les deux profils de store_bit distinguent sites et instances. Deux passages
+locaux RTLPrep et hdl-kgraph identiques. HDLxGraph limité à une méthode
+isolée et à la lecture de sources, Neo4j et Mill absents. Actionlint et
+41 tests ciblés réussis. Suite locale 4 583 réussis, 10 ignorés.
+CI et archives à consulter sur la PR. Aucun appel de modèle, simulation
+dynamique, preuve ou fusion. Suite O8-B, consultation inverse avec
+provenance et impact potentiel. Voir les trois dettes du backlog.
+O8-F et O8-I restent ouverts, RQ4 différée.
+
+
 ## Reprise après #449 — Objectifs 8 et 9
 
 Base [#449 certifiée avant fusion](https://github.com/Antoine310/scientist_parseur/pull/449#issuecomment-7819285493)
