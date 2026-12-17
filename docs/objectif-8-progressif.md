@@ -39,3 +39,11 @@ Le complément V6 historique coûte 680 tokens requête et réponse comprises.
 Mesurer toute nouvelle stratégie avec les coûts des tentatives, sans
 supposer que le client sait quel fait manque. Les bras ciblés à l'aide
 de l'oracle doivent être identifiés comme tels. Reporter les surcoûts.
+
+## #459 · O8-D1 — Liens de décision
+
+Base #458 ed2a9a6ed9a8aebca7b067a14fa91469fe3be3a6. Sur trois profils, sept résumés retrouvent les sept décisions C2 et leurs 18 chemins à l’identique. Trois absences locales sans référence. Le condensat lie cible, profil, manifeste et rapport. Il ne garantit ni autorisation ni exhaustivité du rapport.
+
+Validation locale, actionlint et pytest (4664 passed, 10 skipped in 17.40s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Vérifier les lignes RTL et les ancres refusées.

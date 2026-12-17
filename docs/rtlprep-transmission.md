@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #459 · O8-D1 — Liens de décision
+
+Base #458 ed2a9a6ed9a8aebca7b067a14fa91469fe3be3a6. Sur trois profils, sept résumés retrouvent les sept décisions C2 et leurs 18 chemins à l’identique. Trois absences locales sans référence. Le condensat lie cible, profil, manifeste et rapport. Il ne garantit ni autorisation ni exhaustivité du rapport.
+
+Validation locale, actionlint et pytest (4664 passed, 10 skipped in 17.40s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Vérifier les lignes RTL et les ancres refusées.
+
+
 ## O8-C4 — Audit et simulation du résumé
 
 Base [#457](https://github.com/Antoine310/scientist_parseur/pull/457)
