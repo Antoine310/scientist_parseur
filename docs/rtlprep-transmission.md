@@ -1,4 +1,18 @@
 # RTLPrep — Point de reprise
+## Q6 — Fidélité par question
+
+Base [#445 certifiée](https://github.com/Antoine310/scientist_parseur/pull/445#issuecomment-7814527250)
+718c14b28de84b0accc3a9a0f5e1947e26863277. [Contrat et résultats](objectif-8-fidelite.md)
+gel f294ae9 et extension exploratoire 370888b. Témoins complets pour
+11/12 questions en intégral, 7/12 à 2 048 et 11/12 à 8 192. La lecture
+terminale V6 manque même en intégral. Un appel direct la retrouve pour
+680 tokens de plus. Ne pas l'intégrer rétroactivement au score. Actionlint,
+338 tests ciblés réussis, suite locale complète à 4 526 réussis et 10 ignorés.
+Deux productions déterministes identiques, durées séparées. PYTHONPATH
+local rétabli pour le lexer épinglé après un échec d'import. CI et archives
+à consulter dans le certificat. Aucune nouvelle inférence, simulation ou
+preuve formelle. Suite, préparer un benchmark indépendant, distinguer
+lecture terminale, choix de l'outil, omission et raisonnement du modèle.
 ## Q5 — Consultation progressive sous plafond
 
 Base [#444 certifiée](https://github.com/Antoine310/scientist_parseur/pull/444#issuecomment-7812646610)
