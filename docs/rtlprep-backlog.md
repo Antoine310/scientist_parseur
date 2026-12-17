@@ -1379,3 +1379,7 @@ Les identifiants ci-dessous complètent les dettes historiques.
   signe, valeur par défaut et surcharge, conserver le témoin antérieur.
 - [ ] **O8-D-LIMIT** — Distinguer feuille, arrêt par plafond, cycle et
   branche non livrée. Vérifier les continuations avec un oracle indépendant.
+
+- [x] **O8-B1** — [Recherche inverse](objectif-8-instances.md) par nom
+  sur index v1. Sites syntaxiques inactifs non recensés, variantes par
+  paramètres non distinguées par le nom seul. Restent ancêtres et interfaces.

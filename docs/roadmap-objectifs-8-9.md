@@ -160,6 +160,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | [#449](https://github.com/Antoine310/scientist_parseur/pull/449#issuecomment-7819285493) | Partager les métadonnées identiques | Tester la lisibilité et comparer le coût d'accès aux faits. |
 | Révision après #449 | Prioriser O8-A et la consultation avant de poursuivre O8-E | Conserver les deux pistes. La comparaison externe et l'indexation restent ouvertes. |
 | [O8-A](objectif-8-audit.md) | Distinguer sites et instances dans O8-B | Deux comptes égaux cachent des identités différentes. Garder O8-C-INV et O8-D-LIMIT. |
+| B1 · [occurrences](objectif-8-instances.md) | Conserver chaque chemin élaboré même à coordonnée égale | Les sites inactifs restent hors index. Poursuivre avec les ancêtres. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à
