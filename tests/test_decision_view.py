@@ -90,3 +90,15 @@ def test_budget_and_cursor_binding():
         read(make(profile="x"), "t.q", cursor=cursor)
     with pytest.raises(ValueError):
         read(v, "t.z", cursor=cursor)
+
+
+def test_endpoint_selection_only_uses_visible_path_ends():
+    from scripts.check_decision_costs import endpoints
+
+    page = dict(ports=[dict(instance="a", slot=1, port="x"), dict(instance="b", slot=2, port="y")],
+                paths=[dict(ports=[["a", 1], ["b", 2]])])
+    assert endpoints([]) == []
+    assert endpoints([page, page]) == [dict(instance="b", name="y", kind="port", detail=True)]
+    page["ports"].pop()
+    with pytest.raises(KeyError):
+        endpoints([page])

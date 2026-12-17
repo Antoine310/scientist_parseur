@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #462 · O8-D4 — Coût des compléments
+
+Base #461 e6adfa275d49053e758f3759c8431d629f47c06c. Les 12 questions Q6 intégrales passent de 45 à 46 faits sur 46 et de 11 à 12 questions complètes au prix de 88 appels supplémentaires et de 129403 tokens en plus. Les 12 parcours initialement limités à 2048 dépassent ce plafond après complément. Aucun gain de raisonnement démontré.
+
+Validation locale, actionlint et pytest (4667 passed, 10 skipped in 16.67s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Vérifier la parité MCP et conserver les cas négatifs.
+
+
 ## #461 · O8-D3 — Reprise par curseur
 
 Base #460 e0aadb0a3e29bfc1b375d6143a075bba7695a392. Sur sept cibles, 7 pages de résumé, 11 de détail et 14 de RTL restituent les données sans perte. Limites respectives de 4096, 4096 et 640 octets de JSON canonique par appel. Un chemin est indivisible. Le statut budget exige une limite supérieure, une enveloppe impossible est refusée. Le curseur détecte la dérive, il ne sert pas au contrôle des droits.
