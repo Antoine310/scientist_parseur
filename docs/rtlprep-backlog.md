@@ -1396,3 +1396,6 @@ Les identifiants ci-dessous complètent les dettes historiques.
   pour les neuf couples cible et ligne étudiés dans la vue supplémentaire.
   Le rapport v1 reste inchangé. Les extensions, troncatures, paramètres
   composites, X/Z et écritures partielles restent hors contrat.
+- [x] **O8-C3** — [Résumé textuel par cible](objectif-8-valeurs.md).
+  Formes non couvertes, intégration MCP, coût de consultation et utilité
+  pour un modèle à évaluer séparément. Relecture indépendante en C4.

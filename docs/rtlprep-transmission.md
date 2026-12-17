@@ -1,5 +1,16 @@
 # RTLPrep — Point de reprise
 
+## O8-C3 — Résumés par cible
+
+Base [#456](https://github.com/Antoine310/scientist_parseur/pull/456)
+2dfe3f719308f607d88c518585211c4760ec53c2. Branche rtlprep/o8-summary.
+[Usage et limites](objectif-8-valeurs.md). Sept résumés, trois recherches
+négatives. Deux exports identiques. Actionlint et 87 tests ciblés réussis,
+suite locale 4 645 réussis et 10 ignorés. Certificats CI sur GitHub.
+Suite C4, relire les résumés, simuler les cas binaires et mesurer les
+entrées. Aucune inférence ou déduction de maintien global.
+
+
 ## O8-C2 — Décisions paramétrées
 
 Base [#455](https://github.com/Antoine310/scientist_parseur/pull/455)
