@@ -69,3 +69,24 @@ def test_authorized_sources_and_bad_anchors():
             assert result["lines"][0]["text"] == "é"
         else:
             assert result["refused"] and not result["lines"]
+
+
+def test_budget_and_cursor_binding():
+    from rtlprep.decision_view import read
+    from rtlprep.operator_lookup import encode
+
+    v = make()
+    size = len(encode(read(v, "t.q")))
+    short = read(v, "t.q", max_bytes=size-1)
+    assert short["stop"] == "budget" and not short["rows"]
+    cursor = short["cursor"]
+    assert read(v, "t.q", cursor=cursor, max_bytes=size) == read(v, "t.q")
+    for args in [dict(cursor=""), dict(cursor=cursor+"0"), dict(cursor="1"+cursor[1:]),
+                 dict(cursor=cursor, stage="detail", ref=v.overview("t.q")["detail_ref"]),
+                 dict(max_bytes=1), dict(max_bytes=True), dict(stage="other")]:
+        with pytest.raises(ValueError):
+            read(v, "t.q", **args)
+    with pytest.raises(ValueError):
+        read(make(profile="x"), "t.q", cursor=cursor)
+    with pytest.raises(ValueError):
+        read(v, "t.z", cursor=cursor)

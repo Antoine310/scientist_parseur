@@ -1407,3 +1407,4 @@ Les identifiants ci-dessous complètent les dettes historiques.
   face au RTL ciblé et au fichier complet. Reprendre le résidu V6.
 - #459 [Liens de décision](objectif-8-progressif.md) — Vérifier les lignes RTL et les ancres refusées.
 - #460 [Retour au RTL](objectif-8-progressif.md) — Borner les réponses avec reprise exacte.
+- #461 [Reprise par curseur](objectif-8-progressif.md) — Mesurer le coût cumulé et le rappel intermodule.
