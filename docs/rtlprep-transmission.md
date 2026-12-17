@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #468 · O8-E5 — Réconcilier coûts et fidélité sur les deux architectures
+
+Base #467 e8ab8179c211693fa5a9a65da220441e716723de. La table atteint le coût minimum des quatre formats sur 36 contextes. 46/46 faits et 12/12 questions intégrales conservés. Après extension, dépassements dans 12/12 cas à 2048 et 4/12 à 8192. Les données portent sur le contexte assemblé, sans inférence.
+
+Validation locale, actionlint et pytest (4674 passed, 10 skipped in 16.00s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — O8-I et O8-F, coûts des index et préparation de la comparaison externe.
+
+
 ## #467 · O8-E4 — Comparer quatre présentations réversibles hors ligne
 
 Base #466 96a31e9488686e690acff49019d52f6f6859836f. 144 reconstructions exactes. En intégral, la table totalise 143744 tokens contre 148725 en JSON mutualisé et 366200 en cumul D4, requêtes incluses. Le texte balisé coûte 158528 tokens. Le coût de résolution par un modèle reste inconnu.
