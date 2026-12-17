@@ -30,3 +30,20 @@ sortie, total, latence, coût et paires gagnées ou perdues. Comparer les
 deux variantes par niveau sans test de généralisation. La vue R conserve
 les annotations manuelles de 7S. Un niveau désigne un scénario de test,
 sans présumer une difficulté croissante pour chaque modèle.
+
+## Contrôle opérationnel
+
+Workflow manuel rq3-halt.yaml sur main, environnement rtlprep-rq3.
+Vérifier check puis VR, examiner les résultats exportés, puis F.
+Conserver l'historique des exécutions. La protection contre les doublons
+en dépend. Les mesures publiques contiennent les réponses et compteurs,
+les empreintes de requête et les marqueurs de réservation. Une interruption
+peut laisser un export partiel ou absent. Aucun secret ni identifiant de
+réponse dans cet export. Rétention de 30 jours. Le contrôle de présence
+de clé ne confirme pas le crédit ni les limites de débit du compte.
+Pour F attendre au moins 65 secondes après chaque réponse du même modèle.
+Traiter une réponse comme une donnée non fiable.
+
+Répétition locale sans inférence avec les trois ZIP certifiés #437 et
+le checkout officiel épinglé, 48 puis 24 générations synthétiques,
+score hors ligne. 205 tests ciblés et actionlint réussis.
