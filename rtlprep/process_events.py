@@ -31,7 +31,7 @@ def header(tokens, children):
     return edges
 
 
-def build(root, view, processes):
+def build(root, view, processes, *, legacy_pairs_only=False):
     require(view["schema"] == SCHEMA and processes["schema"] == "native_process_spans_v1",
             "schema mismatch")
     require(all(view[k] == processes[k] for k in ("population_sha256", "configuration_id")),
@@ -73,7 +73,13 @@ def build(root, view, processes):
         for child in children:
             if child["status"] != "matched" or "edge" not in child:
                 return dict(result, status="unresolved_event", reason=child["status"])
-            a, b, _ = bounds(child)
+            a, b, control = bounds(child)
+            # A standalone Slang event can span the entire initial @(edge id).
+            # Keep the full receipt authenticated before projecting its inner pair.
+            if (not legacy_pairs_only and len(children) == 1 and a == start+1
+                    and len(control) == 5 and control[:2] == ["@", "("] and control[-1] == ")"
+                    and control[2] in ("posedge", "negedge")):
+                a, b = a+2, b-1
             events.append((child, a-start, b-start, tokens[b][1]))
         edges = header(words, events)
         if not edges:

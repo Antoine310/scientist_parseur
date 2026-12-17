@@ -9,7 +9,7 @@ from rtlprep.offline_tokens import tokenizer, RANK_SHA
 from scripts.q7_cases import CASES, PINS
 
 
-def audit(folder, enc):
+def audit(folder, enc, *, single_edge=False):
     def load(name):
         return json.loads((folder/name).read_bytes())
 
@@ -55,8 +55,9 @@ def audit(folder, enc):
                     assert all(p["snapshot_sha256"] == family["snapshot_sha256"]
                                for group in bundle.values() for p in group)
                     assert len(bundle["outputs"]) == min(level, 3)
-                    assert bool(r["event_gaps"]) == (top == "relay")
-                    assert all(p["status"] == "not_in_view" for p in bundle["decisions"])
+                    assert bool(r["event_gaps"]) == (top == "relay" and not single_edge)
+                    status = "local_paths" if single_edge else "not_in_view"
+                    assert all(p["status"] == status for p in bundle["decisions"])
                     views[arm] = bundle
             views["C"]["paths"] = [expand(p) if "format" in p else p for p in views["C"]["paths"]]
             assert views["R"] == views["C"]

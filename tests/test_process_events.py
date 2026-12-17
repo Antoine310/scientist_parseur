@@ -126,7 +126,7 @@ def test_control_shape(tmp_path, example, monkeypatch, expression, request):
     for word in words:
         tokens[1, pos] = (pos-1, "Identifier" if word == "ck" else "Other", word)
         pos += len(word)+1
-    if not find_spec("pyslang") or "manual" in request.node.callspec.params.values():
+    if request.node.callspec.params["example"] == "manual":
         monkeypatch.setattr("rtlprep.process_events.lex", lambda raw: (tokens, 0))
     def loc(i):
         return [0, *list(tokens)[i]]
@@ -139,3 +139,20 @@ def test_control_shape(tmp_path, example, monkeypatch, expression, request):
         assert timing["events"] == [[words[3], "ck", 2]]
     else:
         assert timing["status"] == "unsupported_control"
+
+
+def test_wrapped_scope_and_legacy(tmp_path, example):
+    view, report = example
+    edge = wrapped(report)
+    old = build(tmp_path, view, report, legacy_pairs_only=True)
+    assert old["facts"]["u"]["3"]["timing"]["status"] == "unsupported_control"
+    report["items"]["u"].append(dict(edge, slot=4))
+    report["relations"]["u"].append([4, 1])
+    assert build(tmp_path, view, report)["facts"]["u"]["3"]["timing"]["status"] == "unsupported_control"
+
+
+def test_shifted_five_tokens(tmp_path, example):
+    view, report = example
+    edge = wrapped(report)
+    edge.update(span=[[0, 1, 12], [0, 1, 26]], tokens_sha256=digest(["(", "posedge", "clk", ")", "q"]))
+    assert build(tmp_path, view, report)["facts"]["u"]["3"]["timing"]["status"] == "unsupported_control"
