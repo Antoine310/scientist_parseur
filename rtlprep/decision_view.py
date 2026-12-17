@@ -43,3 +43,48 @@ class DecisionView:
         return dict(snapshot=self._snapshot, profile=self._profile, target=target,
                     qualification=self._flow["qualification"], counts=deepcopy(self._flow["counts"]),
                     caveat=self._flow["caveat"], items=deepcopy(items))
+
+
+def anchors(item):
+    yield "process", item.get("source")
+    for path in item.get("paths", []):
+        for write in path["writes_in_execution_order"]:
+            yield "write", write.get("source")
+            for arg in write["rhs"].get("operands", []):
+                if arg["kind"] == "parameter":
+                    yield "reference", arg.get("reference")
+                    for role in ("declaration", "initializer"):
+                        yield role, arg["parameter"].get(role)
+
+
+class SourceView(DecisionView):
+    """Only operator-supplied bytes. Source labels are never filesystem paths."""
+
+    def __init__(self, flow, profile, checksums, sources):
+        super().__init__(flow, profile, checksums)
+        require(sources.keys() == checksums.keys(), "source set")
+        self._lines = {}
+        for label, raw in sources.items():
+            require(sha256(raw).hexdigest() == checksums[label], "source digest")
+            lines = raw.decode("utf-8").split("\n")
+            if lines[-1] == "":
+                lines.pop()
+            self._lines[label] = lines
+
+    def sources(self, target: str, ref: str) -> dict:
+        detail = self.detail(target, ref)
+        roles = {}
+        refused = []
+        for item in detail["items"]:
+            for role, location in anchors(item):
+                pos = location or {}
+                label, line = pos.get("file"), pos.get("line")
+                if label not in self._lines or type(line) is not int or not (
+                        1 <= line <= len(self._lines[label])):
+                    refused.append(dict(role=role, location=location, reason="unavailable_anchor"))
+                    continue
+                roles.setdefault((label, line), set()).add(role)
+        rows = [dict(file=f, line=n, text=self._lines[f][n-1].removesuffix("\r"),
+                     roles=sorted(roles[f, n])) for f, n in sorted(roles)]
+        return dict(snapshot=self._snapshot, profile=self._profile, target=target,
+                    qualification="local_line_excerpts", lines=rows, refused=refused)
