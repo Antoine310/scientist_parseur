@@ -158,3 +158,14 @@ def structural_impact(index: dict, module: str, *, depth: int = 8, limit: int = 
                    functional_effect="not_evaluated")
     query = dict(kind="impact", module=module, depth=depth)
     return _page(index, query, witnesses(), summary, limit, offset, snapshot, total=known)
+
+
+def inverse_query(index: dict, module: str, view: str, *, depth: int | None = None,
+                  limit: int = 50, offset: int = 0, snapshot: str | None = None) -> dict:
+    """Shared dispatch for the two opt-in CLI and MCP views."""
+    if view == "instances":
+        require(depth is None, "depth only applies to impact")
+        return instances_of(index, module, limit=limit, offset=offset, snapshot=snapshot)
+    require(view == "impact", "unknown inverse view")
+    return structural_impact(index, module, depth=8 if depth is None else depth,
+                             limit=limit, offset=offset, snapshot=snapshot)

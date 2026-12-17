@@ -160,7 +160,7 @@ votre installation explicite.
 | `rtl_capabilities` | Top, artefacts configurés, limites et mode lecture seule |
 | `rtl_modules` | Liste paginée des définitions de modules |
 | `rtl_instances` | Liste paginée des chemins d'instances |
-| `rtl_module` | Module demandé et occurrences paginées |
+| `rtl_module` | Résumé historique ou [occurrences et impact structurel](objectif-8-instances.md) via view, avec pagination |
 | `rtl_instance` | Ports et provenance d'une instance |
 | `rtl_signal` | Informations sur une déclaration et ses ports |
 | `rtl_find_signals` | Recherche paginée, insensible à la casse, dans les noms de signaux et ports (1–80 caractères) |

@@ -131,3 +131,20 @@ def test_impact_profiles_and_continuation():
                 offset, digest = page["next_offset"], page["snapshot_sha256"]
             assert rows == full["items"]
             assert full["summary"]["depth_frontiers"] == (2 if depth == 1 else 0)
+
+
+def test_read_only_backend(tmp_path):
+    from rtlprep.mcp_data import ReadOnlyRtl
+    from rtlprep.inverse_hierarchy import structural_impact
+    index = example()
+    path = tmp_path/"index.json"
+    path.write_text(json.dumps(index))
+    backend = ReadOnlyRtl(index_file=path)
+    path.unlink()
+    assert backend.module("cell", view="instances") == instances_of(index, "cell")
+    assert backend.module("cell", view="impact") == structural_impact(index, "cell")
+    for args in (dict(view="bad"), dict(view="instances", depth=2),
+                 dict(view="summary", snapshot_sha256="bad"), dict(depth=2),
+                 dict(view="impact", offset=1), dict(view="instances", limit=True)):
+        with pytest.raises(ValueError):
+            backend.module("cell", **args)

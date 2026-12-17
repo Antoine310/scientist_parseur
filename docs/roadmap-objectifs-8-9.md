@@ -1,9 +1,10 @@
 # RTLPrep — Objectifs 8 et 9
 
-**Prochaine étape · O8-B.** Distinguer sites source, instances actives
-et impact structurel potentiel lors d'une consultation inverse. Voir
-[l'audit fonctionnel O8-A](objectif-8-audit.md) pour les deux profils
-et les limites de comparaison. O8-F reste ouvert et RQ4 différée.
+**Prochaine étape · O8-C-INV.** Réconcilier la référence de paramètre
+et la valeur inconnue des écritures de [l'audit O8-A](objectif-8-audit.md)
+avant de résumer le comportement. La [consultation inverse B1–B3](objectif-8-instances.md)
+couvre la contenance active. Les autres formes d'impact restent ouvertes.
+O8-F et O8-I restent ouverts et RQ4 différée.
 
 La [finalité doctorale §0.1](roadmap-pilotage-2026-12-08.md) reste le fil conducteur.
 Que peut retrouver et déduire un modèle à partir des représentations du RTL,
@@ -41,8 +42,8 @@ peuvent justifier de revenir au moteur avant d'optimiser une présentation.
 | ID et statut | Travail prévu | Critère de sortie |
 |---|---|---|
 | O8-A · [matrice établie](objectif-8-audit.md) | Auditer les fonctions disponibles, leur granularité, les versions et les limites des trois outils. | Pour chaque intention, conserver source, commande ou référence, exemple, contre-exemple et statut observé, publié, incompatible ou inconnu. |
-| O8-B · prochain, partiel | Compléter la recherche par nom, source, profil ou instance, la hiérarchie active, les paramètres, les ports, les producteurs, lecteurs et l'impact potentiel d'une modification. | Vérifier les ensembles attendus, homonymes, instances répétées, tableaux, cycles, chemins alternatifs et refus. Comparer les réponses Python, CLI et MCP. |
-| O8-C · partiel | Générer des résumés déterministes lisibles des relations et transitions locales. | Relier chaque fait aux bits, conversions, gardes, ordre des écritures, horloge, reset, phase et limites disponibles. Tester conflits, X/Z et absence d'écriture. Conserver les inconnues. |
+| O8-B · partiel | Compléter la recherche par nom, source, profil ou instance, la hiérarchie active, les paramètres, les ports, les producteurs, lecteurs et l'impact potentiel d'une modification. | Vérifier les ensembles attendus, homonymes, instances répétées, tableaux, cycles, chemins alternatifs et refus. Comparer les réponses Python, CLI et MCP. |
+| O8-C · prochain, partiel | Générer des résumés déterministes lisibles des relations et transitions locales. | Relier chaque fait aux bits, conversions, gardes, ordre des écritures, horloge, reset, phase et limites disponibles. Tester conflits, X/Z et absence d'écriture. Conserver les inconnues. |
 | O8-D · partiel | Proposer résumé, contexte, détail RTL puis preuve ou observation à la demande. | Mesurer rappel des faits utiles, étapes, ambiguïtés et omissions par budget. Vérifier une continuation stable, le retour au RTL et une explication des refus. Reprendre le cas V6. |
 | O8-E · partiel | Étudier la redondance entre faits de chemins et de sorties de modules, puis les formats texte, tables, JSON et hybrides. | Reconstituer exactement les vues annoncées réversibles avec un lecteur indépendant. Pour toute sélection, publier les pertes de faits et alternatives par rapport à l'oracle. |
 | O8-I · ouvert, en parallèle de B–E | Mesurer les index existants et l'intérêt de résumés persistants, d'un index inverse et de mises à jour incrémentales. | Publier temps à froid et à chaud, mémoire, stockage et amortissement. Si le bénéfice justifie un prototype, comparer chaque mise à jour à une reconstruction complète. Sinon consigner le résultat. |
@@ -162,6 +163,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | [O8-A](objectif-8-audit.md) | Distinguer sites et instances dans O8-B | Deux comptes égaux cachent des identités différentes. Garder O8-C-INV et O8-D-LIMIT. |
 | B1 · [occurrences](objectif-8-instances.md) | Conserver chaque chemin élaboré même à coordonnée égale | Les sites inactifs restent hors index. Poursuivre avec les ancêtres. |
 | B2 · [ancêtres](objectif-8-instances.md) | Conserver une relation par origine et ancêtre | Séparer plafond de profondeur et fin de page. Vérifier les interfaces. |
+| B3 · [interfaces](objectif-8-instances.md) | Étendre rtl_module sans modifier son résumé par défaut | Contrôler les trois interfaces puis traiter O8-C-INV. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à

@@ -1,5 +1,19 @@
 # RTLPrep — Point de reprise
 
+## O8-B3 — Parité Python, CLI et MCP
+
+Base [#453](https://github.com/Antoine310/scientist_parseur/pull/453)
+bbe6b672be7d55eb9ec905d4012f0f60e5e27435. Branche rtlprep/o8-interfaces.
+[Contrat, exemples et reprise](objectif-8-instances.md). 22 réponses
+équivalentes sur deux profils Slang. Deux passages identiques avec
+le SDK MCP 2.3.0 et le serveur stdio réel. Refus de pagination sur
+empreinte étrangère et de profondeur invalide vérifiés. Test historique
+stdio des 18 outils réussi. Actionlint et 81 tests ciblés réussis.
+Suite locale 4 609 réussis et 10 ignorés. Certificats CI sur les PR.
+Aucune exécution LLM, aucune fusion. Suite proposée O8-C-INV, valeur
+des paramètres dans les décisions séquentielles. O8-B reste partiel.
+
+
 ## O8-B2 — Impact structurel potentiel
 
 Base [#452](https://github.com/Antoine310/scientist_parseur/pull/452)
