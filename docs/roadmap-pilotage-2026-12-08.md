@@ -10,6 +10,9 @@ Objectif doctoral : construire un moteur déterministe, générique et reproduct
 
 ### 0.1. Finalité scientifique — clarification du 9 décembre 2026
 
+[Objectif 8 — accès, intelligibilité et efficacité de la consultation](objectif-8-consultation.md) prolonge les axes A–K et le protocole RQ1–RQ3.
+
+
 **Précision du 12 décembre 2026** ([directive du 11 révisée](https://github.com/Antoine310/scientist_parseur/pull/304#issuecomment-7625632274)).
 Le RTL original reste la référence. L'hypothèse à tester est qu'une représentation déterministe, fidèle et vérifiable facilite le raisonnement sur du matériel inconnu, avec des effets potentiellement différents selon la capacité initiale, la tâche et les ressources. Aucun fournisseur ni niveau de capacité ne reçoit de priorité scientifique. La complétude du moteur sur le périmètre élaboré reste prioritaire.
 
