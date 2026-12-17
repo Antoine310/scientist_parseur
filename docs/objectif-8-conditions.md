@@ -31,3 +31,55 @@ démontre aucune faisabilité. Les gardes if seules restent partielles.
 - Réconcilier les longueurs 2 à 4 en utilisant les intervalles des bras
   et les propriétaires natifs. Tester la séparation des instances,
   les refus, les conflits synthétiques et la visibilité sur microcircuit.
+
+## Résultats et consultation
+
+| Configuration | Ports par chemin | Chemins | Avec garde if | Avec NBA sur front | Dont plusieurs NBA |
+|---|---:|---:|---:|---:|---:|
+| CV32E40P | 2 | 693 | 148 | 49 | 0 |
+| CV32E40P | 3 | 617 | 275 | 121 | 0 |
+| CV32E40P | 4 | 883 | 674 | 171 | 2 |
+| CVA6 RV64 | 2 | 2 191 | 142 | 46 | 0 |
+| CVA6 RV64 | 3 | 1 615 | 255 | 83 | 0 |
+| CVA6 RV64 | 4 | 1 120 | 271 | 69 | 12 |
+
+Un chemin est compté une seule fois par longueur dans chaque colonne
+applicable. Seuls les sites intermédiaires sont annotés. Les catégories
+se recouvrent. Parmi les 7 119 chemins, aucun ne présente de bras opposés
+entre étapes selon ce critère. En revanche 29 et 36 paires non ordonnées
+de sites concurrents sur les mêmes deux ports présentent des bras opposés.
+Ces paires sont dédupliquées entre préfixes et longueurs. Aucun refus de
+décision NBA rencontré sur ces intermédiaires. Les 148 refus de la #441
+restent présents dans les instantanés. Les contrôles par intervalles et
+propriétaires partagent l'élaboration d'origine. Les exemples RTL et le
+microcircuit sont des contrôles ciblés complémentaires.
+
+Utiliser les instantanés v3 de rtlprep-rq-nba-decisions avec les empreintes
+du certificat. L'archive rtlprep-rq-path-conditions contient les résultats
+et des exemples consultables. La vue par défaut de la #442 reste inchangée.
+
+```sh
+python -m rtlprep.signal_context cv32e40p.json "$SHA256" --paths pc_o --kind port --instance cv32e40p_core.if_stage_i.aligner_i --conditions --depth 4 --limit 7 --offset 7
+iverilog -g2012 -o /tmp/probe_path scripts/probe_path_conditions.sv
+vvp /tmp/probe_path
+```
+
+En MCP ou Python ajouter `conditions=true` (booléen) à rtl_port_paths
+ou PortPaths.query et suivre next_offset. Les indices commencent à zéro.
+Chaque étape correspond à un élément de via, dans le sens producteur
+vers consommateur même en amont. Les clés des bras renvoient aux gardes
+de facts dans la même instance. alternatives fournit les autres sites
+opposés avec leurs positions, opposite_on_path compare les étapes de la
+suite. Les indices reached et last renvoient aux chemins locaux rendus
+par rtl_nba_decision pour le même site et instantané. Une écriture atteinte
+peut être supplantée. conditional_nba_steps repère les mises à jour différées
+possibles. L'absence de cette annotation ne garantit pas la combinatoire.
+feasible reste unknown. La portée du contrôle exhaustif s'arrête à quatre
+ports dans le sens aval. Les retours amont des deux exemples à deux NBA
+sont contrôlés séparément. Les bornes de la #442 restent applicables.
+
+Le microcircuit réduit partage une horloge et utilise deux validations
+indépendantes. Six observations après stabilisation montrent notamment
+que le second étage reçoit l'ancienne valeur du premier lors d'un front
+commun. Ces stimuli ne reproduisent pas les horloges ou le pipeline complet
+des deux cœurs. Aucun gain de raisonnement ou de coût mesuré.
