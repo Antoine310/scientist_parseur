@@ -76,3 +76,16 @@ def test_formats_escape_and_preserve_mixed_rows():
         parse(b'{"a":1,"a":2}', "json")
     with pytest.raises(ValueError):
         parse(render(packet, "table").replace(b'"rows":[[', b'"rows":[[-1,'), "table")
+
+
+def test_balance_keeps_extra_cost_and_missing_bindings():
+    from scripts.check_shared_context import balance
+
+    class ByteCounter:
+        def encode(self, text, **kwargs):
+            return text.encode()
+
+    row = balance(ByteCounter(), {"x": {"total": 12}}, [{}], {"request": 2, "total": 7},
+                  {"missing": [], "unbound": [0], "complete": False}, "10")
+    assert row["savings"]["x"] == -5 and row["grouped"] == 6 and row["exceeds_initial"]["x"]
+    assert not row["complete"] and row["unbound"] == [0]

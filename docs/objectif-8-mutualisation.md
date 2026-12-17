@@ -80,3 +80,42 @@ Base #466 96a31e9488686e690acff49019d52f6f6859836f. 144 reconstructions exactes.
 Validation locale, actionlint et pytest (4673 passed, 10 skipped in 16.13s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
 
 Suite prévue — Ventiler les pertes, les gains et les refus par architecture.
+
+### E5 · Coût et fidélité par architecture
+
+| Architecture | Mode | D4 | Liste sans mutualisation | Table | Faits présents | Questions complètes | Hors plafond après extension |
+|---|---|---:|---:|---:|---:|---:|---:|
+| CV32E40P | Intégral | 252478 | 252403 | 72326 | 25/25 | 6/6 | sans plafond |
+| CVA6 RV64 | Intégral | 113722 | 113673 | 71418 | 21/21 | 6/6 | sans plafond |
+| CV32E40P | 2048 | 34717 | 34699 | 26456 | 24/25 | 5/6 | 6/6 |
+| CVA6 RV64 | 2048 | 42364 | 42351 | 30198 | 19/21 | 3/6 | 6/6 |
+| CV32E40P | 8192 | 69392 | 69366 | 45767 | 25/25 | 6/6 | 1/6 |
+| CVA6 RV64 | 8192 | 82108 | 82068 | 53859 | 21/21 | 6/6 | 3/6 |
+
+Les totaux incluent toutes les requêtes. En intégral, 5950 tokens de
+requêtes et 137794 de contexte tabulaire. La liste brute groupée permet
+d'isoler le petit effet de la concaténation. La table atteint le minimum
+sur les 36 contextes. Les trois modes reprennent les mêmes questions et
+ne constituent pas trois échantillons indépendants.
+
+Contrôle des séquences avec l'oracle Q6 et des tokens RTL sur les réponses
+reconstruites, mutualisé entre les formes sous égalité stricte des octets.
+Les refus D4 restent inchangés. En particulier, V3 à 2048 conserve les
+faits mais les deux séquences restent non liées. Les dépassements concernent
+le total de la question après sondages. Les données ne comparent pas la
+table au RTL brut et ne mesurent ni la génération, ni la latence, ni la
+facturation API. Tester la lisibilité et la résolution de références sur
+une réserve indépendante avant toute décision d'emploi par défaut.
+
+Reproduction avec les entrées D4 dans le job cva6-compressed-decoder,
+étape « Audit O8 shared context offline ». Le script check_shared_context
+produit les cinq rapports de rtlprep-rq-o8-shared. Les clés encodent
+architecture, question et mode (0 pour intégral).
+
+## #468 · O8-E5 — Réconcilier coûts et fidélité sur les deux architectures
+
+Base #467 e8ab8179c211693fa5a9a65da220441e716723de. La table atteint le coût minimum des quatre formats sur 36 contextes. 46/46 faits et 12/12 questions intégrales conservés. Après extension, dépassements dans 12/12 cas à 2048 et 4/12 à 8192. Les données portent sur le contexte assemblé, sans inférence.
+
+Validation locale, actionlint et pytest (4674 passed, 10 skipped in 16.00s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — O8-I et O8-F, coûts des index et préparation de la comparaison externe.

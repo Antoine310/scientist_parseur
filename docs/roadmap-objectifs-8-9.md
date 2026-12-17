@@ -1,10 +1,10 @@
 # RTLPrep — Objectifs 8 et 9
 
-**Prochaine étape · O8-E.** Mesurer la redondance des compléments de chemins
-et comparer des formats réversibles avec lecture indépendante. [D1–D5](objectif-8-progressif.md)
-montrent le surcoût des sondages systématiques. O8-D reste partiel pour
-les preuves et observations à la demande et les budgets cumulés stricts.
-Conserver les témoins B et C. O8-F et O8-I restent ouverts et RQ4 différée.
+**Prochaine étape · O8-I et O8-F.** Mesurer les coûts de construction et
+d’accès aux index existants et préparer la reproduction hors ligne du
+benchmark externe. [E1–E5](objectif-8-mutualisation.md) qualifient les
+formats hors ligne sur Q6. Garder ouverts les budgets stricts de D, la
+lisibilité, le transfert G, la réserve H et la décision différée RQ4.
 
 La [finalité doctorale §0.1](roadmap-pilotage-2026-12-08.md) reste le fil conducteur.
 Que peut retrouver et déduire un modèle à partir des représentations du RTL,
@@ -177,6 +177,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | E2 · [Mutualiser les sous-arbres JSON exacts des réponses](objectif-8-mutualisation.md) | #465 | Reconstruire indépendamment chaque réponse et tester les corruptions. |
 | E3 · [Reconstruire les réponses avec un lecteur indépendant](objectif-8-mutualisation.md) | #466 | Comparer les formats et leurs coûts complets. |
 | E4 · [Comparer quatre présentations réversibles hors ligne](objectif-8-mutualisation.md) | #467 | Ventiler les pertes, les gains et les refus par architecture. |
+| E5 · [Réconcilier coûts et fidélité sur les deux architectures](objectif-8-mutualisation.md) | #468 | O8-I et O8-F, coûts des index et préparation de la comparaison externe. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à
