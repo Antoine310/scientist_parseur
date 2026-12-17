@@ -1,5 +1,8 @@
 # Objectif 8 — Rendre les connaissances RTL accessibles et intelligibles
 
+[Plan actuel, critères de sortie et journal des objectifs 8 et 9](roadmap-objectifs-8-9.md)
+
+
 Prolongement de la [proposition Q0–Q7](https://github.com/Antoine310/scientist_parseur/blob/280c58206b105bce2db1bf2b8127ec690d75dc64/docs/roadmap-consultation-llm-2026-12-15.md)
 et de son [état de l'art](https://github.com/Antoine310/scientist_parseur/blob/280c58206b105bce2db1bf2b8127ec690d75dc64/docs/etat-art-2026-12-15.md).
 La PR #418 reste distincte. Aucune reproduction de hdl-kgraph revendiquée.

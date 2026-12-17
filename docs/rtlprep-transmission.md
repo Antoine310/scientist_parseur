@@ -1,5 +1,18 @@
 # RTLPrep — Point de reprise
 
+## Reprise après #449 — Objectifs 8 et 9
+
+Base [#449 certifiée avant fusion](https://github.com/Antoine310/scientist_parseur/pull/449#issuecomment-7819285493)
+au SHA eb34b4b097b3ddb88f031d7b183faba8eb7dfc59. Branche
+rtlprep/roadmap-objectifs-8-9, premier jalon c82ee47. [Plan et journal](roadmap-objectifs-8-9.md).
+Prochaine étape O8-A, matrice fonctionnelle vérifiable de RTLPrep,
+hdl-kgraph et HDLxGraph. La #418 reste distincte. L'indexation O8-I et
+la reproduction O8-F restent ouvertes. La compaction O8-E est à poursuivre.
+RQ4 attend les mesures appariées. Révision documentaire uniquement,
+sans changement moteur, reproduction concurrente, nouvelle inférence
+ni fusion. Voir la PR pour le statut des validations.
+
+
 ## Q9 — Contexte partagé réversible
 
 Base [#448 certifiée](https://github.com/Antoine310/scientist_parseur/pull/448#issuecomment-7818614844).
