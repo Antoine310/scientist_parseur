@@ -38,3 +38,26 @@ Aucune modification de RTL épinglé, aucune inférence.
 
 Les deux circuits sont publics et réservés au développement. Ces essais
 ne qualifient ni tous les paramètres SV ni l'exécution d'un processeur.
+
+## C1 — Valeurs effectives du frontal
+
+InstanceParameters lit les paramètres de valeur non locaux déclarés
+directement comme ports du corps élaboré. La liaison d'une référence
+NamedValue requiert le chemin, l'adresse sémantique locale à cet AST,
+le nom, le type et la constante concordante. L'adresse n'est jamais
+exportée. Consommer le résolveur uniquement sur l'AST qui l'a créé.
+Le rapport instance_parameters_v1 distingue bits, refus de forme ou
+valeur, localisation manquante et désaccord avec l'initialiseur.
+
+Entiers explicites de 1 à 64 bits, constantes dimensionnées avec signe
+cohérent. Une constante élaborée contenant X/Z reste inconnue. Une
+conversion antérieure vers deux états peut déjà avoir perdu ces bits.
+La valeur est celle fournie par Slang, sans réévaluation de l'initialiseur
+ou déduction générale de sa cause. Garder les deux ancrages distincts.
+Le périmètre exclut types paramètres, localparam et imports.
+
+`python -m scripts.check_o8_parameters` avec Slang 12.1 vérifie trois
+profils et neuf observations cumulées (3, 4, 2), dont les deux valeurs
+de EXTRA. Le recouvrement des profils interdit d'y voir neuf sites
+physiques indépendants. Les cas signés et surchargés concordent avec
+l'oracle. Le graphe historique reste inchangé.

@@ -1,5 +1,16 @@
 # RTLPrep — Point de reprise
 
+## O8-C1 — Valeurs effectives
+
+Base [#454 certifiée](https://github.com/Antoine310/scientist_parseur/pull/454#issuecomment-7821845618)
+ba6671f15876fc9feafc941bc162ef1079be5418. Branche rtlprep/o8-parameters.
+[Oracles du lot](objectif-8-valeurs.md) en 1024fe3. Neuf observations
+de paramètres sur trois élaborations Slang. Deux exports identiques,
+actionlint et 76 tests ciblés réussis. Suite locale 4 621 réussis et
+10 ignorés. CI et certification sur la PR. Suite C2, réconciliation des
+décisions et des conversions. Aucun changement de register_flow v1.
+
+
 ## O8-B3 — Parité Python, CLI et MCP
 
 Base [#453](https://github.com/Antoine310/scientist_parseur/pull/453)
