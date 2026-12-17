@@ -1,0 +1,76 @@
+name: RTLPrep RQ3 CVA6 halt
+run-name: RQ3-7T-${{ inputs.mode }}
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Check, VR up to USD 0.55, or F up to USD 3.32 after VR
+        type: choice
+        required: true
+        default: check
+        options:
+          - check
+          - VR
+          - F
+
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: rq3-public-7p
+  cancel-in-progress: false
+
+jobs:
+  halt:
+    if: >-
+      github.repository == 'Antoine310/scientist_parseur' &&
+      github.actor == 'Antoine310' && github.ref == 'refs/heads/main' &&
+      github.run_attempt == 1
+    env:
+      MODE: ${{ inputs.mode }}
+    environment: rtlprep-rq3
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check presence without contacting OpenAI
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          test -n "$OPENAI_API_KEY" || { echo "Missing OPENAI_API_KEY"; exit 1; }
+          echo "OPENAI_API_KEY available"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: openhwfoundation/cva6
+          ref: 742dc82a0c706e0a3bfb98b709fd3ee06d50d12a
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: core
+      - name: Validate frozen public messages and dispatch history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/rq3-halt.yaml/runs?per_page=100" \
+            --jq '.workflow_runs[] | @json' > history.jsonl
+          for id in 17106897075 17107353273 17107841760; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$id.zip"
+          done
+          python3 -S -m scripts.rq3_halt_run verify
+      - name: Collect one phase
+        if: inputs.mode == 'VR' || inputs.mode == 'F'
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python3 -S -m scripts.rq3_halt_run collect
+      - name: Score offline
+        if: inputs.mode == 'VR' || inputs.mode == 'F'
+        run: python3 -S -m scripts.rq3_halt_run score
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always() && inputs.mode != 'check' && hashFiles('measurements/manifest.json') != ''
+        with:
+          name: public-rq3-7t-${{ inputs.mode }}-${{ github.run_id }}
+          path: measurements/*.json
+          if-no-files-found: error
+          retention-days: 30

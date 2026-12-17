@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## Lot 7T — Exécution CVA6
+
+[Plan](rq3-halt-run.md) gelé en 0074e16 sur #437 certifiée
+[50/50](https://github.com/Antoine310/scientist_parseur/pull/437#issuecomment-7803829291).
+205 tests ciblés et actionlint réussis. Rejeu local de 72 réponses
+synthétiques, aucun résultat de modèle à ce stade. Intégration autorisée
+pour le lancement, CI, mesures et certificats à consulter sur la PR.
+Conserver la séparation des phases et les limites scientifiques de 7S.
+
 ## Lot 7S — Benchmark CVA6 à six niveaux
 
 Base #436 certifiée [50/50](https://github.com/Antoine310/scientist_parseur/pull/436#issuecomment-7802341877).
