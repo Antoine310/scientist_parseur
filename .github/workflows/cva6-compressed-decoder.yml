@@ -1401,6 +1401,16 @@ jobs:
           name: rtlprep-rq-o8-values
           if-no-files-found: error
           path: reports/rq-o8-values/
+      - name: Check progressive links
+        run: |
+          timeout 60 python -m pytest -q tests/test_decision_view.py
+          mkdir -p reports/rq-o8-progressive
+          timeout 60 python -m scripts.check_decision_links reports/rq-o8-values >reports/rq-o8-progressive/links.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-o8-progressive
+          if-no-files-found: error
+          path: reports/rq-o8-progressive/
       - name: Compare CVA6 sibling port context offline
         env:
           PYTHONHASHSEED: "0"

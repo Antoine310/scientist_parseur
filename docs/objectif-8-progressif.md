@@ -1,0 +1,49 @@
+# O8-D — Consultation progressive
+
+## Contrat du lot avant implémentation
+
+Bases [C1–C4](objectif-8-valeurs.md) et [Q6](objectif-8-fidelite.md).
+Distinguer ce que le moteur sait, ce que le client demande, ce qu'il
+reçoit et ce qu'il peut en déduire. Aucun appel de modèle, aucun changement
+des témoins historiques. Les identifiants de reprise ne sont pas des secrets.
+
+1. D1, relier le résumé d'une cible exacte aux alternatives de la même
+   décision. Test de retour à la vue C2 et de refus de mélange de profils,
+   de cibles et d'instantanés. Garder les inconnues explicites.
+2. D2, retrouver les lignes RTL de processus, écriture, déclaration et
+   initialisation dans des sources autorisées et figées. Aucun chemin
+   fourni par le client. Refuser les dérives et signaler les ancres manquantes.
+3. D3, borner la consultation et reprendre à la première unité non livrée.
+   Vérifier égalité exacte après concaténation, y compris au seuil,
+   sans interpréter une limite comme un résultat vide.
+4. D4, mesurer hors ligne le coût cumulatif des requêtes et réponses
+   complètes, puis le rappel des informations requises. Séparer le panel
+   local et les 12 questions intermodules Q6. Reprendre V6 avec le contrôle
+   indépendant de la lecture terminale et conserver les résultats initiaux.
+5. D5, comparer l'API Python et un serveur MCP stdio en lecture seule.
+   Tester erreurs, limites, instantané différent et accès hors périmètre.
+
+## Oracles indépendants
+
+Le panel public comporte sept cibles positives, trois cibles absentes et
+18 alternatives. Les quatre puis six chemins des deux profils audit_top
+comprennent une écriture ligne 4 ou aucune. Les deux lanes ont chacune
+quatre chemins dont un avec les deux écritures lignes 4 puis 5.
+Les lignes d'intérêt sont 1, 3, 4 et 8 pour les deux cell_i, 1, 3, 4
+pour spare, 1, 3, 4 et 5 pour lanes.a et en plus 12 pour lanes.b.
+Une ligne peut porter plusieurs rôles. Une ligne seule ne prouve ni
+la résolution d'un symbole ni l'exécution d'un chemin.
+
+Sur Q6, attendre 11/12 questions intégrales complètes et 45/46 faits.
+Le complément V6 historique coûte 680 tokens requête et réponse comprises.
+Mesurer toute nouvelle stratégie avec les coûts des tentatives, sans
+supposer que le client sait quel fait manque. Les bras ciblés à l'aide
+de l'oracle doivent être identifiés comme tels. Reporter les surcoûts.
+
+## #459 · O8-D1 — Liens de décision
+
+Base #458 ed2a9a6ed9a8aebca7b067a14fa91469fe3be3a6. Sur trois profils, sept résumés retrouvent les sept décisions C2 et leurs 18 chemins à l’identique. Trois absences locales sans référence. Le condensat lie cible, profil, manifeste et rapport. Il ne garantit ni autorisation ni exhaustivité du rapport.
+
+Validation locale, actionlint et pytest (4664 passed, 10 skipped in 17.40s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Vérifier les lignes RTL et les ancres refusées.

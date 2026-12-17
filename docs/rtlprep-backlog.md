@@ -1405,3 +1405,4 @@ Les identifiants ci-dessous complètent les dettes historiques.
 - [ ] **O8-D-CONTEXTE** — Relier les résumés aux décisions et aux sources
   sans confondre vue incomplète et absence. Mesurer les coûts cumulatifs
   face au RTL ciblé et au fichier complet. Reprendre le résidu V6.
+- #459 [Liens de décision](objectif-8-progressif.md) — Vérifier les lignes RTL et les ancres refusées.
