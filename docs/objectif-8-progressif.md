@@ -63,3 +63,13 @@ Base #460 e0aadb0a3e29bfc1b375d6143a075bba7695a392. Sur sept cibles, 7 pages de 
 Validation locale, actionlint et pytest (4666 passed, 10 skipped in 16.20s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
 
 Suite prévue — Mesurer le coût cumulé et le rappel intermodule.
+
+### D4 · Règle de sélection avant mesure
+
+Pour chaque question Q6 et chaque mode, partir des pages livrées par Q6.
+Interroger une fois par couple instance et port les extrémités finales
+des chemins visibles, dans l'ordre lexical. Aucun arrêt sur succès.
+Ne réunir que des séquences complètes attestées chacune sur un chemin.
+Comparer le total au budget initial, sans prétendre respecter ce budget
+après supplément. Pour le panel local, cumuler les trois étapes de D3.
+Compter séparément requêtes et réponses JSON canoniques hors transport.
