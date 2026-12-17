@@ -63,3 +63,38 @@ les écritures non bloquantes. La réponse attendue contient une liste
 answer et une liste citations de numéros de lignes d'affectation utiles.
 Exiger au moins une ligne d'affectation valide par étage demandé.
 Cette mesure de localisation ne garantit pas la justesse du mécanisme.
+
+## Mesure hors ligne des entrées
+
+| Circuit (8 questions) | F intégral | T ciblé | R standard | C automatique |
+|---|---:|---:|---:|---:|
+| delta | 3 896 | 3 460 | 66 166 | 56 450 |
+| relay | 4 192 | 3 832 | 50 520 | 48 344 |
+| Ensemble | 8 088 | 7 292 | 116 686 | 104 794 |
+
+Les messages complets comptent 236 860 tokens hors enveloppe API.
+Sur ces petits fichiers, la sérialisation des connaissances coûte bien
+plus que le code. Aucune extrapolation au CPU ou au coût total par réponse.
+Les 8 questions relay présentent toutes une lacune de contrôle dans R
+et C. Le compte inclut ces 16 présentations incomplètes.
+
+Les empreintes révèlent 52 messages distincts (221 974 tokens).
+F et T coïncident aux niveaux 3 et 4, R et C au niveau 1.
+Conserver les 64 lignes pour l'appariement. Dans un passage dédupliqué,
+réutiliser la même réponse par empreinte et signaler les paires identiques.
+Des appels répétés sur un message identique mesureraient la variabilité
+du modèle et ne constitueraient pas des comparaisons indépendantes de vues.
+
+Reproduction depuis la racine avec les dépendances épinglées du workflow
+cva6-compressed-decoder, dont le paquet js-tiktoken 1.0.21 indiqué par TGZ,
+et un répertoire OUT neuf.
+
+```sh
+python -m scripts.q7_transfer "$TGZ" "$OUT"
+python -m scripts.audit_q7_transfer "$OUT" "$TGZ"
+python -m pytest -q tests/test_q7_transfer.py
+```
+
+L'archive rtlprep-rq-q7-transfer sépare les instantanés natifs, le
+manifeste, les messages, les durées et evaluation.json. Seul le texte
+du message correspondant à l'essai est destiné au modèle.

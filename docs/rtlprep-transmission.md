@@ -1,4 +1,19 @@
 # RTLPrep — Point de reprise
+
+## Q7 — Préparation hors ligne et question de sélection différée
+
+Sur [#446 certifiée](https://github.com/Antoine310/scientist_parseur/pull/446#issuecomment-7815772441),
+branche rtlprep/q-benchmark. Oracles et [RQ4](objectif-9-aiguillage.md)
+gelés en dfd0ea2, vérificateur e95184c. [Protocole et résultats](objectif-8-benchmark.md).
+Verilator 5.040 confirme les 16 cas sur 20 trajectoires. Deux constructions
+identiques hors durées. 347 tests ciblés réussis, suite locale 4 535 réussis
+et 10 ignorés. CI et certification à suivre sur la PR. Aucune inférence.
+Préserver ce témoin avec ses 52 messages uniques et ses refus. Prochaine
+priorité proposée, qualifier génériquement les contrôles à front unique
+avant une nouvelle livraison séquentielle. RQ4 reste ouverte en attendant
+les résultats comparatifs. Toutes les dettes antérieures restent ouvertes
+selon leurs statuts respectifs.
+
 ## Q6 — Fidélité par question
 
 Base [#445 certifiée](https://github.com/Antoine310/scientist_parseur/pull/445#issuecomment-7814527250)
