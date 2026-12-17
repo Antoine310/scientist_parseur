@@ -47,7 +47,7 @@ de l'index et un scénario de réutilisation sont à isoler.
 
 Les rapports crossings, ports, chains et delivery de la CI 49944507902
 sont reliés par identifiants de configuration et de population. Réutiliser
-la composition #412 via native_twoports puis contrôler les paires par nom
+la composition #413 via native_twoports puis contrôler les paires par nom
 de signal et les extrémités par #405. Le contrôle réutilise les symboles
 des extrémités de #408. Il vérifie les raccordements nommés dans le RTL
 et les deux oracles ci-dessus, sans fournir un recensement indépendant de
