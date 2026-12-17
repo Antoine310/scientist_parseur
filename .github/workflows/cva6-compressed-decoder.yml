@@ -1431,6 +1431,15 @@ jobs:
           name: rtlprep-rq-o8-progressive
           if-no-files-found: error
           path: reports/rq-o8-progressive/
+      - name: Audit O8 shared context offline
+        run: |
+          timeout 60 python -m pytest -q tests/test_response_pool.py
+          PYTHONPATH="$RUNNER_TEMP/cost-python:${PYTHONPATH:-}" timeout 120 python -m scripts.check_shared_context reports/rq-nba-decisions reports/rq-path-evidence reports/rq-o8-progressive/costs.json "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" reports/rq-o8-shared upstream_cv32e40p_hierarchy upstream_cva6_core
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-o8-shared
+          if-no-files-found: error
+          path: reports/rq-o8-shared/
       - name: Compare CVA6 sibling port context offline
         env:
           PYTHONHASHSEED: "0"

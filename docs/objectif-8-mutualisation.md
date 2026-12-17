@@ -26,3 +26,18 @@ architectures ou budgets.
 Les requêtes sont comptées sans modification. Un lot de réponses regroupées
 est un contexte hors ligne, sans économie présumée sur les appels effectués
 en direct. Ni mesure de compréhension LLM ni nouvelle qualification RTL.
+
+Le contrat defd06a distingue ce panel des groupes fixes shared_context_v1.
+Les réponses D4 comprennent aussi les enveloppes de budget et les lectures
+terminales. Le regroupement historique et ses 17 tests restent inchangés.
+Une collision locale de nom de fichier de test a fait baisser la collecte
+lors du premier essai. Restauration intégrale avant publication et nouvelle
+exécution avec les tests distincts. Aucune validation retenue du premier essai.
+
+## #464 · O8-E1 — Inventorier les faits répétés dans les réponses D4
+
+Base #463 a192de4c345354423649663267fb58fddaa61754. Sur 12 questions intégrales, 568 répétitions sur 830 occurrences, 80 faits distincts communs aux deux vues par somme intra-question. À 2048 et 8192 avant compléments, 53/175 et 150/358 répétitions. Aucune variante observée par site sur ce panel.
+
+Validation locale, actionlint et pytest (4669 passed, 10 skipped in 15.33s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Mutualiser uniquement les sous-arbres identiques.
