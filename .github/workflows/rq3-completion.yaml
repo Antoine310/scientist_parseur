@@ -1,0 +1,70 @@
+name: RTLPrep RQ3 public completion
+run-name: RQ3-7Q-${{ inputs.mode }}
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Check only, or 90 remaining generations plus 12 separate repeats
+        type: choice
+        required: true
+        default: check
+        options:
+          - check
+          - complete-1880064000-nUSD
+
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: rq3-public-7p
+  cancel-in-progress: false
+
+jobs:
+  public-completion:
+    if: >-
+      github.repository == 'Antoine310/scientist_parseur' &&
+      github.actor == 'Antoine310' && github.ref == 'refs/heads/main' &&
+      github.run_attempt == 1
+    environment: rtlprep-rq3
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check presence without contacting OpenAI
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          test -n "$OPENAI_API_KEY" || { echo "Missing OPENAI_API_KEY"; exit 1; }
+          echo "OPENAI_API_KEY available"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify public inputs and dispatch history
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          set -euo pipefail
+          if [[ "$MODE" == complete-1880064000-nUSD ]]; then
+            gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/rq3-completion.yaml/runs?per_page=100" \
+              --jq '.workflow_runs[] | @json' > history.jsonl
+          fi
+          for id in 17019296871 17019451528 17064652220; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$id.zip"
+          done
+          python3 -S -m scripts.rq3_completion prepare
+      - name: Collect remaining trials and separate repeats
+        if: inputs.mode == 'complete-1880064000-nUSD'
+        env:
+          MODE: ${{ inputs.mode }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python3 -S -m scripts.rq3_completion collect
+      - name: Score offline
+        if: inputs.mode == 'complete-1880064000-nUSD'
+        run: python3 -S -m scripts.rq3_completion score
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && inputs.mode == 'complete-1880064000-nUSD' && hashFiles('measurements/manifest.json') != ''
+        with:
+          name: public-rq3-7q-${{ github.run_id }}
+          path: measurements/*.json
+          if-no-files-found: error
+          retention-days: 30
