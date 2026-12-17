@@ -102,3 +102,22 @@ def test_endpoint_selection_only_uses_visible_path_ends():
     page["ports"].pop()
     with pytest.raises(KeyError):
         endpoints([page])
+
+
+def test_pinned_server_inputs(tmp_path):
+    from hashlib import sha256
+    import json
+    from rtlprep.decision_mcp import load
+
+    raw = tmp_path/"source"
+    raw.write_bytes(b"rtl")
+    report = tmp_path/"report"
+    report.write_text(json.dumps({"p": dict(flow=example(), rtl_sha256=sha256(b"rtl").hexdigest())}))
+    digest = sha256(report.read_bytes()).hexdigest()
+    assert load(report, digest, "p", "t", raw).overview("t.q")["detail_ref"]
+    raw.write_bytes(b"changed")
+    with pytest.raises(ValueError, match="source digest"):
+        load(report, digest, "p", "t", raw)
+    report.write_bytes(b"changed")
+    with pytest.raises(ValueError, match="report drift"):
+        load(report, digest, "p", "t", raw)

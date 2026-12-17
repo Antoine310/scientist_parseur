@@ -1421,6 +1421,11 @@ jobs:
           timeout 60 python -m pytest -q tests/test_decision_view.py
           mkdir -p reports/rq-o8-progressive
           PYTHONPATH=$RUNNER_TEMP/cost-python:${PYTHONPATH:-} timeout 120 python -m scripts.check_decision_costs reports/rq-o8-values upstream_cv32e40p_hierarchy upstream_cva6_core reports/rq-nba-decisions reports/rq-path-evidence $RUNNER_TEMP/js-tiktoken-1.0.21.tgz >reports/rq-o8-progressive/costs.json
+      - name: Check progressive interfaces
+        run: |
+          timeout 60 python -m pytest -q tests/test_decision_view.py
+          mkdir -p reports/rq-o8-progressive
+          timeout 60 python -m scripts.check_decision_mcp reports/rq-o8-values >reports/rq-o8-progressive/interfaces.json
       - uses: actions/upload-artifact@v4
         with:
           name: rtlprep-rq-o8-progressive

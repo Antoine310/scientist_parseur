@@ -1,10 +1,10 @@
 # RTLPrep — Objectifs 8 et 9
 
-**Prochaine étape · O8-D.** Relier résumé, détail de la décision et RTL
-avec un budget mesuré et une continuation vérifiable. Reprendre V6 et les
-cas négatifs de [C1–C4](objectif-8-valeurs.md). La consultation inverse
-[B1–B3](objectif-8-instances.md) et les résumés sont des vues partielles.
-O8-F et O8-I restent ouverts et RQ4 différée.
+**Prochaine étape · O8-E.** Mesurer la redondance des compléments de chemins
+et comparer des formats réversibles avec lecture indépendante. [D1–D5](objectif-8-progressif.md)
+montrent le surcoût des sondages systématiques. O8-D reste partiel pour
+les preuves et observations à la demande et les budgets cumulés stricts.
+Conserver les témoins B et C. O8-F et O8-I restent ouverts et RQ4 différée.
 
 La [finalité doctorale §0.1](roadmap-pilotage-2026-12-08.md) reste le fil conducteur.
 Que peut retrouver et déduire un modèle à partir des représentations du RTL,
@@ -44,7 +44,7 @@ peuvent justifier de revenir au moteur avant d'optimiser une présentation.
 | O8-A · [matrice établie](objectif-8-audit.md) | Auditer les fonctions disponibles, leur granularité, les versions et les limites des trois outils. | Pour chaque intention, conserver source, commande ou référence, exemple, contre-exemple et statut observé, publié, incompatible ou inconnu. |
 | O8-B · partiel | Compléter la recherche par nom, source, profil ou instance, la hiérarchie active, les paramètres, les ports, les producteurs, lecteurs et l'impact potentiel d'une modification. | Vérifier les ensembles attendus, homonymes, instances répétées, tableaux, cycles, chemins alternatifs et refus. Comparer les réponses Python, CLI et MCP. |
 | O8-C · partiel | Générer des résumés déterministes lisibles des relations et transitions locales. | Relier chaque fait aux bits, conversions, gardes, ordre des écritures, horloge, reset, phase et limites disponibles. Tester conflits, X/Z et absence d'écriture. Conserver les inconnues. |
-| O8-D · prochain, partiel | Proposer résumé, contexte, détail RTL puis preuve ou observation à la demande. | Mesurer rappel des faits utiles, étapes, ambiguïtés et omissions par budget. Vérifier une continuation stable, le retour au RTL et une explication des refus. Reprendre le cas V6. |
+| O8-D · partiel | Proposer résumé, contexte, détail RTL puis preuve ou observation à la demande. | Mesurer rappel des faits utiles, étapes, ambiguïtés et omissions par budget. Vérifier une continuation stable, le retour au RTL et une explication des refus. Reprendre le cas V6. |
 | O8-E · partiel | Étudier la redondance entre faits de chemins et de sorties de modules, puis les formats texte, tables, JSON et hybrides. | Reconstituer exactement les vues annoncées réversibles avec un lecteur indépendant. Pour toute sélection, publier les pertes de faits et alternatives par rapport à l'oracle. |
 | O8-I · ouvert, en parallèle de B–E | Mesurer les index existants et l'intérêt de résumés persistants, d'un index inverse et de mises à jour incrémentales. | Publier temps à froid et à chaud, mémoire, stockage et amortissement. Si le bénéfice justifie un prototype, comparer chaque mise à jour à une reconstruction complète. Sinon consigner le résultat. |
 | O8-F · ouvert | Reproduire hors ligne le benchmark hdl-kgraph, puis évaluer HDLxGraph sur les tâches compatibles. | Séparer reproduction des auteurs et comparaison commune. Publier versions, corpus, échecs, dénominateurs et témoins lexicaux. |
@@ -172,6 +172,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | D2 · [Retour au RTL](objectif-8-progressif.md) | #460 | Borner les réponses avec reprise exacte. |
 | D3 · [Reprise par curseur](objectif-8-progressif.md) | #461 | Mesurer le coût cumulé et le rappel intermodule. |
 | D4 · [Coût des compléments](objectif-8-progressif.md) | #462 | Vérifier la parité MCP et conserver les cas négatifs. |
+| D5 · [Consultation MCP progressive](objectif-8-progressif.md) | #463 | O8-E, mesurer et réduire la redondance sans perdre les alternatives. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à

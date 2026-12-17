@@ -103,3 +103,26 @@ Base #461 e6adfa275d49053e758f3759c8431d629f47c06c. Les 12 questions Q6 intégra
 Validation locale, actionlint et pytest (4667 passed, 10 skipped in 16.67s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
 
 Suite prévue — Vérifier la parité MCP et conserver les cas négatifs.
+
+### D5 · Mode opératoire
+
+Serveur optionnel dédié avec le SDK MCP épinglé, un profil et un fichier
+autorisés au démarrage. Fournir l’empreinte du rapport vérifié hors bande.
+Exemple avec le rapport C2 publié et la source du dépôt.
+
+    python -m rtlprep.decision_mcp decisions.json "$SHA256_C2" lanes lanes.sv benchmarks/o8c/lanes.sv
+
+Appeler rtl_decision avec target=lanes.a.q. Lire rows[0].detail_ref puis
+passer cette valeur comme ref avec stage=detail ou stage=rtl. Conserver
+les arguments et ajouter cursor lors des reprises. Le plafond max_bytes
+exclut le transport MCP. Les entrées de démarrage relèvent de l’opérateur.
+Une erreur d’empreinte interdit le démarrage. Le service ne lance aucun
+outil EDA et ne modifie pas les outils historiques.
+
+## #463 · O8-D5 — Consultation MCP progressive
+
+Base #462 5e04e0920dc766805fa16352712f38f35ea4e091. Sur trois profils stdio, 38 réponses structurées identiques à Python et 18 refus attendus. La signature initiale non sérialisable a été corrigée et la raison du refus de référence vérifiée. Le serveur dédié lit un rapport C2 figé et une source autorisée. Ni preuve à la demande ni mesure du transport.
+
+Validation locale, actionlint et pytest (4668 passed, 10 skipped in 16.79s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — O8-E, mesurer et réduire la redondance sans perdre les alternatives.
