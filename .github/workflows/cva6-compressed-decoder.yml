@@ -1229,6 +1229,15 @@ jobs:
           name: rtlprep-rq-native-packets
           if-no-files-found: error
           path: reports/rq-native-packets/
+      - name: Check named signal context
+        run: |
+          timeout 45 python -m pytest -q tests/test_signal_context.py
+          timeout 150 python -m scripts.check_signal_context upstream_cv32e40p_hierarchy upstream_cva6_core reports reports/rq-signal-context
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-signal-context
+          if-no-files-found: error
+          path: reports/rq-signal-context/
       - name: Check rq-native-written
         run: |
           timeout 45 python -m pytest -q tests/test_native_written.py

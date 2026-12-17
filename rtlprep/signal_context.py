@@ -1,0 +1,203 @@
+"""Bounded name-based access to direct port crossings in a trusted snapshot."""
+import argparse
+from collections import defaultdict
+from copy import deepcopy
+from functools import lru_cache
+import sys
+from typing import Any
+
+from .census_query import _load
+from .native_context import predicates
+from .native_crossings import join
+from .native_delivery import MAX_BYTES, MAX_REPLY
+from .native_ledger import keyed, require
+from .operator_lookup import encode
+from .raw_anchors import source_bytes
+
+SCHEMA = "signal_context_v1"
+INPUTS = ("native_direct_ports_v1", "native_port_crossings_v1", "native_delivery_v1",
+          "native_chains_v1", "native_branch_spans_v1", "native_scoped_branches_v1")
+SCOPE = ("Direct connections only. Assignment sites are structural candidates. "
+         "Guard yes/no means then/else. No priority, execution, latency or influence inferred. "
+         "Missing data cannot establish absence.")
+
+
+def build(root, ports, crossings, delivery, chains, branches, scopes):
+    reports = (ports, crossings, delivery, chains, branches, scopes)
+    ids = {k: ports[k] for k in ("configuration_id", "population_sha256")}
+    require(tuple(r["schema"] for r in reports) == INPUTS, "schema mismatch")
+    require(all(r[k] == v for r in reports for k, v in ids.items()), "population mismatch")
+    bindings, links = keyed(ports["items"]), keyed(crossings["items"])
+    require(bindings.keys() == links.keys(), "port partition")
+    # Replay the symbol-to-site join before accepting a persisted list of sites.
+    bound = {}
+    for key, link in links.items():
+        if "refusal" in bindings[key]:
+            continue
+        if link["status"] == "unknown_endpoint":
+            bound[key] = None
+            continue
+        outer, inner = link["source"], link["sink"]
+        if link["direction"] == "Out":
+            outer, inner = inner, outer
+        require(outer[0] == link["parent"] and inner[0] == key[0], "endpoint path")
+        bound[key] = outer[1], inner[1]
+    expected, totals = join(ports["items"], bound, chains["items"])
+    require(keyed(expected) == links and totals == crossings["totals"], "crossing drift")
+    writes = keyed(delivery["items"])
+    files, checksums = delivery["files"], delivery["checksums"]
+
+    @lru_cache(maxsize=32)
+    def lines(i):
+        require(type(i) is int and 0 <= i < len(files), "file index")
+        name = files[i]
+        return source_bytes(root, name, checksums[name]).decode().split("\n")
+
+    @lru_cache(maxsize=None)
+    def control(path):
+        block = chains["items"][path]
+        raw = branches["items"].get(path, [])
+        scoped = scopes["items"].get(path, [])
+        predicates(block, scoped, raw)
+        by_slot = {r["slot"]: r["predicate"] for r in raw if "predicate" in r}
+        edges = defaultdict(list)
+        unresolved = set()
+        for i, j, side in block["guards"]:
+            edges[i].append((j, side))
+        for r in scoped:
+            if r["status"] == "resolved":
+                edges[r["slot"]].extend(r["links"])
+            else:
+                unresolved.add(r["slot"])
+        return by_slot, edges, unresolved
+
+    facts = {}
+
+    def reference(path, slot):
+        table = facts.setdefault(path, {})
+        if str(slot) not in table:
+            w = writes[path, slot]
+            require(w["status"] == "physical" and w["family"] == "assignment", "write mismatch")
+            spans, edges, unresolved = control(path)
+            guards = []
+            for j, side in edges[slot]:
+                span = spans[j]
+                (i, start, _), (end_file, end, _) = span
+                require(i == end_file and 1 <= start <= end <= len(lines(i)), "guard bounds")
+                guards.append(dict(slot=j, arm=side, span=span, lines=lines(i)[start-1:end]))
+            table[str(slot)] = dict(w, guards=guards,
+                                    guard_status="unresolved" if slot in unresolved else "if_view_only")
+        return [path, slot]
+
+    rows = []
+    for key, port in sorted(bindings.items()):
+        link = links[key]
+        row = dict(port, status=link["status"])
+        if "signal" in port:
+            row["flow"] = "child_to_parent" if port["direction"] == "Out" else "parent_to_child"
+        if "source" in link:
+            row.update(producer_symbol=link["source"], consumer_symbol=link["sink"],
+                       writers=[reference(link["source"][0], i) for i in link["writers"]],
+                       readers=[reference(link["sink"][0], i) for i in link["readers"]])
+        rows.append(row)
+    return dict(schema=SCHEMA, **ids, files=files, checksums=checksums, facts=facts, items=rows)
+
+
+class SignalContext:
+    def __init__(self, path, checksum):
+        data, actual = _load(path, MAX_BYTES)
+        require(checksum == actual and data["schema"] == SCHEMA, "untrusted snapshot")
+        self.data = data
+        self.header = dict(configuration_id=data["configuration_id"],
+                           population_sha256=data["population_sha256"], snapshot_sha256=actual,
+                           schema=SCHEMA, scope=SCOPE)
+        self.index = defaultdict(list)
+        for row in data["items"]:
+            self.index["port", row["port"]].append(row)
+            if "signal" in row:
+                for name in {row["signal"], row["signal"].rsplit(".", 1)[-1]}:
+                    self.index["signal", name].append(row)
+
+    def query(self, name: str, kind: str = "signal", instance: str = "",
+              detail: bool = False, offset: int = 0, limit: int = 10) -> dict:
+        require(kind in ("port", "signal") and isinstance(name, str) and 0 < len(name) <= 4096
+                and isinstance(instance, str) and len(instance) <= 4096 and type(detail) is bool
+                and type(offset) is int and offset >= 0 and type(limit) is int and 1 <= limit <= 50,
+                "invalid query")
+        rows = [r for r in self.index.get((kind, name), ()) if not instance or r["instance"] == instance]
+        require(offset <= len(rows), "invalid offset")
+        identities = {(r["instance"], r["slot"]) if kind == "port" else
+                      (r["signal"], r["parent"], tuple(r.get("producer_symbol" if r["direction"] == "In"
+                                                             else "consumer_symbol", ()))) for r in rows}
+        status = "not_in_view" if not rows else "ambiguous" if len(identities) > 1 else "matched"
+        base = dict(self.header, query=dict(name=name, kind=kind, instance=instance, detail=detail,
+                                            offset=offset, limit=limit),
+                    status=status, identities=len(identities), known=len(rows))
+
+        def page(count):
+            selected = deepcopy(rows[offset:offset+count])
+            facts, indices = {}, set()
+            for row in selected:
+                if row["source"] is not None:
+                    indices.add(row["source"][0])
+                if not detail and "writers" in row:
+                    row["writer_count"] = len(row.pop("writers"))
+                    row["reader_count"] = len(row.pop("readers"))
+                    del row["producer_symbol"], row["consumer_symbol"]
+                if detail:
+                    for path, slot in row.get("writers", []) + row.get("readers", []):
+                        w = self.data["facts"][path][str(slot)]
+                        facts.setdefault(path, {})[str(slot)] = w
+                        indices.add(w["span"][0][0])
+                        indices.update(g["span"][0][0] for g in w["guards"])
+            files = {str(i): self.data["files"][i] for i in sorted(indices)}
+            more = offset+count < len(rows)
+            blocked = more and not count
+            return dict(base, items=selected, facts=deepcopy(facts), files=files,
+                        checksums={f: self.data["checksums"][f] for f in files.values()},
+                        returned=count, page_status="budget" if blocked else "more" if more else "end",
+                        next_offset=offset+count if more and count else None)
+
+        count = min(limit, len(rows)-offset)
+        while True:
+            result = page(count)
+            if len(encode(result)) <= MAX_REPLY:
+                return result
+            require(count > 0, "header exceeds budget")
+            count //= 2
+
+
+def serve(view):
+    from mcp.server import MCPServer
+    server = MCPServer("RTLPrep signal context")
+
+    @server.tool(structured_output=True)
+    def rtl_signal_context(name: str, kind: str = "signal", instance: str = "",
+                           detail: bool = False, offset: int = 0, limit: int = 10) -> dict[str, Any]:
+        """Find direct parent signal (full or leaf name) or child port (kind=port).
+        instance filters the child path. detail includes physical assignments and qualified
+        if guards. Follow next_offset. Ambiguity and absent sites imply no behavioral conclusion.
+        """
+        return view.query(name, kind, instance, detail, offset, limit)
+
+    server.run(transport="stdio")
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("snapshot")
+    cli.add_argument("sha256")
+    cli.add_argument("--name")
+    cli.add_argument("--kind", choices=("signal", "port"), default="signal")
+    cli.add_argument("--instance", default="")
+    cli.add_argument("--detail", action="store_true")
+    cli.add_argument("--offset", type=int, default=0)
+    cli.add_argument("--limit", type=int, default=10)
+    cli.add_argument("--stdio", action="store_true")
+    args = cli.parse_args()
+    view = SignalContext(args.snapshot, args.sha256)
+    if args.stdio:
+        serve(view)
+    else:
+        sys.stdout.buffer.write(encode(view.query(args.name, args.kind, args.instance,
+                                                 args.detail, args.offset, args.limit))+b"\n")

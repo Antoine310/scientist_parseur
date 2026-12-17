@@ -1,4 +1,15 @@
 # RTLPrep — Point de reprise
+## Objectif 8 — Première consultation intermodule par nom
+
+Base main 0b4ecc218c027f25f62e21e1697e2b7936d26374, [résultats 7T](https://github.com/Antoine310/scientist_parseur/pull/438#issuecomment-7805445353).
+[Contrat et limites](objectif-8-consultation.md) gelés en 7e6ecd6.
+285 tests ciblés et actionlint réussis. Deux reconstructions locales
+identiques à partir des rapports natifs archivés et des sources épinglées.
+4 890 ports réconciliés dont 965 exclus, 5 892 sites distincts dont
+2 365 avec garde if. Aucun nouvel appel de modèle, aucun gain présumé.
+CI et audit de l'archive à vérifier dans le certificat de la PR.
+Suite proposée Q3, qualifier les transitions entre sites sans déduire
+une priorité ou une latence de la seule connectivité. Conserver #418.
 
 ## Lot 7T — Exécution CVA6
 
