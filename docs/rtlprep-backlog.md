@@ -1356,7 +1356,7 @@ engagé. Conserver les cas où le RTL brut l'emporte et les résultats nuls.
 Le [plan de reprise](roadmap-objectifs-8-9.md) fixe les critères de sortie.
 Les identifiants ci-dessous complètent les dettes historiques.
 
-- [ ] **O8-A / O8-F** — Audit des capacités puis reproduction hors ligne.
+- [ ] **O8-F** — Reproduction hors ligne après la [matrice O8-A](objectif-8-audit.md).
   Les chiffres publiés des concurrents restent à reproduire.
 - [ ] **O8-B / O8-C / O8-D** — Accès, impact, résumés et navigation jusqu'aux
   sources et preuves. Conserver les refus et reprendre la lecture terminale V6.
@@ -1366,3 +1366,16 @@ Les identifiants ci-dessous complètent les dettes historiques.
   appariée et résultats négatifs. Autorisation distincte avant dépenses.
 - [ ] **O9-A / O9-B / O9-C** — Décision sur l'utilité de RQ4, puis seulement
   si justifié, confrontation des politiques et validation indépendante.
+
+### Suites de la matrice O8-A
+
+- [x] **O8-A** — Matrice [des sept intentions](objectif-8-audit.md).
+  Comparatif local sur deux profils pour deux outils, HDLxGraph limité
+  à la lecture des sources et à une méthode isolée. O8-F garde le test complet.
+- [ ] **O8-B-CDC** — Séparer les instances, domaines candidats et diagnostics
+  dégradés. Vérifier les alias et remontées ambiguës ou non résolues.
+- [ ] **O8-C-INV** — Réconcilier la référence INV de l'expression et le
+  membre droit inconnu du chemin NBA sur les deux profils. Tester largeur,
+  signe, valeur par défaut et surcharge, conserver le témoin antérieur.
+- [ ] **O8-D-LIMIT** — Distinguer feuille, arrêt par plafond, cycle et
+  branche non livrée. Vérifier les continuations avec un oracle indépendant.

@@ -1,8 +1,9 @@
 # RTLPrep — Objectifs 8 et 9
 
-**Prochaine étape · O8-A.** Comparer les fonctions de consultation de RTLPrep,
-hdl-kgraph et HDLxGraph sur des questions concrètes. Commencer hors ligne.
-L'objectif 9 reste différé. Cette feuille de route ne lance ni inférence ni fusion.
+**Prochaine étape · O8-B.** Distinguer sites source, instances actives
+et impact structurel potentiel lors d'une consultation inverse. Voir
+[l'audit fonctionnel O8-A](objectif-8-audit.md) pour les deux profils
+et les limites de comparaison. O8-F reste ouvert et RQ4 différée.
 
 La [finalité doctorale §0.1](roadmap-pilotage-2026-12-08.md) reste le fil conducteur.
 Que peut retrouver et déduire un modèle à partir des représentations du RTL,
@@ -39,8 +40,8 @@ peuvent justifier de revenir au moteur avant d'optimiser une présentation.
 
 | ID et statut | Travail prévu | Critère de sortie |
 |---|---|---|
-| O8-A · prochain | Auditer les fonctions disponibles, leur granularité, les versions et les limites des trois outils. | Pour chaque intention, conserver source, commande ou référence, exemple, contre-exemple et statut observé, publié, incompatible ou inconnu. |
-| O8-B · partiel | Compléter la recherche par nom, source, profil ou instance, la hiérarchie active, les paramètres, les ports, les producteurs, lecteurs et l'impact potentiel d'une modification. | Vérifier les ensembles attendus, homonymes, instances répétées, tableaux, cycles, chemins alternatifs et refus. Comparer les réponses Python, CLI et MCP. |
+| O8-A · [matrice établie](objectif-8-audit.md) | Auditer les fonctions disponibles, leur granularité, les versions et les limites des trois outils. | Pour chaque intention, conserver source, commande ou référence, exemple, contre-exemple et statut observé, publié, incompatible ou inconnu. |
+| O8-B · prochain, partiel | Compléter la recherche par nom, source, profil ou instance, la hiérarchie active, les paramètres, les ports, les producteurs, lecteurs et l'impact potentiel d'une modification. | Vérifier les ensembles attendus, homonymes, instances répétées, tableaux, cycles, chemins alternatifs et refus. Comparer les réponses Python, CLI et MCP. |
 | O8-C · partiel | Générer des résumés déterministes lisibles des relations et transitions locales. | Relier chaque fait aux bits, conversions, gardes, ordre des écritures, horloge, reset, phase et limites disponibles. Tester conflits, X/Z et absence d'écriture. Conserver les inconnues. |
 | O8-D · partiel | Proposer résumé, contexte, détail RTL puis preuve ou observation à la demande. | Mesurer rappel des faits utiles, étapes, ambiguïtés et omissions par budget. Vérifier une continuation stable, le retour au RTL et une explication des refus. Reprendre le cas V6. |
 | O8-E · partiel | Étudier la redondance entre faits de chemins et de sorties de modules, puis les formats texte, tables, JSON et hybrides. | Reconstituer exactement les vues annoncées réversibles avec un lecteur indépendant. Pour toute sélection, publier les pertes de faits et alternatives par rapport à l'oracle. |
@@ -158,6 +159,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | [#448](https://github.com/Antoine310/scientist_parseur/pull/448#issuecomment-7818614844) | Qualifier le front unique et les six chemins locaux | Les entrées compactes de relay augmentent de 6 626 tokens. |
 | [#449](https://github.com/Antoine310/scientist_parseur/pull/449#issuecomment-7819285493) | Partager les métadonnées identiques | Tester la lisibilité et comparer le coût d'accès aux faits. |
 | Révision après #449 | Prioriser O8-A et la consultation avant de poursuivre O8-E | Conserver les deux pistes. La comparaison externe et l'indexation restent ouvertes. |
+| [O8-A](objectif-8-audit.md) | Distinguer sites et instances dans O8-B | Deux comptes égaux cachent des identités différentes. Garder O8-C-INV et O8-D-LIMIT. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à
