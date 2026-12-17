@@ -118,3 +118,22 @@ Aucune réversibilité intégrale, parité MCP ou utilité LLM revendiquée.
 `python -m scripts.check_o8_summaries` livre sept résumés et trois
 recherches négatives sur les trois profils. La fidélité de la notation
 et son coût doivent être mesurés séparément.
+
+## C4 — Protocole avant mesure
+
+Relecture indépendante sur le panel figé de sept cibles et trois requêtes
+absentes. Vérifier les fichiers, positions, types, masques, gardes, chemins
+et priorités. Refuser les mutations. Comparer les bits calculés depuis le
+texte et l'oracle manuel à Verilator 5.040 après stabilisation. Sur les
+lanes, 2 × 4 × 16 = 128 observations. Sur store_bit, imposer les deux
+valeurs de d et de en à chaque feuille active, soit (2 + 3) × 4 = 20.
+Pour b, préparer mid au front de ca avant de stimuler cb. Consigner
+séparément les cas sans écriture locale et l'état observé du banc.
+
+Sur chaque cible positive, une question identique en anglais avec le
+chemin déjà fourni, puis une des trois vues fixes. F fournit le fichier
+RTL intégral numéroté du profil, J le JSON C2 de la cible avec la portée,
+les limites et l'empreinte de vue, S tout le résumé C3 en JSON. Compter
+les messages complets hors enveloppe avec cl100k_base, sans appel de
+modèle. L'aide au ciblage de J et S est explicite. Ni égalité de tout
+le contenu, ni coût total d'une consultation agentique ne sont supposés.
