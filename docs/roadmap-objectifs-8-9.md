@@ -178,6 +178,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | E3 · [Reconstruire les réponses avec un lecteur indépendant](objectif-8-mutualisation.md) | #466 | Comparer les formats et leurs coûts complets. |
 | E4 · [Comparer quatre présentations réversibles hors ligne](objectif-8-mutualisation.md) | #467 | Ventiler les pertes, les gains et les refus par architecture. |
 | E5 · [Réconcilier coûts et fidélité sur les deux architectures](objectif-8-mutualisation.md) | #468 | O8-I et O8-F, coûts des index et préparation de la comparaison externe. |
+| I1 · [Mesurer la construction des index de consultation](objectif-8-index-comparaisons.md) | #469 | Mesurer la première consultation et le second passage à résultat constant. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à

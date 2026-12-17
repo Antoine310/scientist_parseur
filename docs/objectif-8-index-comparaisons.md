@@ -28,3 +28,11 @@ l'instantané, démarrage de Python, réseau, transport et inférence.
 - F2 · Vérifier le papier HDLxGraph 2505.15701 et la disponibilité du code,
   des corpus et des dépendances. Distinguer recherche, génération et
   débogage. Préparer les contrôles de comparabilité sans transférer de score.
+
+## #469 · O8-I1 — Mesurer la construction des index de consultation
+
+Base #468 0a141ae5eb3023ee51d2ca9309d6b403472caae8. Six processus neufs par profil. Médianes locales CV32E40P et CVA6 de 86,46 et 158,98 ms, pics RSS médians de 38854 et 55316 Kio. Les graphes ont respectivement 782 et 4108 ports, 693 et 2191 arcs contrôlés dans les deux sens. Cache disque non maîtrisé, élaboration exclue.
+
+Validation locale, actionlint et pytest (4676 passed, 10 skipped in 17.60s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Mesurer la première consultation et le second passage à résultat constant.
