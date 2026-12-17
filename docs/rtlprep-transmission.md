@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## Reprise 7P après HTTP 429
+
+#419–433 intégrées sur be225a3, [CI 50/50 et certificats](https://github.com/Antoine310/scientist_parseur/pull/433#issuecomment-7781129228).
+Clé présente, premier comptage accepté, [échec de génération Sol](https://github.com/Antoine310/scientist_parseur/pull/433#issuecomment-7781160221).
+Aucun score. Rechargement déclaré par le mainteneur. [Reprise unique](rq3-dispatch.md)
+préparée et testée hors ligne sur historique réel complété d'une entrée
+synthétique. 157 tests ciblés et actionlint 1.7.9 réussis. CI à vérifier.
+Nouvelle fusion à autoriser avant toute exécution. Aucun nouvel envoi.
+
 ## Lot 7P — Déclenchement manuel
 
 [Protocole](rq3-dispatch.md) sur #432 certifiée (2c7e80a,

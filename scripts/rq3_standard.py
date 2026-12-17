@@ -40,6 +40,14 @@ def post(connection, path: str, data: bytes, headers: dict) -> bytes:
     with closing(connection):
         connection.request("POST", path, data, {"Content-Type": "application/json", **headers})
         response = connection.getresponse()
+        if response.status == 429 and hasattr(response, "read"):
+            # Never log the body, which may contain account or request data.
+            try:
+                code = json.loads(response.read(65536))["error"]["code"]
+            except (KeyError, TypeError, ValueError):
+                code = None
+            if code in ("insufficient_quota", "rate_limit_exceeded"):
+                raise ValueError(f"HTTP 429 ({code}), reconcile before retry")
         require(response.status == 200, f"HTTP {response.status}, reconcile before retry")
         result = response.read(MAX_BYTES+1)
         require(0 < len(result) <= MAX_BYTES, "invalid response size")
