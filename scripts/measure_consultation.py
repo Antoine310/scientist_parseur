@@ -14,6 +14,7 @@ from rtlprep.operator_lookup import encode
 from rtlprep.port_paths import PortPaths
 from rtlprep.signal_context import SignalContext
 from scripts.evidence_cases import CASES
+from scripts.check_path_evidence import collect
 
 
 def rss():
@@ -31,6 +32,34 @@ def inventory(graph):
                 links_sha256=sha256(encode(sorted(forward.elements(), key=encode))).hexdigest())
 
 
+def replay(graph, cases, turn):
+    ordered = cases[turn:]+cases[:turn]
+    samples = []
+    for repeat in range(2):
+        for case in ordered:
+            start = perf_counter_ns()
+            raw = encode(collect(graph, None, case["query"], 0))
+            elapsed = perf_counter_ns()-start
+            digest = sha256(raw).hexdigest()
+            require(digest == case["profiles"]["0"]["transcript_sha256"], "Q6 drift")
+            samples.append(dict(code=case["id"], repeat=repeat, elapsed_ns=elapsed,
+                                sha256=digest, size=len(raw)))
+    return samples
+
+
+def latencies(samples):
+    orders = [[x["code"] for x in s["queries"]] for s in samples]
+    codes = orders[0][:6]
+    require(len(set(codes)) == 6, "question identities")
+    for turn, order in enumerate(orders):
+        require(order == (codes[turn:]+codes[:turn])*2, "query order")
+        require([q["repeat"] for q in samples[turn]["queries"]] == [0]*6+[1]*6, "repeat")
+    first = [s["queries"][0]["elapsed_ns"] for s in samples]
+    warm = [s["queries"][6]["elapsed_ns"] for s in samples]
+    return dict(first_ns=median(first), second_ns=median(warm),
+                queried_kib=median(s["queried_kib"] for s in samples))
+
+
 def worker(path, history, turn):
     ref = json.loads(history.read_bytes())
     before = rss()
@@ -41,6 +70,9 @@ def worker(path, history, turn):
     ready = perf_counter_ns()
     sample = dict(turn=turn, load_ns=loaded-start, graph_ns=ready-loaded,
                   build_ns=ready-start, before_kib=before, built_kib=rss())
+    require([c["id"] for c in ref["cases"]] == [r[0] for r in CASES[path.stem]], "Q6 panel")
+    sample["queries"] = replay(graph, ref["cases"], turn)
+    sample["queried_kib"] = rss()
     identity = dict(inventory(graph), bytes=path.stat().st_size, **view.header)
     return dict(identity=identity, sample=sample)
 
@@ -59,6 +91,12 @@ def summarize(rows):
     return dict(identity=identity, samples=samples, medians=medians)
 
 
+def profile(rows):
+    result = summarize(rows)
+    result["latency"] = latencies(result["samples"])
+    return result
+
+
 def run(snapshots, history):
     data = {stem: [] for stem in CASES}
     for turn in range(6):
@@ -69,7 +107,7 @@ def run(snapshots, history):
             raw = subprocess.check_output(cmd, timeout=30)
             data[stem].append(json.loads(raw))
     return dict(python=platform.python_version(), machine=platform.machine(),
-                profiles={k: summarize(v) for k, v in data.items()})
+                profiles={k: profile(v) for k, v in data.items()})
 
 
 if __name__ == "__main__":
