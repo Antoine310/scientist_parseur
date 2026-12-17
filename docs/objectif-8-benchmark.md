@@ -42,3 +42,24 @@ Pour la [RQ4 différée](objectif-9-aiguillage.md), distinguer caractéristiques
 du problème accessibles avant consultation, mesures de construction et
 résultats réservés à l'évaluation. Aucun signal d'aiguillage dans l'énoncé.
 Aucun appel d'inférence dans cette PR.
+
+## Observation avant génération des messages
+
+Verilator 5.040 confirme les seize réponses manuelles, après vingt
+exécutions de stimuli binaires. La première élaboration détecte une
+limitation transférable. Pour relay, le rapport de processus reconnaît
+PosEdge, mais le reçu inclut le contrôle complet @(posedge clk) de cinq
+tokens. La projection #440 attend une paire de tokens pour chaque front.
+Elle renvoie unsupported_control et la décision #441 reste indisponible.
+Conserver ce résultat négatif et suspendre le lancement de la comparaison
+à couverture égale pour ces questions. Ne modifier ni les entrées ni le
+moteur pour ce pilote. Une correction générique ultérieure demandera une
+nouvelle version des messages et une validation indépendante.
+
+Fixer R et C avec les mêmes pages de chemins, tous les raccordements
+d'entrée secondaires et le détail du port de sortie de chaque étage
+demandé. Conserver les réponses de décision y compris not_in_view pour
+les écritures non bloquantes. La réponse attendue contient une liste
+answer et une liste citations de numéros de lignes d'affectation utiles.
+Exiger au moins une ligne d'affectation valide par étage demandé.
+Cette mesure de localisation ne garantit pas la justesse du mécanisme.
