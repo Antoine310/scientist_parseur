@@ -26,3 +26,14 @@ def test_refuse_drift_and_bad_clock():
     rows[0]["sample"]["load_ns"] = -1
     with pytest.raises(ValueError, match="clock"):
         summarize(rows)
+
+
+def test_paired_second_pass_and_rotation():
+    from scripts.measure_consultation import latencies
+    samples = [dict(queried_kib=10, queries=[
+        dict(code=(turn+i) % 6, repeat=i//6, elapsed_ns=i+turn) for i in range(12)])
+        for turn in range(6)]
+    assert latencies(samples) == dict(first_ns=2.5, second_ns=8.5, queried_kib=10)
+    samples[2]["queries"][1]["code"] = 0
+    with pytest.raises(ValueError, match="order"):
+        latencies(samples)
