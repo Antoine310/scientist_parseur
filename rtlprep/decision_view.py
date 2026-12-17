@@ -88,3 +88,60 @@ class SourceView(DecisionView):
                      roles=sorted(roles[f, n])) for f, n in sorted(roles)]
         return dict(snapshot=self._snapshot, profile=self._profile, target=target,
                     qualification="local_line_excerpts", lines=rows, refused=refused)
+
+
+def units(view, target, stage, ref):
+    if stage == "summary":
+        require(ref is None, "unexpected reference")
+        return [view.overview(target)]
+    if stage == "detail":
+        data = view.detail(target, ref)
+        items = data.pop("items")
+        rows = [data]
+        for index, item in enumerate(items):
+            paths = item.pop("paths", None)
+            rows.append(dict(index=index, item=item, path_count=None if paths is None else len(paths)))
+            rows.extend(dict(index=index, path=p) for p in paths or [])
+        return rows
+    require(stage == "rtl", "stage")
+    data = view.sources(target, ref)
+    lines, refused = data.pop("lines"), data.pop("refused")
+    return [data, *[dict(line=r) for r in lines], *[dict(refused=r) for r in refused]]
+
+
+def read(view: SourceView, target: str, stage: str = "summary", ref: str | None = None,
+         max_bytes: int = 4096, cursor: str | None = None) -> dict:
+    """Budget includes canonical JSON framing. Never split an individual path."""
+    require(type(max_bytes) is int and 1 <= max_bytes <= 1048576, "byte limit")
+    rows = units(view, target, stage, ref)
+    binding = [view._ref(target), stage, "page_v1"]
+
+    def token(offset):
+        return str(offset)+"."+digest([binding, offset])
+
+    start = 0
+    if cursor is not None:
+        require(isinstance(cursor, str) and re.fullmatch(r"[0-9]{1,12}\.[a-f0-9]{64}", cursor),
+                "cursor format")
+        start = int(cursor.split(".")[0])
+        require(start < len(rows) and cursor == token(start), "foreign cursor")
+
+    def page(end):
+        done = end == len(rows)
+        return dict(snapshot=view._snapshot, target=target, stage=stage, offset=start,
+                    rows=rows[start:end], cursor=None if done else token(end),
+                    stop="end" if done else "budget" if end == start else "more")
+
+    # The final frame drops a cursor, so its size need not be monotone.
+    if len(encode(page(len(rows)))) <= max_bytes:
+        return page(len(rows))
+    lo, hi = start, len(rows)
+    while hi-lo > 1:
+        mid = (lo+hi)//2
+        if len(encode(page(mid))) <= max_bytes:
+            lo = mid
+        else:
+            hi = mid
+    result = page(lo)
+    require(len(encode(result)) <= max_bytes, "budget below envelope")
+    return result

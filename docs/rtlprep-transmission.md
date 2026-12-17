@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #461 · O8-D3 — Reprise par curseur
+
+Base #460 e0aadb0a3e29bfc1b375d6143a075bba7695a392. Sur sept cibles, 7 pages de résumé, 11 de détail et 14 de RTL restituent les données sans perte. Limites respectives de 4096, 4096 et 640 octets de JSON canonique par appel. Un chemin est indivisible. Le statut budget exige une limite supérieure, une enveloppe impossible est refusée. Le curseur détecte la dérive, il ne sert pas au contrôle des droits.
+
+Validation locale, actionlint et pytest (4666 passed, 10 skipped in 16.20s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Mesurer le coût cumulé et le rappel intermodule.
+
+
 ## #460 · O8-D2 — Retour au RTL
 
 Base #459 7e2cf22207daac8f65723e4563cae2400e105082. Les 28 lignes attendues sur sept consultations concordent avec les octets épinglés, après retrait des fins de ligne. Les rôles partagés sont regroupés par coordonnée. Une ancre indisponible est signalée. Aucune lecture de chemin client, aucune garantie de contexte syntaxique complet.
