@@ -4,6 +4,8 @@ from copy import deepcopy
 
 from .native_delivery import MAX_REPLY
 from .native_ledger import require
+from . import path_conditions
+from .signal_context import DECISIONS
 from .operator_lookup import encode
 
 MAX_PATHS = 4096
@@ -60,7 +62,10 @@ class PortPaths:
                         self.backward[dest].append((address, via))
 
     def query(self, name: str, kind: str = "signal", instance: str = "",
-              direction: str = "downstream", depth: int = 4, offset: int = 0, limit: int = 10):
+              direction: str = "downstream", depth: int = 4, offset: int = 0, limit: int = 10,
+              conditions: bool = False):
+        require(type(conditions) is bool and (not conditions or self.view.header["schema"] == DECISIONS),
+                "conditions require v3")
         require(direction in ("upstream", "downstream") and type(depth) is int and 1 <= depth <= 8
                 and type(offset) is int and offset >= 0, "invalid traversal")
         # Share name resolution, input bounds and ambiguity semantics with the direct view.
@@ -109,15 +114,22 @@ class PortPaths:
                 items.append(dict(ports=[list(n) for n in nodes],
                                   via=[list(s) if s else None for s in sites],
                                   blocked_returns=returns, extensions=len(links)-returns))
+                if conditions:
+                    items[-1]["conditions"] = path_conditions.annotate(self, nodes, sites)
             files = {str(i): self.view.data["files"][i] for i in sorted(indices)}
             more = offset+count < len(paths)
-            return dict(self.view.header, scope=SCOPE, status=summary["status"], seeds=len(seeds),
+            response = dict(self.view.header, scope=SCOPE, status=summary["status"], seeds=len(seeds),
                         query=dict(name=name, kind=kind, instance=instance, direction=direction,
                                    depth=depth, limit=limit, offset=offset),
                         enumerated=len(paths), truncated=truncated, paths=items, ports=list(rows.values()),
                         facts=facts, files=files, checksums={f: self.view.data["checksums"][f] for f in files.values()},
                         page_status="budget" if more and not count else "more" if more else "end",
                         next_offset=offset+count if more and count else None)
+
+            if conditions:
+                response["query"]["conditions"] = True
+                response["scope"] += " " + path_conditions.SCOPE
+            return response
 
         count = min(limit, len(paths)-offset)
         while True:

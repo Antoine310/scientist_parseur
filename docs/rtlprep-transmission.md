@@ -1,4 +1,17 @@
 # RTLPrep — Point de reprise
+## Q3 — Conditions locales des chemins intermodules
+
+Base [#442 certifiée](https://github.com/Antoine310/scientist_parseur/pull/442#issuecomment-7810512605)
+911341212d01885000ae9bf8a1c4f4d9752050fb. [Contrat et reproduction](objectif-8-conditions.md)
+gel initial 2d13bb2. 7 119 chemins conservés, 1 765 avec garde if et
+539 avec NBA sur front, dont 14 avec plusieurs NBA. 65 paires alternatives
+avec bras opposés. Aucun conflit de ce type entre étapes observé, faisabilité
+indéterminée. Actionlint et 318 tests ciblés réussis. Suite locale complète
+à 4 506 réussis et 10 ignorés. Six observations locales Icarus sur modèle
+réduit. Rapports #442 reproduits sans changement et deux reconstructions
+identiques de la nouvelle archive. CI et audit à consulter dans le certificat
+de la PR. Aucune inférence ni preuve formelle supplémentaire. Suite Q4,
+mesurer la compacité à faits constants en conservant les refus et la provenance.
 ## Q3 — Chemins intermodules orientés
 
 Base [#441 certifiée](https://github.com/Antoine310/scientist_parseur/pull/441#issuecomment-7809893922)
