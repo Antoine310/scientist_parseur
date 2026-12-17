@@ -1,5 +1,16 @@
 # RTLPrep — Point de reprise
 
+## Lot 7Q — Série publique
+
+#434 fusionnée sur 0277854, [CI 50/50](https://github.com/Antoine310/scientist_parseur/pull/434#issuecomment-7790292099).
+[Pilote réussi](https://github.com/Antoine310/scientist_parseur/pull/434#issuecomment-7790327873),
+six réponses, 0,011330 USD estimé. 6/6 correctes sur valeur, cause,
+écritures et trace, 3/6 au critère strict de citations. HTTP 429 antérieur
+conservé. [Plan 7Q](rq3-completion.md) gelé en 762dc02. 163 tests ciblés,
+actionlint et répétition synthétique des 90+12 réussis. CI, intégration
+et exécution réelle à vérifier dans le certificat de PR. Aucune
+promotion des répétitions ni ouverture de la réserve 7E.
+
 ## Reprise 7P après HTTP 429
 
 #419–433 intégrées sur be225a3, [CI 50/50 et certificats](https://github.com/Antoine310/scientist_parseur/pull/433#issuecomment-7781129228).

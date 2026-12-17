@@ -39,3 +39,20 @@ pour les générations, laissant une marge sur les 5 EUR autorisés.
 Tarifs à vérifier avant lancement. Change, taxes et frais éventuels
 du comptage ne sont pas observables par le client. Aucune garantie
 de facture. Aucun essai supplémentaire ou réenvoi automatique.
+
+## Exécution et vérifications
+
+Workflow manuel rq3-completion.yaml sur main, environnement rtlprep-rq3.
+Mode check par défaut sans contact fournisseur, puis une seule exécution
+complete-1880064000-nUSD. Conserver tous les historiques Actions.
+La protection contre la répétition dépend de leur rétention. Les dossiers
+SQLite privés sont propres aux phases et éphémères. Les mesures publiques
+incluent les textes de réponse non fiables, les empreintes des messages,
+les compteurs et les temps. La présence d'un marqueur de départ sans
+résultat associé exige un rapprochement avant toute décision. En cas
+d'incident, l'export peut être partiel. Les rapports complets ne sont
+produits qu'après la collecte. Rétention de l'archive de 30 jours.
+
+163 tests ciblés réussis et actionlint 1.7.9. Répétition du transport
+simulé sur les trois archives d'entrée, correction séparée des séries,
+contrôles négatifs de duplication, altération, budget et interruption.
