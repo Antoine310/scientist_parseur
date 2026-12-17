@@ -1388,6 +1388,14 @@ jobs:
           timeout 60 python -m scripts.check_o8_decisions >reports/rq-o8-values/decisions.json
           timeout 60 python -m pytest -q tests/test_behavior_summary.py
           timeout 60 python -m scripts.check_o8_summaries >reports/rq-o8-values/summaries.json
+      - name: Audit O8-C local summaries against binary simulation and count inputs
+        env:
+          OBJCACHE: ''
+          MAKEFLAGS: 'CFG_LDFLAGS_VERILATED='
+        run: |
+          timeout 45 python -m pytest -q tests/test_o8_summary_audit.py
+          export PYTHONPATH="$RUNNER_TEMP/cost-python:${PYTHONPATH:-}"
+          timeout 240 python -m scripts.audit_o8_summaries reports/rq-o8-values "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" >reports/rq-o8-values/audit.json
       - uses: actions/upload-artifact@v4
         with:
           name: rtlprep-rq-o8-values

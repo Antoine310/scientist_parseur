@@ -1,9 +1,9 @@
 # RTLPrep — Objectifs 8 et 9
 
-**Prochaine étape · O8-C-INV.** Réconcilier la référence de paramètre
-et la valeur inconnue des écritures de [l'audit O8-A](objectif-8-audit.md)
-avant de résumer le comportement. La [consultation inverse B1–B3](objectif-8-instances.md)
-couvre la contenance active. Les autres formes d'impact restent ouvertes.
+**Prochaine étape · O8-D.** Relier résumé, détail de la décision et RTL
+avec un budget mesuré et une continuation vérifiable. Reprendre V6 et les
+cas négatifs de [C1–C4](objectif-8-valeurs.md). La consultation inverse
+[B1–B3](objectif-8-instances.md) et les résumés sont des vues partielles.
 O8-F et O8-I restent ouverts et RQ4 différée.
 
 La [finalité doctorale §0.1](roadmap-pilotage-2026-12-08.md) reste le fil conducteur.
@@ -43,8 +43,8 @@ peuvent justifier de revenir au moteur avant d'optimiser une présentation.
 |---|---|---|
 | O8-A · [matrice établie](objectif-8-audit.md) | Auditer les fonctions disponibles, leur granularité, les versions et les limites des trois outils. | Pour chaque intention, conserver source, commande ou référence, exemple, contre-exemple et statut observé, publié, incompatible ou inconnu. |
 | O8-B · partiel | Compléter la recherche par nom, source, profil ou instance, la hiérarchie active, les paramètres, les ports, les producteurs, lecteurs et l'impact potentiel d'une modification. | Vérifier les ensembles attendus, homonymes, instances répétées, tableaux, cycles, chemins alternatifs et refus. Comparer les réponses Python, CLI et MCP. |
-| O8-C · prochain, partiel | Générer des résumés déterministes lisibles des relations et transitions locales. | Relier chaque fait aux bits, conversions, gardes, ordre des écritures, horloge, reset, phase et limites disponibles. Tester conflits, X/Z et absence d'écriture. Conserver les inconnues. |
-| O8-D · partiel | Proposer résumé, contexte, détail RTL puis preuve ou observation à la demande. | Mesurer rappel des faits utiles, étapes, ambiguïtés et omissions par budget. Vérifier une continuation stable, le retour au RTL et une explication des refus. Reprendre le cas V6. |
+| O8-C · partiel | Générer des résumés déterministes lisibles des relations et transitions locales. | Relier chaque fait aux bits, conversions, gardes, ordre des écritures, horloge, reset, phase et limites disponibles. Tester conflits, X/Z et absence d'écriture. Conserver les inconnues. |
+| O8-D · prochain, partiel | Proposer résumé, contexte, détail RTL puis preuve ou observation à la demande. | Mesurer rappel des faits utiles, étapes, ambiguïtés et omissions par budget. Vérifier une continuation stable, le retour au RTL et une explication des refus. Reprendre le cas V6. |
 | O8-E · partiel | Étudier la redondance entre faits de chemins et de sorties de modules, puis les formats texte, tables, JSON et hybrides. | Reconstituer exactement les vues annoncées réversibles avec un lecteur indépendant. Pour toute sélection, publier les pertes de faits et alternatives par rapport à l'oracle. |
 | O8-I · ouvert, en parallèle de B–E | Mesurer les index existants et l'intérêt de résumés persistants, d'un index inverse et de mises à jour incrémentales. | Publier temps à froid et à chaud, mémoire, stockage et amortissement. Si le bénéfice justifie un prototype, comparer chaque mise à jour à une reconstruction complète. Sinon consigner le résultat. |
 | O8-F · ouvert | Reproduire hors ligne le benchmark hdl-kgraph, puis évaluer HDLxGraph sur les tâches compatibles. | Séparer reproduction des auteurs et comparaison commune. Publier versions, corpus, échecs, dénominateurs et témoins lexicaux. |
@@ -167,6 +167,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | C1 · [paramètres](objectif-8-valeurs.md) | Résoudre par instance, symbole et type | Conserver les refus et rapprocher les conversions des chemins NBA. |
 | C2 · [décisions](objectif-8-valeurs.md) | Rattacher la valeur au nœud NBA pendant le parcours | Égalité de largeur obligatoire. Prochaine vérification, restitution des refus dans les résumés. |
 | C3 · [résumés](objectif-8-valeurs.md) | Présenter les alternatives par cible et refuser les vues partielles | Mesurer la fidélité et le coût sans présumer un gain agentique. |
+| C4 · [audit](objectif-8-valeurs.md) | Conserver le témoin RTL et le surcoût sur lanes | 148 observations binaires concordantes. Tester la consultation progressive O8-D. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à

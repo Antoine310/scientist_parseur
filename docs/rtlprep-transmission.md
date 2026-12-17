@@ -1,5 +1,17 @@
 # RTLPrep — Point de reprise
 
+## O8-C4 — Audit et simulation du résumé
+
+Base [#457](https://github.com/Antoine310/scientist_parseur/pull/457)
+cf86ad905c167bdf6cd7c683f0fc45730608ae95. Branche rtlprep/o8-summary-audit.
+[Protocole 09254e7 et bilan](objectif-8-valeurs.md). Sept cibles, 18 chemins,
+148 observations Verilator concordantes dont 37 sans écriture locale.
+Entrées F/J/S de 1 827, 8 737 et 1 974 tokens. Garder le surcoût sur lanes.
+Deux audits identiques. Actionlint et 100 tests ciblés réussis. Suite
+locale 4 658 réussis et 10 ignorés. Certificats CI sur GitHub. Aucune
+inférence ni nouvelle preuve formelle. Suite O8-D, accès progressif et V6.
+
+
 ## O8-C3 — Résumés par cible
 
 Base [#456](https://github.com/Antoine310/scientist_parseur/pull/456)
