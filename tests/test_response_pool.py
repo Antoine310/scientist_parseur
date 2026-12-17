@@ -56,3 +56,23 @@ def test_reader_against_manual_packet_and_corruptions():
             rebuild(dict(packet, **edits), pin)
     with pytest.raises(ValueError):
         rebuild(packet, "b"*64)
+
+
+def test_formats_escape_and_preserve_mixed_rows():
+    import pytest
+    from rtlprep.response_formats import render
+    from rtlprep.response_pool import pack
+    from rtlprep.response_reader import parse, rebuild
+
+    rows = [{"a\nb": [None, "x\t\né", False]}, {}, {"pool 0": "y"*80}, {"b": "y"*80}]
+    packet = pack(rows)
+    for mode in ("text", "hybrid", "json", "table"):
+        wire = render(packet, mode)
+        assert parse(wire, mode) == packet
+        assert rebuild(parse(wire, mode), packet["sha256"]) == rows
+    with pytest.raises(ValueError):
+        parse(render(packet, "text").replace(b"answers 0", b"answers 1"), "text")
+    with pytest.raises(ValueError):
+        parse(b'{"a":1,"a":2}', "json")
+    with pytest.raises(ValueError):
+        parse(render(packet, "table").replace(b'"rows":[[', b'"rows":[[-1,'), "table")
