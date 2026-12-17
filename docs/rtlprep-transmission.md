@@ -1,4 +1,17 @@
 # RTLPrep — Point de reprise
+## Q3 — Chemins locaux et dernière écriture NBA
+
+Base [#440 certifiée](https://github.com/Antoine310/scientist_parseur/pull/440#issuecomment-7807997359)
+d61444b975974019b9e46d1767e1907796ae9da7. [Contrat et reproduction](objectif-8-decisions.md)
+gel initial 0599539. 428 sites sur 576 qualifiés, 148 refus partiels.
+26 sites complémentaires gardés séparément. 179 groupes dont 82 avec
+chemin sans écriture locale et un avec écritures successives possibles.
+2 494 combinaisons abstraites contrôlées. Actionlint, 308 tests ciblés,
+4 496 tests locaux réussis et 10 ignorés, six échantillons Icarus locaux
+sur microcircuit. Sorties v3 reproductibles et retour v2 exact.
+CI et audit à consulter dans le certificat de la PR. Aucune nouvelle
+inférence ni preuve formelle. Garder la dette par bit et les limites
+interprocessus lors du passage aux chemins intermodules transitifs.
 ## Q3 — Contrôles sur front et écritures conditionnelles
 
 [Première CI](https://github.com/Antoine310/scientist_parseur/actions/runs/50063792481)

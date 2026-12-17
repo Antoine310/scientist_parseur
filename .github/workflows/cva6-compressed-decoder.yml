@@ -1247,6 +1247,15 @@ jobs:
           name: rtlprep-rq-process-events
           if-no-files-found: error
           path: reports/rq-process-events/
+      - name: Check local NBA decisions
+        run: |
+          timeout 45 python -m pytest -q tests/test_nba_decisions.py
+          timeout 150 python -m scripts.check_nba_decisions upstream_cv32e40p_hierarchy upstream_cva6_core reports/rq-process-events reports/rq-native-processes reports reports/rq-nba-decisions
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-nba-decisions
+          if-no-files-found: error
+          path: reports/rq-nba-decisions/
       - name: Check rq-native-written
         run: |
           timeout 45 python -m pytest -q tests/test_native_written.py

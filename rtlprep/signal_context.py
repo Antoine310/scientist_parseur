@@ -16,6 +16,7 @@ from .raw_anchors import source_bytes
 
 SCHEMA = "signal_context_v1"
 TIMED = "signal_context_v2"
+DECISIONS = "signal_context_v3"
 INPUTS = ("native_direct_ports_v1", "native_port_crossings_v1", "native_delivery_v1",
           "native_chains_v1", "native_branch_spans_v1", "native_scoped_branches_v1")
 SCOPE = ("Direct connections only. Assignment sites are structural candidates. "
@@ -107,19 +108,39 @@ def build(root, ports, crossings, delivery, chains, branches, scopes):
 class SignalContext:
     def __init__(self, path, checksum):
         data, actual = _load(path, MAX_BYTES)
-        require(checksum == actual and data["schema"] in (SCHEMA, TIMED), "untrusted snapshot")
+        require(checksum == actual and data["schema"] in (SCHEMA, TIMED, DECISIONS), "untrusted snapshot")
         self.data = data
         self.header = dict(configuration_id=data["configuration_id"],
                            population_sha256=data["population_sha256"], snapshot_sha256=actual,
                            schema=data["schema"], scope=SCOPE + (
                                " Event tuples are [edge, name, slot]. NBA only if reached. No clock/reset role inferred."
-                               if data["schema"] == TIMED else ""))
+                               if data["schema"] in (TIMED, DECISIONS) else ""))
         self.index = defaultdict(list)
         for row in data["items"]:
             self.index["port", row["port"]].append(row)
             if "signal" in row:
                 for name in {row["signal"], row["signal"].rsplit(".", 1)[-1]}:
                     self.index["signal", name].append(row)
+
+    def decision(self, instance: str, slot: int) -> dict:
+        require(self.data["schema"] == DECISIONS and isinstance(instance, str)
+                and 0 < len(instance) <= 4096 and type(slot) is int and 0 <= slot < 2**31,
+                "invalid decision query")
+        key = str(slot)
+        item = self.data["decisions"].get(instance, {}).get(key)
+        result = dict(self.header, instance=instance, slot=slot,
+                      scope="Local ordered NBA paths only. No cross-process priority, execution or latency inferred.",
+                      conditions="One process activation, whole target, no aliases or side effects. "
+                      "No feasibility claim. no includes unknown truth. last=null means no write here. "
+                      "Global retention also requires no other update.")
+        if item is None:
+            return dict(result, status="not_in_view")
+        info = self.data["facts"][instance][key]["timing"]
+        name = self.data["files"][info["span"][0][0]]
+        result.update(item, timing=info, file=name, checksum=self.data["checksums"][name])
+        if len(encode(result)) > MAX_REPLY:
+            return dict(self.header, instance=instance, slot=slot, status="budget")
+        return deepcopy(result)
 
     def query(self, name: str, kind: str = "signal", instance: str = "",
               detail: bool = False, offset: int = 0, limit: int = 10) -> dict:
@@ -183,6 +204,12 @@ def serve(view):
         """
         return view.query(name, kind, instance, detail, offset, limit)
 
+    if view.data["schema"] == DECISIONS:
+        @server.tool(structured_output=True)
+        def rtl_nba_decision(instance: str, slot: int) -> dict[str, Any]:
+            """Use a detailed edge NBA fact's instance and slot to see local paths and last writes."""
+            return view.decision(instance, slot)
+
     server.run(transport="stdio")
 
 
@@ -190,17 +217,21 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("snapshot")
     cli.add_argument("sha256")
-    cli.add_argument("--name")
+    mode = cli.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--name")
+    mode.add_argument("--slot", type=int)
     cli.add_argument("--kind", choices=("signal", "port"), default="signal")
     cli.add_argument("--instance", default="")
     cli.add_argument("--detail", action="store_true")
     cli.add_argument("--offset", type=int, default=0)
     cli.add_argument("--limit", type=int, default=10)
-    cli.add_argument("--stdio", action="store_true")
+    mode.add_argument("--stdio", action="store_true")
     args = cli.parse_args()
     view = SignalContext(args.snapshot, args.sha256)
     if args.stdio:
         serve(view)
+    elif args.slot is not None:
+        sys.stdout.buffer.write(encode(view.decision(args.instance, args.slot))+b"\n")
     else:
         sys.stdout.buffer.write(encode(view.query(args.name, args.kind, args.instance,
                                                  args.detail, args.offset, args.limit))+b"\n")
