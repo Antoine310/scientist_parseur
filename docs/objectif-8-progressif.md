@@ -73,3 +73,33 @@ Ne réunir que des séquences complètes attestées chacune sur un chemin.
 Comparer le total au budget initial, sans prétendre respecter ce budget
 après supplément. Pour le panel local, cumuler les trois étapes de D3.
 Compter séparément requêtes et réponses JSON canoniques hors transport.
+
+Comptage cl100k_base hors transport et génération. Les colonnes de tokens
+représentent requête / réponse / total cumulés sur le panel.
+
+| Parcours local | Tokens |
+|---|---|
+| Résumé | 137 / 2744 / 2881 |
+| Puis détail | 944 / 12664 / 13608 |
+| Puis lignes RTL | 2054 / 15245 / 17299 |
+
+| Q6 initial | Avant | Après | Requêtes ajoutées | Questions complètes avant → après | Dépassements |
+|---|---|---|---:|---|---|
+| Intégral | 3638 / 233159 / 236797 | 5950 / 360250 / 366200 | 88 | 11 → 12 | sans plafond |
+| 2048 | 498 / 16771 / 17269 | 1789 / 75292 / 77081 | 49 | 7 → 8 | 12/12 |
+| 8192 | 554 / 45099 / 45653 | 2536 / 148964 / 151500 | 76 | 11 → 12 | 6/12 |
+
+V6 retrouve le complément historique de 680 tokens parmi trois sondages.
+Quatre appels au total, 2621 tokens en intégral ou 2618 dans les deux autres
+modes. À 2048 avant supplément, conserver après extension les refus F6
+(pc_ex), V4 (commit_csr), V5 (commit_fe) et V3 (faits présents mais deux
+séquences non liées). Un rappel de 43/46 ne garantit donc pas les liens.
+Ces résultats mesurent la restitution de témoins structurels.
+
+## #462 · O8-D4 — Coût des compléments
+
+Base #461 e6adfa275d49053e758f3759c8431d629f47c06c. Les 12 questions Q6 intégrales passent de 45 à 46 faits sur 46 et de 11 à 12 questions complètes au prix de 88 appels supplémentaires et de 129403 tokens en plus. Les 12 parcours initialement limités à 2048 dépassent ce plafond après complément. Aucun gain de raisonnement démontré.
+
+Validation locale, actionlint et pytest (4667 passed, 10 skipped in 16.67s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Vérifier la parité MCP et conserver les cas négatifs.

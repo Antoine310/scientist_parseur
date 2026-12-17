@@ -171,6 +171,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | D1 · [Liens de décision](objectif-8-progressif.md) | #459 | Vérifier les lignes RTL et les ancres refusées. |
 | D2 · [Retour au RTL](objectif-8-progressif.md) | #460 | Borner les réponses avec reprise exacte. |
 | D3 · [Reprise par curseur](objectif-8-progressif.md) | #461 | Mesurer le coût cumulé et le rappel intermodule. |
+| D4 · [Coût des compléments](objectif-8-progressif.md) | #462 | Vérifier la parité MCP et conserver les cas négatifs. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à
