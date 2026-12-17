@@ -1,5 +1,17 @@
 # RTLPrep — Point de reprise
 
+## O8-B1 — Occurrences actives
+
+Base [#451 certifiée](https://github.com/Antoine310/scientist_parseur/pull/451#issuecomment-7821168096)
+496fd67a8ce30d27fd25f98af370e152358897aa, branche rtlprep/o8-instances.
+[Contrat du lot](objectif-8-instances.md) figé en 4b0714e. Les deux
+élaborations Slang distinguent 2 puis 3 occurrences de store_bit pour
+1 puis 2 coordonnées. Les sites inactifs restent inconnus. Deux rapports
+portables identiques, actionlint réussi, 58 tests ciblés réussis et suite
+locale de 4 600 réussis, 10 ignorés. CI et certification à suivre sur
+la PR. Prochaine étape B2, ancêtres actifs et frontières de profondeur.
+
+
 ## O8-A — Audit des fonctions de consultation
 
 Base [#450 certifiée](https://github.com/Antoine310/scientist_parseur/pull/450#issuecomment-7820596035)

@@ -37,3 +37,27 @@ lui-même, attendre une racine et aucun ancêtre. Pour ghost, aucun
 résultat dans l'index. Rejeter les identités dupliquées, parents
 incohérents, cycles et désaccords entre modules et instances. Vérifier
 aussi l'ordre après permutation et la non-confusion des profils.
+
+## B1 — Occurrences actives par nom exact
+
+`rtlprep.inverse_hierarchy.instances_of(index, module)` retourne les
+occurrences triées par chemin, y compris les spécialisations homonymes.
+Le résumé de toutes les pages compte les coordonnées complètes distinctes
+(fichier, ligne, colonne), les localisations incomplètes et les racines.
+Une racine n'est pas un site d'instanciation. Une coordonnée partagée ne
+prouve aucune équivalence des paramètres ou des expansions de macros.
+
+Le schéma de réponse inverse_hierarchy_v1 conserve l'index v1. Le SHA-256
+du JSON canonique de l'index fixe l'instantané, y compris les chemins locaux.
+La portée historique de source_fingerprint reste limitée aux sources
+déclarées. Aucune vérification des includes transitifs ou de la fraîcheur
+sur disque. Les index sont des artefacts de confiance explicites.
+Pour poursuivre, conserver la requête et passer next_offset comme offset
+et snapshot_sha256 comme snapshot. Pages de 1 à 100 lignes, 256 Kio au
+maximum en JSON compact. Une ligne trop grande provoque un refus.
+
+`python -m scripts.check_inverse_hierarchy` vérifie les deux profils
+avec Slang. L'archive rtlprep-rq-o8-inverse ne conserve que les champs
+portables contrôlés et les empreintes des RTL. Deux puis trois occurrences
+actives, une puis deux coordonnées, conformes à l'oracle. Le test négatif
+de changement de profil interdit la reprise entre ces deux index.
