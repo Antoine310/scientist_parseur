@@ -47,3 +47,58 @@ def rebuild(packet: dict, expected_digest: str) -> list[dict]:
     require(all(used[i] >= 2 for i in range(len(pool))), "orphan or singleton")
     require(sha256(canonical(result)).hexdigest() == expected_digest, "answer drift")
     return result
+
+
+def parse(raw: bytes, mode: str) -> dict:
+    """Parse an offline presentation before validation with rebuild."""
+    def strict(pairs):
+        require(len(dict(pairs)) == len(pairs), "duplicate key")
+        return dict(pairs)
+
+    def decode(buf):
+        return json.loads(buf, object_pairs_hook=strict)
+
+    if mode == "json":
+        return decode(raw)
+    if mode == "table":
+        doc = decode(raw)
+        require(set(doc) == {"format", "sha256", "legend", "pool", "columns", "rows", "rule"}
+                and doc.pop("rule") == "Row starts with zero-based columns index followed by values.",
+                "table schema")
+        schemas = doc.pop("columns")
+        require(all(isinstance(keys, list) and all(type(k) is str for k in keys)
+                    and keys == sorted(set(keys)) for keys in schemas), "columns")
+        answers = []
+        for row in doc.pop("rows"):
+            require(type(row) is list and row and type(row[0]) is int and 0 <= row[0] < len(schemas),
+                    "row shape")
+            answers.append(dict(zip(schemas[row[0]], row[1:], strict=True)))
+        require(schemas == [list(t) for t in sorted({tuple(sorted(a)) for a in answers})],
+                "noncanonical columns")
+        return dict(doc, answers=answers)
+    require(mode in ("text", "hybrid"), "format")
+    header, *lines = raw.split(b"\n")
+    prefix, data = header.split(b" ", 1)
+    require(prefix == mode.encode(), "mode")
+    doc = decode(data)
+    require(set(doc) == {"format", "sha256", "legend"}, "header")
+    pool, answers = [], []
+    for line in lines:
+        if line.startswith(b'"'):
+            require(mode == "text" and answers, "unexpected field")
+            name, value = line.split(b"\t", 1)
+            key = decode(name)
+            require(type(key) is str and key not in answers[-1], "repeated field")
+            answers[-1][key] = decode(value)
+        elif line.startswith(b"pool "):
+            require(not answers and line.startswith(f"pool {len(pool)} ".encode()), "pool order")
+            pool.append(decode(line.split(b" ", 2)[2]))
+        else:
+            label = f"answers {len(answers)}".encode()
+            if mode == "text":
+                require(line == label, "answer order")
+                answers.append({})
+            else:
+                require(line.startswith(label+b" "), "answer order")
+                answers.append(decode(line[len(label)+1:]))
+    return dict(doc, pool=pool, answers=answers)

@@ -57,3 +57,26 @@ Base #465 3175e3019ebd8b5e2fe9921c0999b78fdd2e4b23. 329 réponses dans 36 contex
 Validation locale, actionlint et pytest (4672 passed, 10 skipped in 14.98s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
 
 Suite prévue — Comparer les formats et leurs coûts complets.
+
+### Présentations E4
+
+Chaque forme conserve la légende, les empreintes, les valeurs et l’ordre.
+Le texte balisé utilise une ligne par champ de réponse avec valeurs JSON,
+l’hybride une ligne par réponse, la table un schéma de colonnes par jeu de
+clés, le JSON un objet unique. Les tables utilisent un indice de schéma
+en tête de chaque ligne. Les structures imbriquées restent en JSON.
+Aucune des formes ne mesure la charge cognitive de résolution des indices.
+
+| Mode initial | D4 cumulé | JSON | Table | Texte | Hybride |
+|---|---:|---:|---:|---:|---:|
+| Intégral | 366200 | 148725 | 143744 | 158528 | 150868 |
+| 2048 | 77081 | 57702 | 56654 | 60663 | 58475 |
+| 8192 | 151500 | 101698 | 99626 | 106600 | 103199 |
+
+## #467 · O8-E4 — Comparer quatre présentations réversibles hors ligne
+
+Base #466 96a31e9488686e690acff49019d52f6f6859836f. 144 reconstructions exactes. En intégral, la table totalise 143744 tokens contre 148725 en JSON mutualisé et 366200 en cumul D4, requêtes incluses. Le texte balisé coûte 158528 tokens. Le coût de résolution par un modèle reste inconnu.
+
+Validation locale, actionlint et pytest (4673 passed, 10 skipped in 16.13s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Ventiler les pertes, les gains et les refus par architecture.

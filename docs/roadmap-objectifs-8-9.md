@@ -176,6 +176,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | E1 · [Inventorier les faits répétés dans les réponses D4](objectif-8-mutualisation.md) | #464 | Mutualiser uniquement les sous-arbres identiques. |
 | E2 · [Mutualiser les sous-arbres JSON exacts des réponses](objectif-8-mutualisation.md) | #465 | Reconstruire indépendamment chaque réponse et tester les corruptions. |
 | E3 · [Reconstruire les réponses avec un lecteur indépendant](objectif-8-mutualisation.md) | #466 | Comparer les formats et leurs coûts complets. |
+| E4 · [Comparer quatre présentations réversibles hors ligne](objectif-8-mutualisation.md) | #467 | Ventiler les pertes, les gains et les refus par architecture. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à

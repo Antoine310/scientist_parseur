@@ -1413,3 +1413,4 @@ Les identifiants ci-dessous complètent les dettes historiques.
 - #464 [Inventorier les faits répétés dans les réponses D4](objectif-8-mutualisation.md) — Mutualiser uniquement les sous-arbres identiques.
 - #465 [Mutualiser les sous-arbres JSON exacts des réponses](objectif-8-mutualisation.md) — Reconstruire indépendamment chaque réponse et tester les corruptions.
 - #466 [Reconstruire les réponses avec un lecteur indépendant](objectif-8-mutualisation.md) — Comparer les formats et leurs coûts complets.
+- #467 [Comparer quatre présentations réversibles hors ligne](objectif-8-mutualisation.md) — Ventiler les pertes, les gains et les refus par architecture.
