@@ -164,6 +164,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | B1 · [occurrences](objectif-8-instances.md) | Conserver chaque chemin élaboré même à coordonnée égale | Les sites inactifs restent hors index. Poursuivre avec les ancêtres. |
 | B2 · [ancêtres](objectif-8-instances.md) | Conserver une relation par origine et ancêtre | Séparer plafond de profondeur et fin de page. Vérifier les interfaces. |
 | B3 · [interfaces](objectif-8-instances.md) | Étendre rtl_module sans modifier son résumé par défaut | Contrôler les trois interfaces puis traiter O8-C-INV. |
+| C1 · [paramètres](objectif-8-valeurs.md) | Résoudre par instance, symbole et type | Conserver les refus et rapprocher les conversions des chemins NBA. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à

@@ -1389,3 +1389,6 @@ Les identifiants ci-dessous complètent les dettes historiques.
 - [x] **O8-B3** — [Parité Python, CLI et MCP](objectif-8-instances.md) sur
   deux profils. O8-B reste partiel pour la couverture des autres familles
   et la généralisation CPU. Reprendre O8-C-INV avant les résumés.
+- [x] **O8-C1** — [Valeurs de paramètres directs](objectif-8-valeurs.md)
+  sur trois profils. O8-C-INV reste ouvert pour leur emploi dans les
+  écritures. Types complexes, états inconnus et réévaluation hors contrat.
