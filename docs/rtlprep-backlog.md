@@ -1399,3 +1399,9 @@ Les identifiants ci-dessous complètent les dettes historiques.
 - [x] **O8-C3** — [Résumé textuel par cible](objectif-8-valeurs.md).
   Formes non couvertes, intégration MCP, coût de consultation et utilité
   pour un modèle à évaluer séparément. Relecture indépendante en C4.
+- [x] **O8-C4** — [Panel public, audit et simulation](objectif-8-valeurs.md).
+  L'écart O8-C-INV est traité dans la vue supplémentaire pour ces profils.
+  Ne pas clôturer les refus historiques ou les autres familles par extension.
+- [ ] **O8-D-CONTEXTE** — Relier les résumés aux décisions et aux sources
+  sans confondre vue incomplète et absence. Mesurer les coûts cumulatifs
+  face au RTL ciblé et au fichier complet. Reprendre le résidu V6.

@@ -118,3 +118,65 @@ Aucune réversibilité intégrale, parité MCP ou utilité LLM revendiquée.
 `python -m scripts.check_o8_summaries` livre sept résumés et trois
 recherches négatives sur les trois profils. La fidélité de la notation
 et son coût doivent être mesurés séparément.
+
+## C4 — Protocole avant mesure
+
+Relecture indépendante sur le panel figé de sept cibles et trois requêtes
+absentes. Vérifier les fichiers, positions, types, masques, gardes, chemins
+et priorités. Refuser les mutations. Comparer les bits calculés depuis le
+texte et l'oracle manuel à Verilator 5.040 après stabilisation. Sur les
+lanes, 2 × 4 × 16 = 128 observations. Sur store_bit, imposer les deux
+valeurs de d et de en à chaque feuille active, soit (2 + 3) × 4 = 20.
+Pour b, préparer mid au front de ca avant de stimuler cb. Consigner
+séparément les cas sans écriture locale et l'état observé du banc.
+
+Sur chaque cible positive, une question identique en anglais avec le
+chemin déjà fourni, puis une des trois vues fixes. F fournit le fichier
+RTL intégral numéroté du profil, J le JSON C2 de la cible avec la portée,
+les limites et l'empreinte de vue, S tout le résumé C3 en JSON. Compter
+les messages complets hors enveloppe avec cl100k_base, sans appel de
+modèle. L'aide au ciblage de J et S est explicite. Ni égalité de tout
+le contenu, ni coût total d'une consultation agentique ne sont supposés.
+
+### Résultats sur le panel public
+
+| Profil | Cibles | Chemins | Observations binaires | Dont sans écriture locale | F RTL | J JSON | S résumé |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| EXTRA=0 | 2 | 4 | 8 | 2 | 548 | 1 738 | 504 |
+| EXTRA=1 | 3 | 6 | 12 | 3 | 823 | 2 617 | 764 |
+| lanes | 2 | 8 | 128 | 32 | 456 | 4 382 | 706 |
+| Total | 7 | 18 | 148 | 37 | 1 827 | 8 737 | 1 974 |
+
+Les sept textes donnent les mêmes lectures locales que l'oracle des
+sources. Les trois cibles absentes restent not_in_view. Le lecteur
+[distinct du producteur](../scripts/audit_o8_summaries.py) reconstitue
+les alternatives et évalue les bits. Le [banc](../scripts/o8_simulation.py)
+observe avant et après le front. Les 111 cas avec écriture concordent avec
+la dernière opération attendue. Les 37 autres observent une valeur inchangée
+dans ces bancs à writer unique. Cette observation ne permet pas de déduire
+un maintien sur un autre circuit. Aucun espace d'états antérieurs exhaustif,
+test X/Z, couverture CPU ou preuve formelle. Les profils se recouvrent.
+
+Sur ces sept questions, S coûte 77,4 % de moins que J mais 8,0 % de plus
+que F en tokens d'entrée. Le surcoût de 250 tokens sur lanes dépasse
+l'économie cumulée de 103 tokens sur les deux autres profils. Les bras
+ont des granularités différentes. F donne tout le fichier, J et S partent
+d'une cible déjà localisée. Les chiffres excluent la construction,
+les sorties, le coût de localisation et les descriptions d'outils.
+Aucune qualité de réponse LLM mesurée. Garder F et ajouter un témoin
+RTL ciblé lors du transfert. Ne pas déclencher RQ4 sur ce seul pilote.
+
+### Reproduction hors ligne
+
+Depuis la racine, avec Slang 12.1, Verilator 5.040 et les dépendances
+de tokenisation de la CI (tiktoken 0.12.0, TGZ de js-tiktoken 1.0.21).
+L'archive rtlprep-rq-o8-values conserve les observations, les empreintes
+et les coûts par cible dans audit.json avec les trois autres rapports.
+
+```sh
+mkdir -p reports/rq-o8-values
+python -m scripts.check_o8_parameters > reports/rq-o8-values/parameters.json
+python -m scripts.check_o8_decisions > reports/rq-o8-values/decisions.json
+python -m scripts.check_o8_summaries > reports/rq-o8-values/summaries.json
+python -m scripts.audit_o8_summaries reports/rq-o8-values "$TGZ" > reports/rq-o8-values/audit.json
+```
