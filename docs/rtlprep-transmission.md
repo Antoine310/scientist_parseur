@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #460 · O8-D2 — Retour au RTL
+
+Base #459 7e2cf22207daac8f65723e4563cae2400e105082. Les 28 lignes attendues sur sept consultations concordent avec les octets épinglés, après retrait des fins de ligne. Les rôles partagés sont regroupés par coordonnée. Une ancre indisponible est signalée. Aucune lecture de chemin client, aucune garantie de contexte syntaxique complet.
+
+Validation locale, actionlint et pytest (4665 passed, 10 skipped in 15.59s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Borner les réponses avec reprise exacte.
+
+
 ## #459 · O8-D1 — Liens de décision
 
 Base #458 ed2a9a6ed9a8aebca7b067a14fa91469fe3be3a6. Sur trois profils, sept résumés retrouvent les sept décisions C2 et leurs 18 chemins à l’identique. Trois absences locales sans référence. Le condensat lie cible, profil, manifeste et rapport. Il ne garantit ni autorisation ni exhaustivité du rapport.

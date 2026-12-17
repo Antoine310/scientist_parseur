@@ -169,6 +169,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | C3 · [résumés](objectif-8-valeurs.md) | Présenter les alternatives par cible et refuser les vues partielles | Mesurer la fidélité et le coût sans présumer un gain agentique. |
 | C4 · [audit](objectif-8-valeurs.md) | Conserver le témoin RTL et le surcoût sur lanes | 148 observations binaires concordantes. Tester la consultation progressive O8-D. |
 | D1 · [Liens de décision](objectif-8-progressif.md) | #459 | Vérifier les lignes RTL et les ancres refusées. |
+| D2 · [Retour au RTL](objectif-8-progressif.md) | #460 | Borner les réponses avec reprise exacte. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à

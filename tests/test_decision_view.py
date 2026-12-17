@@ -49,3 +49,23 @@ def test_foreign_references_and_multiple_writers():
 def test_bad_target(target):
     with pytest.raises(ValueError):
         make().overview(target)
+
+
+def test_authorized_sources_and_bad_anchors():
+    from hashlib import sha256
+    from rtlprep.decision_view import SourceView
+
+    data = "é\r\n".encode()
+    pins = {"t": sha256(data).hexdigest()}
+    for files in [{}, {"t": b"x"}, {"t": data, "other": data}]:
+        with pytest.raises(ValueError):
+            SourceView(example(), "p", pins, files)
+    for label, n in [("t", 1), ("../t", 1), ("t", True), ("t", 2), ("t", -1)]:
+        flow = example()
+        flow["items"][0]["source"] = dict(file=label, line=n)
+        view = SourceView(flow, "p", pins, {"t": data})
+        result = view.sources("t.q", view.overview("t.q")["detail_ref"])
+        if label == "t" and type(n) is int and n == 1:
+            assert result["lines"][0]["text"] == "é"
+        else:
+            assert result["refused"] and not result["lines"]
