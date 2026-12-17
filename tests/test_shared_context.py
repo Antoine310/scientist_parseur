@@ -61,3 +61,28 @@ def test_corrupt(mutation):
         data[mutation] = "x"
     with pytest.raises(ValueError):
         expand(data)
+
+
+def test_refusals_and_partial_metadata():
+    source = sample()
+    source["decisions"] = [dict(row, status="not_in_view") for row in source["decisions"]]
+    source["controls"] = [dict(source["paths"][0], known=v) for v in (True, 1, None)]
+    data = compact(source)
+    assert "known" not in data["groups"]["controls"]["common"]
+    assert encode(expand(data)) == encode(source)
+
+
+def test_tiny_bundle_can_grow():
+    source = sample()
+    source["decisions"] = []
+    assert len(encode(compact(source))) > len(encode(source))
+
+
+def test_size_boundary(monkeypatch):
+    source = sample()
+    data = compact(source)
+    monkeypatch.setattr("rtlprep.shared_context.MAX_REPLY", 12)
+    with pytest.raises(ValueError):
+        compact(source)
+    with pytest.raises(ValueError):
+        expand(data)
