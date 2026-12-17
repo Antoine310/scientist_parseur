@@ -191,7 +191,7 @@ class SignalContext:
             count //= 2
 
 
-def serve(view):
+def serve(view, encoder=None):
     from mcp.server import MCPServer
     server = MCPServer("RTLPrep signal context")
 
@@ -225,6 +225,19 @@ def serve(view):
             """Use a detailed edge NBA fact's instance and slot to see local paths and last writes."""
             return view.decision(instance, slot)
 
+    if encoder is not None:
+        from .path_budget import PathBudget
+        session = PathBudget(graph, encoder)
+
+        @server.tool(structured_output=True)
+        def rtl_path_budget(request: dict[str, Any]) -> dict[str, Any]:
+            """Start with name, tokens and optional kind, instance, direction, depth.
+            Resume with only resume from the last reply. One active query per server.
+            A new start replaces it. Budget covers canonical arguments and structured replies.
+            Only stop=end completes the bounded search. Budget refusal never establishes absence.
+            """
+            return session.call(request)
+
     server.run(transport="stdio")
 
 
@@ -236,6 +249,9 @@ if __name__ == "__main__":
     mode.add_argument("--name")
     mode.add_argument("--slot", type=int)
     mode.add_argument("--paths")
+    mode.add_argument("--budget-paths")
+    cli.add_argument("--ranks")
+    cli.add_argument("--tokens", type=int)
     cli.add_argument("--direction", choices=("upstream", "downstream"), default="downstream")
     cli.add_argument("--presentation", choices=("standard", "compact", "auto"), default="standard")
     cli.add_argument("--conditions", action="store_true")
@@ -247,13 +263,33 @@ if __name__ == "__main__":
     cli.add_argument("--limit", type=int, default=10)
     mode.add_argument("--stdio", action="store_true")
     args = cli.parse_args()
+    if args.tokens is not None and args.budget_paths is None:
+        cli.error("--tokens requires --budget-paths")
+    if args.ranks and not args.stdio and args.budget_paths is None:
+        cli.error("--ranks requires --budget-paths or --stdio")
+    if args.budget_paths is not None and (args.offset or args.limit != 10 or args.detail):
+        cli.error("--budget-paths uses automatic pagination and detail")
     if args.presentation != "standard" and args.paths is None:
         cli.error("--presentation requires --paths")
     if args.conditions and args.paths is None:
         cli.error("--conditions requires --paths")
     view = SignalContext(args.snapshot, args.sha256)
+    encoder = None
+    if args.ranks:
+        from pathlib import Path
+        from .offline_tokens import tokenizer
+        encoder = tokenizer(Path(args.ranks))
     if args.stdio:
-        serve(view)
+        serve(view, encoder)
+    elif args.budget_paths is not None:
+        if encoder is None or args.tokens is None:
+            cli.error("--budget-paths requires --tokens and --ranks")
+        from .path_budget import PathBudget, rollout
+        from .port_paths import PortPaths
+        request = dict(name=args.budget_paths, tokens=args.tokens, kind=args.kind, instance=args.instance,
+                       direction=args.direction, depth=args.depth)
+        for reply in rollout(PathBudget(PortPaths(view), encoder), request):
+            sys.stdout.buffer.write(encode(reply)+b"\n")
     elif args.paths is not None:
         from .port_paths import PortPaths
         result = PortPaths(view).query(args.paths, args.kind, args.instance, args.direction,

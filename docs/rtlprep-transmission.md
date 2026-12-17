@@ -1,4 +1,19 @@
 # RTLPrep — Point de reprise
+## Q5 — Consultation progressive sous plafond
+
+Base [#444 certifiée](https://github.com/Antoine310/scientist_parseur/pull/444#issuecomment-7812646610)
+d2494b5aa068784b5069cbc174333f049af109cc. [Contrat et résultats](objectif-8-budget.md)
+gel initial 073732e. Deux plafonds tenus sur 4 890 départs chacun.
+À 2 048 puis 8 192 tokens, 4 606 et 4 848 parcours complets mais seulement
+4 689 et 6 229 chemins sur 7 119 récupérés. Conserver les 269 et 42
+refus terminaux et la sensibilité aux arguments par défaut. Aucun gain
+général démontré à contenu égal. Réutilisation du chargeur historique
+hors ligne, après correction d'un import Path manquant et transmission
+du PYTHONPATH au processus MCP de validation. Actionlint, 329 tests
+ciblés réussis, suite locale complète à 4 517 réussis et 10 ignorés.
+Aucune inférence, simulation ou preuve supplémentaire dédiée. Voir la PR
+pour CI et archives. Suite Q6, vérifier les faits nécessaires à chaque
+question et les omissions sous budget avant les expérimentations LLM.
 ## Q4 — Pages de chemins réversibles
 
 Base [#443 certifiée](https://github.com/Antoine310/scientist_parseur/pull/443#issuecomment-7811243887)
