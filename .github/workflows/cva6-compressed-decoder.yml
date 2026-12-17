@@ -1247,6 +1247,19 @@ jobs:
           name: rtlprep-rq-native-twoports
           if-no-files-found: error
           path: reports/rq-native-twoports/
+      - name: Compare CVA6 sibling port context offline
+        env:
+          PYTHONHASHSEED: "0"
+        run: |
+          set -euo pipefail
+          inputs=(upstream_cva6_core reports/rq-native-{crossings,ports,chains,delivery}/cva6-rv64.json)
+          PYTHONPATH="$RUNNER_TEMP/cost-python:${PYTHONPATH:-}" timeout 150 python -m scripts.rq3_cross_module "${inputs[@]}" "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq3-cross-module.json
+          timeout 60 python -m scripts.check_rq3_cross_module "${inputs[@]}" reports/rq3-cross-module.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq3-cross-module
+          if-no-files-found: error
+          path: reports/rq3-cross-module.json
       - name: Check rq-native-precedence
         run: |
           timeout 45 python -m pytest -q tests/test_native_precedence.py scripts/integration_native_precedence.py
