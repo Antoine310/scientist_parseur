@@ -42,3 +42,64 @@ résultats API publier entrée, sortie (raisonnement inclus) et somme,
 par modèle et condition, puis coût et qualité. Inclure les échanges
 intermédiaires si l'agent consulte des outils. Le coût de construction
 de l'index et un scénario de réutilisation sont à isoler.
+
+## Mesures locales
+
+Les rapports crossings, ports, chains et delivery de la CI 49944507902
+sont reliés par identifiants de configuration et de population. Réutiliser
+la composition #412 via native_twoports puis contrôler les paires par nom
+de signal et les extrémités par #405. Le contrôle réutilise les symboles
+des extrémités de #408. Il vérifie les raccordements nommés dans le RTL
+et les deux oracles ci-dessus, sans fournir un recensement indépendant de
+tous les ports du CPU. Les lignes multi-lignes sont conservées en entier.
+
+| Témoin | Complets / 135 | Entrée témoin | Entrée RTLPrep | Économie |
+|---|---:|---:|---:|---:|
+| Fichiers entiers numérotés | 135 | 5 682 473 | 59 905 | 98,9 % |
+| Noms de ports | 60 | 27 216 | 17 559 | 35,5 % |
+| Noms avec voisinage ±2 | 112 | 160 740 | 44 746 | 72,2 % |
+
+Dans chaque sous-ensemble comparable, le coût d'entrée estimé baisse
+pour chaque paire. Les 75 et 23 cas incomplets restent non comparés.
+Les ensembles de lignes physiques sont au nombre de 134. Les requêtes
+individuelles répètent beaucoup de contexte. Une seule union des lignes
+sans question donne 391 924 tokens pour les fichiers, 40 424 et 81 198
+pour les recherches lexicales et 23 691 pour RTLPrep. Les unions lexicales
+ne garantissent pas la même couverture. Les documents longs peuvent
+dépasser le contexte d'un modèle. Le gain face à des fichiers entiers
+dépend de ce scénario, peu représentatif d'un agent disposant de grep.
+
+Sur les deux chemins de halt, le témoin par identifiant donne
+198 puis 213 tokens, RTLPrep 176 puis 181. Le second port halt_i en
+ligne 1161 n'est pas celui du frontend. Cette tâche fournit les adresses
+et les fichiers, donc exclut le coût de leur découverte. RTLPrep sert
+ici à sélectionner des lignes sources, sans transmettre le graphe.
+Le critère de complétude est relatif aux lignes sélectionnées par le moteur.
+Aucune qualité de réponse ni économie API réelle n'est acquise sur CVA6.
+
+Reproduction dans le job CVA6, étape Compare CVA6 sibling port context
+offline. Le rapport rq3-cross-module.json contient les adresses, les
+lignes, les compteurs par question et les absences. Le second script
+contrôle les deux chemins manuellement ancrés et les 135 jointures.
+Les coûts de sortie et totaux de CVA6 restent non mesurés.
+
+## Mesures API du pilote précédent
+
+Exécuter `python -m scripts.rq3_token_table public-rq3-7q-49947386628.zip`
+sur [l'archive 7Q](https://github.com/Antoine310/scientist_parseur/actions/runs/49947386628/artifacts/17068512179).
+Le CSV par modèle et phase inclut les répétitions séparément.
+[Mesures individuelles permanentes](https://github.com/Antoine310/scientist_parseur/pull/435#issuecomment-7791331817).
+Les tokens de raisonnement sont déjà compris dans la sortie.
+
+| Bras 7Q | Réponses | Entrée | Sortie | Total |
+|---|---:|---:|---:|---:|
+| A brut | 32 | 20 512 | 2 963 | 23 475 |
+| B RTLPrep | 32 | 27 200 | 3 029 | 30 229 |
+| C combinaison | 32 | 31 552 | 2 804 | 34 356 |
+| Principal | 96 | 79 264 | 8 796 | 88 060 |
+| Répétitions | 12 | 9 920 | 902 | 10 822 |
+| Ensemble | 108 | 89 184 | 9 698 | 98 882 |
+
+Sur le petit circuit public, surcoût total B de 28,8 % et C de 46,4 %
+par rapport au brut. Les résultats matériels étaient exacts dans les
+trois bras, les écarts de citation restent documentés en #435.

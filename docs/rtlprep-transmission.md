@@ -1,5 +1,16 @@
 # RTLPrep — Point de reprise
 
+## Lot 7R — Entrée, sortie et total entre modules
+
+#435 fusionnée sur c1578f0, [résultats 7Q](https://github.com/Antoine310/scientist_parseur/pull/435#issuecomment-7791341046).
+108 réponses dont 12 répétitions, 98 882 tokens. Surcoût B de 28,8 %.
+[Contrat 7R](rq3-cross-module.md) gelé en f57fad9. 135 paires CVA6
+contrôlées hors ligne, 134 ensembles physiques. Gain d'entrée estimé
+de 35,5 % sur 60 comparaisons lexicales complètes. 190 tests ciblés
+et actionlint réussis. CI à contrôler. Aucune nouvelle inférence.
+Suite proposée, confronter les réponses et le coût total à des
+questions multi-modules, y compris gardes, priorités et cas négatifs.
+
 ## Lot 7Q — Série publique
 
 #434 fusionnée sur 0277854, [CI 50/50](https://github.com/Antoine310/scientist_parseur/pull/434#issuecomment-7790292099).
