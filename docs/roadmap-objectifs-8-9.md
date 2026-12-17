@@ -161,6 +161,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | Révision après #449 | Prioriser O8-A et la consultation avant de poursuivre O8-E | Conserver les deux pistes. La comparaison externe et l'indexation restent ouvertes. |
 | [O8-A](objectif-8-audit.md) | Distinguer sites et instances dans O8-B | Deux comptes égaux cachent des identités différentes. Garder O8-C-INV et O8-D-LIMIT. |
 | B1 · [occurrences](objectif-8-instances.md) | Conserver chaque chemin élaboré même à coordonnée égale | Les sites inactifs restent hors index. Poursuivre avec les ancêtres. |
+| B2 · [ancêtres](objectif-8-instances.md) | Conserver une relation par origine et ancêtre | Séparer plafond de profondeur et fin de page. Vérifier les interfaces. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à

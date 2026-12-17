@@ -1383,3 +1383,6 @@ Les identifiants ci-dessous complètent les dettes historiques.
 - [x] **O8-B1** — [Recherche inverse](objectif-8-instances.md) par nom
   sur index v1. Sites syntaxiques inactifs non recensés, variantes par
   paramètres non distinguées par le nom seul. Restent ancêtres et interfaces.
+- [x] **O8-B2** — [Impact structurel potentiel](objectif-8-instances.md)
+  par contenance active. Les dépendances de packages, includes et paramètres
+  restent hors de ce calcul. Ne pas étendre le résultat à une influence.

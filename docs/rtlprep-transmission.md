@@ -1,5 +1,17 @@
 # RTLPrep — Point de reprise
 
+## O8-B2 — Impact structurel potentiel
+
+Base [#452](https://github.com/Antoine310/scientist_parseur/pull/452)
+335e4de11777cccac520a8fbbf52dceedcc00f54. Branche rtlprep/o8-impact.
+[Oracle 4b0714e](objectif-8-instances.md). Slang retrouve 4 et 5 relations
+pour 3 ancêtres distincts à profondeur 2. Deux frontières par profil à
+profondeur 1. Rapport B1 inchangé. Deux exports B2 identiques. Actionlint
+et 35 tests ciblés réussis. Suite locale 4 608 réussis, 10 ignorés.
+CI et certifications des branches à vérifier sur GitHub. Suite B3,
+parité des interfaces. Aucune conclusion fonctionnelle.
+
+
 ## O8-B1 — Occurrences actives
 
 Base [#451 certifiée](https://github.com/Antoine310/scientist_parseur/pull/451#issuecomment-7821168096)

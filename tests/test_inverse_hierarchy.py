@@ -87,3 +87,47 @@ def test_native_profiles():
             with pytest.raises(ValueError, match="snapshot"):
                 instances_of(index, "store_bit", offset=1, snapshot=previous)
         previous = instances_of(index, "store_bit")["snapshot_sha256"]
+
+
+def test_impact_root_unknown_and_branches():
+    from rtlprep.inverse_hierarchy import structural_impact
+    data = example()
+    root = structural_impact(data, "t")
+    unknown = structural_impact(data, "ghost")
+    assert root["known"] == unknown["known"] == 0
+    assert root["summary"]["origins"] == 1 and unknown["summary"]["origins"] == 0
+    assert root["summary"]["status"] != unknown["summary"]["status"]
+    data["instances"][2]["source"] = None
+    page = structural_impact(data, "cell", depth=1)
+    assert page["known"] == 2 and page["summary"]["distinct_ancestors"] == 1
+    assert page["items"][0]["via"] is None
+    assert all(r["ancestor"] == "t" and r["boundary"] == "root" for r in page["items"])
+    assert page["summary"]["functional_effect"] == "not_evaluated"
+
+
+@pytest.mark.parametrize("depth", [0, -1, 129, True, 1.0, "2"])
+def test_invalid_depth(depth):
+    from rtlprep.inverse_hierarchy import structural_impact
+    with pytest.raises(ValueError, match="depth"):
+        structural_impact(example(), "cell", depth=depth)
+
+
+@pytest.mark.skipif(not shutil.which("slang"), reason="slang unavailable")
+def test_impact_profiles_and_continuation():
+    from rtlprep.inverse_hierarchy import structural_impact
+    from scripts.check_structural_impact import verify as check
+    for extra, path, _ in profiles():
+        check(extra, path)
+        index = json.loads(path.read_bytes())
+        for depth in (1, 2, 128):
+            full = structural_impact(index, "store_bit", depth=depth)
+            offset, digest, rows = 0, None, []
+            while offset is not None:
+                page = structural_impact(index, "store_bit", depth=depth, limit=1,
+                                         offset=offset, snapshot=digest)
+                assert page["summary"] == full["summary"]
+                assert page["returned"] == 1
+                rows.extend(page["items"])
+                offset, digest = page["next_offset"], page["snapshot_sha256"]
+            assert rows == full["items"]
+            assert full["summary"]["depth_frontiers"] == (2 if depth == 1 else 0)
