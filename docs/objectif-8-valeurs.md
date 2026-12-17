@@ -85,3 +85,36 @@ répétées sur des branches ne sont pas de nouveaux sites. En restaurant
 les refus historiques on retrouve tous les items register_flow v1.
 Les mutations d'identité, de type, de constante, d'opération et de
 temporisation contrôlent la portée des refus. Aucune preuve de faisabilité.
+
+## C3 — Résumé texte par cible exacte
+
+```sh
+python -m rtlprep deps benchmarks/o8c/design.json --out reports/lanes
+python -m rtlprep.behavior_summary reports/lanes/elaborated_ast.json --top lanes --target lanes.a.q
+```
+
+Entrée locale de confiance produite par Slang. La commande ne relance
+aucun outil EDA. L'API summarize prend directement la vue C2 et le
+chemin exact. Le résultat local_nba_summary_v1 porte son empreinte et
+la portée du raisonnement. La notation anglaise donne le front, les
+écritures numérotées localement, les types, les bits effectifs, les
+références de déclaration et d'initialisation, les gardes et l'ordre.
+Exemple de la branche avec deux écritures dans lanes.a.
+
+```text
+If lanes.a.en && lanes.a.clear => W1 then W2 | last W2
+```
+
+Les gardes utilisent la vérité binaire de signaux simples. Le dernier
+identifiant désigne la dernière NBA programmée sur ce chemin seulement.
+Une alternative sans écriture locale est explicite. Inventaire partiel,
+identité insuffisante, cible absente de la vue, plusieurs writers, forme
+non prise en charge ou résumé dépassant 64 Kio entraînent un statut
+distinct sans texte partiel. La sélection conserve les lignes et la
+colonne de l'affectation mais omet notamment les colonnes des paramètres
+et les diagnostics historiques détaillés. Consulter C2 pour les détails.
+Aucune réversibilité intégrale, parité MCP ou utilité LLM revendiquée.
+
+`python -m scripts.check_o8_summaries` livre sept résumés et trois
+recherches négatives sur les trois profils. La fidélité de la notation
+et son coût doivent être mesurés séparément.
