@@ -1,4 +1,18 @@
 # RTLPrep — Point de reprise
+## Q3 — Chemins intermodules orientés
+
+Base [#441 certifiée](https://github.com/Antoine310/scientist_parseur/pull/441#issuecomment-7809893922)
+2d2fe7a8827bc82323658d3e959cc0d80ed5c6cf. [Contrat et reproduction](objectif-8-chemins.md)
+gel initial e2cfe8f. Réconciliation dans les deux sens de 2 884 paires,
+2 232 chemins de trois ports et 2 003 de quatre ports, dont respectivement
+879, 1 153 et 1 451 avec affectation intermédiaire. Les 965 exclusions
+et les 148 refus de décisions par cible partielle restent conservés.
+Actionlint et 315 tests ciblés réussis. Suite locale complète à 4 503
+réussis et 10 ignorés. Deux rapports locaux identiques par configuration.
+CI et audit à consulter dans le certificat de la PR. Aucune nouvelle
+simulation dédiée, preuve ou inférence. Suite proposée, confronter les
+gardes des sites sur un même chemin sans supposer de cycle commun ni de
+causalité à partir de la seule structure.
 ## Q3 — Chemins locaux et dernière écriture NBA
 
 Base [#440 certifiée](https://github.com/Antoine310/scientist_parseur/pull/440#issuecomment-7807997359)

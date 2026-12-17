@@ -204,6 +204,18 @@ def serve(view):
         """
         return view.query(name, kind, instance, detail, offset, limit)
 
+    from .port_paths import PortPaths
+    graph = PortPaths(view)
+
+    @server.tool(structured_output=True)
+    def rtl_port_paths(name: str, kind: str = "signal", instance: str = "",
+                       direction: str = "downstream", depth: int = 4,
+                       offset: int = 0, limit: int = 10) -> dict[str, Any]:
+        """Trace a named signal or child port upstream or downstream. Depth counts ports.
+        Includes seeds and prefixes. Follow next_offset and check truncated and extensions.
+        """
+        return graph.query(name, kind, instance, direction, depth, offset, limit)
+
     if view.data["schema"] == DECISIONS:
         @server.tool(structured_output=True)
         def rtl_nba_decision(instance: str, slot: int) -> dict[str, Any]:
@@ -220,6 +232,9 @@ if __name__ == "__main__":
     mode = cli.add_mutually_exclusive_group(required=True)
     mode.add_argument("--name")
     mode.add_argument("--slot", type=int)
+    mode.add_argument("--paths")
+    cli.add_argument("--direction", choices=("upstream", "downstream"), default="downstream")
+    cli.add_argument("--depth", type=int, default=4)
     cli.add_argument("--kind", choices=("signal", "port"), default="signal")
     cli.add_argument("--instance", default="")
     cli.add_argument("--detail", action="store_true")
@@ -230,6 +245,11 @@ if __name__ == "__main__":
     view = SignalContext(args.snapshot, args.sha256)
     if args.stdio:
         serve(view)
+    elif args.paths is not None:
+        from .port_paths import PortPaths
+        result = PortPaths(view).query(args.paths, args.kind, args.instance, args.direction,
+                                       args.depth, args.offset, args.limit)
+        sys.stdout.buffer.write(encode(result)+b"\n")
     elif args.slot is not None:
         sys.stdout.buffer.write(encode(view.decision(args.instance, args.slot))+b"\n")
     else:
