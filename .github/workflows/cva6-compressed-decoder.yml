@@ -1260,6 +1260,21 @@ jobs:
           name: rtlprep-rq3-cross-module
           if-no-files-found: error
           path: reports/rq3-cross-module.json
+      - name: Validate CVA6 halt benchmark offline
+        env:
+          OBJCACHE: ''
+          MAKEFLAGS: 'CFG_LDFLAGS_VERILATED='
+        run: |
+          set -euo pipefail
+          inputs=(upstream_cva6_core reports/rq-native-delivery/cva6-rv64.json reports/rq3-cross-module.json)
+          mkdir -p reports/rq3-halt
+          timeout 150 python -m scripts.check_rq3_halt "${inputs[@]}" > reports/rq3-halt/traces.json
+          PYTHONPATH="$RUNNER_TEMP/cost-python:${PYTHONPATH:-}" timeout 120 python -m scripts.rq3_halt "${inputs[@]}" "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq3-halt/cost.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq3-halt
+          if-no-files-found: error
+          path: reports/rq3-halt/
       - name: Check rq-native-precedence
         run: |
           timeout 45 python -m pytest -q tests/test_native_precedence.py scripts/integration_native_precedence.py
