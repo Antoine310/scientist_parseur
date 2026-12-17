@@ -44,8 +44,16 @@ Suite prévue — Mutualiser uniquement les sous-arbres identiques.
 
 ## #465 · O8-E2 — Mutualiser les sous-arbres JSON exacts des réponses
 
-Base #464 bf0d948a652585a672f85b0759e216bf26e51cb3. Sur 36 contextes, 943 entrées locales et 914204 octets contre 1760002 pour les listes initiales. Le gain en octets reste à confronter aux tokens. Le format réserve  et refuse les flottants.
+Base #464 bf0d948a652585a672f85b0759e216bf26e51cb3. Sur 36 contextes, 943 entrées locales et 914204 octets contre 1760002 pour les listes initiales. Le gain en octets reste à confronter aux tokens. Le format réserve la clé $ref et refuse les flottants.
 
 Validation locale, actionlint et pytest (4671 passed, 10 skipped in 14.80s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
 
 Suite prévue — Reconstruire indépendamment chaque réponse et tester les corruptions.
+
+## #466 · O8-E3 — Reconstruire les réponses avec un lecteur indépendant
+
+Base #465 3175e3019ebd8b5e2fe9921c0999b78fdd2e4b23. 329 réponses dans 36 contextes identiques au JSON canonique D4. Les tests incluent un paquet écrit à la main, des références invalides et des changements de contenu et d’ordre. Entrées hors ligne de confiance, empreinte externe obligatoire.
+
+Validation locale, actionlint et pytest (4672 passed, 10 skipped in 14.98s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Comparer les formats et leurs coûts complets.

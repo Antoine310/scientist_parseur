@@ -11,6 +11,7 @@ from rtlprep.offline_tokens import tokenizer
 from rtlprep.operator_lookup import encode
 from rtlprep.port_paths import PortPaths
 from rtlprep.response_pool import pack
+from rtlprep.response_reader import rebuild
 from rtlprep.signal_context import SignalContext
 from scripts.check_decision_costs import baseline, charge, endpoints
 from scripts.check_path_evidence import collect
@@ -76,6 +77,10 @@ def run(snapshots, history, costs, ranks, out, cv32, cv64):
         assert packed["sha256"] == digest(answers)
         reports.setdefault("pool", {})[key] = dict(entries=len(packed["pool"]), digest=digest(packed),
                                                    original=len(encode(answers)), packed=len(encode(packed)))
+        restored = rebuild(json.loads(encode(packed)), digest(answers))
+        assert encode(restored) == encode(answers)
+        reports.setdefault("reconstruction", {})[key] = dict(digest=digest(restored),
+                                                            responses=[digest(r) for r in restored])
     for name, rows in reports.items():
         assert len(rows) == 36
         (out/(name+".json")).write_bytes(encode(rows))
