@@ -1,4 +1,5 @@
 from hashlib import sha256
+from importlib.util import find_spec
 
 import pytest
 
@@ -7,12 +8,26 @@ from rtlprep.process_events import build
 from rtlprep.signal_context import SCHEMA, TIMED
 
 
-@pytest.fixture
-def example(tmp_path):
+@pytest.fixture(params=["manual", "native"] if find_spec("pyslang") else ["manual"])
+def example(tmp_path, request, monkeypatch):
     text = "always_ff @(posedge clk) q <= d;"
     (tmp_path/"t.sv").write_text(text)
     span = lambda a, b: [[0, 1, text.index(a)+1], [0, 1, text.index(b)+1]]
     words = "always_ff @ ( posedge clk ) q <= d ;".split()
+    if request.param == "manual":
+        # Separate lexical oracle for the unit job without EDA dependencies.
+        def manual(raw):
+            assert raw == text.encode()
+            tokens = {}
+            pos = 0
+            for word in words:
+                pos = text.index(word, pos)
+                kind = "Identifier" if word in ("clk", "q", "d") else "Other"
+                tokens[1, pos+1] = (pos, kind, word)
+                pos += len(word)
+            return tokens, 0
+
+        monkeypatch.setattr("rtlprep.process_events.lex", manual)
     ids = dict(configuration_id="c", population_sha256="p")
     w = dict(slot=3, instance="u", span=span("q", "d;"), operator="<=", lhs=["q"], rhs=["d"])
     view = dict(ids, schema=SCHEMA, facts={"u": {"3": w}}, files=["t.sv"],

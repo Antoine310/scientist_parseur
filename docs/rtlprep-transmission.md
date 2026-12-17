@@ -1,6 +1,12 @@
 # RTLPrep — Point de reprise
 ## Q3 — Contrôles sur front et écritures conditionnelles
 
+[Première CI](https://github.com/Antoine310/scientist_parseur/actions/runs/50063792481)
+sur b6e55bc en échec. Quatre nouveaux tests utilisaient pyslang dans le job
+sans EDA. Ajout d'un oracle lexical manuel et maintien du passage natif
+dans le job équipé. Après correction, 304 tests ciblés réussis et suite
+locale complète à 4 492 réussis, 10 ignorés. Relance CI sur le nouveau head.
+
 Base [#439 certifiée](https://github.com/Antoine310/scientist_parseur/pull/439#issuecomment-7807056661)
 7b8f4da9eb67af607017147218995d10b631effe. [Contrat](objectif-8-evenements.md)
 gelé en 595bc5b. 297 tests ciblés et actionlint réussis. Deux productions
