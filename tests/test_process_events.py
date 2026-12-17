@@ -1,0 +1,69 @@
+from hashlib import sha256
+
+import pytest
+
+from rtlprep.completeness_reference import digest
+from rtlprep.process_events import build
+from rtlprep.signal_context import SCHEMA, TIMED
+
+
+@pytest.fixture
+def example(tmp_path):
+    text = "always_ff @(posedge clk) q <= d;"
+    (tmp_path/"t.sv").write_text(text)
+    span = lambda a, b: [[0, 1, text.index(a)+1], [0, 1, text.index(b)+1]]
+    words = "always_ff @ ( posedge clk ) q <= d ;".split()
+    ids = dict(configuration_id="c", population_sha256="p")
+    w = dict(slot=3, instance="u", span=span("q", "d;"), operator="<=", lhs=["q"], rhs=["d"])
+    view = dict(ids, schema=SCHEMA, facts={"u": {"3": w}}, files=["t.sv"],
+                checksums={"t.sv": sha256(text.encode()).hexdigest()})
+    proc = dict(status="matched", slot=1, span=span("always_ff", ";"), procedure="AlwaysFF",
+                tokens=len(words), tokens_sha256=digest(words))
+    edge = dict(status="matched", slot=2, span=span("posedge", "clk"), edge="PosEdge",
+                tokens=2, tokens_sha256=digest(["posedge", "clk"]))
+    report = dict(ids, schema="native_process_spans_v1", items={"u": [proc, edge]},
+                  relations={"u": [[2, 1], [3, 1]]})
+    return view, report
+
+
+def test_event(tmp_path, example):
+    view, report = example
+    result = build(tmp_path, view, report)
+    assert result["schema"] == TIMED and "timing" not in view["facts"]["u"]["3"]
+    info = result["facts"]["u"]["3"]["timing"]
+    assert info["status"] == "edge_nba_if_reached" and info["events"] == [["posedge", "clk", 2]]
+    report["items"]["u"][1]["status"] = "iff"
+    assert build(tmp_path, view, report)["facts"]["u"]["3"]["timing"]["status"] == "unresolved_event"
+
+
+@pytest.mark.parametrize("reason", ["population mismatch", "owner identity", "duplicate slot",
+                                    "token drift", "NBA token drift", "event coordinate or edge"])
+def test_drift(tmp_path, example, reason):
+    view, report = example
+    if reason == "population mismatch":
+        report["configuration_id"] = "foreign"
+    elif reason == "owner identity":
+        report["relations"]["u"][1][1] = 2
+    elif reason == "duplicate slot":
+        report["relations"]["u"].append([3, None])
+    elif reason == "token drift":
+        report["items"]["u"][0]["tokens"] += 1
+    elif reason == "NBA token drift":
+        view["facts"]["u"]["3"]["rhs"] = ["x"]
+    else:
+        report["items"]["u"][1]["edge"] = "NegEdge"
+    with pytest.raises(ValueError, match=reason):
+        build(tmp_path, view, report)
+
+
+@pytest.mark.parametrize("extra", ["# 1", "@ ( clk )", "wait ( b )", "fork"])
+def test_secondary_controls(extra):
+    from rtlprep.process_events import header
+    tokens = ("always @ ( posedge clk ) "+extra+" q <= d ;").split()
+    assert header(tokens, [(dict(slot=2, edge="PosEdge"), 3, 4, "Identifier")]) is None
+
+
+def test_complex_event():
+    from rtlprep.process_events import header
+    tokens = "always @ ( posedge clk [ 0 ] ) q <= d ;".split()
+    assert header(tokens, [(dict(slot=2, edge="PosEdge"), 3, 7, "CloseBracket")]) is None

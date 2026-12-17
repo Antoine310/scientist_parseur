@@ -1,4 +1,16 @@
 # RTLPrep — Point de reprise
+## Q3 — Contrôles sur front et écritures conditionnelles
+
+Base [#439 certifiée](https://github.com/Antoine310/scientist_parseur/pull/439#issuecomment-7807056661)
+7b8f4da9eb67af607017147218995d10b631effe. [Contrat](objectif-8-evenements.md)
+gelé en 595bc5b. 297 tests ciblés et actionlint réussis. Deux productions
+v2 identiques, conservation exacte des deux instantanés v1. 576 NBA
+conditionnelles dans 101 processus. Hypothèse initiale du contrôleur
+invalidée par un latch, cas conservé. Neuf observations Icarus locales
+sur un processus extrait du contrôleur CVA6. Pas de nouvelle preuve
+formelle ni de dépense API. Voir la PR pour la CI et les empreintes.
+Suite Q3, distinguer bras incompatibles, priorité et conservation de
+valeur. Ne pas déduire une priorité de deux coordonnées de source.
 ## Objectif 8 — Première consultation intermodule par nom
 
 Base main 0b4ecc218c027f25f62e21e1697e2b7936d26374, [résultats 7T](https://github.com/Antoine310/scientist_parseur/pull/438#issuecomment-7805445353).

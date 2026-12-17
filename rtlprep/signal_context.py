@@ -15,6 +15,7 @@ from .operator_lookup import encode
 from .raw_anchors import source_bytes
 
 SCHEMA = "signal_context_v1"
+TIMED = "signal_context_v2"
 INPUTS = ("native_direct_ports_v1", "native_port_crossings_v1", "native_delivery_v1",
           "native_chains_v1", "native_branch_spans_v1", "native_scoped_branches_v1")
 SCOPE = ("Direct connections only. Assignment sites are structural candidates. "
@@ -106,11 +107,13 @@ def build(root, ports, crossings, delivery, chains, branches, scopes):
 class SignalContext:
     def __init__(self, path, checksum):
         data, actual = _load(path, MAX_BYTES)
-        require(checksum == actual and data["schema"] == SCHEMA, "untrusted snapshot")
+        require(checksum == actual and data["schema"] in (SCHEMA, TIMED), "untrusted snapshot")
         self.data = data
         self.header = dict(configuration_id=data["configuration_id"],
                            population_sha256=data["population_sha256"], snapshot_sha256=actual,
-                           schema=SCHEMA, scope=SCOPE)
+                           schema=data["schema"], scope=SCOPE + (
+                               " Event tuples are [edge, name, slot]. NBA only if reached. No clock/reset role inferred."
+                               if data["schema"] == TIMED else ""))
         self.index = defaultdict(list)
         for row in data["items"]:
             self.index["port", row["port"]].append(row)
