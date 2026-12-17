@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #464 · O8-E1 — Inventorier les faits répétés dans les réponses D4
+
+Base #463 a192de4c345354423649663267fb58fddaa61754. Sur 12 questions intégrales, 568 répétitions sur 830 occurrences, 80 faits distincts communs aux deux vues par somme intra-question. À 2048 et 8192 avant compléments, 53/175 et 150/358 répétitions. Aucune variante observée par site sur ce panel.
+
+Validation locale, actionlint et pytest (4669 passed, 10 skipped in 15.33s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Mutualiser uniquement les sous-arbres identiques.
+
+
 ## #463 · O8-D5 — Consultation MCP progressive
 
 Base #462 5e04e0920dc766805fa16352712f38f35ea4e091. Sur trois profils stdio, 38 réponses structurées identiques à Python et 18 refus attendus. La signature initiale non sérialisable a été corrigée et la raison du refus de référence vérifiée. Le serveur dédié lit un rapport C2 figé et une source autorisée. Ni preuve à la demande ni mesure du transport.

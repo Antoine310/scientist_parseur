@@ -173,6 +173,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | D3 · [Reprise par curseur](objectif-8-progressif.md) | #461 | Mesurer le coût cumulé et le rappel intermodule. |
 | D4 · [Coût des compléments](objectif-8-progressif.md) | #462 | Vérifier la parité MCP et conserver les cas négatifs. |
 | D5 · [Consultation MCP progressive](objectif-8-progressif.md) | #463 | O8-E, mesurer et réduire la redondance sans perdre les alternatives. |
+| E1 · [Inventorier les faits répétés dans les réponses D4](objectif-8-mutualisation.md) | #464 | Mutualiser uniquement les sous-arbres identiques. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à

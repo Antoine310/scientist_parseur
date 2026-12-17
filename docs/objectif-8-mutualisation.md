@@ -1,0 +1,43 @@
+# O8-E · Mutualisation des réponses
+
+## Contrat figé avant mesure
+
+Rejouer les 12 questions Q6 sur CV32E40P et CVA6 RV64 dans les trois
+modes D4 (intégral, 2048 et 8192 avant compléments). Garder toutes les
+requêtes et réponses des sondages D4, y compris les refus. Vérifier leurs
+empreintes, leurs coûts et l'ordre. Ne jamais mutualiser entre questions,
+architectures ou budgets.
+
+1. E1 · Dénombrer les occurrences de faits par instance et slot après
+   expansion, distinguer répétition exacte et variantes. Intersecter chemins
+   et réponses terminales, sans attribuer une équivalence fonctionnelle.
+2. E2 · Mutualiser des sous-arbres JSON exactement répétés (seuil initial
+   de 64 octets), sans enlever les chemins, alternatives ou métadonnées.
+3. E3 · Lecteur indépendant et tests de corruption. Exiger une égalité
+   octet par octet du JSON canonique reconstruit avec chaque réponse D4.
+4. E4 · Comparer JSON, texte balisé, tables et hybride. Inclure dictionnaires
+   et syntaxe, conserver les surcoûts et vérifier chaque décodage.
+5. E5 · Ventiler les coûts cl100k_base par architecture et mode, contrôler
+   les témoins sur les données reconstruites. Référence intégrale D4 de
+   366200 tokens, 46 faits sur 46 et 12 questions complètes. Référence
+   à 2048 avant compléments de 77081 tokens après extension, 43 faits et
+   8 questions complètes. Conserver les cas négatifs F6, V3, V4, V5.
+
+Les requêtes sont comptées sans modification. Un lot de réponses regroupées
+est un contexte hors ligne, sans économie présumée sur les appels effectués
+en direct. Ni mesure de compréhension LLM ni nouvelle qualification RTL.
+
+Le contrat defd06a distingue ce panel des groupes fixes shared_context_v1.
+Les réponses D4 comprennent aussi les enveloppes de budget et les lectures
+terminales. Le regroupement historique et ses 17 tests restent inchangés.
+Une collision locale de nom de fichier de test a fait baisser la collecte
+lors du premier essai. Restauration intégrale avant publication et nouvelle
+exécution avec les tests distincts. Aucune validation retenue du premier essai.
+
+## #464 · O8-E1 — Inventorier les faits répétés dans les réponses D4
+
+Base #463 a192de4c345354423649663267fb58fddaa61754. Sur 12 questions intégrales, 568 répétitions sur 830 occurrences, 80 faits distincts communs aux deux vues par somme intra-question. À 2048 et 8192 avant compléments, 53/175 et 150/358 répétitions. Aucune variante observée par site sur ce panel.
+
+Validation locale, actionlint et pytest (4669 passed, 10 skipped in 15.33s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Mutualiser uniquement les sous-arbres identiques.
