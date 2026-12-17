@@ -11,6 +11,20 @@ Développer RTLPrep, une CLI Python gratuite permettant d'analyser, documenter e
 - `python -m rtlprep synth examples/counter/design.json --out reports/counter` : synthèse Yosys.
 
 ## Règles
+
+### Suivi scientifique dans Git
+
+Pour toute nouvelle décision durable, piste reportée ou priorité modifiée,
+mettre à jour dans la PR le plan concerné et son journal, le backlog si une
+dette évolue et le point de reprise de docs/rtlprep-transmission.md.
+Pour les objectifs 8 et 9, utiliser docs/roadmap-objectifs-8-9.md.
+Conserver les références Git, les raisons, limites, résultats négatifs,
+validations réellement exécutées et la prochaine vérification. Distinguer
+proposition, travail en cours, certification et fusion. Ne pas laisser
+une décision de recherche uniquement dans une conversation.
+
+### Développement et validation
+
 1. Avant toute modification, comprendre le manifeste, les fichiers concernés et la portée de la demande.
 2. Préférer des interfaces Python typées et testables ; conserver la CLI et les rapports JSON stables.
 3. Ne jamais prétendre qu'un test EDA a réussi lorsqu'un exécutable n'est pas installé. Distinguer `passed`, `failed`, `missing_tool` et `timeout`.

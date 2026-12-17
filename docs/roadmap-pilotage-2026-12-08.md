@@ -4,6 +4,11 @@ Version 1.1 — 9 décembre 2026. Clarification de la finalité ; bilan et jalon
 
 ## 0. Objet et règles de lecture
 
+**Complément après #449.** Consulter le [plan des objectifs 8 et 9](roadmap-objectifs-8-9.md)
+pour les travaux en cours et les décisions. Le bilan après #244 et les
+priorités historiques ci-dessous gardent leur périmètre d'origine.
+
+
 Ce document complète, sans remplacer, la [roadmap historique](roadmap.md), la [roadmap après PR95](roadmap-after-pr95.md), la [roadmap A–K après PR125](roadmap-after-pr125.md), le [backlog](rtlprep-backlog.md), la [transmission](rtlprep-transmission.md) et l'[historique CI](ci-history.md). Les identifiants de dette, contrats, limites et priorités historiques restent valides. Une priorité nouvelle ne déclassera pas silencieusement une dette P0/P1/P2/P3. Toute évolution de périmètre doit être motivée et approuvée. Le backlog reste le registre exhaustif : les exemples de dettes ci-dessous ne sont pas une liste fermée.
 
 Objectif doctoral : construire un moteur déterministe, générique et reproductible de compréhension du RTL, produisant des connaissances vérifiables pour les agents IA, notamment en cybersécurité matérielle. L'IA consomme les résultats ; elle ne remplace ni l'analyseur, ni l'oracle, ni les preuves. Le graphe est une vue de la connaissance, pas nécessairement son unique représentation. Pas d'IR ou de refonte sans bénéfice mesuré.

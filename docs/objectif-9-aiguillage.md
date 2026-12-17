@@ -1,5 +1,8 @@
 # Objectif 9 — Sélection adaptative de la représentation RTL
 
+[Plan actuel, critères de sortie et journal des objectifs 8 et 9](roadmap-objectifs-8-9.md)
+
+
 **Statut proposé, décision différée jusqu'aux résultats de l'objectif 8.**
 
 **RQ4.** Une sélection adaptative des représentations RTL améliore-t-elle

@@ -1350,3 +1350,19 @@ Dettes liées `PR35-CVA6-01`, `FUT-CVA6-01`, `PR27-IMPORT-01`,
 [Évaluer la pertinence d'un aiguillage entre représentations](objectif-9-aiguillage.md)
 après les comparaisons de l'objectif 8. Aucun développement d'aiguillage
 engagé. Conserver les cas où le RTL brut l'emporte et les résultats nuls.
+
+## Suivi des objectifs 8 et 9 après #449
+
+Le [plan de reprise](roadmap-objectifs-8-9.md) fixe les critères de sortie.
+Les identifiants ci-dessous complètent les dettes historiques.
+
+- [ ] **O8-A / O8-F** — Audit des capacités puis reproduction hors ligne.
+  Les chiffres publiés des concurrents restent à reproduire.
+- [ ] **O8-B / O8-C / O8-D** — Accès, impact, résumés et navigation jusqu'aux
+  sources et preuves. Conserver les refus et reprendre la lecture terminale V6.
+- [ ] **O8-E** — Répétitions chemins/sorties, reconstruction et intelligibilité.
+- [ ] **O8-I** — Index, coûts d'actualisation et équivalence au recalcul.
+- [ ] **O8-G / O8-H / O8-J** — Transfert CPU, réserve, budget, comparaison
+  appariée et résultats négatifs. Autorisation distincte avant dépenses.
+- [ ] **O9-A / O9-B / O9-C** — Décision sur l'utilité de RQ4, puis seulement
+  si justifié, confrontation des politiques et validation indépendante.

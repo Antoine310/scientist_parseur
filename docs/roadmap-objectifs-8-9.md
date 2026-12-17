@@ -92,4 +92,74 @@ Ne jamais présenter une adaptation locale comme une reproduction des auteurs.
   de masques RVFI du [bilan A–K](roadmap-pilotage-2026-12-08.md), avec leurs
   périmètres d'origine. Vérifier leur état avant toute nouvelle affirmation.
   Conserver oracle ISA, simulation CPU, validation formelle, généralisation
-  à d'autres corpus dont OpenTitan, sécurité matérielle et reproductibilité.
+  à d'autres corpus dont Ibex et OpenTitan, sécurité matérielle et reproductibilité.
+
+## Repères à conserver avant de comparer
+
+| Question | Témoin et limite |
+|---|---|
+| RQ1 · Quelles connaissances du RTL sont conservées et qualifiées ? | [#446](objectif-8-fidelite.md) retrouve tous les témoins pour 11/12 questions en intégral, 7/12 à 2 048 et 11/12 à 8 192 tokens. La lecture terminale V6 coûte 680 tokens supplémentaires en requête directe. Garder le score initial. |
+| RQ2 · Combien coûte leur mise à disposition ? | [#449](https://github.com/Antoine310/scientist_parseur/pull/449#issuecomment-7819285493) mesure 82 692 tokens d'entrée en D contre 111 420 en C et 7 292 en RTL ciblé sur 16 questions publiques. La restitution exacte de C ne démontre ni complétude du RTL ni gain LLM. |
+| RQ3 · Le modèle résout-il mieux le problème ? | [7T](objectif-8-consultation.md) observe 50 795 tokens totaux en V et 28 128 en R hybride, avec une sortie de 4 457 à 5 302. Les bras sont propres au protocole. Garder les surcoûts et éviter les conclusions causales sur le format. |
+
+### Prochaine campagne de comparaison
+
+1. Prévoir six niveaux, de l'affectation locale aux gardes et priorités,
+   aux traversées de modules, aux cycles successifs, aux interactions
+   pipeline/mémoire/registres puis au diagnostic sur CPU. Ajouter des
+   questions ambiguës, impossibles et des cas où un seul fichier suffit.
+2. Figer les réponses et témoins indépendamment des moteurs. Séparer
+   développement, pilote et [réserve par famille](rq3-reserved.md).
+   Exclure les questions publiques, variantes #415 et pilotes déjà vus du
+   test final. Vérifier la disponibilité et l'intégrité de la réserve avant
+   usage. Isoler les sessions et interdire au modèle l'accès aux corrigés.
+3. Comparer à question constante RTL brut intégral, RTL ciblé, recherche
+   lexicale forte, index, RTLPrep historique, vue optimisée et hybride.
+   Déclarer le coût de localisation des extraits et l'aide fournie.
+   Séparer format à faits constants, sélection à budget constant, structure
+   seule ou enrichie, accès direct ou MCP. Analyser à part les bras
+   incompatibles. Tester aussi des tâches de modification si autorisées,
+   avec contrôles fonctionnels, sécurité et non-régression.
+4. Suivre la [directive révisée](https://github.com/Antoine310/scientist_parseur/pull/304#issuecomment-7625632274).
+   Comparer chaque modèle avec et sans RTLPrep. Inclure les catégories
+   pointe, intermédiaire et compacte sans fournisseur favorisé. Vérifier
+   versions, accès et prix au moment de l'expérience. Codex, GPT, Claude,
+   Gemini et des modèles compacts dont Qwen sont des candidats. Garder
+   Sol et Terra comme références des pilotes. Aucun achat implicite.
+5. Apparier budgets, questions et barèmes, alterner l'ordre, répéter
+   les essais et traiter les questions d'une famille comme corrélées.
+   Fixer à l’avance les marges de qualité, mesurer exactitude, raisonnement justifié,
+   citations, omissions, abstentions, hallucinations et erreurs d'intégration.
+   Distinguer réponses justes avec les deux bras, avec un seul et avec aucun.
+   Publier aussi les cas défavorables, les délais dépassés et les échecs MCP.
+6. Rapporter entrée, sortie, total, raisonnement observable sans double
+   comptage, cache lu et écrit, outils, tours, latence et coût effectif.
+   Inclure construction et mises à jour amorties selon le nombre de questions.
+   Conserver tentatives et rejets, avec analyse de tous les essais et des
+   essais valides séparément. Publier les empreintes et le protocole de reprise.
+
+## Objectif 9 — Décision différée sur RQ4
+
+La question utilisateur reste naturelle. Le sélecteur n'a accès ni au
+corrigé ni à une indication imposée du meilleur outil. Appliquer le
+[contrat RQ4](objectif-9-aiguillage.md) après O8-J.
+
+| ID | Décision attendue |
+|---|---|
+| O9-A · en attente | Rechercher des inversions reproductibles de classement entre brut, ciblé, RTLPrep et hybride à qualité comparable. Estimer la marge après frais de sélection. |
+| O9-B · conditionnel | Si la marge le justifie, comparer choix par le LLM, règle déterministe en amont et partage des rôles. Autoriser retour aux sources, approfondissement et abstention. |
+| O9-C · conditionnel | Geler les règles avant le test réservé. Comparer à la meilleure stratégie fixe applicable, reprises et erreurs incluses. Décider d'adopter, différer ou abandonner et publier le résultat, même négatif. |
+
+## Journal de décision et reprise
+
+| Référence | Décision | Limite et prochaine vérification |
+|---|---|---|
+| [#447](https://github.com/Antoine310/scientist_parseur/pull/447#issuecomment-7817139996) | Conserver les refus et différer RQ4 | Les cas séquentiels demandent une nouvelle projection. |
+| [#448](https://github.com/Antoine310/scientist_parseur/pull/448#issuecomment-7818614844) | Qualifier le front unique et les six chemins locaux | Les entrées compactes de relay augmentent de 6 626 tokens. |
+| [#449](https://github.com/Antoine310/scientist_parseur/pull/449#issuecomment-7819285493) | Partager les métadonnées identiques | Tester la lisibilité et comparer le coût d'accès aux faits. |
+| Révision après #449 | Prioriser O8-A et la consultation avant de poursuivre O8-E | Conserver les deux pistes. La comparaison externe et l'indexation restent ouvertes. |
+
+À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
+choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à
+jour l'étape concernée, les dettes et le point de reprise dans la même PR.
+Conserver les conclusions remplacées avec un lien vers la correction.
