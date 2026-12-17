@@ -23,7 +23,7 @@ from scripts.q7_cases import CASES, PINS
 ROOT = Path(__file__).resolve().parents[1]/"benchmarks"/"q7"
 
 
-def snapshot(top):
+def snapshot(top, *, single_edge=False):
     source = ROOT/(top+".sv")
     assert file_sha(source) == PINS[top]
     design = Design(ROOT/(top+".json"), top, (source,), (), ())
@@ -42,7 +42,7 @@ def snapshot(top):
     crossings = native_crossings.build(*base, ports, chains)
     scopes = native_scopes.build(*base, writes, branches, processes, chains)
     view = signal_context.build(ROOT, ports, crossings, delivery, chains, branches, scopes)
-    timed = process_events.build(ROOT, view, processes)
+    timed = process_events.build(ROOT, view, processes, legacy_pairs_only=not single_edge)
     return nba_decisions.build(ROOT, timed, processes, delivery)
 
 
@@ -98,7 +98,7 @@ def package(graph, top, stages, mode):
     return dict(paths=pages, controls=controls, outputs=outputs, decisions=decisions)
 
 
-def review(standard, auto, witnesses):
+def review(standard, auto, witnesses, *, single_edge=False):
     restored = dict(auto, paths=[expand(p) if "format" in p else p for p in auto["paths"]])
     assert encode(restored) == encode(standard)
     gaps = []
@@ -110,13 +110,14 @@ def review(standard, auto, witnesses):
             assert w["lhs"] == ["y"] and w["guards"] and w["guard_status"] == "if_view_only"
             if w["operator"] == "<=" and w["timing"]["status"] != "edge_nba_if_reached":
                 gaps.append([p, w["span"][0][1], w["timing"]["status"]])
-    assert all(r["status"] == "not_in_view" for r in standard["decisions"])
+    status = "local_paths" if single_edge else "not_in_view"
+    assert all(r["status"] == status for r in standard["decisions"])
     return gaps
 
 
-def prepare(top, out, enc):
+def prepare(top, out, enc, single_edge):
     start = perf_counter_ns()
-    data = snapshot(top)
+    data = snapshot(top, single_edge=single_edge)
     path = out/(top+".json")
     path.write_bytes(encode(data))
     graph = PortPaths(signal_context.SignalContext(path, file_sha(path)))
@@ -142,8 +143,8 @@ def prepare(top, out, enc):
             (out/"messages"/(ident+".txt")).write_bytes(body)
             records.append(dict(case=case, arm=arm, message_sha256=ident, bytes=len(body),
                                 input_tokens=len(enc.encode_ordinary(message))))
-        gaps = review(views["R"], views["C"], witnesses)
-        assert bool(gaps) == (top == "relay")
+        gaps = review(views["R"], views["C"], witnesses, single_edge=single_edge)
+        assert bool(gaps) == (top == "relay" and not single_edge)
         assert all(g[2] == "unsupported_control" for g in gaps)
         keys[case] = dict(expected=expected, witnesses=witnesses, stages=stages)
         assert score(json.dumps(dict(answer=expected, citations=[w[0] for w in witnesses])), expected,
@@ -158,14 +159,16 @@ def prepare(top, out, enc):
                 snapshot_sha256=file_sha(path), rtl_sha256=PINS[top], records=records), keys, times
 
 
-def run(ranks, out):
+def run(ranks, out, *, single_edge=False):
     (out/"messages").mkdir(parents=True)
     enc = tokenizer(ranks)
     traces = simulate(ROOT)
     report = dict(tokenizer="tiktoken-0.12.0/cl100k_base", ranks_sha256=RANK_SHA, families={})
+    if single_edge:
+        report["profile"] = "q8_single_edge_v1"
     answers, times = {}, {}
     for top in CASES:
-        family, keys, times[top] = prepare(top, out, enc)
+        family, keys, times[top] = prepare(top, out, enc, single_edge)
         report["families"][top] = family
         answers.update(keys)
         print(top, {a: sum(r["input_tokens"] for r in family["records"] if r["arm"] == a) for a in "FTRC"})

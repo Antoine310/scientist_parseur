@@ -1333,6 +1333,19 @@ jobs:
           name: rtlprep-rq-q7-transfer
           if-no-files-found: error
           path: reports/rq-q7-transfer/
+      - name: Replay and audit Q8 single-edge controls
+        env:
+          OBJCACHE: ''
+          MAKEFLAGS: 'CFG_LDFLAGS_VERILATED='
+        run: |
+          export PYTHONPATH="$RUNNER_TEMP/cost-python:${PYTHONPATH:-}"
+          timeout 150 python -m scripts.q8_single_edge "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" reports/rq-q8-single-edge
+          timeout 45 python -m scripts.audit_q8_single_edge reports/rq-q7-transfer reports/rq-q8-single-edge "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-q8-single-edge
+          if-no-files-found: error
+          path: reports/rq-q8-single-edge/
       - name: Compare CVA6 sibling port context offline
         env:
           PYTHONHASHSEED: "0"

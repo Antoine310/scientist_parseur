@@ -1,5 +1,19 @@
 # RTLPrep — Point de reprise
 
+## Q8 — Projection du contrôle à front unique
+
+Base [#447 certifiée](https://github.com/Antoine310/scientist_parseur/pull/447#issuecomment-7817139996).
+Branche rtlprep/q-single-edge. [Contrat, résultats et reprise](objectif-8-front-unique.md).
+Avant correction, 8 échecs et 31 succès sur le premier essai des tests
+de processus. Après correction et ajout de contrôles, 155 tests ciblés
+réussis, 4 559 réussis et 10 ignorés en suite complète. Actionlint réussi.
+Deux exports Q8 identiques hors durées. Le témoin Q7 avec ses refus reste
+reproductible. Les trois NBA de relay et six chemins locaux sont vérifiés.
+Surcoût de 6 626 tokens d'entrée pour le bras compact de relay. Prochaine
+piste, réduire les duplications sans perte et garder l'accès au RTL.
+Aucune inférence. RQ4 différée. CI et certification sur la PR.
+
+
 ## Q7 — Préparation hors ligne et question de sélection différée
 
 Sur [#446 certifiée](https://github.com/Antoine310/scientist_parseur/pull/446#issuecomment-7815772441),
