@@ -165,6 +165,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | B2 · [ancêtres](objectif-8-instances.md) | Conserver une relation par origine et ancêtre | Séparer plafond de profondeur et fin de page. Vérifier les interfaces. |
 | B3 · [interfaces](objectif-8-instances.md) | Étendre rtl_module sans modifier son résumé par défaut | Contrôler les trois interfaces puis traiter O8-C-INV. |
 | C1 · [paramètres](objectif-8-valeurs.md) | Résoudre par instance, symbole et type | Conserver les refus et rapprocher les conversions des chemins NBA. |
+| C2 · [décisions](objectif-8-valeurs.md) | Rattacher la valeur au nœud NBA pendant le parcours | Égalité de largeur obligatoire. Prochaine vérification, restitution des refus dans les résumés. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à

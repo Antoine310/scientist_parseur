@@ -1,5 +1,17 @@
 # RTLPrep — Point de reprise
 
+## O8-C2 — Décisions paramétrées
+
+Base [#455](https://github.com/Antoine310/scientist_parseur/pull/455)
+36a79cdfe52c85c8ca4c1e64c32a8c62c75fe1da, branche rtlprep/o8-decisions.
+[Contrat C2](objectif-8-valeurs.md). Neuf couples cible et ligne et
+18 chemins locaux vérifiés. Deux exports identiques. Premier test de
+mutation inter-instance en erreur car il visait une affectation de port.
+Sélection corrigée par symbole MASK étranger. Actionlint et 76 tests
+ciblés réussis, suite locale 4 634 réussis et 10 ignorés. CI et certificats
+sur GitHub. Suite C3, résumés locaux. Aucun calcul global de transition.
+
+
 ## O8-C1 — Valeurs effectives
 
 Base [#454 certifiée](https://github.com/Antoine310/scientist_parseur/pull/454#issuecomment-7821845618)

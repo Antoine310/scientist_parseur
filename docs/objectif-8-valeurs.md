@@ -61,3 +61,27 @@ profils et neuf observations cumulées (3, 4, 2), dont les deux valeurs
 de EXTRA. Le recouvrement des profils interdit d'y voir neuf sites
 physiques indépendants. Les cas signés et surchargés concordent avec
 l'oracle. Le graphe historique reste inchangé.
+
+## C2 — Reconstruire une expression locale sur les chemins NBA
+
+`rtlprep.parameter_flow.parameter_flow(ast, expected_top=...)` produit
+parameter_flow_v1. La vue est construite au passage de l'affectation dans
+le parcours historique. Aucune jointure par ligne ou ordinal. La vue
+historique de build_register_flow reste distincte et conserve ses inconnues.
+
+Le contrat accepte un signal entier et un paramètre direct, dans les deux
+ordres, pour XOR, AND et OR bit à bit. Les deux opérandes après conversion,
+le résultat et la cible doivent être de même type explicite. Seule une
+conversion du paramètre à largeur constante et bits vérifiés est admise.
+La présence de la conversion, les types, les bits, les coordonnées et le
+refus historique restent accessibles. Ni extension, ni troncature, ni
+calcul avec X/Z. Qualification de l'expression si l'écriture est atteinte,
+sans évaluation du signal dynamique. Les autres formes gardent leurs limites.
+
+`python -m scripts.check_o8_decisions` vérifie les neuf couples cible et
+ligne sur les trois profils, les 18 chemins locaux, les deux expressions
+de chaque lane et les priorités, sous hypothèse binaire. Les écritures
+répétées sur des branches ne sont pas de nouveaux sites. En restaurant
+les refus historiques on retrouve tous les items register_flow v1.
+Les mutations d'identité, de type, de constante, d'opération et de
+temporisation contrôlent la portée des refus. Aucune preuve de faisabilité.

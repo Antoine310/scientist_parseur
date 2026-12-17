@@ -1392,3 +1392,7 @@ Les identifiants ci-dessous complètent les dettes historiques.
 - [x] **O8-C1** — [Valeurs de paramètres directs](objectif-8-valeurs.md)
   sur trois profils. O8-C-INV reste ouvert pour leur emploi dans les
   écritures. Types complexes, états inconnus et réévaluation hors contrat.
+- [x] **O8-C2** — [Réconciliation O8-C-INV](objectif-8-valeurs.md)
+  pour les neuf couples cible et ligne étudiés dans la vue supplémentaire.
+  Le rapport v1 reste inchangé. Les extensions, troncatures, paramètres
+  composites, X/Z et écritures partielles restent hors contrat.
