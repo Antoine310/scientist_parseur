@@ -1,4 +1,16 @@
 # RTLPrep — Point de reprise
+## Q4 — Pages de chemins réversibles
+
+Base [#443 certifiée](https://github.com/Antoine310/scientist_parseur/pull/443#issuecomment-7811243887)
+c572ad0f30cf7876648a5595810a34216515dc0f. [Protocole et résultats](objectif-8-compacite.md)
+gel initial 95e402d. 5 309 pages #443 restituées octet pour octet.
+6 909 713 tokens standard, 5 370 714 en compact forcé avec 1 491 surcoûts,
+5 350 995 en auto par octets, soit 22,56 % économisés sur le contenu
+structuré avec cl100k_base. Aucun gain LLM ou coût API mesuré.
+Actionlint et 326 tests ciblés réussis. Suite complète locale à 4 514
+réussis et 10 ignorés. Deux rapports reproductibles. CI et audit à
+consulter dans le certificat de la PR. Suite Q5, exploration progressive
+à budget fixé en incluant chaque appel, les refus et les pages intermédiaires.
 ## Q3 — Conditions locales des chemins intermodules
 
 Base [#442 certifiée](https://github.com/Antoine310/scientist_parseur/pull/442#issuecomment-7810512605)

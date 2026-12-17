@@ -2,6 +2,7 @@
 from collections import defaultdict
 from copy import deepcopy
 
+from .compact_paths import present
 from .native_delivery import MAX_REPLY
 from .native_ledger import require
 from . import path_conditions
@@ -63,7 +64,7 @@ class PortPaths:
 
     def query(self, name: str, kind: str = "signal", instance: str = "",
               direction: str = "downstream", depth: int = 4, offset: int = 0, limit: int = 10,
-              conditions: bool = False):
+              conditions: bool = False, presentation: str = "standard"):
         require(type(conditions) is bool and (not conditions or self.view.header["schema"] == DECISIONS),
                 "conditions require v3")
         require(direction in ("upstream", "downstream") and type(depth) is int and 1 <= depth <= 8
@@ -135,6 +136,6 @@ class PortPaths:
         while True:
             result = page(count)
             if len(encode(result)) <= MAX_REPLY:
-                return deepcopy(result)
+                return present(deepcopy(result), presentation)
             require(count > 0, "header exceeds budget")
             count //= 2

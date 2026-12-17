@@ -211,12 +211,13 @@ def serve(view):
     def rtl_port_paths(name: str, kind: str = "signal", instance: str = "",
                        direction: str = "downstream", depth: int = 4,
                        offset: int = 0, limit: int = 10,
-                       conditions: bool = False) -> dict[str, Any]:
+                       conditions: bool = False, presentation: str = "standard") -> dict[str, Any]:
         """Trace a named signal or child port upstream or downstream. Depth counts ports.
         On v3 use conditions for local arms, alternatives and conditional NBA steps.
+        presentation=auto uses self-contained tables if smaller in JSON bytes.
         Includes seeds and prefixes. Follow next_offset and check truncated and extensions.
         """
-        return graph.query(name, kind, instance, direction, depth, offset, limit, conditions)
+        return graph.query(name, kind, instance, direction, depth, offset, limit, conditions, presentation)
 
     if view.data["schema"] == DECISIONS:
         @server.tool(structured_output=True)
@@ -236,6 +237,7 @@ if __name__ == "__main__":
     mode.add_argument("--slot", type=int)
     mode.add_argument("--paths")
     cli.add_argument("--direction", choices=("upstream", "downstream"), default="downstream")
+    cli.add_argument("--presentation", choices=("standard", "compact", "auto"), default="standard")
     cli.add_argument("--conditions", action="store_true")
     cli.add_argument("--depth", type=int, default=4)
     cli.add_argument("--kind", choices=("signal", "port"), default="signal")
@@ -245,6 +247,8 @@ if __name__ == "__main__":
     cli.add_argument("--limit", type=int, default=10)
     mode.add_argument("--stdio", action="store_true")
     args = cli.parse_args()
+    if args.presentation != "standard" and args.paths is None:
+        cli.error("--presentation requires --paths")
     if args.conditions and args.paths is None:
         cli.error("--conditions requires --paths")
     view = SignalContext(args.snapshot, args.sha256)
@@ -253,7 +257,7 @@ if __name__ == "__main__":
     elif args.paths is not None:
         from .port_paths import PortPaths
         result = PortPaths(view).query(args.paths, args.kind, args.instance, args.direction,
-                                       args.depth, args.offset, args.limit, args.conditions)
+                                       args.depth, args.offset, args.limit, args.conditions, args.presentation)
         sys.stdout.buffer.write(encode(result)+b"\n")
     elif args.slot is not None:
         sys.stdout.buffer.write(encode(view.decision(args.instance, args.slot))+b"\n")
