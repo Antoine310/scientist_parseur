@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #465 · O8-E2 — Mutualiser les sous-arbres JSON exacts des réponses
+
+Base #464 bf0d948a652585a672f85b0759e216bf26e51cb3. Sur 36 contextes, 943 entrées locales et 914204 octets contre 1760002 pour les listes initiales. Le gain en octets reste à confronter aux tokens. Le format réserve  et refuse les flottants.
+
+Validation locale, actionlint et pytest (4671 passed, 10 skipped in 14.80s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Reconstruire indépendamment chaque réponse et tester les corruptions.
+
+
 ## #464 · O8-E1 — Inventorier les faits répétés dans les réponses D4
 
 Base #463 a192de4c345354423649663267fb58fddaa61754. Sur 12 questions intégrales, 568 répétitions sur 830 occurrences, 80 faits distincts communs aux deux vues par somme intra-question. À 2048 et 8192 avant compléments, 53/175 et 150/358 répétitions. Aucune variante observée par site sur ce panel.

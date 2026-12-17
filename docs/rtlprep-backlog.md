@@ -1411,3 +1411,4 @@ Les identifiants ci-dessous complètent les dettes historiques.
 - #462 [Coût des compléments](objectif-8-progressif.md) — Vérifier la parité MCP et conserver les cas négatifs.
 - #463 [Consultation MCP progressive](objectif-8-progressif.md) — O8-E, mesurer et réduire la redondance sans perdre les alternatives.
 - #464 [Inventorier les faits répétés dans les réponses D4](objectif-8-mutualisation.md) — Mutualiser uniquement les sous-arbres identiques.
+- #465 [Mutualiser les sous-arbres JSON exacts des réponses](objectif-8-mutualisation.md) — Reconstruire indépendamment chaque réponse et tester les corruptions.

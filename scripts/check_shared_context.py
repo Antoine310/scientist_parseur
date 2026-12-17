@@ -10,6 +10,7 @@ from rtlprep.compact_paths import expand
 from rtlprep.offline_tokens import tokenizer
 from rtlprep.operator_lookup import encode
 from rtlprep.port_paths import PortPaths
+from rtlprep.response_pool import pack
 from rtlprep.signal_context import SignalContext
 from scripts.check_decision_costs import baseline, charge, endpoints
 from scripts.check_path_evidence import collect
@@ -71,6 +72,10 @@ def run(snapshots, history, costs, ranks, out, cv32, cv64):
         answers = [r for q, r in pairs]
         reports["repetition"][key] = dict(repetition(pages, supplements),
                                           calls=len(pairs), digest=digest(answers))
+        packed = pack(answers)
+        assert packed["sha256"] == digest(answers)
+        reports.setdefault("pool", {})[key] = dict(entries=len(packed["pool"]), digest=digest(packed),
+                                                   original=len(encode(answers)), packed=len(encode(packed)))
     for name, rows in reports.items():
         assert len(rows) == 36
         (out/(name+".json")).write_bytes(encode(rows))
