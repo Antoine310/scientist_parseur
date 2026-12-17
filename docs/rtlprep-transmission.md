@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #463 · O8-D5 — Consultation MCP progressive
+
+Base #462 5e04e0920dc766805fa16352712f38f35ea4e091. Sur trois profils stdio, 38 réponses structurées identiques à Python et 18 refus attendus. La signature initiale non sérialisable a été corrigée et la raison du refus de référence vérifiée. Le serveur dédié lit un rapport C2 figé et une source autorisée. Ni preuve à la demande ni mesure du transport.
+
+Validation locale, actionlint et pytest (4668 passed, 10 skipped in 16.79s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — O8-E, mesurer et réduire la redondance sans perdre les alternatives.
+
+
 ## #462 · O8-D4 — Coût des compléments
 
 Base #461 e6adfa275d49053e758f3759c8431d629f47c06c. Les 12 questions Q6 intégrales passent de 45 à 46 faits sur 46 et de 11 à 12 questions complètes au prix de 88 appels supplémentaires et de 129403 tokens en plus. Les 12 parcours initialement limités à 2048 dépassent ce plafond après complément. Aucun gain de raisonnement démontré.

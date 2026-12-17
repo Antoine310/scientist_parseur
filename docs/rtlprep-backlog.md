@@ -1409,3 +1409,4 @@ Les identifiants ci-dessous complètent les dettes historiques.
 - #460 [Retour au RTL](objectif-8-progressif.md) — Borner les réponses avec reprise exacte.
 - #461 [Reprise par curseur](objectif-8-progressif.md) — Mesurer le coût cumulé et le rappel intermodule.
 - #462 [Coût des compléments](objectif-8-progressif.md) — Vérifier la parité MCP et conserver les cas négatifs.
+- #463 [Consultation MCP progressive](objectif-8-progressif.md) — O8-E, mesurer et réduire la redondance sans perdre les alternatives.
