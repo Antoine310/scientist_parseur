@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #488 · O8-G4 — Comparer relations hiérarchiques et résumé avec extraits RTL
+
+Base #487 a9c019002ced36b2d171cf28c0d93613eb55f476. R6 conserve une relation par port, y compris les relations parallèles. Son orientation parent vers enfant ne qualifie aucun flux fonctionnel. R9 référence les lignes RTL et compte les refus.
+
+Validation locale, actionlint et pytest (4711 passed, 10 skipped in 17.23s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Vérifier la réversibilité et les oracles du banc.
+
+
 ## #487 · O8-G3 — Isoler le coût des libellés en table et en texte structuré
 
 Base #486 f950ad98acddbef61aa1a6c0401cadb0f1ef5a90. R4 partage les noms de colonnes et R5 répète chaque champ. Valeurs JSON échappées, extraits et coordonnées conservés. Comparaison limitée à une projection de ports.

@@ -40,3 +40,13 @@ def test_escaped_separators():
     table = render(doc, "R4").splitlines()
     assert len(table) == 3 and len(table[-1].split(b"\t")) == len(ROW)
     assert len(render(doc, "R5").split(b"\n\n")[1].splitlines()) == len(ROW)
+
+
+def test_relation_is_not_flow():
+    doc = project("p", [ROW, dict(ROW, port="d", signal=None, refusal="open")])
+    graph = json.loads(render(doc, "R6"))
+    assert graph["nodes"] == ["top", "top.a"]
+    assert [e[:2] for e in graph["parent_child_ports"]] == [[0, 1], [0, 1]]
+    hybrid = json.loads(render(doc, "R9"))
+    assert hybrid["summary"] == {"instances": 1, "ports": 2, "refused": 1}
+    assert hybrid["rtl"] == [ROW["excerpt"]]
