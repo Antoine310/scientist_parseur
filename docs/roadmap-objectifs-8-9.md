@@ -1,6 +1,6 @@
 # RTLPrep — Objectifs 8 et 9
 
-**O8-G en cours** · [Protocole comparatif et journal](objectif-8-representations.md).
+**O8-G · bilan hors ligne** · [Protocole comparatif et journal](objectif-8-representations.md).
 Tester les différences avant de sélectionner les formats utiles. Maintenir les
 dettes D, E, F et I, la réserve H et la décision différée RQ4.
 
@@ -200,6 +200,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | G6 · [Mesurer hors ligne les contextes par instance à budget égal](objectif-8-representations.md) | #490 | Transférer sur les 782 ports du CV32E40P. |
 | G7 · [Réconcilier les 782 ports et mesurer les vues du CV32E40P](objectif-8-representations.md) | #491 | Rejouer le même protocole sur CVA6 RV64. |
 | G8 · [Mesurer le transfert aux 403 instances de CVA6 RV64](objectif-8-representations.md) | #492 | Consolider les contrastes et les limites sans choisir de format par défaut. |
+| G9 · [Réconcilier coûts, refus et omissions des six vues](objectif-8-representations.md) | #493 | Isoler taille et répétition puis comparer les candidats utiles aux sources sur questions indépendantes. RQ4 différée. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à

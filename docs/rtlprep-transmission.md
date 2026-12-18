@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #493 · O8-G9 — Réconcilier coûts, refus et omissions des six vues
+
+Base #492 537dcfd44416b8a819e29b44285956dd877dd8c9. R3 coûte davantage que R2 sur 22 des 26 consultations du banc, une sur 23 sur CV32E40P et cinq sur 403 sur CVA6. Les économies cumulées CPU de 27,0 % et 35,8 % concernent le contexte seul. Aucun gain de raisonnement établi.
+
+Validation locale, actionlint et pytest (4723 passed, 10 skipped in 17.10s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Isoler taille et répétition puis comparer les candidats utiles aux sources sur questions indépendantes. RQ4 différée.
+
+
 ## #492 · O8-G8 — Mesurer le transfert aux 403 instances de CVA6 RV64
 
 Base #491 44fc48988f287ff1a0fb509ce4d5c2ce938e46bc. 4 108 ports, 3 165 liaisons et 943 refus dont 88 sans expression. Sous plafond R3 livre 2 416 liaisons et 911 refus contre 2 064 et 805 en R2. Coûts hors ligne uniquement, pas de qualification causale ni de mesure des sorties.
