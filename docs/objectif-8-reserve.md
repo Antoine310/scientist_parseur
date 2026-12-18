@@ -180,3 +180,53 @@ Base #520 2c4166ec02c957af9fd168ca71082b8dd6f8d2ed. 448 messages hors ligne sur 
 Validation locale, actionlint et pytest (4782 passed, 10 skipped in 20.67s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
 
 Suite prévue — Mesurer construction, rendu et tokens. Chiffrer les scénarios sans appel.
+
+## Mesure H7 sur la réserve gelée
+
+Un passage local, une construction par configuration et par condition,
+quatre consultations par construction. Durées en millisecondes cumulées
+sur cette machine, sans lecture des paquets, notation, comptage ni réseau.
+La construction inclut le contrôle de réversibilité pour R2–R4 et R9.
+Les temps courts ne constituent pas une comparaison de performance robuste.
+
+| Condition | Entrée cl100k_base | Construction | Rendu |
+|---|---:|---:|---:|
+| R0 | 29 016 | 0,13 | 2,42 |
+| R1 | 29 016 | 39,50 | 2,29 |
+| I | 34 768 | 5,06 | 2,63 |
+| R2 | 63 096 | 12,22 | 2,95 |
+| R3 | 51 548 | 14,34 | 2,65 |
+| R4 | 55 456 | 16,49 | 2,61 |
+| R9 | 64 628 | 12,01 | 2,66 |
+
+Les 64 messages R1 sont identiques octet pour octet à R0. Conserver cette
+égalité et mutualiser les appels au sein d'une même question et répétition.
+Ne pas compter les alias comme observations indépendantes. Les 448 messages
+entrent sous 2048 tokens avant enveloppe. 384 contenus distincts par modèle
+et répétition, 298 512 tokens, dont 137 696 en 7E et 160 816 en H.
+Ce surcoût des vues enrichies concerne ces petites sources monofichier.
+
+Scénarios en USD hors taxes. Reprise des tarifs historiques du 16 décembre
+2026 dans scripts/rq3_standard.py, entrée non cachée et sortie par million
+respectivement 1 et 5 pour Terra, 2 et 10 pour Sol. Ajouter 64 tokens
+d'enveloppe hypothétiques par requête aux mesures hors ligne, soit 323 088
+en entrée. Hypothèses de sortie totale facturable incluant le raisonnement
+éventuel, sans addition supplémentaire. Un seul passage, aucun nouvel essai.
+
+| Sortie par appel | Terra | Sol | Ensemble |
+|---|---:|---:|---:|
+| 512 | 1,306128 | 2,612256 | 3,918384 |
+| 2048 | 4,255248 | 8,510496 | 12,765744 |
+
+Ces scénarios ne sont ni des plafonds garantis ni des devis actuels.
+Aucune estimation fiable de la longueur réelle des réponses. Revalider
+les modèles, prix, comptage fournisseur, change, frais et autorisations
+avant lancement. La dépense réelle du lot est nulle.
+
+## #522 · O8-H7 — Mesurer les coûts des conditions et isoler les doublons
+
+Base #521 662613c6cd9f4d75a342a9eb3d16b10008d0c3e5. 64 égalités R1 et R0 à question identique. 384 contenus distincts, 298 512 tokens avant enveloppe. 3,918384 USD hypothétiques pour un passage Sol et Terra à 512 tokens de sortie, tarifs historiques sans taxes. Aucun devis fournisseur.
+
+Validation locale, actionlint et pytest (4784 passed, 10 skipped in 18.13s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Répéter hors ligne les émissions, la notation et les refus de plafond.
