@@ -1468,3 +1468,4 @@ Les identifiants ci-dessous complètent les dettes historiques.
 - #519 [Noter les traces et les abstentions avec témoins alternatifs](objectif-8-reserve.md) — Auditer hors ligne la préparation de messages isolés.
 - #520 [Isoler les messages et rejouer le barème à blanc](objectif-8-reserve.md) — Geler les bras, les coûts, les modèles et les conditions d’isolation avant toute inférence.
 - #521 [Préparer sept conditions sur la réserve sans exposer les corrigés](objectif-8-reserve.md) — Mesurer construction, rendu et tokens. Chiffrer les scénarios sans appel.
+- #522 [Mesurer les coûts des conditions et isoler les doublons](objectif-8-reserve.md) — Répéter hors ligne les émissions, la notation et les refus de plafond.

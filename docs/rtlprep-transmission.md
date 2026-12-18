@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #522 · O8-H7 — Mesurer les coûts des conditions et isoler les doublons
+
+Base #521 662613c6cd9f4d75a342a9eb3d16b10008d0c3e5. 64 égalités R1 et R0 à question identique. 384 contenus distincts, 298 512 tokens avant enveloppe. 3,918384 USD hypothétiques pour un passage Sol et Terra à 512 tokens de sortie, tarifs historiques sans taxes. Aucun devis fournisseur.
+
+Validation locale, actionlint et pytest (4784 passed, 10 skipped in 18.13s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Répéter hors ligne les émissions, la notation et les refus de plafond.
+
+
 ## #521 · O8-H6 — Préparer sept conditions sur la réserve sans exposer les corrigés
 
 Base #520 2c4166ec02c957af9fd168ca71082b8dd6f8d2ed. 448 messages hors ligne sur 64 questions. Aucun refus de construction ni ligne de support manquante. Les quatre vues structurées conservent les lignes et les mêmes métadonnées. Présence des citations requises, sans validation de la réponse du modèle.

@@ -30,3 +30,29 @@ def test_no_key():
     task = dict(initial=1, steps=[], id="SECRET", support="SECRET")
     for mode in ARMS:
         assert b"SECRET" not in message(b"question", task, mode, [])
+
+
+def test_historical_rates_and_margin():
+    from scripts.h_cost import RATES, estimate
+
+    assert estimate(RATES["Terra"], 1000, 512) == 3624000
+    assert estimate(RATES["Sol"], 1000, 512) == 7248000
+    for bad in (-1, 0, True, 2049):
+        with pytest.raises(ValueError):
+            estimate(RATES["Terra"], 1, bad)
+
+
+def test_deduplicate_within_question_only():
+    from scripts.h_cost import measure
+
+    class Bytes:
+        encode_ordinary = staticmethod(str.encode)
+
+    rows = [dict(index=i, mode=m, raw=b"x", build_ns=0, render_ns=0, missing=0)
+            for i in range(32) for m in ARMS]
+    result = measure(rows, Bytes())
+    assert result["distinct"] == result["input_tokens"] == 32
+    with pytest.raises(ValueError):
+        measure(rows[:-1], Bytes())
+    with pytest.raises(ValueError):
+        measure(rows+[rows[0]], Bytes())
