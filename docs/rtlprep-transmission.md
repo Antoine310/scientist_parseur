@@ -1,5 +1,12 @@
 # RTLPrep — Point de reprise
 
+## #539 · H13 — Contrôler les explications par simulation locale et table de vérité
+
+Parent 53916f722c0f3bf4348b239ac9b093aeb3a1b598.
+Trois tests réussis après correction du rejet XNOR. Verilator 5.040 conforme sur le banc et le mutant local. Collecte en cours, ne pas répéter le pilote.
+
+CI et audit à suivre dans le certificat GitHub. Sans fusion.
+
 ## #538 · H13 — Figer quatre contextes et auditer les citations disponibles
 
 Parent a4f6b1d5720c43c796aad8cc97fdbac136e640b8.
