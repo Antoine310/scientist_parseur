@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #483 · O8-F12 — Distinguer recherche AST, flux amont et évaluation HDLxGraph
+
+Base #482 45c85057e0953e56c1b30ae483f70fe05d9e24c8. Inspection statique de neuf sources épinglées et du manifeste F2. Le classement AST combine module, bloc et signal. Le parcours DFG et le lecteur de benchmark suivent des chemins distincts. Aucune exécution HDLxGraph ni inférence de performance.
+
+Validation locale, actionlint et pytest (4702 passed, 10 skipped in 18.48s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Consolider la matrice des connaissances et prioriser les mécanismes transférables.
+
+
 ## #482 · O8-F11 — Localiser les écarts de précision des liaisons de ports
 
 Base #481 33a453bc1be427935789ed91fbf4a2a1bb88e269. 16/22 liaisons actives exactes par profil avec les arcs seuls et 22/22 après jointure des sélections, 24/24 liaisons syntaxiques côté tiers. La jointure est limitée aux sites non ambigus du banc. Valeurs effectives à qualifier séparément.

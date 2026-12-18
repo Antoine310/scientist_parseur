@@ -191,6 +191,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | F9 · [Extraire les graphes natifs des deux profils](objectif-8-graphes.md) | #480 | Comparer les faits, les sites et les occurrences avec les deux oracles. |
 | F10 · [Comparer déclarations et sites aux deux oracles F4](objectif-8-graphes.md) | #481 | Qualifier les liaisons, sélections et paramètres avec des tests de mutation. |
 | F11 · [Localiser les écarts de précision des liaisons de ports](objectif-8-graphes.md) | #482 | Identifier les mécanismes distincts de HDLxGraph par inspection statique. |
+| F12 · [Distinguer recherche AST, flux amont et évaluation HDLxGraph](objectif-8-graphes.md) | #483 | Consolider la matrice des connaissances et prioriser les mécanismes transférables. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à

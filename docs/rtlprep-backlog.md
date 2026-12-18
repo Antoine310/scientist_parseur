@@ -1429,3 +1429,4 @@ Les identifiants ci-dessous complètent les dettes historiques.
 - #480 [Extraire les graphes natifs des deux profils](objectif-8-graphes.md) — Comparer les faits, les sites et les occurrences avec les deux oracles.
 - #481 [Comparer déclarations et sites aux deux oracles F4](objectif-8-graphes.md) — Qualifier les liaisons, sélections et paramètres avec des tests de mutation.
 - #482 [Localiser les écarts de précision des liaisons de ports](objectif-8-graphes.md) — Identifier les mécanismes distincts de HDLxGraph par inspection statique.
+- #483 [Distinguer recherche AST, flux amont et évaluation HDLxGraph](objectif-8-graphes.md) — Consolider la matrice des connaissances et prioriser les mécanismes transférables.
