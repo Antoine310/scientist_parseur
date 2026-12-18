@@ -41,3 +41,17 @@ def test_crossing_fails_closed():
                   [dict(a, writers=[]), b]):
         with pytest.raises(ValueError):
             crossing(dict(items=items), "t", "n", "b")
+
+
+def test_messages_are_isolated(monkeypatch, tmp_path):
+    import scripts.h11_messages as m
+    path = tmp_path/"questions.json"
+    path.write_text(json.dumps([["x", "u", "one"], ["y", "v", "two"]]))
+    monkeypatch.setattr(m, "QUESTIONS", path)
+    monkeypatch.setattr(m, "context", lambda *args: ({"f": {2}}, {"f": {1, 2}}, "edge"))
+    rows = list(m.messages({"f": ["if (p)", ".z_o(x)", ".z_o(y)", "last"]}, {}))
+    assert "".join(r[1] for r in rows) == "ABCDBCDA"
+    for i, a, msg, _ in rows:
+        assert ("Net x," in msg) == (i == 0)
+        assert ("edge" in msg) == (a == "D")
+        assert ("if (p)" in msg) == (a != "C")
