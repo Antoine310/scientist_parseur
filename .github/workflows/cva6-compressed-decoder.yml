@@ -1510,6 +1510,7 @@ jobs:
           timeout 180 python -m scripts.port_balance reports/rq-o8-views > reports/rq-o8-views/balance.json
           timeout 60 python -m pytest -q tests/test_port_contrasts.py
           timeout 60 python -m scripts.port_factor "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/factor.json
+          timeout 90 python -m scripts.paired_ports reports/rq-o8-graphs/graphs.json "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/paired.json
       - name: Archive representation checks
         uses: actions/upload-artifact@v4
         with:

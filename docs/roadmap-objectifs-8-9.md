@@ -204,6 +204,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | G8 · [Mesurer le transfert aux 403 instances de CVA6 RV64](objectif-8-representations.md) | #492 | Consolider les contrastes et les limites sans choisir de format par défaut. |
 | G9 · [Réconcilier coûts, refus et omissions des six vues](objectif-8-representations.md) | #493 | Isoler taille et répétition puis comparer les candidats utiles aux sources sur questions indépendantes. RQ4 différée. |
 | G10 · [Isoler taille et répétition des signaux à schéma constant](objectif-8-contrastes.md) | #494 | Préparer les questions appariées et les messages complets. |
+| G11 · [Apparier les cinq messages sur deux configurations du banc](objectif-8-contrastes.md) | #495 | Transférer sur CPU et tester le barème sans modèle. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à
