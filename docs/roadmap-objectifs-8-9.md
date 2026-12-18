@@ -218,6 +218,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | G18 · [Remonter les ports entre fichiers par identité de symbole](objectif-8-parcours.md) | #502 | Éprouver les collisions et les ruptures de continuité. |
 | G19 · [Tester les renommages et les collisions de noms](objectif-8-parcours.md) | #503 | Comparer les coûts des parcours sans nom intermédiaire fourni. |
 | G20 · [Comparer dix conditions sur les parcours entre fichiers](objectif-8-parcours.md) | #504 | Préparer les appels isolés et le barème hors ligne. |
+| G21 · [Préparer les messages isolés et la notation des parcours](objectif-8-parcours.md) | #505 | Qualifier la résolution syntaxique des portées generate, préparer une réserve indépendante et comptabiliser la recherche. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à

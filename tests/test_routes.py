@@ -67,3 +67,17 @@ def test_syntax_follow():
     assert follow(dict(files, c=files["b"]), query)[2] == "ambiguous"
     assert follow(dict(files, a=files["a"].replace("next", "a+b")), query)[2] == "unsupported"
     assert follow(files, ["top.v.g.u", "p", 2])[2] == "unresolved"
+
+
+def test_route_grading():
+    import json
+    from scripts.route_answers import ANSWERS
+    from scripts.route_pilot import grade
+
+    for key, answers in ANSWERS.items():
+        assert grade(key, json.dumps(answers))["exact"]
+        assert not grade(key, json.dumps(answers[::-1]))["exact"]
+        assert not grade(key, json.dumps(answers[:-1]))["exact"]
+        assert grade(key, json.dumps([None]*len(answers)))["steps"] == ["abstained"]*len(answers)
+        changed = [[a, f, n+1] for a, f, n in answers]
+        assert set(grade(key, json.dumps(changed))["steps"]) == {"wrong_citation"}
