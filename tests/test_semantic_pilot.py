@@ -50,3 +50,13 @@ def test_ambiguous():
     doc["instances"].pop("grid")
     with pytest.raises(ValueError):
         resolve(doc, *site)
+
+
+def test_scope_skip():
+    pytest.importorskip("pyslang")
+    from scripts.scope_route import scoped
+
+    files = {"m": "if (FLAG) begin : g\n m u(\n .p(next),\n .q(y));\nend"}
+    assert scoped(files, ["top.g.u", "p", 1])[2] == "depth_reached"
+    assert scoped(files, ["top.bad.u", "p", 1])[2] == "scope_mismatch"
+    assert scoped(dict(files, n=files["m"]), ["top.g.u", "p", 1])[2] == "ambiguous"

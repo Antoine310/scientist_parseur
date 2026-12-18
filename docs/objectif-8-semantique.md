@@ -51,3 +51,11 @@ Base #508 1be10480c1e685e99f44bdc5fa69ac3f2f6cee36. 24 occurrences sur 50 ont un
 Validation locale, actionlint et pytest (4765 passed, 10 skipped in 19.41s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
 
 Suite prévue — Rejouer les remontées par port avec prise en compte des blocs nommés.
+
+## #510 · O8-G26 — Réévaluer le témoin syntaxique sur les six parcours CPU
+
+Base #509 6e9d1c0f7db6894e2e5040a317c9a21819e15be4. R1d retrouve les 15 lignes. La FPU passe de 130 tokens incomplets à 215 avec les en-têtes des deux blocs nommés. Le chemin complet est fourni. Aucune activité déduite du nom, aucun avantage LLM établi.
+
+Validation locale, actionlint et pytest (4766 passed, 10 skipped in 19.34s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Extraire les décisions locales du banc relay.
