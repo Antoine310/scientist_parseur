@@ -1525,6 +1525,7 @@ jobs:
           timeout 120 python -m scripts.route_pilot reports upstream_cv32e40p_hierarchy upstream_cva6_core --plan > reports/rq-o8-views/pilot-plan.json
           timeout 60 python -m pytest -q tests/test_semantic_pilot.py
           timeout 120 python -m scripts.check_scope_sites reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/scope-sites.json
+          timeout 120 python -m scripts.check_scope_values reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/scope-values.json
       - name: Archive representation checks
         uses: actions/upload-artifact@v4
         with:

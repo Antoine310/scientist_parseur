@@ -27,3 +27,11 @@ Base #505 f765029633dbd25ec4046ff346b95e809c499141. Quatre ancres physiques vér
 Validation locale, actionlint et pytest (4762 passed, 10 skipped in 17.64s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
 
 Suite prévue — Relier les paramètres effectifs aux chemins actifs.
+
+## #507 · O8-G23 — Lier les valeurs effectives aux deux configurations F9
+
+Base #506 b4891b5ca0072e46a2aca284e76f317b1bfd0ade. 28 occurrences d’instances et 16 paramètres intégraux hors paramètres locaux. Valeurs, largeurs, signe et chemins comparés aux attentes. Colonne macro indisponible conservée nulle. Deux erreurs de développement liées aux accesseurs pyslang corrigées avant validation.
+
+Validation locale, actionlint et pytest (4763 passed, 10 skipped in 17.17s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Éprouver les tableaux générés et les noms répétés.
