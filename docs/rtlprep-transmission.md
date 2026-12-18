@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #502 · O8-G18 — Remonter les ports entre fichiers par identité de symbole
+
+Base #501 270b812875c3c209a783988936d9018537b5c644. Six parcours publics de deux ou trois niveaux, 15 raccordements avec répétitions. Chaque jonction vérifie le symbole élaboré ainsi que le nom. Oracles transcrits sur le RTL après exploration des reçus, sans indépendance de sélection. Aucune preuve fonctionnelle.
+
+Validation locale, actionlint et pytest (4758 passed, 10 skipped in 22.05s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Éprouver les collisions et les ruptures de continuité.
+
+
 ## #501 · O8-G17 — Comparer les lignes RTL et les vues sur les seuls ports nommés
 
 Base #500 83e2eb9573af96e4b29eaf2cacefb61871f32494. Les 29 cibles ont une ligne dans la sélection R1c. Sur CPU les messages totalisent 919 tokens en R1c contre 2 337 en R4. Les lignes adjacentes et les attributs de type diffèrent. Aucune conclusion sur la qualité des réponses.

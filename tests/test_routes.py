@@ -28,3 +28,20 @@ def test_named():
     assert len(excerpt["m"]) == 3
     assert select_ports(files, [["top.u", "q"]])[1][0][-2:] == [5, 5]
     assert select_ports(files, [["top.u", "z"]]) == ({}, [])
+
+
+def test_symbol_chain():
+    from rtlprep.port_query import ascend
+
+    def edge(path, parent, signal):
+        return dict(instance=path, port="p", parent=parent, signal=parent+"."+signal,
+                    producer_symbol=[parent, 3], consumer_symbol=[path, 3],
+                    direction="In", flow="parent_to_child")
+
+    a, b = edge("t.gen.u.v", "t.gen.u", "p"), edge("t.gen.u", "t", "z")
+    for rows, reason in [([a, b], "depth_reached"), ([a], "unresolved"),
+                         ([a, b, b], "ambiguous"), ([a, dict(b, refusal="cast")], "cast"),
+                         ([a, dict(b, consumer_symbol=["t.gen.u", 4])], "symbol_mismatch")]:
+        result = ascend(rows, a["instance"], "p", 2)
+        assert result["stop"] == reason
+        assert len(result["steps"]) == (2 if reason == "depth_reached" else 1)

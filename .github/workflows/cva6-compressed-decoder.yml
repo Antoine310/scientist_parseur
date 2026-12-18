@@ -1519,6 +1519,7 @@ jobs:
           timeout 60 python -m pytest -q tests/test_routes.py
           timeout 120 python -m scripts.port_only reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/requested.json
           timeout 120 python -m scripts.named_rtl reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/named.json
+          timeout 120 python -m scripts.check_routes reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/routes.json
       - name: Archive representation checks
         uses: actions/upload-artifact@v4
         with:
