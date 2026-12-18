@@ -1418,3 +1418,4 @@ Les identifiants ci-dessous complètent les dettes historiques.
 - #469 [Mesurer la construction des index de consultation](objectif-8-index-comparaisons.md) — Mesurer la première consultation et le second passage à résultat constant.
 - #470 [Chronométrer les consultations Q6 à réponses constantes](objectif-8-index-comparaisons.md) — Estimer séparément le coût amorti sur les préfixes de questions.
 - #471 [Estimer le coût amorti sur les préfixes Q6](objectif-8-index-comparaisons.md) — Rejouer les témoins externes disponibles de hdl-kgraph hors ligne.
+- #472 [Rejouer les témoins hors ligne de hdl-kgraph](objectif-8-index-comparaisons.md) — Qualifier la disponibilité des entrées HDLxGraph avant toute comparaison.

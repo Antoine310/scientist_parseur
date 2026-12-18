@@ -181,6 +181,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | I1 · [Mesurer la construction des index de consultation](objectif-8-index-comparaisons.md) | #469 | Mesurer la première consultation et le second passage à résultat constant. |
 | I2 · [Chronométrer les consultations Q6 à réponses constantes](objectif-8-index-comparaisons.md) | #470 | Estimer séparément le coût amorti sur les préfixes de questions. |
 | I3 · [Estimer le coût amorti sur les préfixes Q6](objectif-8-index-comparaisons.md) | #471 | Rejouer les témoins externes disponibles de hdl-kgraph hors ligne. |
+| F1 · [Rejouer les témoins hors ligne de hdl-kgraph](objectif-8-index-comparaisons.md) | #472 | Qualifier la disponibilité des entrées HDLxGraph avant toute comparaison. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à
