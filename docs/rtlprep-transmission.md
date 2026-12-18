@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #472 · O8-F1 — Rejouer les témoins hors ligne de hdl-kgraph
+
+Base #471 7020c7563fc5fb168b6f0acffb2c1dcf8d137fc7. Rejeu local épinglé, quatre parents corrects sur quatre contre un pour grep. Sur le corpus synthétique, 10/11 questions comptées, économie médiane de 58,16 % et surcoût agrégé de 34,85 % avec le tarif heuristique. La CI valide le lecteur. SoC original et agents non rejoués.
+
+Validation locale, actionlint et pytest (4680 passed, 10 skipped in 17.50s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Qualifier la disponibilité des entrées HDLxGraph avant toute comparaison.
+
+
 ## #471 · O8-I3 — Estimer le coût amorti sur les préfixes Q6
 
 Base #470 401417b9e336a38db5b10bca89d353d567b67447. Pour six questions, médiane des économies appariées du modèle local de 512,09 ms sur CV32E40P et 915,16 ms sur CVA6. La reconstruction répétée est modélisée à partir des démarrages mesurés. Pas de généralisation aux éditions du RTL.

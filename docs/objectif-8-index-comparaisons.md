@@ -68,3 +68,49 @@ Base #470 401417b9e336a38db5b10bca89d353d567b67447. Pour six questions, médiane
 Validation locale, actionlint et pytest (4678 passed, 10 skipped in 18.15s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
 
 Suite prévue — Rejouer les témoins externes disponibles de hdl-kgraph hors ligne.
+
+### F1 · Reproduction locale partielle de hdl-kgraph
+
+[Sources et protocole](https://github.com/hdl-tools/hdl-kgraph/blob/7b77bab5b546a0a4bd430bbaa17679401a3f4da6/docs/scale/benchmarks.md).
+Arbre de la révision vérifié fichier par fichier contre les empreintes Git.
+Python 3.11, uv.lock SHA-256 a64906fd1ba0994c113ab49110565b556d6146bc0cee2793fda721aae21b8206.
+Installation isolée des roues avec contrôle des empreintes du verrou.
+Le premier essai de résolution combinait deux versions de NetworkX.
+Le marqueur Python 3.11 sélectionne 3.6.1. Click 8.4.1, tree-sitter 0.25.2
+avec grammaires SystemVerilog 0.3.1, VHDL 1.5.0, C 0.24.2, C++ 0.23.4
+et Python 0.25.0. Depuis un répertoire temporaire neuf, avec les sources
+épinglées sous src et ces dépendances seules sous lib, lancer hors ligne
+chaque commande avec une limite de 60 s.
+
+    export PYTHONPATH="$PWD/lib:$PWD/src/src" PYTHONHASHSEED=0
+    python -B -S -m hdl_kgraph bench fidelity --json >fidelity.json
+    python -B -S src/scripts/gen_corpus.py generated --files 200
+    python -B -S -m hdl_kgraph build generated
+    python -B -S -m hdl_kgraph bench context --db generated/.hdl-kgraph/graph.db --json >context.json
+
+Depuis RTLPrep, lancer ensuite python -m scripts.audit_kgraph en passant
+les chemins de fidelity.json puis context.json. La CI teste le lecteur et
+les contrôles négatifs. Seul le rejeu local exécute le logiciel tiers.
+
+- Fidélité des parents d'instances, 4/4 pour le graphe contre 1/4 pour le
+  témoin grep. Les écarts portent sur la macro, une mention textuelle et
+  la casse VHDL. Les deux trouvent dup_top malgré les deux définitions
+  de dual_leaf. Le bon parent ne résout pas l'ambiguïté.
+- Contexte synthétique ASCII de 200 fichiers et 39069 octets. 10 questions
+  comptées sur 11, domaines d'horloge exclus pour réponse vide. Estimation
+  par plafond de caractères divisés par quatre, maximum de dix fichiers.
+  Graphe 25096 contre 18610 pour grep et lecture. Économie médiane 58,16 %,
+  économie agrégée −34,85 %. Les deux port-map et la hiérarchie sont perdants.
+  La hiérarchie seule coûte 15519 contre 2397. Les cibles dérivent du graphe.
+- Le SoC claude_verilog_test de 84 fichiers n'est pas livré avec cette
+  révision. Aucun rejeu du chiffre 97,9 %, aucune expérience agent. Pour
+  comparer à RTLPrep, figer un corpus commun et des questions indépendantes,
+  séparer les langages et remplacer les estimations par un tokenizer commun.
+
+## #472 · O8-F1 — Rejouer les témoins hors ligne de hdl-kgraph
+
+Base #471 7020c7563fc5fb168b6f0acffb2c1dcf8d137fc7. Rejeu local épinglé, quatre parents corrects sur quatre contre un pour grep. Sur le corpus synthétique, 10/11 questions comptées, économie médiane de 58,16 % et surcoût agrégé de 34,85 % avec le tarif heuristique. La CI valide le lecteur. SoC original et agents non rejoués.
+
+Validation locale, actionlint et pytest (4680 passed, 10 skipped in 17.50s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Qualifier la disponibilité des entrées HDLxGraph avant toute comparaison.
