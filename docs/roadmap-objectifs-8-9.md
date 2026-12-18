@@ -216,6 +216,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | G16 · [Restreindre les vues aux ports demandés sans perdre les refus](objectif-8-parcours.md) | #500 | Comparer au RTL filtré sur les mêmes noms. |
 | G17 · [Comparer les lignes RTL et les vues sur les seuls ports nommés](objectif-8-parcours.md) | #501 | Passer de la lecture directe à la remontée entre fichiers. |
 | G18 · [Remonter les ports entre fichiers par identité de symbole](objectif-8-parcours.md) | #502 | Éprouver les collisions et les ruptures de continuité. |
+| G19 · [Tester les renommages et les collisions de noms](objectif-8-parcours.md) | #503 | Comparer les coûts des parcours sans nom intermédiaire fourni. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à
