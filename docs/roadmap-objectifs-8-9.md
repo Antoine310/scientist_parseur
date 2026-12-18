@@ -1,5 +1,7 @@
 # RTLPrep — Objectifs 8 et 9
 
+**O8-G16–G21** · [Granularité et parcours entre fichiers](objectif-8-parcours.md).
+
 **O8-G13–G15** · [Témoin RTL par blocs](objectif-8-blocs.md).
 
 **O8-G10–G12** · [Protocole des cinq conditions](objectif-8-contrastes.md).
@@ -211,6 +213,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | G13 · [Sélectionner les instanciations par lexèmes sur le banc](objectif-8-blocs.md) | #497 | Transférer le témoin syntaxique aux deux CPU. |
 | G14 · [Transférer la sélection de blocs aux deux CPU épinglés](objectif-8-blocs.md) | #498 | Vérifier les citations et réconcilier les budgets appariés. |
 | G15 · [Contrôler les lignes et les budgets communs des six conditions](objectif-8-blocs.md) | #499 | Contrôler la granularité puis tester les traversées de plusieurs fichiers et les homonymes. |
+| G16 · [Restreindre les vues aux ports demandés sans perdre les refus](objectif-8-parcours.md) | #500 | Comparer au RTL filtré sur les mêmes noms. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à
