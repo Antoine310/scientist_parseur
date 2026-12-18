@@ -42,3 +42,25 @@ def test_reject_duplicate_vvp_scopes():
     assert scopes(line) == {"fabric": "fabric"}
     with pytest.raises(ValueError):
         scopes(line+line)
+
+
+def test_lexical_keeps_decoys_and_rejects_substrings():
+    from scripts.parent_context import lexical
+    files = {"m.sv": b"module m;", "a.sv": b'// m', "b.sv": b'"m"',
+             "c.sv": b"mm m_x m$ m0 $m"}
+    assert sorted(lexical(files, "m")) == ["a.sv", "b.sv", "m.sv"]
+    with pytest.raises(ValueError):
+        lexical(files, ".*")
+
+
+def test_raw_context_has_no_predicted_parents():
+    from scripts.parent_context import witnesses
+
+    class Counter:
+        def encode(self, text, **kwargs):
+            return text.encode()
+
+    answers = witnesses(Counter(), sources(0))
+    assert all("parents" not in r["raw"] for r in answers.values())
+    assert answers["marker"]["lexical"]["parents"] == ["selector", "status_bank"]
+    assert answers["fabric"]["lexical"]["parents"] == []

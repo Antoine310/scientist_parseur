@@ -1,13 +1,19 @@
 """Portable receipts for common parent retrieval."""
 import json
+from pathlib import Path
+import sys
 
-from scripts.parent_panel import manifest
+from rtlprep.offline_tokens import tokenizer
+from scripts.parent_panel import manifest, sources
+from scripts.parent_context import witnesses
 from scripts.parent_oracles import oracle
 
 
-def run():
-    return {str(tag): dict(files=manifest(tag), oracle=oracle(tag)) for tag in (0, 1)}
+def run(ranks):
+    enc = tokenizer(ranks)
+    return {str(tag): dict(files=manifest(tag), oracle=oracle(tag),
+                           witnesses=witnesses(enc, sources(tag))) for tag in (0, 1)}
 
 
 if __name__ == "__main__":
-    print(json.dumps(run(), sort_keys=True))
+    print(json.dumps(run(Path(sys.argv[1])), sort_keys=True))
