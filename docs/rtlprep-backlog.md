@@ -1473,3 +1473,5 @@ Les identifiants ci-dessous complètent les dettes historiques.
 - #524 [Tester le registre et les plafonds avec un transport fictif](objectif-8-reserve.md) — Valider le comptage et les modèles depuis un environnement privé avant toute génération.
 
 - #525 H10. Deux réserves consommées. Conserver les 192 erreurs de format, distinguer témoins et citations, valider le ciblage multimodule sur de nouvelles familles. Voir [H10](objectif-8-reserve.md).
+
+- H11. Mesurer la sélection sans lignes connues sur CVA6. La découverte depuis une question libre, le coût de création des index et la généralisation restent ouverts.

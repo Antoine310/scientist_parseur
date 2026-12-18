@@ -252,3 +252,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à
 jour l'étape concernée, les dettes et le point de reprise dans la même PR.
 Conserver les conclusions remplacées avec un lien vers la correction.
+
+## H11 · Après H10
+
+[Recherche par signal CVA6](h11-cva6.md), Terra exploratoire puis validation indépendante à préparer. Conserver les dettes A–K, les échecs de format H10 et le coût complet de recherche avant routage.
