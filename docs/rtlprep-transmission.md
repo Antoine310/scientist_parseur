@@ -1,5 +1,12 @@
 # RTLPrep — Point de reprise
 
+## #538 · H13 — Figer quatre contextes et auditer les citations disponibles
+
+Parent a4f6b1d5720c43c796aad8cc97fdbac136e640b8.
+2 tests réussis, 48 messages distincts. A, B, D couvrent 36 critères sur 36, C 19 sur 36. Aucun score modèle à ce jalon.
+
+CI et audit à suivre dans le certificat GitHub. Sans fusion.
+
 ## #537 · H13 — Préenregistrer les neuf familles et les explications du scoreboard
 
 Parent 50a11ac50627c165d49acf284d3d08f5d637461d.

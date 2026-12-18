@@ -38,3 +38,28 @@ Jugement humain à répliquer, même assistant pour conception et notation,
 aveugle imparfait puisque le style ou les extraits peuvent révéler la vue.
 Conserver les réponses pour réexamen. Pas de conclusion générale ou de
 preuve de sûreté du processeur à partir de ces exercices.
+
+## Contrôle avant appel
+
+Les quatre vues restent identiques entre questions. Recherche par un
+vocabulaire commun de l'émission fixé dans scripts.h13_messages, sans
+adaptation par réponse. B étend les correspondances aux processus via
+l'heuristique H12. C retient les connexions et affectations physiques
+qualifiées sur le thème. D ajoute les gardes et liaisons annotées et
+les lignes de code non vides de B, sans les commentaires isolés.
+D est donc hybride. Ce protocole ne sépare pas les effets des annotations
+et de la suppression des commentaires. L'élaboration et les coûts locaux
+ne sont pas facturés comme tokens.
+
+| Vue | Lignes physiques | Faits avec une ancre admissible /36 | Entrée locale estimée |
+|---|---:|---:|---:|
+| A | 1791 | 36 | 289440 |
+| B | 645 | 36 | 109848 |
+| C | 37 | 19 | 13440 |
+| D | 510 | 36 | 101460 |
+
+Les 17 lacunes de C sont conservées. Aucune conclusion de fidélité
+sémantique déduite des présences. Le plan donne les empreintes des 48
+messages. Appeler manifest avec le snapshot H11 et le tokenizer local
+cl100k_base. Au plus environ 1,006 USD sur ces longueurs estimées si
+toutes les sorties vont au plafond, à vérifier sur les reçus réels.
