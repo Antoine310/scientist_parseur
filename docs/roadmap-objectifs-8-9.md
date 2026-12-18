@@ -1,5 +1,7 @@
 # RTLPrep — Objectifs 8 et 9
 
+**O8-G22–G31** · [Hiérarchie active et sémantique locale](objectif-8-semantique.md).
+
 **O8-G16–G21** · [Granularité et parcours entre fichiers](objectif-8-parcours.md).
 
 **O8-G13–G15** · [Témoin RTL par blocs](objectif-8-blocs.md).
