@@ -1,5 +1,7 @@
 # RTLPrep — Objectifs 8 et 9
 
+**O8-G10–G12** · [Protocole des cinq conditions](objectif-8-contrastes.md).
+
 **O8-G · bilan hors ligne** · [Protocole comparatif et journal](objectif-8-representations.md).
 Tester les différences avant de sélectionner les formats utiles. Maintenir les
 dettes D, E, F et I, la réserve H et la décision différée RQ4.
