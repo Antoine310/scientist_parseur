@@ -26,3 +26,13 @@ def test_score():
     assert not score(b"{}", seq)["exact"]
     with pytest.raises(ValueError):
         oracle(["MU"])
+
+
+def test_process_expansion():
+    from scripts.h12_messages import expand
+    lines = ["", "  always_comb begin", "    if (p) begin", "      q = d;",
+             "    end", "  end", "", "  assign a = b;"]
+    assert expand(lines, [4]) == set(range(2, 7))
+    assert expand(lines, [8]) == {6, 7, 8}
+    with pytest.raises(ValueError):
+        expand(lines[:5], [4])
