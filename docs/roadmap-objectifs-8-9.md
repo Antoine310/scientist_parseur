@@ -1,10 +1,10 @@
 # RTLPrep — Objectifs 8 et 9
 
-**Prochaine étape · O8-F et O8-G.** Figer une comparaison commune de
-recherche structurelle, avec témoin lexical et cibles indépendantes. Les
-[mesures I1–I3 et audits F1–F2](objectif-8-index-comparaisons.md) gardent
-ouverts les corpus manquants, les coûts en amont et les mises à jour.
-Conserver les budgets stricts de D, la lisibilité E, la réserve H et RQ4 différée.
+**Prochaine étape · O8-G.** Transférer la recherche de parents aux deux
+cœurs épinglés avec une vue compacte qui garde provenance et refus.
+Le [panel F3–F7](objectif-8-parents.md) distingue syntaxe et hiérarchie active.
+Conserver les témoins bruts et lexicaux, les dettes D, E, F et I, la réserve
+indépendante H et la décision différée RQ4.
 
 La [finalité doctorale §0.1](roadmap-pilotage-2026-12-08.md) reste le fil conducteur.
 Que peut retrouver et déduire un modèle à partir des représentations du RTL,
@@ -187,6 +187,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | F4 · [Figer les parents syntaxiques et les hiérarchies actives](objectif-8-parents.md) | #475 | Construire les deux témoins textuels et compter les tokens. |
 | F5 · [Comparer la livraison du RTL complet et du contexte lexical](objectif-8-parents.md) | #476 | Exécuter les deux index sur les mêmes octets et conserver leurs réponses. |
 | F6 · [Interroger les deux moteurs sur les mêmes profils](objectif-8-parents.md) | #477 | Compter omissions, ajouts, coûts natifs et projections sur trois constructions. |
+| F7 · [Réconcilier la fidélité des parents et le coût de chaque livraison](objectif-8-parents.md) | #478 | Transférer le protocole aux deux processeurs et conserver la provenance dans une vue compacte. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à

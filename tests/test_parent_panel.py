@@ -84,3 +84,17 @@ def test_path_variation_never_masks_site_drift():
     assert stable(original) == stable(moved)
     moved["q"]["items"][0]["line"] = 2
     assert stable(original) != stable(moved)
+
+
+def test_scoring_keeps_empty_sets_additions_and_omissions():
+    from scripts.parent_metrics import score, totals
+    expected = {"marker": [], "bypass": ["a", "b"], "other": []}
+    got = {"marker": ["x"], "bypass": ["b"], "other": []}
+    result = score(got, expected)
+    assert result["all"] == dict(n=3, exact=1, common=1, missing=1, added=1)
+    assert result["stable"]["exact"] == 1 and result["sensitive"]["exact"] == 0
+    assert totals({"q": dict(query=3, native=7)}) == dict(query=3, native=7, total=10)
+    with pytest.raises(ValueError):
+        score(dict(got, marker=["x", "x"]), expected)
+    with pytest.raises(ValueError):
+        score({}, expected)
