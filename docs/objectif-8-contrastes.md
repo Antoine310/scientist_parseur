@@ -30,3 +30,11 @@ isolés, modèle et limites identiques, coût de construction et de recherche,
 latence, tokens entrée, raisonnement si disponible, sortie et total sans
 double compte. Conserver les résultats négatifs. Maintenir les dettes A–K,
 la comparaison causale et temporelle, les questions de sécurité et RQ4.
+
+## #494 · O8-G10 — Isoler taille et répétition des signaux à schéma constant
+
+Base #493 17c162b61be4b55258c55035600b8fad0938fee1. Huit cellules synthétiques et 24 décodages. À deux ports R4 coûte 85 tokens contre 118 à 121 pour R3. À huit ports R3 coûte 244 à 265 contre 277 pour R4. Aucun seuil universel déduit.
+
+Validation locale, actionlint et pytest (4727 passed, 10 skipped in 17.28s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Préparer les questions appariées et les messages complets.

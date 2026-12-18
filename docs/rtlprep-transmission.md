@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #494 · O8-G10 — Isoler taille et répétition des signaux à schéma constant
+
+Base #493 17c162b61be4b55258c55035600b8fad0938fee1. Huit cellules synthétiques et 24 décodages. À deux ports R4 coûte 85 tokens contre 118 à 121 pour R3. À huit ports R3 coûte 244 à 265 contre 277 pour R4. Aucun seuil universel déduit.
+
+Validation locale, actionlint et pytest (4727 passed, 10 skipped in 17.28s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Préparer les questions appariées et les messages complets.
+
+
 ## #493 · O8-G9 — Réconcilier coûts, refus et omissions des six vues
 
 Base #492 537dcfd44416b8a819e29b44285956dd877dd8c9. R3 coûte davantage que R2 sur 22 des 26 consultations du banc, une sur 23 sur CV32E40P et cinq sur 403 sur CVA6. Les économies cumulées CPU de 27,0 % et 35,8 % concernent le contexte seul. Aucun gain de raisonnement établi.
