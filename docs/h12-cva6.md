@@ -102,3 +102,67 @@ A 2846 lignes, B 323, C 153, D 164 par message, hors notes et consignes.
 La couverture des citations n'implique pas que C puisse établir le rôle
 des gardes. En mode all, l'audit relit les douze quadruplets et échoue
 en cas de reçu manquant ou de dérive. La CI publique n'appelle pas Terra.
+
+## Résultats Terra, pilote inclus
+
+Raisonnement inclus dans la sortie. Médiane en secondes par génération,
+réseau compris, hors temporisation et comptage. Le score conjoint exige
+la trace et toutes les références dans l'ordre demandé.
+
+| Vue | Entrée | Sortie | Dont raisonnement | Total | USD | s | Fronts /48 | Traces /12 | Réf. /12 | Conjoint /12 | Paires conjointes /6 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| A | 444598 | 2447 | 1485 | 447045 | 0.456833 | 4.382 | 48 | 12 | 12 | 12 | 6 |
+| B | 51574 | 2416 | 1454 | 53990 | 0.063654 | 4.444 | 48 | 12 | 12 | 12 | 6 |
+| C | 29950 | 5897 | 5472 | 35847 | 0.059435 | 11.071 | 15 | 3 | 5 | 3 | 0 |
+| D | 36094 | 2386 | 1424 | 38480 | 0.048024 | 3.715 | 48 | 12 | 12 | 12 | 6 |
+
+Nombre de fronts complets corrects par scénario, ∗ si citations incorrectes.
+
+| Scénario | Fronts | A | B | C | D |
+|---|---:|---:|---:|---:|---:|
+| predict | 3 | 3 | 3 | 3 | 3 |
+| predict-ready | 3 | 3 | 3 | 0 | 3 |
+| replay | 3 | 3 | 3 | 3 | 3 |
+| replay-miss | 3 | 3 | 3 | 0∗ | 3 |
+| commit | 4 | 4 | 4 | 0∗ | 4 |
+| commit-halt | 4 | 4 | 4 | 0∗ | 4 |
+| return | 4 | 4 | 4 | 0∗ | 4 |
+| trap | 4 | 4 | 4 | 0∗ | 4 |
+| invalid | 5 | 5 | 5 | 4 | 5 |
+| valid | 5 | 5 | 5 | 5 | 5 |
+| priority | 5 | 5 | 5 | 0∗ | 5 |
+| debug | 5 | 5 | 5 | 0∗ | 5 |
+
+### Interprétation et contrôles
+
+B et D sont à égalité sur toutes les traces et les citations. D consomme
+moins de tokens et coûte moins cher dans chacune des douze comparaisons.
+Sur les douze succès communs, réduction agrégée de 28,73 % des tokens
+et 24,55 % du coût API face à B. L'essentiel de l'écart vient de l'entrée
+(15480 tokens de moins, contre 30 en sortie). Face à A, les réductions
+atteignent 91,39 % et 89,49 %. Ces montants ne valorisent pas la préparation
+des rapports. A renvoie les fichiers pour chaque question sans cache.
+
+C compte sept abstentions explicites {}, conservées comme non conformes
+au schéma complet. Sur les cinq réponses structurées, trois sont justes.
+Sur predict-ready, la première adresse de prochain PC donnée est 520
+au lieu de 516, puis l'erreur se propage. Sur invalid le drapeau de
+mauvaise prédiction sans valid provoque quand même le flush du contrôleur,
+mais pas la redirection de branche du frontend. C omet ce flush et garde
+la spéculation. L'amélioration entre C et D ne prouve pas l'effet isolé
+des gardes. Les notes de relations et le contexte changent aussi.
+
+Aucun échec de transport, renvoi, troncature ou remise de cache observé.
+Coût des 48 appels au tarif standard, 0,627946 USD dont 0,049986 de pilote
+et 0,577960 pour le solde. Environ 0,71 EUR par excès avec le change et
+la provision de 20 % de H11. Solde et facture non consultés. Un second
+calcul sur les 48 reçus locaux uniques vérifie coûts et scores avec
+les priorités écrites dans l'ordre du RTL. Même opérateur. Les archives
+publiques ne contiennent pas le registre privé. Ne pas répéter ces appels.
+
+Les familles sont corrélées et il n'y a qu'un passage par vue. Le
+renforcement du concurrent B et le changement de questions interdisent
+de lire les différences avec H11 comme un effet causal. Aucun avantage
+d'exactitude démontré face à B ou A. Nouvelle mesure à prévoir hors de
+la chaîne contrôleur–frontend, avec dépendances à découvrir et coût
+de préparation intégré. Ces scénarios sont désormais de développement.

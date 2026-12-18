@@ -260,3 +260,5 @@ Conserver les conclusions remplacées avec un lien vers la correction.
 H11 terminé, #526–532. [Bilan par signal](h11-cva6.md). D gagne trois cas et en perd un face au ciblage lexical. Répliquer sur de nouvelles familles avec un concurrent capable de retrouver les gardes et mesurer le coût initial avant routage.
 
 H12 · [Traces multicycles](h12-cva6.md). Confronter la vue enrichie à une sélection de processus complets, conserver les échecs et séparer calcul et localisation.
+
+H12 #533–536. [Bilan](h12-cva6.md) sur six paires contrôleur–frontend. Aucun gain de score face au ciblage par processus. Mesurer ensuite les dépendances hors de ce chemin et le coût complet de construction.

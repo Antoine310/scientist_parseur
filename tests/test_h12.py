@@ -46,3 +46,24 @@ def test_receipt_rejects_lost_anchors_and_forged_lines():
     for bad in ("1 one", "0 two", "2 other", "2 two\n2 two", "3 three", "two"):
         with pytest.raises(ValueError):
             check_text("m.sv\n"+bad, files, refs)
+
+
+def test_public_metrics():
+    def read(name):
+        return json.loads((BASE/f"{name}.json").read_bytes())
+
+    rows = read("results")
+    assert len(rows) == len(read("plan")) == 48
+    assert rows[:4] == read("pilot")
+    for j, r in enumerate(rows):
+        assert r["i"] == j//4
+        assert r["arm"] == "ABCD"[(j+j//4)%4]
+        assert r["exact"] == (r["trace"] and r["citations"])
+        assert r["trace"] == (r["cycles"] == len(read("scenarios")[r["i"]][1]))
+        assert r["trace"] == (r["pc"] and r["speculation"] and r["control"])
+        assert 0 < r["input_tokens"] <= 110000
+        assert 0 <= r["reasoning_tokens"] <= r["output_tokens"] <= 2048
+        assert r["cost_nusd"] == 1000*(r["input_tokens"]+5*r["output_tokens"])
+    assert sum(r["cost_nusd"] for r in rows) == 627946000
+    for a, total in zip("ABCD", [12, 12, 3, 12]):
+        assert sum(r["exact"] for r in rows if r["arm"] == a) == total

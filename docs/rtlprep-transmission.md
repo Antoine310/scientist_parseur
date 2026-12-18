@@ -1,5 +1,19 @@
 # RTLPrep — Point de reprise
 
+## #536 · H12 — Comparer quatre vues sur les priorités multicycles de CVA6
+
+Parent 1d7bfecd0002af906adf65862993951583bc9fa3.
+Bilan docs/h12-cva6.md, 48 reçus uniques, 0,627946 USD pilote compris.
+Sur les douze cas publics, A, B et D 12/12, C 3/12. D face au ciblage par
+processus B économise 28,73 % des tokens et 24,55 % du coût d'inférence.
+Pas de gain de score face à A ou B. Pas de preuve de généralisation.
+5 tests ciblés, 4806 passés et 10 ignorés localement. Double calcul des
+scores et des usages. Registres privés h12, ne pas renvoyer les appels.
+Suite suggérée, sortir du chemin contrôleur–frontend et comptabiliser la
+préparation des rapports. Les réserves H10 et les cas H11–12 sont consommés.
+
+CI et audit à suivre dans le certificat GitHub. Sans fusion.
+
 ## #535 · H12 — Vérifier les lignes livrées et rejouer le pilote Terra hors ligne
 
 Parent 8e87ddd85f64ee0e9baad585dff691ccfd4825d0.
