@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #485 · O8-G1 — Figer le protocole et la projection commune des ports
+
+Base #484 15b2cb5954e5b9e40f21baaf6f59a1ed386d069b. Deux profils de 26 connexions au niveau du signal de base. R2 est une projection JSON explicite, sans qualification des sélections à cette étape. Les variantes servent à tester les différences avant sélection.
+
+Validation locale, actionlint et pytest (4708 passed, 10 skipped in 16.78s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Rétablir les sélections et compacter à information constante.
+
+
 ## #484 · O8-F13 — Consolider la matrice des connaissances et le plan de transfert
 
 Base #483 d845bb9136ab07fcd1e00ea99ef6c191c150bdfe. Contrôle des 8 expressions actives et des 3 processus syntaxiques par profil. Les extrémités seules ne distinguent pas identité, inversion et XOR. Les domaines temporels, CDC et performances LLM restent hors mesure.
