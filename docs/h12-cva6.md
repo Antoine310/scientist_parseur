@@ -76,3 +76,29 @@ instantané chargé hors complément local commun, environ 202, 203, 2 et
 Les tarifs standard courts revérifiés sont 1 et 5 USD par million de
 tokens d'entrée et sortie. Maximum estimé 1,056 USD si toutes les
 sorties atteignent 2048 tokens, sous réserve du comptage réel.
+
+## Pilote et vérification avant le bilan
+
+Terra 6.1, API Responses standard, medium, store=false et aucun outil.
+Les quatre premiers appels distincts du premier scénario sont inclus
+une seule fois. Quatre traces et citations correctes. Coût calculé
+0,049986 USD. Les quatre sorties comptent respectivement 141, 140,
+223 et 126 tokens. Aucune adaptation au score du pilote. Une erreur
+d'arité lors de la lecture locale du registre a été corrigée avant la
+suite, sans modifier la collecte ou les données.
+
+Rejeu depuis le dépôt, sans réseau, avec les rapports H11, le checkout
+officiel, le paquet js-tiktoken-1.0.21.tgz épinglé et les registres
+privés par essai (db suivi de l'indice et de la vue, fichier count associé).
+
+```bash
+python -m scripts.h12_verify "$REPORTS" "$R" "$RANKS"
+python -m scripts.h12_audit "$REPORTS" "$R" "$REGISTRES" pilot
+```
+
+Le contrôle sur les 48 messages recompte les tokens locaux et vérifie
+l'identité des lignes, la présence des références et les empreintes.
+A 2846 lignes, B 323, C 153, D 164 par message, hors notes et consignes.
+La couverture des citations n'implique pas que C puisse établir le rôle
+des gardes. En mode all, l'audit relit les douze quadruplets et échoue
+en cas de reçu manquant ou de dérive. La CI publique n'appelle pas Terra.
