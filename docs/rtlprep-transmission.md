@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #504 · O8-G20 — Comparer dix conditions sur les parcours entre fichiers
+
+Base #503 9d22755a577d8f1080c363607536f117c83def45. 60 messages. R1b contient les 15 lignes attendues. R1c restitue les sites sur cinq parcours, puis bloque sur la portée generate de la FPU. Ses 130 tokens incomplets sont exclus des comparaisons à couverture constante. Les projections par port utilisent les symboles élaborés.
+
+Validation locale, actionlint et pytest (4760 passed, 10 skipped in 18.99s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Préparer les appels isolés et le barème hors ligne.
+
+
 ## #503 · O8-G19 — Tester les renommages et les collisions de noms
 
 Base #502 c11ab8eb181aeeaf05348f8c0202a251e94a1529. 36 contrôles sur des copies de six parcours et six paires de blocs synthétiques homonymes. Renommages cohérents conservés, doublons et ruptures de symbole arrêtés. Ces contrôles ne sont pas de nouvelles observations CPU.
