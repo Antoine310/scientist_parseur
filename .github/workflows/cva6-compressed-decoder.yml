@@ -1503,6 +1503,7 @@ jobs:
           timeout 180 python -m scripts.port_views reports/rq-o8-graphs/graphs.json R2 R3 > reports/rq-o8-views/compact.json
           timeout 180 python -m scripts.port_views reports/rq-o8-graphs/graphs.json R4 R5 > reports/rq-o8-views/table.json
           timeout 180 python -m scripts.port_views reports/rq-o8-graphs/graphs.json R6 R9 > reports/rq-o8-views/relations.json
+          timeout 180 python -m scripts.check_port_views reports/rq-o8-views > reports/rq-o8-views/reader.json
       - name: Archive representation checks
         uses: actions/upload-artifact@v4
         with:
