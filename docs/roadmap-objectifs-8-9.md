@@ -197,6 +197,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | G3 · [Isoler le coût des libellés en table et en texte structuré](objectif-8-representations.md) | #487 | Introduire relations et extraits mutualisés. |
 | G4 · [Comparer relations hiérarchiques et résumé avec extraits RTL](objectif-8-representations.md) | #488 | Vérifier la réversibilité et les oracles du banc. |
 | G5 · [Contre-lire les six vues et vérifier les connexions attendues](objectif-8-representations.md) | #489 | Mesurer séparément le coût et la livraison sous plafond. |
+| G6 · [Mesurer hors ligne les contextes par instance à budget égal](objectif-8-representations.md) | #490 | Transférer sur les 782 ports du CV32E40P. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à
