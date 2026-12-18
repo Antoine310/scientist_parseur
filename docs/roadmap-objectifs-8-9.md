@@ -234,6 +234,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | G30 · [Confronter les 65 536 transitions au RTL simulé](objectif-8-semantique.md) | #514 | Comparer les interventions unitaires immédiates et différées. |
 | G31 · [Qualifier les effets immédiats et différés à état fixé](objectif-8-semantique.md) | #515 | Constituer la réserve indépendante et mesurer les coûts complets avant inférence. |
 | H1 · [Figer le plan des deux strates expérimentales](objectif-8-reserve.md) | #516 | Contrôler les paires et les contrastes indépendamment des moteurs. |
+| H2 · [Vérifier les paires et refuser les collisions entre strates](objectif-8-reserve.md) | #517 | Sceller les nouveaux cas et vérifier les tables sur deux simulateurs. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à
