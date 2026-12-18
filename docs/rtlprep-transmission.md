@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #499 · O8-G15 — Contrôler les lignes et les budgets communs des six conditions
+
+Base #498 8f8f62b88fb2b59e81b5003f8f5eb8dee689a6d1. Les 16 cibles du banc et 13 cibles CPU ont leur ligne dans un bloc du nom attendu. Total des entrées CPU R1b 13 757 tokens contre 50 172 en R3. Trois questions CPU communes à R1b et R2–R4 à 8 192 tokens. Aucun cas commun aux six bras sur CPU. Une seule source par question pour les connexions attendues.
+
+Validation locale, actionlint et pytest (4750 passed, 10 skipped in 17.88s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Contrôler la granularité puis tester les traversées de plusieurs fichiers et les homonymes.
+
+
 ## #498 · O8-G14 — Transférer la sélection de blocs aux deux CPU épinglés
 
 Base #497 30599ee5fd708a8bab83d2b42d7d2e1439c26dfd. Six messages R1b de 645 à 4 945 tokens. Un bloc candidat pour chaque nom demandé et aucun diagnostic lexical sur les fichiers filtrés. La sélection ignore les chemins parents et ne démontre pas une dépendance fonctionnelle.
