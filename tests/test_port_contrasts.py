@@ -31,3 +31,36 @@ def test_paired_messages():
     assert messages[0] == messages[1]
     with pytest.raises(ValueError):
         prepare({}, sample(2, True), targets*2)
+
+
+@pytest.mark.parametrize("answer,label", [
+    ('[["q","a",1]]', "correct"), ('[["q","b",1]]', "wrong_citation"),
+    ('[["q[0]","a",1]]', "wrong_expression"), ('[null]', "abstained"),
+    ('[["q","a",true]]', "invalid"), ('[["q","a",1.0]]', "invalid"),
+    ('[]', "invalid"), ('null', "invalid"), ('bad', "invalid"),
+])
+def test_scoring(answer, label):
+    from scripts.score_ports import score
+
+    assert score(answer, [["q", "a", 1]]) == [label]
+
+
+def test_cpu_anchor():
+    from scripts.paired_cpu import anchors
+
+    targets = [["t.u", "port"]]
+    anchors({"f": ".port (sig),"}, targets, [["sig", "f", 1]])
+    for text in ("// .port(sig)", ".port(other)", ".port(sig[1])"):
+        with pytest.raises(ValueError):
+            anchors({"f": text}, targets, [["sig", "f", 1]])
+
+
+def test_refuse_oracle_drift():
+    from scripts.paired_ports import receipt
+
+    class Bytes:
+        encode_ordinary = staticmethod(str.encode)
+
+    with pytest.raises(ValueError, match="answer drift"):
+        receipt(Bytes(), {"a": "u"}, sample(2, True), [["top.u", "p000"]],
+                [["other", "fixture.sv", 1]])

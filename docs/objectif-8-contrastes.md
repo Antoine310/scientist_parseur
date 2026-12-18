@@ -46,3 +46,60 @@ Base #494 3960b8c8ecd0da3f49ba45d80d964ea7604ab6ad. Quatre questions déclinées
 Validation locale, actionlint et pytest (4729 passed, 10 skipped in 17.87s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
 
 Suite prévue — Transférer sur CPU et tester le barème sans modèle.
+
+## Pilote public hors ligne
+
+Les 8 consultations du banc (4 questions répétées sur 2 profils) et les
+6 questions CPU portent uniquement sur les connexions directes. Les
+questions partagent des sites. Aucun test de généralisation statistique.
+Les extraits manuels sont dans scripts/port_answers.py, à garder hors du
+contexte du candidat. Les noms d'instances sont fournis à toutes les
+conditions. R1 sélectionne par dernier identifiant entier, commentaires
+inclus, sans consulter les oracles. R0 et R1 incluent les numéros de ligne.
+R2 à R4 ont accès à l'élaboration et au chemin exact. Les questions ne
+demandent pas de retrouver la configuration active. La présence du fichier
+ne garantit ni la résolution des macros ni la complétude du contexte.
+
+| Tokens du message | R0 | R1 | R2 | R3 | R4 |
+|---|---:|---:|---:|---:|---:|
+| CV32E40P LSU | 205965 | 16417 | 3549 | 2681 | 2924 |
+| CV32E40P ID/EX | 205979 | 19986 | 25802 | 18032 | 21257 |
+| CV32E40P mixte | 205997 | 16449 | 9399 | 6728 | 7655 |
+| CVA6 arrêt | 1148553 | 27620 | 3836 | 3027 | 2978 |
+| CVA6 contrôleur et commit | 1148562 | 27629 | 6650 | 5028 | 5091 |
+| CVA6 flush | 1148582 | 35391 | 19919 | 14676 | 15087 |
+| Admissibles à 8192 sur 6 | 0 | 0 | 3 | 4 | 4 |
+
+Aucun message CPU à 2048. Ne pas lancer un essai à cinq conditions sur
+ces budgets en éliminant les dépassements. R1 est plus court que R2 et R4
+sur ID/EX. Prochain contrôle avant inférence, ajouter séparément une
+sélection RTL par blocs syntaxiques sans accès aux réponses, conserver R1
+et prévoir des questions communes admissibles. Les 40 messages du banc
+passent à 2048. R1 y est toujours le plus court. Les tokens de sortie,
+les erreurs réelles des modèles et les coûts financiers restent inconnus.
+
+### Reproduction
+
+Reprendre le bloc Compare experimental port representations du workflow
+cva6-compressed-decoder. Les reçus factor.json, paired.json et cpu.json sont
+dans rtlprep-rq-o8-views. À partir des mêmes sources et rapports, émettre
+un seul message puis noter séparément une réponse enregistrée localement.
+
+```sh
+python -m scripts.paired_cpu reports upstream_cv32e40p_hierarchy upstream_cva6_core --emit cva6-rv64 mixed R3 > message.txt
+python -m scripts.score_ports cva6-rv64 mixed < reponse.json
+```
+
+Vérifier le SHA-256 du message sans ajouter de saut de ligne. N'envoyer
+que ses octets dans une session isolée. Le barème strict par cible exige
+l'expression locale, le fichier et la ligne. Une longueur de liste erronée
+invalide toute la réponse. Une expression fausse prime sur la citation.
+Aucune assimilation d'une abstention à une erreur de syntaxe.
+
+## #496 · O8-G12 — Préparer les six consultations CPU et leur notation isolée
+
+Base #495 6cda7b9bffea686072b3ee06d172ef9b0fd23b9e. 30 messages sur les deux CPU, 13 ancres manuelles, 18 restitutions des vues dérivées. Aucun message CPU admissible à 2 048 tokens. À 8 192, R2 en admet trois, R3 et R4 quatre chacun, R0 et R1 aucun. Notation testée sur réponses synthétiques uniquement.
+
+Validation locale, actionlint et pytest (4740 passed, 10 skipped in 17.41s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Conserver R1 et comparer séparément des extraits RTL par blocs avant tout essai à budget égal.
