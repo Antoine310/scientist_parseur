@@ -1,0 +1,38 @@
+# O8-G — Les formats comme variables expérimentales
+
+Décision avant mesure. Tester les différences pour pouvoir éliminer les
+variantes inutiles. Aucune multiplication des formats publics par défaut.
+Conserver les gains nuls, les pertes et les refus. La sélection adaptative
+reste une hypothèse RQ4, sans exploitation de la réserve H.
+
+| Condition | Question |
+|---|---|
+| R0 RTL complet, R1 RTL ciblé | Que coûte la sélection du contexte source ? |
+| R2 JSON explicite RTLPrep, R3 JSON compact | Quelle redondance éliminer à faits constants ? |
+| R4 table, R5 texte structuré | Que coûte la répétition des noms de champs ? |
+| R6 graphe relationnel | Quel effet a la factorisation des extrémités ? |
+| R9 hybride | Que coûte un résumé avec relations et extraits source ? |
+| R7 AST + DFG, R8 résumés hiérarchiques | À qualifier ensuite sur les expressions et la composition |
+| R10 MCP progressif, R11 adaptatif | À étudier après mesure du coût des appels et de la sélection |
+
+#485 schéma commun, #486 sélections et compression, #487 table et texte,
+#488 graphe et hybride, #489 lecture indépendante, #490 coûts hors ligne,
+#491 CV32E40P, #492 CVA6 RV64, #493 bilan. Première projection de R2
+sur les connexions uniquement. Conserver les exports natifs pour référence.
+
+1. Information identique entre vues dérivées. Comparer les enregistrements
+   restitués, provenance et refus inclus, avec la projection de départ.
+   R0 et R1 sont des témoins distincts. Aucune équivalence au RTL complet.
+2. Budget identique de 2 048 tokens cl100k_base par instance. Compter les
+   connexions livrées en ordre canonique par préfixe entier, refus séparés,
+   métadonnées comprises. Aucune extrapolation au raisonnement d'un modèle.
+   Comparer aussi les tailles sans plafond. Aucune optimisation sur les réponses.
+
+Avant toute adoption, vérifier sur questions appariées la structure, la
+sémantique, la hiérarchie, la temporalité, le débogage, l'architecture,
+la modification, la sécurité et la génération. Mesurer exactitude, fidélité,
+abstention, citations, hallucinations et causalité injustifiée, tokens
+entrée, raisonnement si disponible, sortie et total sans double compte,
+latence, consultations et coût incluant construction. Écarter les variantes
+dominées après validation sur données indépendantes. Rester ouvert à un
+avantage du RTL ciblé. Aucune inférence dans ce lot.

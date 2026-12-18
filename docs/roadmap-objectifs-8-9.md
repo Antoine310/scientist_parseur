@@ -1,10 +1,8 @@
 # RTLPrep — Objectifs 8 et 9
 
-**Prochaine étape · retour au lot O8-G.** Reprendre la vue compacte avec
-provenance, sa reconstruction indépendante, le transfert CV32E40P puis
-CVA6 RV64 et le bilan de fidélité et de coût. Utiliser les priorités de la
-[matrice F8–F13](objectif-8-graphes.md). Conserver les dettes D, E, F et I,
-la réserve indépendante H et la décision différée RQ4.
+**O8-G en cours** · [Protocole comparatif et journal](objectif-8-representations.md).
+Tester les différences avant de sélectionner les formats utiles. Maintenir les
+dettes D, E, F et I, la réserve H et la décision différée RQ4.
 
 La [finalité doctorale §0.1](roadmap-pilotage-2026-12-08.md) reste le fil conducteur.
 Que peut retrouver et déduire un modèle à partir des représentations du RTL,
