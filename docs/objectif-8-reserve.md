@@ -85,3 +85,29 @@ Base #517 bebba9ec6ac9d7a6ce02b960907061c63000a7cb. 8 192 transitions supplémen
 Validation locale, actionlint et pytest (4776 passed, 10 skipped in 18.77s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
 
 Suite prévue — Tester la notation sur des témoins publics fictifs.
+
+## Barème par réponse
+
+Trois champs JSON stricts, trace, witnesses et support. Pour une réponse
+déterminée, fournir une valeur entière après chaque front et une liste
+vide de témoins. Pour une abstention, trace nulle et deux états initiaux
+légaux donnant deux résultats finaux différents. Une abstention sans
+témoins reste enregistrée, sans crédit de justification. Évaluer les
+témoins dans la table indépendante sans imposer ceux du corrigé.
+
+Rapporter séparément valeur terminale et trace sur les cas déterminés,
+abstention justifiée sur les cas indéterminés, lignes manquantes et en
+excès, échecs de format et réponses absentes. Le score strict exige la
+trace complète ou l'abstention justifiée, et exactement le support de
+référence. L'ordre des lignes est libre. Les doublons sont invalides.
+Les citations alternatives légitimes peuvent être pénalisées. Le score
+ne mesure pas la qualité d'une explication libre. Conserver les échecs
+dans le dénominateur, agréger par famille puis par strate.
+
+## #519 · O8-H4 — Noter les traces et les abstentions avec témoins alternatifs
+
+Base #518 c81b768479dacad148e74abf17c41ecba90dfee1. Contrôles publics sur témoins distincts, citations, ordre des valeurs et erreurs de format. Les sorties absentes restent séparées des réponses invalides. Aucun score modèle.
+
+Validation locale, actionlint et pytest (4778 passed, 10 skipped in 20.64s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Auditer hors ligne la préparation de messages isolés.
