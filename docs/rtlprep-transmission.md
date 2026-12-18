@@ -1,5 +1,12 @@
 # RTLPrep — Point de reprise
 
+## #533 · H12 — Figer douze traces CVA6 et vérifier les oracles par simulation
+
+Parent a5093defd82d7762dcee1e488abe805c9ddd2a20.
+Voir docs/h12-cva6.md. 2 tests et 336 valeurs simulées conformes, contrôleur officiel et extraits frontend. Pas de preuve CPU. Suite, messages et comptage.
+
+CI et audit à suivre dans le certificat GitHub. Sans fusion.
+
 ## #532 · H11 — Comparer les coûts et les scores sur CVA6 et simuler le contrôleur
 
 Parent 0dfa0af9911fb0e625056945c30a479f9fff3547.
