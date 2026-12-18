@@ -230,6 +230,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | G28 · [Vérifier la partition des gardes et les priorités locales](objectif-8-semantique.md) | #512 | Composer les deux registres sur un front et vérifier le domaine binaire. |
 | G29 · [Composer les lectures avant front et la stabilisation de relay](objectif-8-semantique.md) | #513 | Exécuter les mêmes transitions sur le RTL épinglé. |
 | G30 · [Confronter les 65 536 transitions au RTL simulé](objectif-8-semantique.md) | #514 | Comparer les interventions unitaires immédiates et différées. |
+| G31 · [Qualifier les effets immédiats et différés à état fixé](objectif-8-semantique.md) | #515 | Constituer la réserve indépendante et mesurer les coûts complets avant inférence. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à
