@@ -1425,3 +1425,4 @@ Les identifiants ci-dessous complètent les dettes historiques.
 - #476 [Comparer la livraison du RTL complet et du contexte lexical](objectif-8-parents.md) — Exécuter les deux index sur les mêmes octets et conserver leurs réponses.
 - #477 [Interroger les deux moteurs sur les mêmes profils](objectif-8-parents.md) — Compter omissions, ajouts, coûts natifs et projections sur trois constructions.
 - #478 [Réconcilier la fidélité des parents et le coût de chaque livraison](objectif-8-parents.md) — Transférer le protocole aux deux processeurs et conserver la provenance dans une vue compacte.
+- #479 [Inventorier le schéma interne de hdl-kgraph](objectif-8-graphes.md) — Capturer les deux graphes natifs sans confondre schéma et observations.
