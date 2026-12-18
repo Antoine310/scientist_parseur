@@ -60,3 +60,16 @@ def test_scope_skip():
     assert scoped(files, ["top.g.u", "p", 1])[2] == "depth_reached"
     assert scoped(files, ["top.bad.u", "p", 1])[2] == "scope_mismatch"
     assert scoped(dict(files, n=files["m"]), ["top.g.u", "p", 1])[2] == "ambiguous"
+
+
+def test_decision_provenance():
+    pytest.importorskip("pyslang")
+    from scripts.q7_transfer import snapshot
+    from rtlprep.guard_table import extract
+
+    data = snapshot("relay", single_edge=True)
+    rec = extract(data, "relay.a", "y")
+    assert len(rec["decision"]["writes"]) == 2
+    data["facts"]["relay.a"]["14"]["timing"] = {}
+    with pytest.raises((KeyError, ValueError)):
+        extract(data, "relay.a", "y")

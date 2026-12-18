@@ -59,3 +59,29 @@ Base #509 6e9d1c0f7db6894e2e5040a317c9a21819e15be4. R1d retrouve les 15 lignes. 
 Validation locale, actionlint et pytest (4766 passed, 10 skipped in 19.34s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
 
 Suite prévue — Extraire les décisions locales du banc relay.
+
+## Contrat relay avant implémentation
+
+Circuit Q7 inchangé, domaine binaire. Les lignes 3 et 4 écrivent le
+registre de capture sur front montant. Si les deux conditions sont
+vraies, la remise à zéro l'emporte. La ligne 17 publie la transformation
+de l'ancienne capture lorsque fire est vrai. Le signal combinatoire après
+stabilisation dépend de la nouvelle capture. L'absence d'écriture sur un
+chemin local ne permet de conserver la valeur que dans ce banc à écrivain
+unique contrôlé. Pas de X/Z, délais arbitraires, initialisation implicite,
+CDC ou preuve processeur.
+
+Dénominateur fixé pour les simulations et le modèle. Parcourir les 16
+valeurs de u, les 16 valeurs du registre publié, les 16 données et les 16
+combinaisons de wipe, load, neg et fire, soit 65 536 transitions. Préparer
+chaque état par deux fronts réels, vérifier avant et après le front étudié.
+Comparer à une table indépendante et à Verilator 5.040. Interventions sur
+chaque bit d'entrée à état constant, puis front de lecture commun explicite.
+
+## #511 · O8-G27 — Extraire les décisions de front et leur provenance Q7
+
+Base #510 cbb7674ca4a3fd117910c9f12d78997ce31832ba. Deux processus synchrones, trois écritures non bloquantes, douze liaisons et deux alternatives combinatoires sur relay. Aucun maintien déduit de ces seuls faits.
+
+Validation locale, actionlint et pytest (4767 passed, 10 skipped in 20.72s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Vérifier la partition binaire et les priorités locales.

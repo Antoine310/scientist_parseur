@@ -226,6 +226,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | G24 · [Qualifier les indices générés et les branches paramétrées](objectif-8-semantique.md) | #508 | Distinguer chemin, site physique partagé et configuration. |
 | G25 · [Refuser les identités ambiguës et les profils étrangers](objectif-8-semantique.md) | #509 | Rejouer les remontées par port avec prise en compte des blocs nommés. |
 | G26 · [Réévaluer le témoin syntaxique sur les six parcours CPU](objectif-8-semantique.md) | #510 | Extraire les décisions locales du banc relay. |
+| G27 · [Extraire les décisions de front et leur provenance Q7](objectif-8-semantique.md) | #511 | Vérifier la partition binaire et les priorités locales. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à
