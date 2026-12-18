@@ -1,5 +1,12 @@
 # RTLPrep — Point de reprise
 
+## #535 · H12 — Vérifier les lignes livrées et rejouer le pilote Terra hors ligne
+
+Parent 8e87ddd85f64ee0e9baad585dff691ccfd4825d0.
+4 tests passés, contrôle de 48 empreintes. Pilote 4/4 pour 0,049986 USD, compris dans la campagne. Correction de la lecture locale sans nouvel appel. Suite, bilan.
+
+CI et audit à suivre dans le certificat GitHub. Sans fusion.
+
 ## #534 · H12 — Renforcer le ciblage par processus et geler les quatre vues
 
 Parent 70d3eddfeeed8d929b2be730976825e43f03d413.

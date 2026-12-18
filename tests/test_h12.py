@@ -36,3 +36,13 @@ def test_process_expansion():
     assert expand(lines, [8]) == {6, 7, 8}
     with pytest.raises(ValueError):
         expand(lines[:5], [4])
+
+
+def test_receipt_rejects_lost_anchors_and_forged_lines():
+    from scripts.h12_verify import check_text
+    files = {"m.sv": ["one", "two"]}
+    refs = [("m.sv", 2)]
+    assert check_text("m.sv\n2 two", files, refs) == 1
+    for bad in ("1 one", "0 two", "2 other", "2 two\n2 two", "3 three", "two"):
+        with pytest.raises(ValueError):
+            check_text("m.sv\n"+bad, files, refs)
