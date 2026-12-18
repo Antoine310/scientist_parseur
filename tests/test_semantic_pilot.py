@@ -22,3 +22,15 @@ def test_parameters():
     assert row["parameters"]["Q"]["signed"]
     with pytest.raises(ValueError):
         elaborate({"s.sv": source.replace(b"int Q=-2", b"logic Q=1'bx")}, "top")
+
+
+def test_array_profile():
+    pytest.importorskip("pyslang")
+    from scripts.check_scope_array import source, check, elaborate
+
+    doc = check(elaborate({"grid.sv": source(1)}, "grid"), 1)
+    with pytest.raises(ValueError):
+        check(doc, 0)
+    doc["instances"]["grid.left_bank.g[1].even_match.u"]["parameters"]["ID"]["value"] = 10
+    with pytest.raises(ValueError):
+        check(doc, 1)
