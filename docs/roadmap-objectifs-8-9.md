@@ -1,5 +1,77 @@
 # RTLPrep — Objectifs 8 et 9
 
+## Huit lots après H17
+
+> Dans quelles conditions une représentation structurée, relationnelle et sémantique du RTL améliore-t-elle les capacités de compréhension, de raisonnement et d'exploration des architectures matérielles par les LLM ?
+
+**Reprise au lot 1.** Avant d'ajouter un analyseur, vérifier ce que les rapports
+existants savent déjà restituer. Sur les trois fichiers CVA6 de H16, la vue
+compacte transmettait 138 des 374 affectations physiquement localisées dans
+l'instantané de la #401. Le [bilan et son calcul reproductible](apres-h17-affectations.md)
+distinguent extraction, livraison et lecture par le modèle.
+
+Cette séquence de travail prolonge la [section 0.1 du pilotage A–K](roadmap-pilotage-2026-12-08.md).
+Les numéros de lot ci-dessous sont propres à cette séquence. Les contrats
+historiques, leurs dénominateurs, les refus et les dettes restent en vigueur.
+Aucun lot n'est déclaré terminé par cette planification.
+
+### Intensité de réflexion Codex par lot
+
+La colonne « Départ » indique le réglage conseillé pour conduire le lot.
+« Maximum » désigne le cran le plus haut disponible pour le modèle choisi.
+Ces recommandations de travail reposent sur la difficulté des décisions.
+Elles ne mesurent ni la consommation du forfait ni l'effort des modèles
+évalués dans les benchmarks.
+
+| Lot | Objectif et résultat vérifiable | Départ | Quand ajuster |
+|---|---|---|---|
+| 1 | **Inventorier les acquis depuis la #1.** Relier chaque famille de faits à son producteur, ses configurations, son oracle, ses limites et ses interfaces Python, CLI ou MCP. Repérer les doublons. | **Moyen** | Élevé si deux schémas attribuent des identités ou des portées différentes au même site. |
+| 2 | **Localiser les pertes.** Suivre chaque occurrence du RTL élaboré au message livré. Réconcilier d'abord les 374, 138 et 236 sites, puis les 91 refus à part. Distinguer omission, refus, filtrage et fait partiel. | **Élevé** | Maximum pour arbitrer un conflit de provenance, de macro ou de hiérarchie. Moyen pour rejouer la comparaison figée. |
+| 3 | **Construire une vue hybride.** Compléter automatiquement les faits insuffisants par du RTL sourcé. Garantir l'identité des sites, l'absence de doublons et la visibilité des lacunes. Comparer les coûts à fichiers constants. | **Élevé** | Maximum si le découpage risque de modifier le sens d'une garde ou d'une écriture. Moyen pour la sérialisation déjà spécifiée. |
+| 4 | **Réintégrer la sémantique et le temps.** Relier types, bits, gardes, priorités, horloges, resets et écritures non bloquantes aux observations et preuves locales. Vérifier les hypothèses, les conflits et les contre-exemples. | **Maximum** | Réserver ce niveau à la composition entre processus et aux ordres de mise à jour. Revenir à Élevé pour les cas locaux établis. |
+| 5 | **Rechercher à travers la hiérarchie.** Comparer recherche lexicale, arbre syntaxique et parcours des dépendances inspirés de HDLxGraph. Tester renommages, homonymes, branches actives et effets après le port récepteur. | **Élevé** | Moyen pour les parcours déjà définis. Maximum si plusieurs chemins ou cycles donnent des explications incompatibles. |
+| 6 | **Isoler chaque contribution.** Geler les comparaisons, témoins, budgets, oracles et critères d'arrêt. Séparer contenu, encodage, sélection, preuves et interface MCP. | **Élevé** | Maximum pour le plan expérimental, les biais et les résultats contradictoires. Moyen pour les calculs et audits déterministes. |
+| 7 | **Évaluer des tâches réalistes.** Comparer une tâche longue de documentation, un diagnostic et une modification sous contraintes. Vérifier fidélité, régressions et propriétés de sécurité pertinentes sur un corpus réservé. | **Élevé** | Moyen pour exécuter un protocole gelé. Maximum pour définir les oracles de sécurité ou analyser un échec intermodule. |
+| 8 | **Décider de l'aiguillage, objectif 9 / RQ4.** Après O8-J, tester une sélection adaptative seulement si le meilleur choix change de façon reproductible selon la tâche. Comparer à la meilleure stratégie fixe, frais inclus. | **Élevé** | Maximum pour décider sur données indépendantes et exclure une fuite du corrigé. Si la marge est insuffisante, reporter ou abandonner. |
+
+**Pour économiser le forfait**, automatiser inventaires, recomptages, contrôles
+d'empreintes et suivi de CI. Le niveau faible suffit pour une mise en forme
+ou une collecte mécanique sans interprétation. Garder les mêmes oracles,
+tests et contrôles de provenance quel que soit le réglage. En cas d'écart,
+conserver les résultats puis augmenter l'effort sur le point litigieux.
+
+### Comparaisons et conditions de passage
+
+- **Lots 1 à 4, moteur en priorité.** Réutiliser les acquis de RQ1 et RQ2.
+  Établir la fidélité sur CVA6 et vérifier le transfert sur CV32E40P.
+  Le complément RTL se décide sans lire les questions ni le corrigé.
+  Un repère de ligne ne prouve ni le rôle fonctionnel ni une chronologie.
+- **Lots 5 et 6, objectif 8.** À RTL identique, comparer le brut, le brut
+  avec index de symboles et le brut avec relations explicites. À faits
+  identiques, comparer les formats. Mesurer séparément la recherche
+  interactive face à un témoin lexical et syntaxique performant.
+  Conserver le retour aux sources. Distinguer les mécanismes étudiés dans
+  [HDLxGraph et hdl-kgraph](objectif-8-graphes.md) de leur évaluation locale.
+- **Lot 7, applications.** La documentation signal par signal d'un processeur
+  illustre le coût des relectures et l'amortissement sur une longue tâche.
+  C'est un exemple d'évaluation. Aucun chantier d'index dédié n'est prévu.
+  [HWE-Bench](https://arxiv.org/abs/2604.14709) et
+  [Phoenix-bench](https://arxiv.org/abs/2605.15226) motivent l'étude de la
+  localisation, du retour des tests et des modifications coordonnées.
+  Étudier jusqu'où les connaissances vérifiables aident un agent à intégrer
+  un changement en préservant les propriétés fonctionnelles et de sécurité.
+  Utiliser des copies expérimentales autorisées, préserver les RTL épinglés.
+- **Lots 6 à 8, décisions.** Préenregistrer les familles indépendantes avant
+  adaptation. Séparer les cas CSR des autres, publier les gains et pertes
+  appariés, les abstentions, les citations et les erreurs causales. Rapporter
+  tokens d'entrée et de sortie, coût, latence, construction, cache, appels
+  d'outils et reprises. Conserver les priorités expérimentales de la #304
+  et son absence de fournisseur favori. Respecter les budgets autorisés.
+  Cette planification ne lance aucune campagne payante. Le [contrat RQ4](objectif-9-aiguillage.md)
+  conserve la décision finale d'adopter ou non un sélecteur.
+
+### Repères antérieurs
+
 H17 · [H11 à fichiers identiques](h17-cva6.md). Fort effet CSR. Séparer coût du format, fidélité et utilité des liens. Témoin à RTL constant avec index global, puis tâches traversant le récepteur. O9 reste conditionnel.
 
 H16 · [Terra sur les tables](h16-cva6.md). 2/12 succès complets malgré 24,77 % de tokens économisés. Rapprocher les écritures manquantes du RTL avant toute conclusion sur le format.
@@ -173,6 +245,13 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | O9-C · conditionnel | Geler les règles avant le test réservé. Comparer à la meilleure stratégie fixe applicable, reprises et erreurs incluses. Décider d'adopter, différer ou abandonner et publier le résultat, même négatif. |
 
 ## Journal de décision et reprise
+
+**Après la #544** · [Séquence de huit lots](#huit-lots-après-h17).
+La #401 dispose déjà de 236 affectations physiques non transmises dans F.
+Le [contrôle exploratoire](apres-h17-affectations.md) motive une réconciliation
+des rapports avant de poursuivre la compression. Le score H16 reste inchangé.
+Prochaine vérification, inventorier les interfaces utilisables et rapprocher
+leurs identités sur plusieurs configurations.
 
 | Référence | Décision | Limite et prochaine vérification |
 |---|---|---|

@@ -1,5 +1,22 @@
 # RTLPrep — Point de reprise
 
+## Après H17 · Reprendre au lot 1
+
+Base [#544 certifiée avant fusion](https://github.com/Antoine310/scientist_parseur/pull/544#issuecomment-7855301572),
+`05a7ca0df96c203f2ac8cebb03f8dd2fb2a57b72`. Mise à jour documentaire.
+[Huit lots avec réglages Codex](roadmap-objectifs-8-9.md#huit-lots-après-h17)
+et [rejeu local du rapprochement #401–H16](apres-h17-affectations.md).
+Les 236 affectations supplémentaires donnent 215 lignes distinctes. En
+complétant F, on retrouve 36/36 repères pour 252 756 tokens d'entrée,
+sans mesure de qualité des réponses. 26 tests locaux H13 à H17 réussis.
+Aucun appel de modèle. RTL et oracles inchangés. CI et certification
+à suivre sur la PR.
+
+Commencer au niveau **Moyen** par l'inventaire des rapports et de leurs
+contrats. Consigner ce qui est extrait, accessible et effectivement livré.
+Les lots restent à exécuter. Ne pas prendre le calcul exploratoire pour
+une certification de fidélité ni pour une autorisation de dépense.
+
 ## H17 — Réexaminer H11 à fichiers identiques sans filtrage des faits
 Parent #543, c6859ddac88fd041f0a6c3de33dfe4ed29495f6b. Analyse exploratoire.
 Sur les 12 entrées locales, réduction de 28,26 % sur les fichiers H11,

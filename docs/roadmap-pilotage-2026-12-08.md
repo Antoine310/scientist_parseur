@@ -15,6 +15,10 @@ Objectif doctoral : construire un moteur déterministe, générique et reproduct
 
 ### 0.1. Finalité scientifique — clarification du 9 décembre 2026
 
+**Reprise après H17** · [Huit lots et intensité de réflexion Codex](roadmap-objectifs-8-9.md#huit-lots-après-h17).
+Priorité à la réutilisation des connaissances extraites et à la fidélité de
+leur livraison. Voir le [rapprochement de la #401 et de H16](apres-h17-affectations.md).
+
 [Objectif 8 — accès, intelligibilité et efficacité de la consultation](objectif-8-consultation.md) prolonge les axes A–K et le protocole RQ1–RQ3.
 
 [Objectif 9 et RQ4 — sélection adaptative des représentations](objectif-9-aiguillage.md). Piste à réexaminer après les résultats de l’objectif 8.

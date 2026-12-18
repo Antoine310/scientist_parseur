@@ -1,5 +1,19 @@
 # RTLPrep — Registre vivant des limites, optimisations et validations
 
+## Après H17 · Réutilisation des connaissances
+
+- [ ] **Livraison des affectations · lots 1 à 3.** Cartographier les sources
+  de faits et distinguer refus d'extraction et pertes de livraison. Vérifier
+  les 236 affectations localisées mais absentes de F, conserver les 91 refus
+  séparés et contrôler les doublons, les gardes et le retour aux sources.
+- [ ] **Sémantique et évaluation · lots 4 à 8.** Relier temps et hypothèses,
+  vérifier le transfert hors CSR et mesurer l'apport des relations à contenu
+  contrôlé. Qualifier les variantes sur un corpus indépendant avant de
+  décider de l'aiguillage.
+
+[Plan et intensités](roadmap-objectifs-8-9.md#huit-lots-après-h17) ·
+[Résultats exploratoires et limites](apres-h17-affectations.md)
+
 H17 · [H11 à fichiers identiques](h17-cva6.md). Fort effet CSR. Séparer coût du format, fidélité et utilité des liens. Témoin à RTL constant avec index global, puis tâches traversant le récepteur. O9 reste conditionnel.
 
 H16 · [Terra sur les tables](h16-cva6.md). 2/12 succès complets malgré 24,77 % de tokens économisés. Rapprocher les écritures manquantes du RTL avant toute conclusion sur le format.
