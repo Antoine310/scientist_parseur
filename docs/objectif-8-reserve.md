@@ -36,3 +36,11 @@ appel, figer bras, versions des modèles, ordre, répétitions, critères,
 budget par essai et cumulé, reprises et défaillances. Préserver les coûts
 de construction, les résultats nuls et négatifs, la réserve et les dettes
 A–K. Aucun appel de modèle ni sélection de stratégie RQ4 dans ce lot.
+
+## #516 · O8-H1 — Figer le plan des deux strates expérimentales
+
+Base #515 7ebff32710c234023c9378ed1a28a1d74548ac3d. Réserve 7E vérifiée hors dépôt sur son reçu original. Plan prospectif de 12 familles, 16 configurations et 64 questions. Le complément reste à constituer. La CI ne reçoit que les dénominateurs publics.
+
+Validation locale, actionlint et pytest (4774 passed, 10 skipped in 17.72s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Contrôler les paires et les contrastes indépendamment des moteurs.
