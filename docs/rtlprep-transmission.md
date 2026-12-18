@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #481 · O8-F10 — Comparer déclarations et sites aux deux oracles F4
+
+Base #480 322719d78d766546bbb1ee7d319ec12a0def3adc. Chaque profil partage 11 sites, avec 14 puis 16 ports orientés communs. Les deux sites de selector distinguent les périmètres. Les 14 chemins RTLPrep de chaque profil concordent avec la référence indépendante.
+
+Validation locale, actionlint et pytest (4698 passed, 10 skipped in 16.91s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Qualifier les liaisons, sélections et paramètres avec des tests de mutation.
+
+
 ## #480 · O8-F9 — Extraire les graphes natifs des deux profils
 
 Base #479 bd750f12b7b39d1cd0a4f1306dc889a0f37a1142. Par profil, 53 nœuds et 114 arcs hdl-kgraph, 30 signaux et 34 arcs dans le graphe principal RTLPrep. Les clés des arcs parallèles, attributs, index et vues annexes sont préservés. Ces dénominateurs ne sont pas interchangeables.

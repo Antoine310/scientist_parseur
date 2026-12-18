@@ -34,3 +34,26 @@ def test_multiedges_and_foreign_endpoint():
         kg["edges"][1] = extra
         with pytest.raises(ValueError, match="edge identity"):
             validate(row, 0)
+
+
+def test_sites_are_not_parent_counts():
+    from scripts.compare_graph_facts import reference, diff
+    syntax = reference(0, False)
+    active = reference(0, True)
+    assert len(syntax["sites"]) == 12 and len(active["sites"]) == 11
+    assert len(syntax["ports"]) == 16 and len(active["ports"]) == 14
+    assert diff(active["sites"], syntax["sites"])["missing"] == [("selector", "chosen", "marker")]
+    assert diff(syntax["sites"], reference(1, True)["sites"])["added"] == [
+        ("selector", "pass", "bypass")]
+
+
+def test_wrong_direction_and_duplicate_identity():
+    from scripts.compare_graph_facts import diff, kg, rtl
+    rows = [dict(module="m", path="m", parent=None, ports=[dict(name="d", direction="Out")])]
+    data, _ = rtl(dict(instances=rows))
+    mismatch = diff(data["ports"], {("m", "d", "input")})
+    assert mismatch == dict(common=[], added=[("m", "d", "output")], missing=[("m", "d", "input")])
+    with pytest.raises(ValueError):
+        rtl(dict(instances=rows*2))
+    with pytest.raises(ValueError):
+        kg(dict(nodes=[(k, dict(kind="module", name="m")) for k in ("a", "b")], edges=[]))
