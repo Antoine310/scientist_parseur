@@ -33,3 +33,10 @@ def test_column_identity():
     assert (version, scope) == ("ports/1", "p")
     assert columns["selection"] == [[None, "[0]"], [0, 1]]
     assert columns["source"] == [[ROW["source"]], [0, 0]]
+
+
+def test_escaped_separators():
+    doc = project("p", [ROW])
+    table = render(doc, "R4").splitlines()
+    assert len(table) == 3 and len(table[-1].split(b"\t")) == len(ROW)
+    assert len(render(doc, "R5").split(b"\n\n")[1].splitlines()) == len(ROW)

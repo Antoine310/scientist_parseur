@@ -52,3 +52,11 @@ Base #485 610983cce8e1efbf899a42631342b41a785756c3. Les six sélections de bit p
 Validation locale, actionlint et pytest (4709 passed, 10 skipped in 18.62s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
 
 Suite prévue — Comparer table et texte structuré.
+
+## #487 · O8-G3 — Isoler le coût des libellés en table et en texte structuré
+
+Base #486 f950ad98acddbef61aa1a6c0401cadb0f1ef5a90. R4 partage les noms de colonnes et R5 répète chaque champ. Valeurs JSON échappées, extraits et coordonnées conservés. Comparaison limitée à une projection de ports.
+
+Validation locale, actionlint et pytest (4710 passed, 10 skipped in 18.46s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Introduire relations et extraits mutualisés.

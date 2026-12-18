@@ -1433,3 +1433,4 @@ Les identifiants ci-dessous complètent les dettes historiques.
 - #484 [Consolider la matrice des connaissances et le plan de transfert](objectif-8-graphes.md) — Retour à la vue compacte avec provenance, lecteur indépendant puis transfert CV32E40P et CVA6.
 - #485 [Figer le protocole et la projection commune des ports](objectif-8-representations.md) — Rétablir les sélections et compacter à information constante.
 - #486 [Restituer les indices et factoriser les valeurs par colonne](objectif-8-representations.md) — Comparer table et texte structuré.
+- #487 [Isoler le coût des libellés en table et en texte structuré](objectif-8-representations.md) — Introduire relations et extraits mutualisés.
