@@ -1,5 +1,12 @@
 # RTLPrep — Point de reprise
 
+## #527 · H11 — Figer douze scénarios et les corrigés physiques CVA6
+
+Parent 564f439d8bf52596fc6971c0f384d55e281d9efc.
+36 positions vérifiées sur les sources, 1 test de notation réussi. Cas publics, hors atteignabilité. Suite, ciblage lexical.
+
+CI et audit à suivre dans le certificat GitHub. Sans fusion.
+
 ## #526 · H11 — Figer le protocole CVA6 par signal
 
 Parent f781bebe13175c4e8780901845777c89b1d42353.
