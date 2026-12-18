@@ -1469,3 +1469,4 @@ Les identifiants ci-dessous complètent les dettes historiques.
 - #520 [Isoler les messages et rejouer le barème à blanc](objectif-8-reserve.md) — Geler les bras, les coûts, les modèles et les conditions d’isolation avant toute inférence.
 - #521 [Préparer sept conditions sur la réserve sans exposer les corrigés](objectif-8-reserve.md) — Mesurer construction, rendu et tokens. Chiffrer les scénarios sans appel.
 - #522 [Mesurer les coûts des conditions et isoler les doublons](objectif-8-reserve.md) — Répéter hors ligne les émissions, la notation et les refus de plafond.
+- #523 [Répéter le plan isolé et tester les refus budgétaires](objectif-8-reserve.md) — Vérifier disponibilité, tarifs, comptage fournisseur, registre de dépense et autorisation avant lancement.

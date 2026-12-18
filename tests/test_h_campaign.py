@@ -56,3 +56,15 @@ def test_deduplicate_within_question_only():
         measure(rows[:-1], Bytes())
     with pytest.raises(ValueError):
         measure(rows+[rows[0]], Bytes())
+
+
+def test_rehearsal():
+    from scripts.h_rehearsal import public, isolated, reserve, RATES
+
+    assert public()["synthetic_rejections"] == ["input", "trial", "total"]
+    isolated(message(b"toy", dict(initial=0, steps=[]), "R0", []))
+    with pytest.raises(ValueError):
+        isolated(b'{"oracle":"no"}')
+    with pytest.raises(ValueError, match="duplicate reservation"):
+        reserve(RATES["Terra"], [(1, 10), (1, 10)], output=1, cap=100,
+                per_trial=1000000, total=2000000)
