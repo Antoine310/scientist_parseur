@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #500 · O8-G16 — Restreindre les vues aux ports demandés sans perdre les refus
+
+Base #499 9dda6f3cefb70cecb85bf9c01ab8d24f48987b8d. 42 messages sur 14 consultations. Les six entrées CPU totalisent 2 493 tokens en R2, 2 799 en R3 et 2 337 en R4. Les couples sont fournis, aucune recherche de chemin implicite.
+
+Validation locale, actionlint et pytest (4756 passed, 10 skipped in 21.30s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Comparer au RTL filtré sur les mêmes noms.
+
+
 ## #499 · O8-G15 — Contrôler les lignes et les budgets communs des six conditions
 
 Base #498 8f8f62b88fb2b59e81b5003f8f5eb8dee689a6d1. Les 16 cibles du banc et 13 cibles CPU ont leur ligne dans un bloc du nom attendu. Total des entrées CPU R1b 13 757 tokens contre 50 172 en R3. Trois questions CPU communes à R1b et R2–R4 à 8 192 tokens. Aucun cas commun aux six bras sur CPU. Une seule source par question pour les connexions attendues.
