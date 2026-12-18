@@ -95,3 +95,16 @@ C ne conserve pas nécessairement les gardes. Les chiffres cl100k_base
 [tarifs standard](https://developers.openai.com/api/docs/pricing/), 0,820
 USD environ si toutes les sorties consomment 1024 tokens. Vérifier chaque
 comptage fournisseur et les réservations séparées avant génération.
+
+## Pilote réel sur flu_ready_ex_id
+
+Terra gpt-6.1-terra, API Responses standard sans outils, store=false,
+effort medium. Quatre requêtes distinctes sans reprise, quatre scores
+conjoints corrects. A 35583+51 tokens, B 371+133, C 265+193, D 351+76.
+Total 0,038835 USD selon usage. C demande moins d'entrée mais plus de
+sortie que B. Un cas ne suffit pas pour conclure. Les quatre reçus sont
+inclus une seule fois dans le bilan. Contrôle hors ligne sans transport
+avec python -m scripts.h11_audit RAPPORTS CVA6 REGISTRES pilot.
+Un registre SQLite par position et comptage Responses préalable, même
+profil que H10 adapté aux plafonds H11. Verrou local, aucun renvoi sur
+doute. L'évaluateur relit les reçus privés et reproduit les agrégats.
