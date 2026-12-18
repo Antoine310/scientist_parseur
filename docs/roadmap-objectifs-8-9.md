@@ -1,5 +1,7 @@
 # RTLPrep — Objectifs 8 et 9
 
+**O8-G13–G15** · [Témoin RTL par blocs](objectif-8-blocs.md).
+
 **O8-G10–G12** · [Protocole des cinq conditions](objectif-8-contrastes.md).
 
 **O8-G · bilan hors ligne** · [Protocole comparatif et journal](objectif-8-representations.md).
@@ -206,6 +208,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | G10 · [Isoler taille et répétition des signaux à schéma constant](objectif-8-contrastes.md) | #494 | Préparer les questions appariées et les messages complets. |
 | G11 · [Apparier les cinq messages sur deux configurations du banc](objectif-8-contrastes.md) | #495 | Transférer sur CPU et tester le barème sans modèle. |
 | G12 · [Préparer les six consultations CPU et leur notation isolée](objectif-8-contrastes.md) | #496 | Conserver R1 et comparer séparément des extraits RTL par blocs avant tout essai à budget égal. |
+| G13 · [Sélectionner les instanciations par lexèmes sur le banc](objectif-8-blocs.md) | #497 | Transférer le témoin syntaxique aux deux CPU. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à

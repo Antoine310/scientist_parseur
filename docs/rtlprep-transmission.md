@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #497 · O8-G13 — Sélectionner les instanciations par lexèmes sur le banc
+
+Base #496 af1209c12d94cc98c262416c83382302eecd8d8b. Huit consultations de 95 à 152 tokens sur quatre questions répétées. R1b conserve les lignes physiques et les homonymes sans utiliser les ports ni résoudre les chemins. Première exécution locale bloquée par un PYTHONPATH incomplet puis réussie avec pyslang 12.1.0.
+
+Validation locale, actionlint et pytest (4747 passed, 10 skipped in 17.56s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Transférer le témoin syntaxique aux deux CPU.
+
+
 ## #496 · O8-G12 — Préparer les six consultations CPU et leur notation isolée
 
 Base #495 6cda7b9bffea686072b3ee06d172ef9b0fd23b9e. 30 messages sur les deux CPU, 13 ancres manuelles, 18 restitutions des vues dérivées. Aucun message CPU admissible à 2 048 tokens. À 8 192, R2 en admet trois, R3 et R4 quatre chacun, R0 et R1 aucun. Notation testée sur réponses synthétiques uniquement.
