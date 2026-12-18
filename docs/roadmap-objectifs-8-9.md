@@ -185,6 +185,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | F2 · [Qualifier les entrées HDLSearch et les conditions de comparaison](objectif-8-index-comparaisons.md) | #473 | O8-F et G, préparer le corpus commun et son témoin lexical sans ajout de cibles. |
 | F3 · [Figer le corpus commun de recherche structurelle](objectif-8-parents.md) | #474 | Figer les deux oracles et vérifier les instances actives indépendamment. |
 | F4 · [Figer les parents syntaxiques et les hiérarchies actives](objectif-8-parents.md) | #475 | Construire les deux témoins textuels et compter les tokens. |
+| F5 · [Comparer la livraison du RTL complet et du contexte lexical](objectif-8-parents.md) | #476 | Exécuter les deux index sur les mêmes octets et conserver leurs réponses. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à

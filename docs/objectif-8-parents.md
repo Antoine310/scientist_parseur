@@ -57,3 +57,11 @@ Base #474 1aa03d129d5dae63ebbdb5e424cdd1381212e507. Contrôle local par Icarus d
 Validation locale, actionlint et pytest (4688 passed, 10 skipped in 16.41s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
 
 Suite prévue — Construire les deux témoins textuels et compter les tokens.
+
+## #476 · O8-F5 — Comparer la livraison du RTL complet et du contexte lexical
+
+Base #475 e55d54fb71b8dd56e9cb2a1d0fa9f78d870ad067. Par profil, 93 tokens de requêtes communes, 3824 tokens de réponses brutes ou 1641 de fichiers filtrés. Les commentaires et les chaînes restent visibles, le RTL brut ne produit aucun verdict automatique.
+
+Validation locale, actionlint et pytest (4690 passed, 10 skipped in 15.25s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Exécuter les deux index sur les mêmes octets et conserver leurs réponses.

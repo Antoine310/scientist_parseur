@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #476 · O8-F5 — Comparer la livraison du RTL complet et du contexte lexical
+
+Base #475 e55d54fb71b8dd56e9cb2a1d0fa9f78d870ad067. Par profil, 93 tokens de requêtes communes, 3824 tokens de réponses brutes ou 1641 de fichiers filtrés. Les commentaires et les chaînes restent visibles, le RTL brut ne produit aucun verdict automatique.
+
+Validation locale, actionlint et pytest (4690 passed, 10 skipped in 15.25s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Exécuter les deux index sur les mêmes octets et conserver leurs réponses.
+
+
 ## #475 · O8-F4 — Figer les parents syntaxiques et les hiérarchies actives
 
 Base #474 1aa03d129d5dae63ebbdb5e424cdd1381212e507. Contrôle local par Icarus des 14 chemins et 9 couples actifs par profil. Les 10 couples syntaxiques distincts incluent les deux branches. Une erreur de décompte initiale a été corrigée et documentée avant mesure des moteurs.
