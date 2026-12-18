@@ -26,4 +26,16 @@ def project(scope, records):
 def render(doc, mode):
     if mode == "R2":
         return encode(doc)
+    if mode == "R3":
+        # Pool repeated values per column. Negative index sentinels are forbidden.
+        columns = {}
+        for key in sorted(doc["records"][0]):
+            values = [row[key] for row in doc["records"]]
+            ids = {}
+            indices = [ids.setdefault(encode(v), len(ids)) for v in values]
+            pool = [None] * len(ids)
+            for i, v in zip(indices, values):
+                pool[i] = v
+            columns[key] = [pool, indices]
+        return encode([doc["schema"], doc["scope"], columns])
     raise ValueError("unknown representation")

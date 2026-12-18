@@ -1500,6 +1500,7 @@ jobs:
           mkdir -p reports/rq-o8-views
           export PYTHONPATH="$RUNNER_TEMP/cost-python:${PYTHONPATH:-}"
           timeout 180 python -m scripts.port_views reports/rq-o8-graphs/graphs.json R2 > reports/rq-o8-views/base.json
+          timeout 180 python -m scripts.port_views reports/rq-o8-graphs/graphs.json R2 R3 > reports/rq-o8-views/compact.json
       - name: Archive representation checks
         uses: actions/upload-artifact@v4
         with:
