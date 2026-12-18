@@ -1,5 +1,7 @@
 # RTLPrep — Objectifs 8 et 9
 
+**O8-H6–H8** · [Représentations, coûts et répétition hors ligne](objectif-8-reserve.md).
+
 **O8-H1–H5** · [Réserve expérimentale et barème](objectif-8-reserve.md).
 
 **O8-G22–G31** · [Hiérarchie active et sémantique locale](objectif-8-semantique.md).
@@ -238,6 +240,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | H3 · [Sceller le complément hiérarchique après double simulation](objectif-8-reserve.md) | #518 | Tester la notation sur des témoins publics fictifs. |
 | H4 · [Noter les traces et les abstentions avec témoins alternatifs](objectif-8-reserve.md) | #519 | Auditer hors ligne la préparation de messages isolés. |
 | H5 · [Isoler les messages et rejouer le barème à blanc](objectif-8-reserve.md) | #520 | Geler les bras, les coûts, les modèles et les conditions d’isolation avant toute inférence. |
+| H6 · [Préparer sept conditions sur la réserve sans exposer les corrigés](objectif-8-reserve.md) | #521 | Mesurer construction, rendu et tokens. Chiffrer les scénarios sans appel. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à

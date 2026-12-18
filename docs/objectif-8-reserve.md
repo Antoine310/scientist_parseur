@@ -146,3 +146,37 @@ Base #519 19576dd91b1b196b01e478711520d57a7f87d8b3. 64 messages RTL brut distinc
 Validation locale, actionlint et pytest (4779 passed, 10 skipped in 19.01s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
 
 Suite prévue — Geler les bras, les coûts, les modèles et les conditions d’isolation avant toute inférence.
+
+## H6–H8 — Préenregistrement des conditions hors ligne
+
+Base #520, 2c4166ec02c957af9fd168ca71082b8dd6f8d2ed. Conserver les deux
+paquets et le moteur gelés. Les contrôles publics sont synthétiques. Ne pas
+ajuster les formats ou les questions selon les réponses ou les coûts privés.
+
+- #521. Garder R0 identique à H5. R1 sélectionne les lignes porteuses de
+  lexèmes du fichier unique, sans connaissance des réponses. I ajoute un
+  index syntaxique de modules et de sites d'écriture. R2, R3, R4 et R9
+  réutilisent respectivement les encodeurs JSON, colonnes, table et hybride
+  avec une projection commune des lignes, affectations syntaxiques et
+  instances actives. Vérifier la réversibilité et la présence des citations
+  après construction. Signaler les incompatibilités sans substitution.
+- #522. Mesurer séparément la construction par configuration et le rendu
+  par question. Compter les messages entiers avec cl100k_base à 2048 et
+  8192 tokens. Chiffrer des hypothèses explicites, sans autoriser de dépense.
+- #523. Rejouer le plan hors ligne, isoler les émissions, mesurer les
+  doublons, alterner les conditions et tester les refus budgétaires.
+  Conserver les résultats manquants et les erreurs. Aucun appel réseau.
+
+L'unité d'analyse est la famille. Les deux configurations de H restent
+appariées. Les sept conditions n'impliquent pas sept contenus distincts.
+Conserver R1 même si le ciblage se réduit à R0. Aucun gain de modèle
+déduit du volume livré. Les variantes par blocs, MCP et les diagnostics
+CPU restent à étudier en dehors de ce protocole monofichier.
+
+## #521 · O8-H6 — Préparer sept conditions sur la réserve sans exposer les corrigés
+
+Base #520 2c4166ec02c957af9fd168ca71082b8dd6f8d2ed. 448 messages hors ligne sur 64 questions. Aucun refus de construction ni ligne de support manquante. Les quatre vues structurées conservent les lignes et les mêmes métadonnées. Présence des citations requises, sans validation de la réponse du modèle.
+
+Validation locale, actionlint et pytest (4782 passed, 10 skipped in 20.67s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Mesurer construction, rendu et tokens. Chiffrer les scénarios sans appel.
