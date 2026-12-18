@@ -1,5 +1,12 @@
 # RTLPrep — Point de reprise
 
+## #531 · H11 — Pilote réel Terra et validation des reçus hors ligne
+
+Parent 67e66b799fdfa711650bfca2eb2d984cc2569ff8.
+4/4 conjoints. 0,038835 USD. 15 tests locaux réussis. Suite, campagne inchangée, ne jamais répéter le pilote.
+
+CI et audit à suivre dans le certificat GitHub. Sans fusion.
+
 ## #530 · H11 — Figer les 48 messages et mesurer la conservation des ancres
 
 Parent e5fb293eed73e22a5c55b1dd4c29e79b31fb7d8d.
