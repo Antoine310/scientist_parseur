@@ -1452,3 +1452,4 @@ Les identifiants ci-dessous complètent les dettes historiques.
 - #503 [Tester les renommages et les collisions de noms](objectif-8-parcours.md) — Comparer les coûts des parcours sans nom intermédiaire fourni.
 - #504 [Comparer dix conditions sur les parcours entre fichiers](objectif-8-parcours.md) — Préparer les appels isolés et le barème hors ligne.
 - #505 [Préparer les messages isolés et la notation des parcours](objectif-8-parcours.md) — Qualifier la résolution syntaxique des portées generate, préparer une réserve indépendante et comptabiliser la recherche.
+- #506 [Localiser les portées nommées sur le RTL physique](objectif-8-semantique.md) — Relier les paramètres effectifs aux chemins actifs.

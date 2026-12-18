@@ -19,3 +19,11 @@ historiques, les dettes A–K, la réserve H et la décision différée RQ4.
 Les deux lots sont des expériences de développement publiques. Préserver
 inconnues et refus, distinguer intervention sur banc, trace, propriété
 structurelle et preuve formelle. Aucun essai LLM ni routage automatique.
+
+## #506 · O8-G22 — Localiser les portées nommées sur le RTL physique
+
+Base #505 f765029633dbd25ec4046ff346b95e809c499141. Quatre ancres physiques vérifiées dont les deux branches de selector et les deux blocs FPU. Un en-tête lexical ne détermine pas une branche active.
+
+Validation locale, actionlint et pytest (4762 passed, 10 skipped in 17.64s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Relier les paramètres effectifs aux chemins actifs.

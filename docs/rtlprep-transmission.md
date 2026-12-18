@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #506 · O8-G22 — Localiser les portées nommées sur le RTL physique
+
+Base #505 f765029633dbd25ec4046ff346b95e809c499141. Quatre ancres physiques vérifiées dont les deux branches de selector et les deux blocs FPU. Un en-tête lexical ne détermine pas une branche active.
+
+Validation locale, actionlint et pytest (4762 passed, 10 skipped in 17.64s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Relier les paramètres effectifs aux chemins actifs.
+
+
 ## #505 · O8-G21 — Préparer les messages isolés et la notation des parcours
 
 Base #504 eb202b6128542d562dea668cc5be74660fed9517. 60 messages rejoués par empreinte. Les cinq parcours communs complets totalisent 898 tokens en R1c et 2 188 en R4p. Le sixième reste incomplet en R1c. Notation testée sur des réponses de contrôle uniquement.
