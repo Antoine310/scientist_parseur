@@ -1463,3 +1463,4 @@ Les identifiants ci-dessous complètent les dettes historiques.
 - #514 [Confronter les 65 536 transitions au RTL simulé](objectif-8-semantique.md) — Comparer les interventions unitaires immédiates et différées.
 - #515 [Qualifier les effets immédiats et différés à état fixé](objectif-8-semantique.md) — Constituer la réserve indépendante et mesurer les coûts complets avant inférence.
 - #516 [Figer le plan des deux strates expérimentales](objectif-8-reserve.md) — Contrôler les paires et les contrastes indépendamment des moteurs.
+- #517 [Vérifier les paires et refuser les collisions entre strates](objectif-8-reserve.md) — Sceller les nouveaux cas et vérifier les tables sur deux simulateurs.
