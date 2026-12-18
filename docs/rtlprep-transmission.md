@@ -1,5 +1,18 @@
 # RTLPrep — Point de reprise
 
+## #540 · H13 — Publier 48 explications et noter les 144 faits sur CVA6
+
+Parent d06f9e8768145a61e870ee4dfddb90be61b98758.
+Voir docs/h13-cva6.md et benchmarks/h13/results.json. Terra, 0,597043 USD
+estimés pilote compris. Sur 12 questions, A et B 12, C 1, D 11 réponses
+complètes et citées. Q4 et Q8 à 5/5 pour A, B et D. D réduit le coût API
+de 3,27 % face à B sur la série, avec une omission et un cas ambigu.
+Notation du contenu par un seul assistant, citations et coûts contre-vérifiés.
+4 tests ciblés, 4810 réussis et 10 ignorés localement. Registres privés h13.
+Aucun renvoi. Double notation et découverte du périmètre restent ouvertes.
+
+CI et audit à suivre dans le certificat GitHub. Sans fusion.
+
 ## #539 · H13 — Contrôler les explications par simulation locale et table de vérité
 
 Parent 53916f722c0f3bf4348b239ac9b093aeb3a1b598.

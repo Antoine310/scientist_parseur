@@ -284,3 +284,5 @@ Conserver les coûts de préparation, le coût des erreurs, la provenance,
 les abstentions, les résultats négatifs et la distinction entre preuve et
 hypothèse. Prévoir une double notation indépendante, de nouvelles familles
 et la comparaison intermodèles avant une conclusion doctorale.
+
+H13 #537–540. [Résultats et limites](h13-cva6.md). Q4 et Q8, cinq succès communs A, B, D. Gain de coût D/B limité. Prochaine expérience, découverte du périmètre et notation indépendante des explications.

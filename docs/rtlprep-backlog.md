@@ -1483,3 +1483,5 @@ Les identifiants ci-dessous complètent les dettes historiques.
 - #536. Garder les sept abstentions et les deux erreurs de C. Complément lexical du frontend, coût des rapports initiaux et atteignabilité des stimuli restent ouverts.
 
 - H13. Questions ouvertes Q1–Q9, périmètre fourni. Double notation externe, recherche libre et validation des modifications intégrées encore nécessaires.
+
+- #540. Conserver l’omission en D sur la concurrence des retours et les 21 omissions de C. Expliciter les hypothèses, séparer l’effet des commentaires et mesurer le coût initial.
