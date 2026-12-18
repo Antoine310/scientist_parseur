@@ -195,6 +195,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | G1 · [Figer le protocole et la projection commune des ports](objectif-8-representations.md) | #485 | Rétablir les sélections et compacter à information constante. |
 | G2 · [Restituer les indices et factoriser les valeurs par colonne](objectif-8-representations.md) | #486 | Comparer table et texte structuré. |
 | G3 · [Isoler le coût des libellés en table et en texte structuré](objectif-8-representations.md) | #487 | Introduire relations et extraits mutualisés. |
+| G4 · [Comparer relations hiérarchiques et résumé avec extraits RTL](objectif-8-representations.md) | #488 | Vérifier la réversibilité et les oracles du banc. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à

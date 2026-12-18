@@ -48,4 +48,21 @@ def render(doc, mode):
     if mode == "R5":
         blocks = [b"\n".join(k.encode()+b" = "+encode(r[k]) for k in keys) for r in rows]
         return b"\n\n".join([header, *blocks])
+    if mode == "R6":
+        nodes = sorted({r[key] for r in rows for key in ("parent", "instance")})
+        ids = {v: i for i, v in enumerate(nodes)}
+        edges = [[ids[r["parent"]], ids[r["instance"]],
+                  {k: r[k] for k in keys if k not in ("parent", "instance")}] for r in rows]
+        return encode(dict(schema=doc["schema"], scope=doc["scope"],
+                           nodes=nodes, parent_child_ports=edges))
+    if mode == "R9":
+        excerpts = {}
+        relations = []
+        for r in rows:
+            ref = excerpts.setdefault(r["excerpt"], len(excerpts))
+            relations.append([ref, {k: r[k] for k in keys if k != "excerpt"}])
+        summary = dict(ports=len(rows), instances=len({r["instance"] for r in rows}),
+                       refused=sum(bool(r["refusal"]) for r in rows))
+        return encode(dict(schema=doc["schema"], scope=doc["scope"],
+                           summary=summary, relations=relations, rtl=list(excerpts)))
     raise ValueError("unknown representation")
