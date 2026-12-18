@@ -1,5 +1,12 @@
 # RTLPrep — Point de reprise
 
+## #526 · H11 — Figer le protocole CVA6 par signal
+
+Parent f781bebe13175c4e8780901845777c89b1d42353.
+Voir docs/h11-cva6.md. Douze cas, quatre vues. Contrôle documentaire git diff --check. Aucun appel. Suite, oracles.
+
+CI et audit à suivre dans le certificat GitHub. Sans fusion.
+
 ## #525 · O8-H10 — Comparaison sur les réserves 7E et H
 
 Base #524 77cc9455313665c60ba4b6e3babe89519a43973e.
