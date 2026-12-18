@@ -1,5 +1,7 @@
 # RTLPrep — Objectifs 8 et 9
 
+**O8-H6–H8** · [Représentations, coûts et répétition hors ligne](objectif-8-reserve.md).
+
 **O8-H1–H5** · [Réserve expérimentale et barème](objectif-8-reserve.md).
 
 **O8-G22–G31** · [Hiérarchie active et sémantique locale](objectif-8-semantique.md).
