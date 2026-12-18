@@ -262,3 +262,25 @@ H11 terminé, #526–532. [Bilan par signal](h11-cva6.md). D gagne trois cas et 
 H12 · [Traces multicycles](h12-cva6.md). Confronter la vue enrichie à une sélection de processus complets, conserver les échecs et séparer calcul et localisation.
 
 H12 #533–536. [Bilan](h12-cva6.md) sur six paires contrôleur–frontend. Aucun gain de score face au ciblage par processus. Mesurer ensuite les dépendances hors de ce chemin et le coût complet de construction.
+
+## Neuf familles de questions pour les agents · H13
+
+Taxonomie expérimentale distincte de RQ1–3 et des jalons historiques Q0–Q7.
+[Premier pilote sur l'émission CVA6](h13-cva6.md).
+
+| Famille | Compétence à mesurer |
+|---|---|
+| Q1 | Localiser et relier les ports |
+| Q2 | Calculer une valeur et justifier le mécanisme |
+| Q3 | Suivre les états et les priorités sur plusieurs cycles |
+| Q4 | Expliquer le rôle d'un signal, registre, module ou sous-système |
+| Q5 | Distinguer comportement observable, choix plausible et intention documentée |
+| Q6 | Analyser l'impact local d'une modification |
+| Q7 | Diagnostiquer une anomalie et expliciter les hypothèses |
+| Q8 | Expliquer l'architecture sans identifiant fourni, puis découvrir le périmètre |
+| Q9 | Proposer et vérifier du RTL, d'abord une expression, ensuite des modifications intégrées |
+
+Conserver les coûts de préparation, le coût des erreurs, la provenance,
+les abstentions, les résultats négatifs et la distinction entre preuve et
+hypothèse. Prévoir une double notation indépendante, de nouvelles familles
+et la comparaison intermodèles avant une conclusion doctorale.

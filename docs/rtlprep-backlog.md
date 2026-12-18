@@ -1481,3 +1481,5 @@ Les identifiants ci-dessous complètent les dettes historiques.
 - H12. Frontières locales du frontend, causalité CPU globale et indépendance interarchitectures encore à établir.
 
 - #536. Garder les sept abstentions et les deux erreurs de C. Complément lexical du frontend, coût des rapports initiaux et atteignabilité des stimuli restent ouverts.
+
+- H13. Questions ouvertes Q1–Q9, périmètre fourni. Double notation externe, recherche libre et validation des modifications intégrées encore nécessaires.

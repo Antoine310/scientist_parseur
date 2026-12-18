@@ -1,5 +1,12 @@
 # RTLPrep — Point de reprise
 
+## #537 · H13 — Préenregistrer les neuf familles et les explications du scoreboard
+
+Parent 50a11ac50627c165d49acf284d3d08f5d637461d.
+12 questions et 36 critères physiques lus sur le RTL officiel. Validation documentaire git diff --check. Aucun appel. Suite, mesurer chaque contexte.
+
+CI et audit à suivre dans le certificat GitHub. Sans fusion.
+
 ## #536 · H12 — Comparer quatre vues sur les priorités multicycles de CVA6
 
 Parent 1d7bfecd0002af906adf65862993951583bc9fa3.
