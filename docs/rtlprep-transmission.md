@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #484 · O8-F13 — Consolider la matrice des connaissances et le plan de transfert
+
+Base #483 d845bb9136ab07fcd1e00ea99ef6c191c150bdfe. Contrôle des 8 expressions actives et des 3 processus syntaxiques par profil. Les extrémités seules ne distinguent pas identité, inversion et XOR. Les domaines temporels, CDC et performances LLM restent hors mesure.
+
+Validation locale, actionlint et pytest (4703 passed, 10 skipped in 17.07s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Retour à la vue compacte avec provenance, lecteur indépendant puis transfert CV32E40P et CVA6.
+
+
 ## #483 · O8-F12 — Distinguer recherche AST, flux amont et évaluation HDLxGraph
 
 Base #482 45c85057e0953e56c1b30ae483f70fe05d9e24c8. Inspection statique de neuf sources épinglées et du manifeste F2. Le classement AST combine module, bloc et signal. Le parcours DFG et le lecteur de benchmark suivent des chemins distincts. Aucune exécution HDLxGraph ni inférence de performance.
