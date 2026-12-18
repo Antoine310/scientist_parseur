@@ -1,5 +1,7 @@
 # RTLPrep — Objectifs 8 et 9
 
+**O8-G16–G21** · [Granularité et parcours entre fichiers](objectif-8-parcours.md).
+
 **O8-G13–G15** · [Témoin RTL par blocs](objectif-8-blocs.md).
 
 **O8-G10–G12** · [Protocole des cinq conditions](objectif-8-contrastes.md).

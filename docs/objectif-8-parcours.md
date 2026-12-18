@@ -1,0 +1,24 @@
+# O8-G16–G21 — Granularité et parcours entre fichiers
+
+Protocole avant mesure. Conserver les résultats négatifs et dénominateurs
+des #485–499. Ne pas décider du routage ni consommer la réserve H.
+
+- #500 filtrer R2, R3 et R4 sur les couples publics chemin et port exacts.
+  Réutiliser les 14 consultations et leur barème. Conserver les refus.
+- #501 filtrer le RTL par connexions nommées dans les blocs candidats,
+  indépendamment du moteur. Garder les lignes entières et les homonymes.
+  Comparer la granularité demandée, sans présumer une information identique.
+- #502 figer des parcours CPU entre fichiers à partir de la seule extrémité
+  profonde, avec restitution des raccordements successifs dans les parents.
+- #503 tester renommages, collisions de noms et cas non résolus. Distinguer
+  les candidats syntaxiques de la résolution dans une configuration.
+- #504 contrôler les citations, la fidélité des décodages et les coûts. Ne
+  fournir aucun port intermédiaire attendu à la recherche. Garder séparés
+  les cas de lecture directe et de reconstruction.
+- #505 préparer les messages isolés et la notation hors ligne avant LLM.
+
+Mesurer les messages entiers avec cl100k_base à 2048 et 8192 tokens et
+sans plafond. Les formats dérivés bénéficient de l'élaboration. Distinguer
+le prix du contexte de celui de la recherche et de la construction, des
+sorties et du raisonnement. Un chemin de ports ne prouve ni influence ni
+temporalité. Aucun appel payant. Maintenir les dettes A–K et RQ4.
