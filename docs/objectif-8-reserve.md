@@ -316,3 +316,141 @@ Base #523 783983dcff31e0dad3fd49dcad36b57f87566688. 768 requêtes simulées sur 
 Validation locale, actionlint et pytest (4789 passed, 10 skipped in 22.84s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
 
 Suite prévue — Valider le comptage et les modèles depuis un environnement privé avant toute génération.
+
+## H10 · Mesure appariée du 18 décembre 2026
+
+Autorisation de la campagne privée avec plafond de 6,50 EUR. Base #524
+77cc9455313665c60ba4b6e3babe89519a43973e. Les mentions d'absence
+d'inférence H1–H9 décrivent les étapes antérieures. Les deux réserves sont
+désormais utilisées. Conserver les cas et les réponses hors dépôt.
+
+Deux sondes hors corpus puis 64 questions par modèle, un seul passage par
+contenu distinct. R1 est identique à R0 et partage sa mesure. Aucun septième
+échantillon. I ajoute un index, R2 est le JSON, R3 les colonnes, R4 la
+table et R9 l'hybride. Ordre cyclique H8 de soumission prévue, deux modèles
+entrelacés, quatre travailleurs sur les douze premiers essais inclus,
+puis dix. L'ordre effectif peut varier. Aucun choix selon le score.
+
+API Responses standard via le proxy HTTPS Cloud, sans redirection ni
+relance automatique, profil Standard de rq3_standard avec effort medium,
+store=false, aucune conversation ni outil. Comptage fournisseur avant
+génération, plafonds 1408 et 512 incluant le raisonnement. Verrou local,
+un journal SQLite par modèle et position. Une réservation incertaine
+bloque la reprise. La première connexion directe au comptage était
+inaccessible, avant génération. Les sondes et la collecte ont utilisé
+le proxy. Aucun accès aux corrigés dans les requêtes. Le service distant
+reste hors contrôle de l'évaluateur.
+
+Rejeu en lecture seule depuis le dépôt avec l'environnement épinglé
+`python -m scripts.h_results "$LEGACY" "$EXTENSION" "$LEDGERS"`.
+Le chemin privé contient les sous-répertoires MODEL-INDEX, indice à
+partir de zéro dans h_preflight.schedule. Empreinte SHA-256 des empreintes
+binaires des registres, ordre BUDGET puis position, sondes exclues.
+
+0e86345b8e39ababdad9c6c25f36ea4079d002147c36cbbbd564ef6d4743aac7
+
+Lecture par strate, 32 questions dont 24 déterminées et 8 indéterminées.
+Fin et trace sur 24, témoins justifiant l'abstention sur 8. Strict sur 32
+exige aussi les citations exactes. Lignes manquantes et en trop cumulées
+sur les réponses valides. Gains et pertes stricts appariés face à R0.
+Familles en progrès et en recul selon le solde de leurs scores, égalités
+omises. H associe deux configurations par famille (4 familles), 7E une
+seule (8 familles). Les familles ont le même poids au sein de chaque strate.
+
+### gpt-6.1-terra
+
+| Strate | Vue | Fin | Trace | Témoins | Strict | Lignes −/+ | Invalides | Absentes | Gains/pertes | Familles +/− |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 7E | R0 | 24 | 24 | 0 | 24 | 0/0 | 8 | 0 | 0/0 | 0/0 |
+| 7E | I | 24 | 24 | 0 | 24 | 0/0 | 8 | 0 | 0/0 | 0/0 |
+| 7E | R2 | 24 | 24 | 0 | 24 | 0/0 | 8 | 0 | 0/0 | 0/0 |
+| 7E | R3 | 24 | 24 | 0 | 24 | 0/0 | 8 | 0 | 0/0 | 0/0 |
+| 7E | R4 | 24 | 24 | 0 | 24 | 0/0 | 8 | 0 | 0/0 | 0/0 |
+| 7E | R9 | 24 | 24 | 0 | 24 | 0/0 | 8 | 0 | 0/0 | 0/0 |
+| H | R0 | 24 | 24 | 0 | 22 | 0/2 | 8 | 0 | 0/0 | 0/0 |
+| H | I | 24 | 24 | 0 | 24 | 0/0 | 8 | 0 | 2/0 | 2/0 |
+| H | R2 | 24 | 24 | 0 | 23 | 0/1 | 8 | 0 | 2/1 | 2/1 |
+| H | R3 | 24 | 24 | 0 | 22 | 3/4 | 8 | 0 | 2/2 | 2/2 |
+| H | R4 | 24 | 24 | 0 | 24 | 0/0 | 8 | 0 | 2/0 | 2/0 |
+| H | R9 | 24 | 24 | 0 | 9 | 12/22 | 8 | 0 | 0/13 | 0/4 |
+
+Coûts et volumes sur 64 questions. Le taux macro strict pondère chacune
+des 12 familles à égalité. La durée moyenne inclut le réseau et exclut
+le comptage et la construction du contexte.
+
+| Vue | Strict /64 | Macro % | Entrée | Sortie | Total | USD | Moyenne s |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| R0 | 46 | 72.92 | 28248 | 6556 | 34804 | 0.061028 | 2.97 |
+| I | 48 | 75.00 | 34000 | 5468 | 39468 | 0.061340 | 2.50 |
+| R2 | 47 | 73.96 | 62352 | 5289 | 67641 | 0.088797 | 3.73 |
+| R3 | 46 | 72.92 | 50716 | 7135 | 57851 | 0.086391 | 4.50 |
+| R4 | 48 | 75.00 | 54528 | 4925 | 59453 | 0.079153 | 2.81 |
+| R9 | 33 | 59.38 | 63948 | 7411 | 71359 | 0.101003 | 3.27 |
+
+### gpt-6.2-sol
+
+| Strate | Vue | Fin | Trace | Témoins | Strict | Lignes −/+ | Invalides | Absentes | Gains/pertes | Familles +/− |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 7E | R0 | 24 | 24 | 0 | 24 | 0/0 | 8 | 0 | 0/0 | 0/0 |
+| 7E | I | 24 | 24 | 0 | 24 | 0/0 | 8 | 0 | 0/0 | 0/0 |
+| 7E | R2 | 24 | 24 | 0 | 24 | 0/0 | 8 | 0 | 0/0 | 0/0 |
+| 7E | R3 | 24 | 24 | 0 | 24 | 0/0 | 8 | 0 | 0/0 | 0/0 |
+| 7E | R4 | 24 | 24 | 0 | 24 | 0/0 | 8 | 0 | 0/0 | 0/0 |
+| 7E | R9 | 24 | 24 | 0 | 24 | 0/0 | 8 | 0 | 0/0 | 0/0 |
+| H | R0 | 24 | 24 | 0 | 24 | 0/0 | 8 | 0 | 0/0 | 0/0 |
+| H | I | 24 | 24 | 0 | 24 | 0/0 | 8 | 0 | 0/0 | 0/0 |
+| H | R2 | 24 | 24 | 0 | 24 | 0/0 | 8 | 0 | 0/0 | 0/0 |
+| H | R3 | 24 | 24 | 0 | 24 | 0/0 | 8 | 0 | 0/0 | 0/0 |
+| H | R4 | 24 | 24 | 0 | 24 | 0/0 | 8 | 0 | 0/0 | 0/0 |
+| H | R9 | 24 | 24 | 0 | 23 | 0/1 | 8 | 0 | 0/1 | 0/1 |
+
+Coûts et volumes sur 64 questions. Le taux macro strict pondère chacune
+des 12 familles à égalité. La durée moyenne inclut le réseau et exclut
+le comptage et la construction du contexte.
+
+| Vue | Strict /64 | Macro % | Entrée | Sortie | Total | USD | Moyenne s |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| R0 | 48 | 75.00 | 28248 | 2125 | 30373 | 0.077746 | 1.31 |
+| I | 48 | 75.00 | 34000 | 2139 | 36139 | 0.089390 | 1.23 |
+| R2 | 48 | 75.00 | 62352 | 2019 | 64371 | 0.144894 | 1.34 |
+| R3 | 48 | 75.00 | 50716 | 2202 | 52918 | 0.123452 | 1.21 |
+| R4 | 48 | 75.00 | 54528 | 2074 | 56602 | 0.129796 | 1.20 |
+| R9 | 47 | 73.96 | 63948 | 2121 | 66069 | 0.149106 | 1.20 |
+
+### Interprétation et limites
+
+Les 768 générations sont complètes, sans refus, troncature ni cache
+facturé observé. Les 576 traces déterminées sont exactes. Les différences
+strictes sur ces questions proviennent des citations. Sur H, Terra gagne
+deux questions avec I ou R4 face à R0. R9 en perd treize. Sur Sol,
+aucune vue ne bat R0. Toutes les vues enrichies coûtent davantage au
+total sur ce corpus monofichier. La diminution des sorties de Terra
+avec I ne suffit pas à compenser les entrées au tarif standard.
+
+Les 192 réponses indéterminées utilisent toutes `[null]` au lieu du
+`null` attendu. Zéro abstention conforme. Diagnostic exploratoire après
+observation, sans réécriture, sans modifier la note ni créditer les
+citations invalides. Nombre de paires de témoins menant réellement à
+deux états finaux distincts dans la table indépendante, sur 16 par vue.
+
+| Modèle | R0 | I | R2 | R3 | R4 | R9 |
+|---|---:|---:|---:|---:|---:|---:|
+| Terra | 10 | 10 | 14 | 12 | 11 | 15 |
+| Sol | 16 | 16 | 16 | 16 | 16 | 16 |
+
+La formulation autorise une lecture par front plausible. Ne pas attribuer
+tous les échecs au raisonnement matériel. Ne pas changer le barème historique.
+Tester un schéma explicite sur de nouvelles familles avant toute conclusion.
+Effet plafond, un passage, petit nombre de familles, consignes différentes
+selon la strate, provenance commune de H et du correcteur. Aucun transfert
+démontré au CPU, aux grands contextes, au ciblage distinct ou aux agents MCP.
+
+Tarifs et change H9 revérifiés le 18 décembre. Mesure des usages par
+l'API hors construction locale, sans créditer de remise. Terra 0,477712 USD,
+Sol 0,714384 USD, sondes 0,000111 USD. Total 1,192207 USD, environ
+1,34 EUR avec la provision H9. Facturation et solde non consultés.
+Aucune répétition supplémentaire. Relecture indépendante du code de
+notation par un second calcul local sur les 770 reçus, unicité des réponses,
+comptages et tarifs, traces recalculées depuis les tables, témoins, notes
+strictes et ventilations par strate. Même opérateur et mêmes oracles.
+Les archives CI publiques ne contiennent ni n'authentifient ces reçus.
