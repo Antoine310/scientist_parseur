@@ -37,3 +37,14 @@ def test_paired_second_pass_and_rotation():
     samples[2]["queries"][1]["code"] = 0
     with pytest.raises(ValueError, match="order"):
         latencies(samples)
+
+
+def test_amortization_pairs_by_question_and_keeps_losses():
+    from scripts.measure_consultation import amortize
+    samples = [dict(queried_kib=1, build_ns=10+i, queries=[
+        dict(repeat=j//6, code=(i+j) % 6, elapsed_ns=i if j == 0 else 100)
+        for j in range(12)]) for i in range(6)]
+    model = amortize(samples)
+    assert model["1"]["medians"]["saved_ns"] == 0
+    assert model["2"]["trials"][5] == dict(fresh_ns=30, retained_ns=120, saved_ns=-90)
+    assert model["6"]["medians"]["fresh_ns"] == 90

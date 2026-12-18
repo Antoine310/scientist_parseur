@@ -91,9 +91,29 @@ def summarize(rows):
     return dict(identity=identity, samples=samples, medians=medians)
 
 
+def amortize(samples):
+    """Model the same cyclic prefixes with fresh vs retained indexes."""
+    latencies(samples)
+    cold = {s["queries"][0]["code"]: s["build_ns"]+s["queries"][0]["elapsed_ns"]
+            for s in samples}
+    require(len(cold) == len(samples) == 6, "missing first question")
+    estimates = {}
+    for count in (1, 2, 4, 6):
+        trials = []
+        for sample in samples:
+            prefix = sample["queries"][:count]
+            fresh = sum(cold[q["code"]] for q in prefix)
+            retained = sample["build_ns"]+sum(q["elapsed_ns"] for q in prefix)
+            trials.append(dict(fresh_ns=fresh, retained_ns=retained, saved_ns=fresh-retained))
+        estimates[str(count)] = dict(trials=trials, medians={
+            k: median(t[k] for t in trials) for k in trials[0]})
+    return estimates
+
+
 def profile(rows):
     result = summarize(rows)
     result["latency"] = latencies(result["samples"])
+    result["model"] = amortize(result["samples"])
     return result
 
 
