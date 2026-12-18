@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #478 · O8-F7 — Réconcilier la fidélité des parents et le coût de chaque livraison
+
+Base #477 789df7eeb39cacd65c871636d7d2b8ccc5ee141f. Sur 16 observations corrélées, RTLPrep atteint 16 réponses exactes pour la hiérarchie active et hdl-kgraph 16 pour la syntaxe. Les réponses natives RTLPrep sont plus coûteuses. Trois constructions par moteur et par profil, sans mesure du raisonnement LLM.
+
+Validation locale, actionlint et pytest (4693 passed, 10 skipped in 14.37s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Transférer le protocole aux deux processeurs et conserver la provenance dans une vue compacte.
+
+
 ## #477 · O8-F6 — Interroger les deux moteurs sur les mêmes profils
 
 Base #476 1f96fcf013a98935206b639c4c608a89e5f29ef3. 16 requêtes par moteur. RTLPrep concorde avec les parents actifs, hdl-kgraph avec les parents syntaxiques sur les deux profils. La macro conserve une colonne inconnue chez RTLPrep. Les réponses natives et les identités locales restent archivées.

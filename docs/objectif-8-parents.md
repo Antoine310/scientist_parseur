@@ -99,3 +99,55 @@ Base #476 1f96fcf013a98935206b639c4c608a89e5f29ef3. 16 requêtes par moteur. RTL
 Validation locale, actionlint et pytest (4692 passed, 10 skipped in 15.78s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
 
 Suite prévue — Compter omissions, ajouts, coûts natifs et projections sur trois constructions.
+
+### F7 · Résultats locaux sur le panel de développement
+
+Sommes sur huit questions par profil, 16 observations corrélées. Les
+ajouts et omissions portent sur les couples de types distincts. La colonne
+exacte compte les questions dont les ensembles coïncident, vides inclus.
+
+| Bras | Actif exact | Actif commun / omis / ajouté | Syntaxe exacte | Syntaxe commun / omis / ajouté |
+|---|---:|---:|---:|---:|
+| Lexical | 8/16 | 18 / 0 / 10 | 8/16 | 20 / 0 / 8 |
+| RTLPrep | 16/16 | 18 / 0 / 0 | 14/16 | 18 / 2 / 0 |
+| hdl-kgraph | 14/16 | 18 / 0 / 2 | 16/16 | 20 / 0 / 0 |
+
+Sur les douze observations stables, les deux moteurs donnent douze
+ensembles exacts contre huit pour la recherche lexicale. Chaque profil
+comporte un couple de selector inactif. Les deux moteurs répondent à des
+questions différentes sur ces branches. Le témoin lexical inclut des
+mentions dans un commentaire et une chaîne. Le RTL complet reste disponible
+comme contexte et ne reçoit aucune note de réponse.
+
+| Bras | TAG | Requêtes | Réponses natives | Total natif | Total noms seuls | Construction médiane (ms) |
+|---|---|---:|---:|---:|---:|---:|
+| RTL complet | 0 et 1 séparément | 93 | 3824 | 3917 | sans objet | sans index |
+| Lexical | 0 et 1 séparément | 93 | 1641 | 1734 | 136 | sans index |
+| RTLPrep | 0 | 93 | 2316 | 2409 | 122 | 86,60 |
+| RTLPrep | 1 | 93 | 2283 | 2376 | 122 | 74,82 |
+| hdl-kgraph | 0 | 93 | 729 | 822 | 124 | 270,83 |
+| hdl-kgraph | 1 | 93 | 729 | 822 | 124 | 231,77 |
+
+Médianes de trois constructions par moteur et par profil. Les empreintes
+variables font fluctuer les totaux natifs RTLPrep entre 2393 et 2417 puis
+2360 et 2424. La requête abstraite est identique, la réponse est le JSON
+canonique de l'interface Python ou la carte fichier vers texte. Chaque
+question repaie son contexte, sans cache ni message système. La projection
+ne conserve ni occurrences répétées, ni coordonnées, ni confiance ou
+identité d'instantané. Les deux tokens d'écart des projections ne fondent
+aucune recommandation de modèle. Aucune conclusion de supériorité globale.
+
+Rejouer les trois constructions avec la commande F6. L'archive
+rtlprep-rq-o8-parents contient panel.json, dont les entrées trials et
+metrics conservent les coûts et les ensembles par question. Pour la suite,
+tester une vue compacte avec provenance et abstention explicite avant
+transfert aux cœurs épinglés. Conserver un témoin lexical, les deux oracles
+et une réserve indépendante exclue de cette mise au point.
+
+## #478 · O8-F7 — Réconcilier la fidélité des parents et le coût de chaque livraison
+
+Base #477 789df7eeb39cacd65c871636d7d2b8ccc5ee141f. Sur 16 observations corrélées, RTLPrep atteint 16 réponses exactes pour la hiérarchie active et hdl-kgraph 16 pour la syntaxe. Les réponses natives RTLPrep sont plus coûteuses. Trois constructions par moteur et par profil, sans mesure du raisonnement LLM.
+
+Validation locale, actionlint et pytest (4693 passed, 10 skipped in 14.37s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Transférer le protocole aux deux processeurs et conserver la provenance dans une vue compacte.
