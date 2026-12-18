@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #523 · O8-H8 — Répéter le plan isolé et tester les refus budgétaires
+
+Base #522 d65de9eb35bdff210f4c1af86bce1e56649803d2. 384 messages reçus par des processus locaux distincts. Maximum 1 241 tokens avec marge conventionnelle. Trois dépassements synthétiques refusés. Le plafond commun de 4 USD est fictif, sans autorisation ni garantie de prix. Aucun résultat de modèle.
+
+Validation locale, actionlint et pytest (4785 passed, 10 skipped in 22.94s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Vérifier disponibilité, tarifs, comptage fournisseur, registre de dépense et autorisation avant lancement.
+
+
 ## #522 · O8-H7 — Mesurer les coûts des conditions et isoler les doublons
 
 Base #521 662613c6cd9f4d75a342a9eb3d16b10008d0c3e5. 64 égalités R1 et R0 à question identique. 384 contenus distincts, 298 512 tokens avant enveloppe. 3,918384 USD hypothétiques pour un passage Sol et Terra à 512 tokens de sortie, tarifs historiques sans taxes. Aucun devis fournisseur.

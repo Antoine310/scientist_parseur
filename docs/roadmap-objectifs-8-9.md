@@ -242,6 +242,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | H5 · [Isoler les messages et rejouer le barème à blanc](objectif-8-reserve.md) | #520 | Geler les bras, les coûts, les modèles et les conditions d’isolation avant toute inférence. |
 | H6 · [Préparer sept conditions sur la réserve sans exposer les corrigés](objectif-8-reserve.md) | #521 | Mesurer construction, rendu et tokens. Chiffrer les scénarios sans appel. |
 | H7 · [Mesurer les coûts des conditions et isoler les doublons](objectif-8-reserve.md) | #522 | Répéter hors ligne les émissions, la notation et les refus de plafond. |
+| H8 · [Répéter le plan isolé et tester les refus budgétaires](objectif-8-reserve.md) | #523 | Vérifier disponibilité, tarifs, comptage fournisseur, registre de dépense et autorisation avant lancement. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à
