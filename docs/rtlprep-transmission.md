@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #477 · O8-F6 — Interroger les deux moteurs sur les mêmes profils
+
+Base #476 1f96fcf013a98935206b639c4c608a89e5f29ef3. 16 requêtes par moteur. RTLPrep concorde avec les parents actifs, hdl-kgraph avec les parents syntaxiques sur les deux profils. La macro conserve une colonne inconnue chez RTLPrep. Les réponses natives et les identités locales restent archivées.
+
+Validation locale, actionlint et pytest (4692 passed, 10 skipped in 15.78s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Compter omissions, ajouts, coûts natifs et projections sur trois constructions.
+
+
 ## #476 · O8-F5 — Comparer la livraison du RTL complet et du contexte lexical
 
 Base #475 e55d54fb71b8dd56e9cb2a1d0fa9f78d870ad067. Par profil, 93 tokens de requêtes communes, 3824 tokens de réponses brutes ou 1641 de fichiers filtrés. Les commentaires et les chaînes restent visibles, le RTL brut ne produit aucun verdict automatique.

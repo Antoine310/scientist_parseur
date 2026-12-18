@@ -65,3 +65,37 @@ Base #475 e55d54fb71b8dd56e9cb2a1d0fa9f78d870ad067. Par profil, 93 tokens de req
 Validation locale, actionlint et pytest (4690 passed, 10 skipped in 15.25s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
 
 Suite prévue — Exécuter les deux index sur les mêmes octets et conserver leurs réponses.
+
+### Reproduction F6
+
+Réutiliser la révision [hdl-kgraph de F1](objectif-8-index-comparaisons.md)
+et Python 3.11. Le workflow cva6-compressed-decoder vérifie le commit, le
+verrou et les empreintes des roues, installe celles-ci dans un dossier
+séparé et exécute le logiciel tiers dans un processus sans les variables
+de session. Figer slang 12.1.0, les rangs et tiktoken comme pour D4.
+La commande suivante prend les chemins des rangs, du dépôt tiers et des roues.
+
+    python -m scripts.check_parent_panel "$RANKS" "$KGRAPH" "$LIB"
+
+Chaque lancement écrit les huit fichiers dans un dossier neuf. RTLPrep
+reçoit aussi le manifeste de compilation. Sa commande index est chronométrée
+jusqu'à la sortie. Le processus tiers exécute run_build avec ses options
+par défaut, puis un autre processus interroge la base. Les deux durées
+incluent le démarrage, excluent la copie du corpus et la requête.
+Les produits bâtis et leurs périmètres diffèrent. Comparer les coûts
+observés sans les extrapoler aux grands processeurs.
+
+Les chemins absolus participent à source_fingerprint et indirectement
+à snapshot_sha256. Conserver les deux champs natifs de chaque exécution.
+Les comparer à l'intérieur de chaque instantané, puis vérifier les autres
+champs entre exécutions, avec le manifeste commun. Ne pas réutiliser ces
+références d'un répertoire à l'autre. Le site macro_lane.hidden conserve
+la ligne 3, avec colonne inconnue dans la réponse RTLPrep.
+
+## #477 · O8-F6 — Interroger les deux moteurs sur les mêmes profils
+
+Base #476 1f96fcf013a98935206b639c4c608a89e5f29ef3. 16 requêtes par moteur. RTLPrep concorde avec les parents actifs, hdl-kgraph avec les parents syntaxiques sur les deux profils. La macro conserve une colonne inconnue chez RTLPrep. Les réponses natives et les identités locales restent archivées.
+
+Validation locale, actionlint et pytest (4692 passed, 10 skipped in 15.78s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Compter omissions, ajouts, coûts natifs et projections sur trois constructions.
