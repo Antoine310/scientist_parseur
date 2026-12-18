@@ -114,3 +114,51 @@ Base #471 7020c7563fc5fb168b6f0acffb2c1dcf8d137fc7. Rejeu local épinglé, quatr
 Validation locale, actionlint et pytest (4680 passed, 10 skipped in 17.50s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
 
 Suite prévue — Qualifier la disponibilité des entrées HDLxGraph avant toute comparaison.
+
+### F2 · Comparabilité de HDLxGraph
+
+[Article v2, section IV-B](https://arxiv.org/abs/2505.15701v2), PDF SHA-256
+be9b683565f788404cc915ac2e15b4c641bd18f32b069e5b3d996944cf9a3a57.
+[Dépôt observé](https://github.com/UMN-ZhaoLab/HDLxGraph/tree/f32c6ae1ec3edddb539caa16cd48e4bd085f4d69).
+Après vérification des blobs Git, exécuter python -m scripts.audit_hdlx_inputs
+avec le répertoire de cette révision. Contrôle statique local des 15 JSON
+et de deux scripts par manifeste. CI sur cas synthétiques. Aucun code tiers
+exécuté pour F2. Rien ne garantit que cette révision soit celle de l'article.
+
+| Niveau | Article | Liste consolidée | Entrées des 12 fichiers par projet | Cibles trouvées | Cibles multiples | Couples cible-description exacts |
+|---|---:|---:|---:|---:|---:|---:|
+| Module | 50 | 50 | 89 | 50 | 2 | 48 |
+| Bloc | 100 | 50 | 622 | 50 | 4 | 0 |
+| Signal | 200 | 100 | 2706 | 100 | 8 | 95 |
+
+Les colonnes de correspondance comptent les lignes consolidées, par égalité
+exacte des chaînes décodées. Les 50 blocs ont un texte de code retrouvé,
+mais leurs descriptions diffèrent. Aucune conclusion sur la justesse
+sémantique de ces descriptions. Les fichiers par projet ne constituent pas
+une reconstruction des 6300 blocs de dix dépôts annoncés dans le papier.
+
+Le lecteur hdlsearch/run_benchmark.py (lignes 567–620 et 1176) attend
+description et code, fournis directement pour les blocs seulement. Il
+ajoute par défaut les codes cibles à code_db avant indexation. La présence
+dans les autres moteurs, notamment Neo4j, doit être vérifiée séparément.
+Ne pas présumer que le papier a utilisé ces paramètres. Pour un bras commun,
+exiger un inventaire de candidats identique par empreinte, sans ajout de
+cibles, et isoler les questions des réponses. Distinguer classement par
+identité de site et score par similarité. Publier refus et homonymes.
+
+Le téléchargeur clone 11 dépôts sans SHA, trois noms marqués en attente
+figurent déjà dans sa table. Il supprime aussi les dossiers existants.
+Il n'a pas été lancé. Le dépôt ne fournit pas la base complète importée.
+L'import demande notamment JDK 17+, Mill 0.12.5, Neo4j 5 et Yosys.
+Le rapprochement de recherche AST et de parcours DFG est envisageable sur
+des modules et signaux résolus. Débogage et complétion demandent des bras
+distincts avec leurs propres oracles et budgets. Aucun MRR, résultat de
+génération ou classement relatif à RTLPrep revendiqué.
+
+## #473 · O8-F2 — Qualifier les entrées HDLSearch et les conditions de comparaison
+
+Base #472 5d434d03d87e1ac56b2057d40035f55db96f0aa7. Audit statique épinglé, 200 lignes consolidées contre 350 requêtes annoncées dans le papier. Toutes les cibles textuelles sont retrouvées dans les fichiers par projet, dont 14 à occurrences multiples. 143 paires exactes avec description. Aucune exécution HDLxGraph ni inférence.
+
+Validation locale, actionlint et pytest (4682 passed, 10 skipped in 17.40s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — O8-F et G, préparer le corpus commun et son témoin lexical sans ajout de cibles.

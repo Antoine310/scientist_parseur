@@ -1,10 +1,10 @@
 # RTLPrep — Objectifs 8 et 9
 
-**Prochaine étape · O8-I et O8-F.** Mesurer les coûts de construction et
-d’accès aux index existants et préparer la reproduction hors ligne du
-benchmark externe. [E1–E5](objectif-8-mutualisation.md) qualifient les
-formats hors ligne sur Q6. Garder ouverts les budgets stricts de D, la
-lisibilité, le transfert G, la réserve H et la décision différée RQ4.
+**Prochaine étape · O8-F et O8-G.** Figer une comparaison commune de
+recherche structurelle, avec témoin lexical et cibles indépendantes. Les
+[mesures I1–I3 et audits F1–F2](objectif-8-index-comparaisons.md) gardent
+ouverts les corpus manquants, les coûts en amont et les mises à jour.
+Conserver les budgets stricts de D, la lisibilité E, la réserve H et RQ4 différée.
 
 La [finalité doctorale §0.1](roadmap-pilotage-2026-12-08.md) reste le fil conducteur.
 Que peut retrouver et déduire un modèle à partir des représentations du RTL,
@@ -46,8 +46,8 @@ peuvent justifier de revenir au moteur avant d'optimiser une présentation.
 | O8-C · partiel | Générer des résumés déterministes lisibles des relations et transitions locales. | Relier chaque fait aux bits, conversions, gardes, ordre des écritures, horloge, reset, phase et limites disponibles. Tester conflits, X/Z et absence d'écriture. Conserver les inconnues. |
 | O8-D · partiel | Proposer résumé, contexte, détail RTL puis preuve ou observation à la demande. | Mesurer rappel des faits utiles, étapes, ambiguïtés et omissions par budget. Vérifier une continuation stable, le retour au RTL et une explication des refus. Reprendre le cas V6. |
 | O8-E · partiel | Étudier la redondance entre faits de chemins et de sorties de modules, puis les formats texte, tables, JSON et hybrides. | Reconstituer exactement les vues annoncées réversibles avec un lecteur indépendant. Pour toute sélection, publier les pertes de faits et alternatives par rapport à l'oracle. |
-| O8-I · ouvert, en parallèle de B–E | Mesurer les index existants et l'intérêt de résumés persistants, d'un index inverse et de mises à jour incrémentales. | Publier temps à froid et à chaud, mémoire, stockage et amortissement. Si le bénéfice justifie un prototype, comparer chaque mise à jour à une reconstruction complète. Sinon consigner le résultat. |
-| O8-F · ouvert | Reproduire hors ligne le benchmark hdl-kgraph, puis évaluer HDLxGraph sur les tâches compatibles. | Séparer reproduction des auteurs et comparaison commune. Publier versions, corpus, échecs, dénominateurs et témoins lexicaux. |
+| O8-I · partiel, en parallèle de B–E | Mesurer les index existants et l'intérêt de résumés persistants, d'un index inverse et de mises à jour incrémentales. | Publier temps à froid et à chaud, mémoire, stockage et amortissement. Si le bénéfice justifie un prototype, comparer chaque mise à jour à une reconstruction complète. Sinon consigner le résultat. |
+| O8-F · partiel | Reproduire hors ligne le benchmark hdl-kgraph, puis évaluer HDLxGraph sur les tâches compatibles. | Séparer reproduction des auteurs et comparaison commune. Publier versions, corpus, échecs, dénominateurs et témoins lexicaux. |
 | O8-G · ouvert | Transférer les consultations et formats à CV32E40P et CVA6 RV64 en configurations figées. | Comparer avec le RTL et un inventaire indépendant par architecture et famille. Ventiler les erreurs d'identité, de fidélité et de livraison. Préserver une réserve indépendante. |
 | O8-H · ouvert | Préenregistrer les questions, oracles, bras, modèles, répétitions, critères et estimation de dépense. | Vérifier l'isolation, le barème et le budget par essai et cumulé, échecs et reprises inclus. Publier un essai à blanc. |
 | O8-J · différé | Exécuter les comparaisons LLM après autorisation adaptée au budget et aux modèles. | Publier résultats appariés, cas résolus uniquement avec RTLPrep et cas perdus, incertitude et coûts complets. Décider ensuite du sort de RQ4. |
@@ -182,6 +182,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | I2 · [Chronométrer les consultations Q6 à réponses constantes](objectif-8-index-comparaisons.md) | #470 | Estimer séparément le coût amorti sur les préfixes de questions. |
 | I3 · [Estimer le coût amorti sur les préfixes Q6](objectif-8-index-comparaisons.md) | #471 | Rejouer les témoins externes disponibles de hdl-kgraph hors ligne. |
 | F1 · [Rejouer les témoins hors ligne de hdl-kgraph](objectif-8-index-comparaisons.md) | #472 | Qualifier la disponibilité des entrées HDLxGraph avant toute comparaison. |
+| F2 · [Qualifier les entrées HDLSearch et les conditions de comparaison](objectif-8-index-comparaisons.md) | #473 | O8-F et G, préparer le corpus commun et son témoin lexical sans ajout de cibles. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à

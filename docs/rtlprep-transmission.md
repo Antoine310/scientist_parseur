@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #473 · O8-F2 — Qualifier les entrées HDLSearch et les conditions de comparaison
+
+Base #472 5d434d03d87e1ac56b2057d40035f55db96f0aa7. Audit statique épinglé, 200 lignes consolidées contre 350 requêtes annoncées dans le papier. Toutes les cibles textuelles sont retrouvées dans les fichiers par projet, dont 14 à occurrences multiples. 143 paires exactes avec description. Aucune exécution HDLxGraph ni inférence.
+
+Validation locale, actionlint et pytest (4682 passed, 10 skipped in 17.40s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — O8-F et G, préparer le corpus commun et son témoin lexical sans ajout de cibles.
+
+
 ## #472 · O8-F1 — Rejouer les témoins hors ligne de hdl-kgraph
 
 Base #471 7020c7563fc5fb168b6f0acffb2c1dcf8d137fc7. Rejeu local épinglé, quatre parents corrects sur quatre contre un pour grep. Sur le corpus synthétique, 10/11 questions comptées, économie médiane de 58,16 % et surcoût agrégé de 34,85 % avec le tarif heuristique. La CI valide le lecteur. SoC original et agents non rejoués.

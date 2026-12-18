@@ -1419,3 +1419,4 @@ Les identifiants ci-dessous complètent les dettes historiques.
 - #470 [Chronométrer les consultations Q6 à réponses constantes](objectif-8-index-comparaisons.md) — Estimer séparément le coût amorti sur les préfixes de questions.
 - #471 [Estimer le coût amorti sur les préfixes Q6](objectif-8-index-comparaisons.md) — Rejouer les témoins externes disponibles de hdl-kgraph hors ligne.
 - #472 [Rejouer les témoins hors ligne de hdl-kgraph](objectif-8-index-comparaisons.md) — Qualifier la disponibilité des entrées HDLxGraph avant toute comparaison.
+- #473 [Qualifier les entrées HDLSearch et les conditions de comparaison](objectif-8-index-comparaisons.md) — O8-F et G, préparer le corpus commun et son témoin lexical sans ajout de cibles.
