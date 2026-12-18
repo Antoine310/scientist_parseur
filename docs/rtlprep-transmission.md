@@ -1,5 +1,12 @@
 # RTLPrep — Point de reprise
 
+## #534 · H12 — Renforcer le ciblage par processus et geler les quatre vues
+
+Parent 70d3eddfeeed8d929b2be730976825e43f03d413.
+3 tests réussis, 48 messages distincts et 192 références présentes. Complément frontend lexical commun. Suite, campagne Terra avec réservation par appel.
+
+CI et audit à suivre dans le certificat GitHub. Sans fusion.
+
 ## #533 · H12 — Figer douze traces CVA6 et vérifier les oracles par simulation
 
 Parent a5093defd82d7762dcee1e488abe805c9ddd2a20.

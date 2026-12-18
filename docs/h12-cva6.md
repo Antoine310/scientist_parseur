@@ -47,3 +47,32 @@ python -m scripts.h12_sim "$R" >"$D/h12.sv"
 verilator --binary --timing -j 4 -Wno-PINMISSING -Wno-fatal --top-module h12 --Mdir "$D/obj" "$R"/core/include/{config_pkg,cv64a6_imafdc_sv39_config_pkg,build_config_pkg,riscv_pkg,ariane_pkg}.sv "$R/core/controller.sv" "$D/h12.sv" >$D/sim.log 2>&1
 "$D/obj/Vh12"
 ```
+
+## Messages figés
+
+Utiliser scripts.h11_search.snapshot sur les deux rapports vérifiés et
+le checkout H11, puis scripts.h12_messages.messages. Les SHA-256 UTF-8
+sont dans benchmarks/h12/plan.json, n est le comptage local cl100k_base.
+48 messages uniques, 192/192 ancres présentes après contrôle des lignes.
+La présence des ancres ne suffit pas à démontrer la fidélité des conditions.
+
+Les trois noms de nets, le registre et l'instance du consommateur sont
+connus. A livre les trois fichiers entiers retrouvés. B étend les
+résultats du chercheur H11 aux processus always_comb et always_ff
+par indentation et sinon à deux lignes de voisinage. Même expansion
+lexicale côté consommateur pour B, C et D à partir des cibles locales
+et de deux dépendances explicitement retenues, is_mispredict et
+speculative_d. Ce complément, commun et spécifique au problème, est
+nécessaire car le rapport de sites ne contient pas toutes les écritures
+du frontend. Aucun numéro de ligne de corrigé dans la sélection.
+C et D réutilisent net_context sur les trois nets. D ajoute les gardes
+et polarités disponibles. B peut récupérer davantage de contexte.
+Ce protocole n'isole pas le format à information constante.
+
+Première estimation locale A 444562, B 52162, C 30406, D 36646
+tokens d'entrée cumulés. Temps indicatifs de constitution par vue sur
+instantané chargé hors complément local commun, environ 202, 203, 2 et
+1 ms. Les coûts de construction de l'instantané ne sont pas inclus.
+Les tarifs standard courts revérifiés sont 1 et 5 USD par million de
+tokens d'entrée et sortie. Maximum estimé 1,056 USD si toutes les
+sorties atteignent 2048 tokens, sous réserve du comptage réel.
