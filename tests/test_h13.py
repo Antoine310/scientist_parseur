@@ -20,3 +20,15 @@ def test_visibility():
     assert parse(b'{"facts":[],"refs":[]}') is None
     assert parse(b'{}') is None
     assert not any(citations(None, rubric()[0], set()))
+
+
+def test_expression():
+    import pytest
+    from scripts.h13_expression import truth
+
+    for expr in ("v && !e", "v & (~e)", "!(!v || e)", "v&~e"):
+        assert truth(expr) == [0, 0, 1, 0]
+    assert truth("v && e") != [0, 0, 1, 0]
+    for expr in ("v; end", "v &&", "v e", "(v", "v ^~ e", "x", "v\n//"):
+        with pytest.raises(ValueError):
+            truth(expr)

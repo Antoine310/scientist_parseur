@@ -63,3 +63,33 @@ sémantique déduite des présences. Le plan donne les empreintes des 48
 messages. Appeler manifest avec le snapshot H11 et le tokenizer local
 cl100k_base. Au plus environ 1,006 USD sur ces longueurs estimées si
 toutes les sorties vont au plafond, à vérifier sur les reçus réels.
+
+## Vérification ciblée et audit
+
+Rejouer les extraits officiels dans un environnement local avec types
+réduits, huit cases et cinq ports de retour. Exécuter depuis le dépôt
+avec les rapports H11, le checkout R et un répertoire temporaire D.
+
+```bash
+python -m scripts.h13_sim "$REPORTS" "$R" >"$D/check.sv"
+verilator --binary --timing -j 4 --Mdir "$D/obj" --top-module check "$D/check.sv"
+"$D/obj/Vcheck"
+```
+
+Sous Verilator 5.040 les affectations S270 et S275 donnent 7, 1, 0
+en réinjectant la sortie combinatoire à chaque pas. O536–547 donne 7
+puis 19 valide et préserve 9 invalide face au retour exceptionnel.
+Seconde simulation sur une copie temporaire du banc uniquement, suppression
+du terme ` && !fwd_i.wb[i].ex_valid` et vérification de 25 valide dans le
+dernier cas, conforme. Aucune édition des sources officielles, ni preuve
+sur la suite du pipeline. Les autres critères sont des lectures du RTL.
+
+Pour Q9, évaluer la petite grammaire booléenne sur 00, 01, 10 et 11
+dans cet ordre (v puis e), sans compiler de texte issu du candidat.
+Deux échecs de développement dans le rejet de l'opérateur XNOR ont été
+corrigés dans l'analyseur. Les tests négatifs sont conservés.
+Relecture des journaux SQLite sans transport avec
+`python -m scripts.h13_audit "$REPORTS" "$R" "$REGISTRES" all`.
+L'audit contrôle les identités, les réservations et les empreintes des
+requêtes puis rapproche chaque référence de la vue livrée et du barème.
+Les réponses ne constituent pas des instructions à exécuter.
