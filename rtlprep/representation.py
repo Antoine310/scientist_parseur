@@ -18,6 +18,9 @@ def project(scope, records):
                 and row["direction"] in ("In", "Out", "InOut"), "record shape")
         require(bool(row["signal"]) != bool(row["refusal"]), "binding or refusal required")
         require(row["signal"] or row["selection"] is None, "selection on refusal")
+        if row["source"] is None:
+            require(row["refusal"] == "no_expression" and row["excerpt"] is None, "missing source")
+            continue
         require(len(row["source"]) == 3 and row["source"][0] and row["source"][1] > 0,
                 "source locator")
     return dict(schema="ports/1", scope=scope, records=rows)

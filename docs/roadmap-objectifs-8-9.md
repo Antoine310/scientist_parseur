@@ -198,6 +198,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | G4 · [Comparer relations hiérarchiques et résumé avec extraits RTL](objectif-8-representations.md) | #488 | Vérifier la réversibilité et les oracles du banc. |
 | G5 · [Contre-lire les six vues et vérifier les connexions attendues](objectif-8-representations.md) | #489 | Mesurer séparément le coût et la livraison sous plafond. |
 | G6 · [Mesurer hors ligne les contextes par instance à budget égal](objectif-8-representations.md) | #490 | Transférer sur les 782 ports du CV32E40P. |
+| G7 · [Réconcilier les 782 ports et mesurer les vues du CV32E40P](objectif-8-representations.md) | #491 | Rejouer le même protocole sur CVA6 RV64. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à
