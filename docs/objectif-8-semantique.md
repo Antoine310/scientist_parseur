@@ -1,0 +1,29 @@
+# O8-G22–G31 — Hiérarchie active et sémantique locale
+
+Protocole avant mesure. Conserver R1c et son échec FPU, les populations
+historiques, les dettes A–K, la réserve H et la décision différée RQ4.
+
+| PR | Contrat à vérifier |
+|---|---|
+| 506 | Extraire les blocs nommés englobants et les conditions physiques. Ne pas déduire leur activité. |
+| 507 | Relier chemins actifs et paramètres effectifs dans les deux profils F9, avec l'oracle des chemins. |
+| 508 | Éprouver les indices de génération et les sélections par paramètre sur un petit banc à deux configurations. |
+| 509 | Désambiguïser une occurrence par chemin, configuration et site, refuser les identités équivoques. |
+| 510 | Rejouer les six remontées avec un témoin syntaxique distinct contraint par les blocs nommés. |
+| 511 | Restituer les gardes et écritures du banc relay épinglé à partir des faits Q7. |
+| 512 | Vérifier les priorités locales, les recouvrements et les chemins sans écriture. |
+| 513 | Composer un front avec lectures avant mise à jour et stabilisation après mise à jour. |
+| 514 | Confronter les transitions aux traces de simulation. |
+| 515 | Mesurer par interventions appariées les influences locales et leurs limites temporelles. |
+
+Les deux lots sont des expériences de développement publiques. Préserver
+inconnues et refus, distinguer intervention sur banc, trace, propriété
+structurelle et preuve formelle. Aucun essai LLM ni routage automatique.
+
+## #506 · O8-G22 — Localiser les portées nommées sur le RTL physique
+
+Base #505 f765029633dbd25ec4046ff346b95e809c499141. Quatre ancres physiques vérifiées dont les deux branches de selector et les deux blocs FPU. Un en-tête lexical ne détermine pas une branche active.
+
+Validation locale, actionlint et pytest (4762 passed, 10 skipped in 17.64s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Relier les paramètres effectifs aux chemins actifs.
