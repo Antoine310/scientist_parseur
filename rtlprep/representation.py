@@ -38,4 +38,14 @@ def render(doc, mode):
                 pool[i] = v
             columns[key] = [pool, indices]
         return encode([doc["schema"], doc["scope"], columns])
+    rows = doc["records"]
+    keys = sorted(rows[0])
+    header = encode([doc["schema"], doc["scope"]])
+    if mode == "R4":
+        lines = [header, b"\t".join(k.encode() for k in keys)]
+        lines.extend(b"\t".join(encode(r[k]) for k in keys) for r in rows)
+        return b"\n".join(lines)
+    if mode == "R5":
+        blocks = [b"\n".join(k.encode()+b" = "+encode(r[k]) for k in keys) for r in rows]
+        return b"\n\n".join([header, *blocks])
     raise ValueError("unknown representation")
