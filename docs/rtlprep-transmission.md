@@ -1,5 +1,12 @@
 # RTLPrep — Point de reprise
 
+## #530 · H11 — Figer les 48 messages et mesurer la conservation des ancres
+
+Parent e5fb293eed73e22a5c55b1dd4c29e79b31fb7d8d.
+Quatre tests réussis, 144/144 présences, 48 empreintes. Conditions non nécessairement complètes. Aucun appel. Suite, pilote Terra.
+
+CI et audit à suivre dans le certificat GitHub. Sans fusion.
+
 ## #529 · H11 — Relier les deux ports par symbole et livrer les gardes disponibles
 
 Parent b0cb73006a9c5ce3ac5ae75c8c43951460f99167.

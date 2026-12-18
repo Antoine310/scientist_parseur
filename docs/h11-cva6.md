@@ -77,3 +77,21 @@ les branches if avec polarité et les débuts de processus disponibles.
 La numérotation des écritures indique leur position physique et ne prouve
 aucune priorité en général. Pas d'affirmation d'exhaustivité des gardes
 ou d'absence de pilotes hors du sous-graphe.
+
+## Contrôle hors ligne
+
+Appeler scripts.h11_search.snapshot(reports, root) avec les rapports
+rq-native-ports et rq-nba-decisions de CVA6 et le checkout épinglé, puis
+scripts.h11_messages.messages(files, data). Comparer chaque SHA-256 UTF-8
+à benchmarks/h11/plan.json. Indices à partir de zéro. Durées ns de sélection
+et rendu attribuées à chaque bras comme s'il était seul, hors chargement
+commun (302 ms), production des rapports et réseau. Un passage indicatif.
+
+Les 48 messages distincts conservent leurs trois ancres physiques sur 3.
+Le contrôle compare chaque ligne livrée aux octets décodés de la source.
+C ne conserve pas nécessairement les gardes. Les chiffres cl100k_base
+(A 556825, B 7786, C 3887, D 5526) sont des estimations. Plus grand message
+73739. À 1 et 5 USD par million de tokens courts d'entrée et de sortie
+[tarifs standard](https://developers.openai.com/api/docs/pricing/), 0,820
+USD environ si toutes les sorties consomment 1024 tokens. Vérifier chaque
+comptage fournisseur et les réservations séparées avant génération.
