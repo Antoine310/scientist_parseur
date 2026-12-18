@@ -1,10 +1,9 @@
 # RTLPrep — Objectifs 8 et 9
 
-**Prochaine étape · O8-G.** Transférer la recherche de parents aux deux
-cœurs épinglés avec une vue compacte qui garde provenance et refus.
-Le [panel F3–F7](objectif-8-parents.md) distingue syntaxe et hiérarchie active.
-Conserver les témoins bruts et lexicaux, les dettes D, E, F et I, la réserve
-indépendante H et la décision différée RQ4.
+**En cours · O8-F8 à F13.** [Comparer les graphes internes](objectif-8-graphes.md)
+sur le panel F3–F7 avant de reprendre la vue compacte avec provenance et
+le transfert aux deux processeurs. Conserver les dettes D, E, F et I, la
+réserve indépendante H et la décision différée RQ4.
 
 La [finalité doctorale §0.1](roadmap-pilotage-2026-12-08.md) reste le fil conducteur.
 Que peut retrouver et déduire un modèle à partir des représentations du RTL,
@@ -188,6 +187,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | F5 · [Comparer la livraison du RTL complet et du contexte lexical](objectif-8-parents.md) | #476 | Exécuter les deux index sur les mêmes octets et conserver leurs réponses. |
 | F6 · [Interroger les deux moteurs sur les mêmes profils](objectif-8-parents.md) | #477 | Compter omissions, ajouts, coûts natifs et projections sur trois constructions. |
 | F7 · [Réconcilier la fidélité des parents et le coût de chaque livraison](objectif-8-parents.md) | #478 | Transférer le protocole aux deux processeurs et conserver la provenance dans une vue compacte. |
+| F8 · [Inventorier le schéma interne de hdl-kgraph](objectif-8-graphes.md) | #479 | Capturer les deux graphes natifs sans confondre schéma et observations. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à

@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #479 · O8-F8 — Inventorier le schéma interne de hdl-kgraph
+
+Base #478 1495dc0fa198f119a3af9350c485e11699ad7845. Inventaire statique épinglé de 43 types de nœuds, 24 types de relations, 17 méthodes publiques de GraphQuery. La présence dans le schéma ne démontre aucune extraction sur le banc.
+
+Validation locale, actionlint et pytest (4695 passed, 10 skipped in 18.34s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Capturer les deux graphes natifs sans confondre schéma et observations.
+
+
 ## #478 · O8-F7 — Réconcilier la fidélité des parents et le coût de chaque livraison
 
 Base #477 789df7eeb39cacd65c871636d7d2b8ccc5ee141f. Sur 16 observations corrélées, RTLPrep atteint 16 réponses exactes pour la hiérarchie active et hdl-kgraph 16 pour la syntaxe. Les réponses natives RTLPrep sont plus coûteuses. Trois constructions par moteur et par profil, sans mesure du raisonnement LLM.
