@@ -93,3 +93,11 @@ Base #511 3856273a14882c5050aa13b60bccddbc4d259b76. Quatre combinaisons de captu
 Validation locale, actionlint et pytest (4770 passed, 10 skipped in 20.06s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
 
 Suite prévue — Composer les deux registres sur un front et vérifier le domaine binaire.
+
+## #513 · O8-G29 — Composer les lectures avant front et la stabilisation de relay
+
+Base #512 a0c63703e23207cbf1b62dab48f9f91e396d4327. 65 536 transitions binaires du modèle confrontées à une table indépendante. La publication lit la capture précédente. Transformateur combinatoire spécialisé au banc vérifié, aucune généralisation X/Z.
+
+Validation locale, actionlint et pytest (4771 passed, 10 skipped in 20.64s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Exécuter les mêmes transitions sur le RTL épinglé.

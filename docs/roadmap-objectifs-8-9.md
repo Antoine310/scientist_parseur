@@ -228,6 +228,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | G26 · [Réévaluer le témoin syntaxique sur les six parcours CPU](objectif-8-semantique.md) | #510 | Extraire les décisions locales du banc relay. |
 | G27 · [Extraire les décisions de front et leur provenance Q7](objectif-8-semantique.md) | #511 | Vérifier la partition binaire et les priorités locales. |
 | G28 · [Vérifier la partition des gardes et les priorités locales](objectif-8-semantique.md) | #512 | Composer les deux registres sur un front et vérifier le domaine binaire. |
+| G29 · [Composer les lectures avant front et la stabilisation de relay](objectif-8-semantique.md) | #513 | Exécuter les mêmes transitions sur le RTL épinglé. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à
