@@ -1,0 +1,6 @@
+{
+  "base": "7ebff32710c234023c9378ed1a28a1d74548ac3d",
+  "legacy": "28a83b18bbbba2321f2cb19660ccddc9361f98988a871843d6e59bced702d117",
+  "strata": {"7E": [8, 1], "H": [4, 2]},
+  "per_configuration": {"one_edge": 2, "two_edges": 1, "underdetermined": 1}
+}
