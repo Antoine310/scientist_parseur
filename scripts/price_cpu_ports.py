@@ -11,7 +11,7 @@ from rtlprep.raw_anchors import source_bytes
 from rtlprep.representation import digest, project
 from scripts.price_port_views import compare, price
 
-EXPECTED = {"cv32e40p": (782, 760, 23, 5)}
+EXPECTED = {"cv32e40p": (782, 760, 23, 5), "cva6-rv64": (4108, 3165, 403, 88)}
 
 
 def reconcile(data, ledger):

@@ -199,6 +199,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | G5 · [Contre-lire les six vues et vérifier les connexions attendues](objectif-8-representations.md) | #489 | Mesurer séparément le coût et la livraison sous plafond. |
 | G6 · [Mesurer hors ligne les contextes par instance à budget égal](objectif-8-representations.md) | #490 | Transférer sur les 782 ports du CV32E40P. |
 | G7 · [Réconcilier les 782 ports et mesurer les vues du CV32E40P](objectif-8-representations.md) | #491 | Rejouer le même protocole sur CVA6 RV64. |
+| G8 · [Mesurer le transfert aux 403 instances de CVA6 RV64](objectif-8-representations.md) | #492 | Consolider les contrastes et les limites sans choisir de format par défaut. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à
