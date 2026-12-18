@@ -1,0 +1,14 @@
+[
+ [["admission avec occupation et entrée décodée","S175-179"],["retour indexé par transaction","S198-209"],["acquittement de commit libère la case","S243-247"]],
+ [["émise et non annulée","S118"],["recherche du dernier producteur RAW rs1","O483-495"],["occupation compte issued même annulée","S122-126"]],
+ [["résultat ou disponibilité mémorisé par case","S300 O538-539"],["retour courant remplace un candidat par identifiant","O542-544"],["retour exceptionnel filtré","O542"]],
+ [["fwd_o","I230"],["fwd_i","I267"],["issue_ack_o","I266"]],
+ [["7 depuis la case","O538"],["19 par priorité du retour","O542-543"],["forward activé","O586-588"]],
+ [["7 par un acquittement","S270 S275 S313"],["1 par deux acquittements modulo 8","S270 S275 S313"],["0 par flush","S275"]],
+ [["occupation à admission sans attendre le résultat","S175-179"],["retour valide sur case occupée, marque valide","S198-207"],["fréquence non établie","S304-314"]],
+ [["invalide à cause de la case invalide","O539"],["retour ignoré car exceptionnel","O542"],["25 valide par écrasement","O543-544"]],
+ [["issued effacé","S254-257"],["retour non accepté car case libre","S198"],["non, pas de test de génération dans ce prédicat","S198"]],
+ [["validité mémorisée et absence d'exception","O539"],["blocage RAW","O586-591"],["forward première source","O586-588"]],
+ [["identifiant par pointeur d'émission","S155"],["écriture indexée par identifiant","S209"],["tête choisie par pointeur de commit","S138-139"]],
+ [["équivalent binaire à v et non e","O542"],["donnée du retour indexée par transaction","O543"],["validité de forwarding de cette case à 1","O544"]]
+]
