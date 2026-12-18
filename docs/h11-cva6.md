@@ -41,3 +41,18 @@ Budget pilote 0,50 EUR, suite 3,50 EUR, réserve 0,50 EUR inutilisée.
 À 1,0704 USD/EUR avec provision 20 %, limiter à 0,44 et 3,10 USD.
 Réserver le comptage avant appel plus la sortie maximale, conserver les
 reçus hors Git. Aucun transfert des réserves privées 7E et H.
+
+## Corrigés de développement
+
+Transcription directe depuis openhwgroup/cva6 à
+742dc82a0c706e0a3bfb98b709fd3ee06d50d12a, sans prendre les réponses du
+graphe. Contrôler les 36 positions par scripts.h11_score.keys. Les trois
+citations exactes sont demandées sans doublon, ordre libre. FLU exige
+les deux disponibilités. Le commit prend le slot zéro. Les champs CSR
+sont projetés sous les options de la configuration. L'arrêt lit le registre
+courant et les deux options de vidage sont nulles. SFENCE active le TLB
+non virtuel. Une mauvaise prédiction seule ne vide pas EX. Le retour
+écrase la redirection de commit. La sortie D-cache échantillonne la valeur
+interne à chaque front. Ce dernier stimulus de frontière est volontairement
+local et ne suppose pas que cette suite soit atteignable dans le cœur.
+Cas publics de lecture et calcul, sans preuve CPU ni simulation globale.

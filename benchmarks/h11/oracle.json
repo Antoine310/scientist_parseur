@@ -1,0 +1,14 @@
+[
+ ["flu_ready_o","flu_ready_i",[0],1022,917,"ex_stage",420],
+ ["pc_o","pc_commit_i",[256],1175,722,"commit_stage",118],
+ ["commit_tran_id_o","commit_tran_id_i",[3],1183,1055,"commit_stage",132],
+ ["frm_o","fpu_frm_i",[4],1253,1064,"csr_regfile",2763],
+ ["mxr_o","mxr_i",[1],1266,1113,"csr_regfile",2812],
+ ["debug_mode_o","debug_mode_i",[1],1283,781,"csr_regfile",2839],
+ ["halt_csr_o","halt_csr_i",[0],1227,1407,"csr_regfile",2826],
+ ["halt_o","halt_i",[0],1410,1161,"controller",257],
+ ["flush_tlb_o","flush_tlb_i",[1],1404,1103,"controller",185],
+ ["flush_ex_o","flush_i",[0],1399,1008,"controller",102],
+ ["set_pc_commit_o","set_pc_commit_i",[0],1395,721,"controller",239],
+ ["flush_dcache_o","flush_dcache_i",[1,0],1402,1162,"controller",274]
+]
