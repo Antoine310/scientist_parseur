@@ -1442,3 +1442,4 @@ Les identifiants ci-dessous complètent les dettes historiques.
 - #493 [Réconcilier coûts, refus et omissions des six vues](objectif-8-representations.md) — Isoler taille et répétition puis comparer les candidats utiles aux sources sur questions indépendantes. RQ4 différée.
 - #494 [Isoler taille et répétition des signaux à schéma constant](objectif-8-contrastes.md) — Préparer les questions appariées et les messages complets.
 - #495 [Apparier les cinq messages sur deux configurations du banc](objectif-8-contrastes.md) — Transférer sur CPU et tester le barème sans modèle.
+- #496 [Préparer les six consultations CPU et leur notation isolée](objectif-8-contrastes.md) — Conserver R1 et comparer séparément des extraits RTL par blocs avant tout essai à budget égal.

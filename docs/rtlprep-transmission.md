@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #496 · O8-G12 — Préparer les six consultations CPU et leur notation isolée
+
+Base #495 6cda7b9bffea686072b3ee06d172ef9b0fd23b9e. 30 messages sur les deux CPU, 13 ancres manuelles, 18 restitutions des vues dérivées. Aucun message CPU admissible à 2 048 tokens. À 8 192, R2 en admet trois, R3 et R4 quatre chacun, R0 et R1 aucun. Notation testée sur réponses synthétiques uniquement.
+
+Validation locale, actionlint et pytest (4740 passed, 10 skipped in 17.41s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Conserver R1 et comparer séparément des extraits RTL par blocs avant tout essai à budget égal.
+
+
 ## #495 · O8-G11 — Apparier les cinq messages sur deux configurations du banc
 
 Base #494 3960b8c8ecd0da3f49ba45d80d964ea7604ab6ad. Quatre questions déclinées sur deux profils, 40 messages complets sous 2 048 tokens. R1 est le plus court dans les huit cas. Les 24 décodages dérivés concordent avec les réponses manuelles. Les questions ne sont pas indépendantes entre profils.
