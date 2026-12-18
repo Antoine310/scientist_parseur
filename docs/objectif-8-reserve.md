@@ -1,0 +1,38 @@
+# O8-H — Corpus et contrôle de séparation
+
+## Préenregistrement avant création du complément
+
+Moteur et pilotes figés à #515, 7ebff32710c234023c9378ed1a28a1d74548ac3d.
+Interdire l'ajustement du moteur, des représentations ou du choix des cas
+sur les résultats de la réserve. Conserver intégralement la [strate 7E](rq3-reserved.md)
+et ses oracles. Aucun ancien pilote, cas public ou variante de #415 admis.
+Séparer les unités par famille. Rapporter les deux strates séparément.
+
+- H1. Vérifier la disponibilité de 7E hors dépôt et figer les dénominateurs.
+- H2. Contrôler une seconde strate hiérarchique privée, quatre familles
+  distinctes et deux configurations par famille. Même source paramétrée
+  par paire hors valeur de configuration. Lier chaque configuration à son
+  oracle avant simulation. Exiger une différence fonctionnelle observée.
+- H3. Constituer et vérifier les paquets. Publier exclusivement les reçus
+  agrégés salés. Conserver les générateurs et le rejeu hors dépôt.
+- H4. Noter trace exacte, valeur finale, abstention justifiée par deux
+  états légaux, citations manquantes et surnuméraires, erreurs de format.
+- H5. Vérifier un export isolé et un rejeu à blanc sans accès du candidat
+  aux corrigés. Contrôler les dénominateurs et l'absence de fuite.
+
+Les deux strates ont chacune 8 configurations de 4 questions. Deux
+transitions simples distinctes, une séquence de deux fronts et une
+indétermination nécessitant des témoins. Pour H2 imposer le recouvrement
+des commandes dans un cas simple, un contraste avec une commande modifiée
+et des stimuli identiques entre configurations. La difficulté croissante
+est une hypothèse. Comparer les tables exhaustives de 1024 transitions
+binaires par configuration à deux simulateurs, sans changer l'oracle
+pour faire passer un échec. Contrôler les doublons de sources et tables.
+Les transitions ne constituent pas des observations LLM indépendantes.
+
+Cette réserve n'épuise pas les six niveaux de la feuille de route. Les cas
+pipeline, mémoire, diagnostic CPU et modifications restent ouverts. Avant
+appel, figer bras, versions des modèles, ordre, répétitions, critères,
+budget par essai et cumulé, reprises et défaillances. Préserver les coûts
+de construction, les résultats nuls et négatifs, la réserve et les dettes
+A–K. Aucun appel de modèle ni sélection de stratégie RQ4 dans ce lot.
