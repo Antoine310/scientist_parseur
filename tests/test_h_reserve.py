@@ -60,3 +60,20 @@ def test_terminal_is_not_trace():
     for bad in (b"[0]", b"[4]", b"[1,1]", b"[true]"):
         assert score(raw.replace(b"[1]", bad))["status"] == "invalid"
     assert score(raw.replace(b'{', b'{"support":[],', 1))["status"] == "invalid"
+
+
+def test_separated_io(tmp_path, monkeypatch):
+    from scripts import h_isolation as h
+    from scripts.h_public import check
+
+    assert check()["fields"] == ["format", "instructions", "source", "stimulus"]
+    (tmp_path/"task.txt").write_text("task")
+    tasks = [dict(id=str(n), initial=n, steps=[dict(a=0, b=1, d=n)]) for n in range(4)]
+    oracle = dict(answers={"0": dict(trace=[3], support=[1])})
+    monkeypatch.setattr(h, "records", lambda root: [(b"module fake;", tasks, oracle)])
+    assert b"module fake" in h.single(tmp_path, 0)
+    assert b"module fake" not in h.single(tmp_path, 0, b"{}")
+    assert h.single(tmp_path, 0) != h.single(tmp_path, 1)
+    for i in (-1, 32):
+        with pytest.raises(ValueError):
+            h.single(tmp_path, i)

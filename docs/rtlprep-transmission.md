@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #520 · O8-H5 — Isoler les messages et rejouer le barème à blanc
+
+Base #519 19576dd91b1b196b01e478711520d57a7f87d8b3. 64 messages RTL brut distincts, 64 corrigés reconnus et 128 contrôles de réponses absentes ou invalides. Rejeu local après restauration de la sauvegarde privée H. Aucun score modèle. Aucun cas privé dans les archives Actions.
+
+Validation locale, actionlint et pytest (4779 passed, 10 skipped in 19.01s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Geler les bras, les coûts, les modèles et les conditions d’isolation avant toute inférence.
+
+
 ## #519 · O8-H4 — Noter les traces et les abstentions avec témoins alternatifs
 
 Base #518 c81b768479dacad148e74abf17c41ecba90dfee1. Contrôles publics sur témoins distincts, citations, ordre des valeurs et erreurs de format. Les sorties absentes restent séparées des réponses invalides. Aucun score modèle.

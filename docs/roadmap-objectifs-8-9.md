@@ -237,6 +237,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | H2 · [Vérifier les paires et refuser les collisions entre strates](objectif-8-reserve.md) | #517 | Sceller les nouveaux cas et vérifier les tables sur deux simulateurs. |
 | H3 · [Sceller le complément hiérarchique après double simulation](objectif-8-reserve.md) | #518 | Tester la notation sur des témoins publics fictifs. |
 | H4 · [Noter les traces et les abstentions avec témoins alternatifs](objectif-8-reserve.md) | #519 | Auditer hors ligne la préparation de messages isolés. |
+| H5 · [Isoler les messages et rejouer le barème à blanc](objectif-8-reserve.md) | #520 | Geler les bras, les coûts, les modèles et les conditions d’isolation avant toute inférence. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à

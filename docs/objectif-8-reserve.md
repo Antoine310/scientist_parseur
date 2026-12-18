@@ -111,3 +111,38 @@ Base #518 c81b768479dacad148e74abf17c41ecba90dfee1. Contrôles publics sur témo
 Validation locale, actionlint et pytest (4778 passed, 10 skipped in 20.64s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
 
 Suite prévue — Auditer hors ligne la préparation de messages isolés.
+
+## Essai à blanc H5
+
+Sur l'hôte privé de l'évaluateur, exécuter
+`python -m scripts.h_isolation "$LEGACY" "$EXTENSION" --dry-run`.
+Le contrôle local a construit 64 messages RTL brut distincts et vérifié
+64 corrigés, 64 absences et 64 réponses invalides. Ces autocontrôles
+vérifient la plomberie du barème, sans mesurer la performance d'un modèle.
+Une copie de sauvegarde H restaurée hors dépôt passe le même contrôle.
+
+Pour une émission unique, remplacer le dernier argument par
+`--emit H 0` ou `--emit 7E 0`, indice privé de 0 à 31. Envoyer seulement
+les octets résultants dans une session neuve, sans outil, historique,
+système de fichiers, autres cas ou retour de score. La commande
+`--grade H 0` lit une réponse sur son entrée standard, après clôture de la
+session. La correspondance privée des indices avec les cas suit l'ordre
+des répertoires triés puis l'ordre des questions, sans constituer un ordre
+d'exécution. Ne jamais exposer cet outil ou le paquet à un candidat.
+
+La séparation des données et des commandes ne garantit pas l'isolation
+du service distant. Les deux strates diffèrent aussi par leurs consignes
+d'origine. Aucun envoi à un fournisseur. La CI teste seulement le schéma
+et des données fictives. Les paquets privés doivent être conservés séparément
+du dépôt et des journaux publics. Aucun stockage externe durable vérifié.
+Les bras ciblés et RTLPrep restent à qualifier à l'aveugle, avec les mêmes
+stimuli et contraintes de citation. Les modèles, l'ordre équilibré, le coût
+et les plafonds devront être figés avant le premier essai réel.
+
+## #520 · O8-H5 — Isoler les messages et rejouer le barème à blanc
+
+Base #519 19576dd91b1b196b01e478711520d57a7f87d8b3. 64 messages RTL brut distincts, 64 corrigés reconnus et 128 contrôles de réponses absentes ou invalides. Rejeu local après restauration de la sauvegarde privée H. Aucun score modèle. Aucun cas privé dans les archives Actions.
+
+Validation locale, actionlint et pytest (4779 passed, 10 skipped in 19.01s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Geler les bras, les coûts, les modèles et les conditions d’isolation avant toute inférence.
