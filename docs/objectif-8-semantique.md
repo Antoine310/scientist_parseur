@@ -85,3 +85,11 @@ Base #510 cbb7674ca4a3fd117910c9f12d78997ce31832ba. Deux processus synchrones, t
 Validation locale, actionlint et pytest (4767 passed, 10 skipped in 20.72s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
 
 Suite prévue — Vérifier la partition binaire et les priorités locales.
+
+## #512 · O8-G28 — Vérifier la partition des gardes et les priorités locales
+
+Base #511 3856273a14882c5050aa13b60bccddbc4d259b76. Quatre combinaisons de capture et deux de publication. Les deux écritures simultanément activées dans la capture sont ordonnées aux lignes 3 et 4. Le cas vide reste explicite.
+
+Validation locale, actionlint et pytest (4770 passed, 10 skipped in 20.06s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Composer les deux registres sur un front et vérifier le domaine binaire.
