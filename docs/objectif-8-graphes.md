@@ -91,3 +91,31 @@ Base #479 bd750f12b7b39d1cd0a4f1306dc889a0f37a1142. Par profil, 53 nœuds et 114
 Validation locale, actionlint et pytest (4696 passed, 10 skipped in 15.17s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
 
 Suite prévue — Comparer les faits, les sites et les occurrences avec les deux oracles.
+
+### F10 · Unités comparables
+
+Le comparateur ne consulte pas les réponses du benchmark de parents.
+Il lit les déclarations, les instances et les arcs des deux exports.
+Dans facts.json, scores est orienté observation vers oracle. Dans overlap,
+missing signifie présent uniquement chez hdl-kgraph, added uniquement
+dans la projection RTLPrep. Les ensembles de ports sont identifiés par
+type de module, nom et direction. Ils ne qualifient ni largeur ni signe.
+Les occurrences RTLPrep sont comparées à part avec leurs chemins complets.
+
+| TAG | Modules communs | Ports orientés communs | Sites communs | Site syntaxique supplémentaire |
+|---|---:|---:|---:|---|
+| 0 | 7 | 14 | 11 | selector.chosen vers marker |
+| 1 | 8 | 16 | 11 | selector.pass vers bypass |
+
+Le type marker et ses deux ports demeurent dans la vue syntaxique sous
+TAG=0. Sous TAG=1, bypass reste actif via fabric.fixed_path. Dans chaque
+profil les 14 chemins RTLPrep concordent avec F4. Un écart prévisible de
+périmètre ne doit pas être compté comme erreur du moteur.
+
+## #481 · O8-F10 — Comparer déclarations et sites aux deux oracles F4
+
+Base #480 322719d78d766546bbb1ee7d319ec12a0def3adc. Chaque profil partage 11 sites, avec 14 puis 16 ports orientés communs. Les deux sites de selector distinguent les périmètres. Les 14 chemins RTLPrep de chaque profil concordent avec la référence indépendante.
+
+Validation locale, actionlint et pytest (4698 passed, 10 skipped in 16.91s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Qualifier les liaisons, sélections et paramètres avec des tests de mutation.
