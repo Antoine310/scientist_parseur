@@ -1514,6 +1514,7 @@ jobs:
           timeout 180 python -m scripts.paired_cpu reports upstream_cv32e40p_hierarchy upstream_cva6_core --audit "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/cpu.json
           timeout 60 python -m pytest -q tests/test_rtl_blocks.py
           timeout 60 python -m scripts.rtl_blocks "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/blocks.json
+          timeout 90 python -m scripts.cpu_blocks reports upstream_cv32e40p_hierarchy upstream_cva6_core --audit "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/cpu-blocks.json
       - name: Archive representation checks
         uses: actions/upload-artifact@v4
         with:

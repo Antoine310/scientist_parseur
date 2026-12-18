@@ -209,6 +209,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | G11 · [Apparier les cinq messages sur deux configurations du banc](objectif-8-contrastes.md) | #495 | Transférer sur CPU et tester le barème sans modèle. |
 | G12 · [Préparer les six consultations CPU et leur notation isolée](objectif-8-contrastes.md) | #496 | Conserver R1 et comparer séparément des extraits RTL par blocs avant tout essai à budget égal. |
 | G13 · [Sélectionner les instanciations par lexèmes sur le banc](objectif-8-blocs.md) | #497 | Transférer le témoin syntaxique aux deux CPU. |
+| G14 · [Transférer la sélection de blocs aux deux CPU épinglés](objectif-8-blocs.md) | #498 | Vérifier les citations et réconcilier les budgets appariés. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à
