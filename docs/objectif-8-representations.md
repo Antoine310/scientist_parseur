@@ -68,3 +68,11 @@ Base #487 a9c019002ced36b2d171cf28c0d93613eb55f476. R6 conserve une relation par
 Validation locale, actionlint et pytest (4711 passed, 10 skipped in 17.23s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
 
 Suite prévue — Vérifier la réversibilité et les oracles du banc.
+
+## #489 · O8-G5 — Contre-lire les six vues et vérifier les connexions attendues
+
+Base #488 65ba1f282b638c7afb4520cf4eed3c861f09e298. 52 occurrences restituées dans chacune des six vues, 22 faits distincts par profil après projection sur les sites source. Contrôle des expressions et chemins par oracles manuels, extraits vérifiés sur les fichiers épinglés. La réversibilité ne démontre aucune équivalence HDL globale.
+
+Validation locale, actionlint et pytest (4718 passed, 10 skipped in 17.59s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Mesurer séparément le coût et la livraison sous plafond.

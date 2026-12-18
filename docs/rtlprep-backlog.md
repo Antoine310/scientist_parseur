@@ -1435,3 +1435,4 @@ Les identifiants ci-dessous complètent les dettes historiques.
 - #486 [Restituer les indices et factoriser les valeurs par colonne](objectif-8-representations.md) — Comparer table et texte structuré.
 - #487 [Isoler le coût des libellés en table et en texte structuré](objectif-8-representations.md) — Introduire relations et extraits mutualisés.
 - #488 [Comparer relations hiérarchiques et résumé avec extraits RTL](objectif-8-representations.md) — Vérifier la réversibilité et les oracles du banc.
+- #489 [Contre-lire les six vues et vérifier les connexions attendues](objectif-8-representations.md) — Mesurer séparément le coût et la livraison sous plafond.

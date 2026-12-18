@@ -50,3 +50,27 @@ def test_relation_is_not_flow():
     hybrid = json.loads(render(doc, "R9"))
     assert hybrid["summary"] == {"instances": 1, "ports": 2, "refused": 1}
     assert hybrid["rtl"] == [ROW["excerpt"]]
+
+
+@pytest.mark.parametrize("mode", ["R2", "R3", "R4", "R5", "R6", "R9"])
+def test_verify(mode):
+    from rtlprep.port_reader import verify
+    from rtlprep.representation import digest
+
+    doc = project("p", [ROW, dict(ROW, port="z", signal=None, refusal="open")])
+    wire = render(doc, mode)
+    assert verify(mode, wire, digest(doc)) == doc
+    with pytest.raises(ValueError):
+        verify(mode, wire.replace(b'"open"', b'"missing"'), digest(doc))
+    with pytest.raises(ValueError):
+        verify(mode, wire, digest(dict(doc, scope="other")))
+
+
+def test_refuse_negative_and_summary():
+    from rtlprep.port_reader import verify
+    from rtlprep.representation import digest
+
+    doc = project("p", [ROW])
+    for mode, old, new in [("R9", b'"ports":1', b'"ports":2'), ("R6", b'[[0,', b'[[-2,')]:
+        with pytest.raises(ValueError):
+            verify(mode, render(doc, mode).replace(old, new), digest(doc))
