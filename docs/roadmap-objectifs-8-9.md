@@ -186,6 +186,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | F3 · [Figer le corpus commun de recherche structurelle](objectif-8-parents.md) | #474 | Figer les deux oracles et vérifier les instances actives indépendamment. |
 | F4 · [Figer les parents syntaxiques et les hiérarchies actives](objectif-8-parents.md) | #475 | Construire les deux témoins textuels et compter les tokens. |
 | F5 · [Comparer la livraison du RTL complet et du contexte lexical](objectif-8-parents.md) | #476 | Exécuter les deux index sur les mêmes octets et conserver leurs réponses. |
+| F6 · [Interroger les deux moteurs sur les mêmes profils](objectif-8-parents.md) | #477 | Compter omissions, ajouts, coûts natifs et projections sur trois constructions. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à

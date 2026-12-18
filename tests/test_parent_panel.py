@@ -64,3 +64,23 @@ def test_raw_context_has_no_predicted_parents():
     assert all("parents" not in r["raw"] for r in answers.values())
     assert answers["marker"]["lexical"]["parents"] == ["selector", "status_bank"]
     assert answers["fabric"]["lexical"]["parents"] == []
+
+
+def test_reject_incomplete_or_unqualified_results():
+    from scripts.parent_engines import project
+    row = dict(offset=0, total=1, count=1, truncated=False, items=[dict(qualified_name="a.b")])
+    assert project("kgraph", row) == ["a"]
+    for change in (dict(truncated=True), dict(items=[]), dict(items=[dict(qualified_name="b")])):
+        with pytest.raises(ValueError):
+            project("kgraph", dict(row, **change))
+    with pytest.raises(ValueError):
+        project("rtlprep", dict(next_offset=1))
+
+
+def test_path_variation_never_masks_site_drift():
+    from scripts.parent_engines import stable
+    original = {"q": dict(snapshot_sha256="one", items=[dict(line=1)])}
+    moved = {"q": dict(snapshot_sha256="two", items=[dict(line=1)])}
+    assert stable(original) == stable(moved)
+    moved["q"]["items"][0]["line"] = 2
+    assert stable(original) != stable(moved)

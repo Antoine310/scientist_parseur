@@ -1423,3 +1423,4 @@ Les identifiants ci-dessous complètent les dettes historiques.
 - #474 [Figer le corpus commun de recherche structurelle](objectif-8-parents.md) — Figer les deux oracles et vérifier les instances actives indépendamment.
 - #475 [Figer les parents syntaxiques et les hiérarchies actives](objectif-8-parents.md) — Construire les deux témoins textuels et compter les tokens.
 - #476 [Comparer la livraison du RTL complet et du contexte lexical](objectif-8-parents.md) — Exécuter les deux index sur les mêmes octets et conserver leurs réponses.
+- #477 [Interroger les deux moteurs sur les mêmes profils](objectif-8-parents.md) — Compter omissions, ajouts, coûts natifs et projections sur trois constructions.
