@@ -119,3 +119,30 @@ Base #480 322719d78d766546bbb1ee7d319ec12a0def3adc. Chaque profil partage 11 sit
 Validation locale, actionlint et pytest (4698 passed, 10 skipped in 16.91s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
 
 Suite prévue — Qualifier les liaisons, sélections et paramètres avec des tests de mutation.
+
+### F11 · Où sont les indices ?
+
+Le fichier bindings.json conserve le chemin, le type parent, le nom
+local, le type cible, le port, la base et la sélection rejointe. Pour
+fabric.a.q, l'arc principal vise fabric.q. La sélection statique de la
+ligne 2 de fabric.sv indique le bit 0. Le connecteur tiers stocke
+directement q[0] dans expr_text. Le même phénomène concerne six sorties.
+
+La jointure locale impose une écriture et une sélection uniques par
+fichier, ligne et signal, et vérifie le contexte et le site F4. Un index
+manquant reste un écart. Cette règle est limitée au banc à un site par
+ligne. Pour le transfert, exiger une identité d'occurrence vérifiée et
+traiter explicitement concaténations et index dynamiques. RQ1-LOC-01 reste
+applicable. Les six écarts sont des bases moins précises, pas six fils
+supplémentaires. Les 26 occurrences sont conservées avant projection
+sur 22 liaisons par site. Les 2 liaisons du site inactif restent visibles
+dans la vue syntaxique. Les textes TAG et 1 de parameterizes ne prouvent
+pas les valeurs élaborées.
+
+## #482 · O8-F11 — Localiser les écarts de précision des liaisons de ports
+
+Base #481 33a453bc1be427935789ed91fbf4a2a1bb88e269. 16/22 liaisons actives exactes par profil avec les arcs seuls et 22/22 après jointure des sélections, 24/24 liaisons syntaxiques côté tiers. La jointure est limitée aux sites non ambigus du banc. Valeurs effectives à qualifier séparément.
+
+Validation locale, actionlint et pytest (4701 passed, 10 skipped in 16.78s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Identifier les mécanismes distincts de HDLxGraph par inspection statique.

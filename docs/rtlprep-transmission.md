@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #482 · O8-F11 — Localiser les écarts de précision des liaisons de ports
+
+Base #481 33a453bc1be427935789ed91fbf4a2a1bb88e269. 16/22 liaisons actives exactes par profil avec les arcs seuls et 22/22 après jointure des sélections, 24/24 liaisons syntaxiques côté tiers. La jointure est limitée aux sites non ambigus du banc. Valeurs effectives à qualifier séparément.
+
+Validation locale, actionlint et pytest (4701 passed, 10 skipped in 16.78s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Identifier les mécanismes distincts de HDLxGraph par inspection statique.
+
+
 ## #481 · O8-F10 — Comparer déclarations et sites aux deux oracles F4
 
 Base #480 322719d78d766546bbb1ee7d319ec12a0def3adc. Chaque profil partage 11 sites, avec 14 puis 16 ports orientés communs. Les deux sites de selector distinguent les périmètres. Les 14 chemins RTLPrep de chaque profil concordent avec la référence indépendante.
