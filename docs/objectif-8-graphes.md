@@ -178,3 +178,53 @@ Base #482 45c85057e0953e56c1b30ae483f70fe05d9e24c8. Inspection statique de neuf 
 Validation locale, actionlint et pytest (4702 passed, 10 skipped in 18.48s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
 
 Suite prévue — Consolider la matrice des connaissances et prioriser les mécanismes transférables.
+
+### F13 · Matrice de décision
+
+Mesures du panel F4. Les termes « observé » et « non évalué » sont relatifs
+aux vues exportées. HDLxGraph est traité à part en F12. Les nombres par
+profil ne sont pas des taux de couverture du code RTL.
+
+| Information | RTLPrep | hdl-kgraph | Conséquence pour la livraison |
+|---|---|---|---|
+| Hiérarchie | 14 chemins avec racine, 11 sites actifs | 12 sites syntaxiques | Séparer configuration et présence textuelle |
+| Ports | 14 puis 16 déclarations orientées par type actif | 16 par type déclaré | Ne pas supprimer la branche inactive de la source |
+| Signal mid | fabric.a.mid et fabric.b.mid | pair_lane.mid | Conserver identité de déclaration et chemins |
+| Liaisons | 16/22 précises sans sélection, 22/22 après jointure | 24/24 textes sur les sites syntaxiques | Livrer directement base, sélection et provenance |
+| Substitutions | FLIP référencé dans six expressions, valeur à qualifier | Deux expressions de surcharge nommées | Exposer séparément texte, forme, conversion et valeur |
+| Flux | 8 arcs data et 8 expressions par profil | 3 processus continus avec lectures et écritures | Même paire d'extrémités possible pour trois opérations différentes |
+| Macro | Instance active, ligne 3, colonne inconnue | Définition et usage explicites de PLACE_UNIT | Relier site développé et origine sans inventer la colonne |
+| Gardes et temps | Branches de génération uniquement | Branches syntaxiques | Aucun verdict sur reset, priorité, horloges ou CDC |
+| Recherche et coût | Réponses riches, coûts F7 | Réponses plus compactes sur F7 | Comparer aussi les projections à contenu égal |
+
+La vérification de matrix.json relit les extrémités et les expressions.
+Pour bit_cell, le XOR avec référence FLIP, pour bypass l'identité et pour
+marker l'inversion partagent la structure locale d vers q. Les arcs reads
+et drives observés ne permettent pas seuls de choisir l'opération.
+Compter séparément les arcs dérivés de connects. Aucun résultat de preuve,
+de simulation de comportement ou d'évaluation d'agent dans ce lot.
+
+### Reprise du lot différé
+
+1. **Priorité immédiate, vue compacte.** Restituer parents et instances
+   avec une référence d'instantané ouvrable, coordonnées partielles,
+   refus et distinction entre relation syntaxique et active. Mesurer
+   le surcoût des références face aux témoins F7.
+2. **Lecteur indépendant.** Vérifier les doublons, les scopes generate,
+   les coordonnées absentes et les refus interprofils. Pour les liaisons,
+   préserver la sélection, la référence d'expression et le motif d'inconnu.
+3. **Transfert.** CV32E40P puis CVA6 RV64 épinglés, inventaire indépendant
+   des sites et des chemins, puis bilan commun des pertes et des coûts.
+   Ne pas étendre sans contrôle la jointure par ligne de F11.
+4. **Dettes maintenues.** Banc cadencé, macros imbriquées, preuves et
+   observations consultables, cache et incrémentalité, classement lexical
+   contre recherche structurée, comparaison externe et réserve H. Aucun
+   changement des dénominateurs historiques ni décision anticipée RQ4.
+
+## #484 · O8-F13 — Consolider la matrice des connaissances et le plan de transfert
+
+Base #483 d845bb9136ab07fcd1e00ea99ef6c191c150bdfe. Contrôle des 8 expressions actives et des 3 processus syntaxiques par profil. Les extrémités seules ne distinguent pas identité, inversion et XOR. Les domaines temporels, CDC et performances LLM restent hors mesure.
+
+Validation locale, actionlint et pytest (4703 passed, 10 skipped in 17.07s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Retour à la vue compacte avec provenance, lecteur indépendant puis transfert CV32E40P et CVA6.

@@ -100,3 +100,16 @@ def test_static_map_refuses_dynamic_defaults_and_overloads():
     for invalid in [doc+doc, b"def search(depth=compute()): pass", b"pass"]:
         with pytest.raises(ValueError):
             functions(invalid, {"search"})
+
+
+def test_data_edge_alone_cannot_decide_operator():
+    from scripts.graph_matrix import expression_kind
+    signal = dict(kind="signal", path="m.d")
+    invert = dict(kind="unary", operand=signal, operator="BitwiseNot")
+    xor = dict(kind="binary", left=signal, operator="BinaryXor", right=dict(
+        kind="conversion", operand=dict(kind="constant_reference", name="FLIP")))
+    assert [expression_kind(e, "m") for e in (signal, invert, xor)] == ["identity", "invert", "xor_flip"]
+    for change in (dict(xor, operator="BinaryOr"), dict(invert, operator="LogicalNot"),
+                   dict(signal, path="foreign.d")):
+        with pytest.raises(ValueError):
+            expression_kind(change, "m")
