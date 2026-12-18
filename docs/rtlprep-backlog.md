@@ -1440,3 +1440,4 @@ Les identifiants ci-dessous complètent les dettes historiques.
 - #491 [Réconcilier les 782 ports et mesurer les vues du CV32E40P](objectif-8-representations.md) — Rejouer le même protocole sur CVA6 RV64.
 - #492 [Mesurer le transfert aux 403 instances de CVA6 RV64](objectif-8-representations.md) — Consolider les contrastes et les limites sans choisir de format par défaut.
 - #493 [Réconcilier coûts, refus et omissions des six vues](objectif-8-representations.md) — Isoler taille et répétition puis comparer les candidats utiles aux sources sur questions indépendantes. RQ4 différée.
+- #494 [Isoler taille et répétition des signaux à schéma constant](objectif-8-contrastes.md) — Préparer les questions appariées et les messages complets.
