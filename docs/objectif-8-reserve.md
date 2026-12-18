@@ -172,3 +172,11 @@ appariées. Les sept conditions n'impliquent pas sept contenus distincts.
 Conserver R1 même si le ciblage se réduit à R0. Aucun gain de modèle
 déduit du volume livré. Les variantes par blocs, MCP et les diagnostics
 CPU restent à étudier en dehors de ce protocole monofichier.
+
+## #521 · O8-H6 — Préparer sept conditions sur la réserve sans exposer les corrigés
+
+Base #520 2c4166ec02c957af9fd168ca71082b8dd6f8d2ed. 448 messages hors ligne sur 64 questions. Aucun refus de construction ni ligne de support manquante. Les quatre vues structurées conservent les lignes et les mêmes métadonnées. Présence des citations requises, sans validation de la réponse du modèle.
+
+Validation locale, actionlint et pytest (4782 passed, 10 skipped in 20.67s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Mesurer construction, rendu et tokens. Chiffrer les scénarios sans appel.

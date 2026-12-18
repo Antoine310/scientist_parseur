@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #521 · O8-H6 — Préparer sept conditions sur la réserve sans exposer les corrigés
+
+Base #520 2c4166ec02c957af9fd168ca71082b8dd6f8d2ed. 448 messages hors ligne sur 64 questions. Aucun refus de construction ni ligne de support manquante. Les quatre vues structurées conservent les lignes et les mêmes métadonnées. Présence des citations requises, sans validation de la réponse du modèle.
+
+Validation locale, actionlint et pytest (4782 passed, 10 skipped in 20.67s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Mesurer construction, rendu et tokens. Chiffrer les scénarios sans appel.
+
+
 ## #520 · O8-H5 — Isoler les messages et rejouer le barème à blanc
 
 Base #519 19576dd91b1b196b01e478711520d57a7f87d8b3. 64 messages RTL brut distincts, 64 corrigés reconnus et 128 contrôles de réponses absentes ou invalides. Rejeu local après restauration de la sauvegarde privée H. Aucun score modèle. Aucun cas privé dans les archives Actions.
