@@ -26,3 +26,18 @@ def test_lexical():
     assert "4 end" in numbered(files, keep, 2)
     assert "4 end" not in numbered(files, keep, 0)
     assert not search(files, "missing")
+
+
+def test_crossing_fails_closed():
+    import pytest
+    from rtlprep.net_context import crossing
+
+    a = dict(parent="t", signal="t.n", instance="t.a", direction="Out",
+             consumer_symbol=["t", 3], writers=[["t.a", 1]])
+    b = dict(parent="t", signal="t.n", instance="t.b", direction="In",
+             producer_symbol=["t", 3])
+    assert crossing(dict(items=[a, b]), "t", "n", "b") == (a, b)
+    for items in ([a], [a, a, b], [a, dict(b, producer_symbol=["t", 4])],
+                  [dict(a, writers=[]), b]):
+        with pytest.raises(ValueError):
+            crossing(dict(items=items), "t", "n", "b")

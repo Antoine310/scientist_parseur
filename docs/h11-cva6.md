@@ -66,3 +66,14 @@ _o. Conserver les homonymes, branches inactives et fichiers supplémentaires
 trouvés. Ce concurrent adapté aux conventions CVA6 peut manquer les
 connexions implicites, écritures multiligne, indices et gardes éloignées.
 A mesure la lecture de fichiers découverts, jamais celle du cœur entier.
+
+## Extraction C et D
+
+rtlprep.net_context croise les symboles élaborés d'une sortie et d'une
+entrée de deux enfants directs. Rejeter ambiguïté, symboles incompatibles
+et écriture non qualifiée. C présente le RTL numéroté des deux liaisons
+sélectionnées et des écritures physiques. D ajoute les relations orientées,
+les branches if avec polarité et les débuts de processus disponibles.
+La numérotation des écritures indique leur position physique et ne prouve
+aucune priorité en général. Pas d'affirmation d'exhaustivité des gardes
+ou d'absence de pilotes hors du sous-graphe.

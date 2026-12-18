@@ -1,5 +1,12 @@
 # RTLPrep — Point de reprise
 
+## #529 · H11 — Relier les deux ports par symbole et livrer les gardes disponibles
+
+Parent b0cb73006a9c5ce3ac5ae75c8c43951460f99167.
+Trois tests réussis. 12 traversées résolues, 3 à 11 lignes en C et 3 à 20 en D. Aucun appel. Suite, contrôle des messages.
+
+CI et audit à suivre dans le certificat GitHub. Sans fusion.
+
 ## #528 · H11 — Retrouver automatiquement fichiers et extraits lexicaux
 
 Parent c69f5d519876baaae3a087a96b12ca4d73e4aec1.
