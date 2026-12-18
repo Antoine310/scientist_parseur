@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #498 · O8-G14 — Transférer la sélection de blocs aux deux CPU épinglés
+
+Base #497 30599ee5fd708a8bab83d2b42d7d2e1439c26dfd. Six messages R1b de 645 à 4 945 tokens. Un bloc candidat pour chaque nom demandé et aucun diagnostic lexical sur les fichiers filtrés. La sélection ignore les chemins parents et ne démontre pas une dépendance fonctionnelle.
+
+Validation locale, actionlint et pytest (4748 passed, 10 skipped in 16.87s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Vérifier les citations et réconcilier les budgets appariés.
+
+
 ## #497 · O8-G13 — Sélectionner les instanciations par lexèmes sur le banc
 
 Base #496 af1209c12d94cc98c262416c83382302eecd8d8b. Huit consultations de 95 à 152 tokens sur quatre questions répétées. R1b conserve les lignes physiques et les homonymes sans utiliser les ports ni résoudre les chemins. Première exécution locale bloquée par un PYTHONPATH incomplet puis réussie avec pyslang 12.1.0.

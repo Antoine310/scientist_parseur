@@ -31,3 +31,30 @@ Base #496 af1209c12d94cc98c262416c83382302eecd8d8b. Huit consultations de 95 à 
 Validation locale, actionlint et pytest (4747 passed, 10 skipped in 17.56s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
 
 Suite prévue — Transférer le témoin syntaxique aux deux CPU.
+
+## Reproduction du témoin CPU
+
+Depuis les rapports et racines du workflow cva6-compressed-decoder,
+utiliser le bloc Compare experimental port representations offline.
+Pour produire un message isolé sans son corrigé, employer par exemple
+
+```sh
+python -m scripts.cpu_blocks reports upstream_cv32e40p_hierarchy upstream_cva6_core --emit cva6-rv64 mixed > message.txt
+```
+
+Le script consulte uniquement les empreintes des fichiers dans le reçu
+rq-nba-decisions. Il lit le RTL épinglé, applique le filtre lexical R1,
+puis cherche une suite de lexèmes type, paramètres facultatifs, instance,
+liste parenthésée et point-virgule. Les lignes sont numérotées comme en R1.
+Le filtrage par dernier nom peut retenir du code inactif ou des homonymes.
+Une ligne peut contenir du texte adjacent. Ni expansion de macros, ni
+résolution des tableaux ou des déclarations multiples. Les diagnostics
+lexicaux sont conservés. Une liste vide signifie une recherche infructueuse.
+
+## #498 · O8-G14 — Transférer la sélection de blocs aux deux CPU épinglés
+
+Base #497 30599ee5fd708a8bab83d2b42d7d2e1439c26dfd. Six messages R1b de 645 à 4 945 tokens. Un bloc candidat pour chaque nom demandé et aucun diagnostic lexical sur les fichiers filtrés. La sélection ignore les chemins parents et ne démontre pas une dépendance fonctionnelle.
+
+Validation locale, actionlint et pytest (4748 passed, 10 skipped in 16.87s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Vérifier les citations et réconcilier les budgets appariés.

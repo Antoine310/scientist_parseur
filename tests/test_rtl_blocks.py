@@ -25,3 +25,20 @@ def test_missing(text):
 def test_ignore_port_and_parent():
     files = {"f": "m u(.a(a),.b(b));"}
     assert retrieve(files, [["a.u", "a"]]) == retrieve(files, [["b.u", "b"]])
+
+
+def test_manifest_only(tmp_path):
+    import hashlib
+    import json
+    from scripts.cpu_blocks import read_files
+
+    directory = tmp_path / "rq-nba-decisions"
+    directory.mkdir()
+    raw = b"module top; m u(); endmodule"
+    (tmp_path/"f.sv").write_bytes(raw)
+    manifest = {"checksums": {"f.sv": hashlib.sha256(raw).hexdigest()}}
+    (directory/"test.json").write_text(json.dumps(manifest))
+    assert read_files(tmp_path, "test", tmp_path) == {"f.sv": raw.decode()}
+    (tmp_path/"f.sv").write_bytes(raw+b" ")
+    with pytest.raises(ValueError):
+        read_files(tmp_path, "test", tmp_path)
