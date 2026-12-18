@@ -62,3 +62,70 @@ Base #503 9d22755a577d8f1080c363607536f117c83def45. 60 messages. R1b contient le
 Validation locale, actionlint et pytest (4760 passed, 10 skipped in 18.99s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
 
 Suite prévue — Préparer les appels isolés et le barème hors ligne.
+
+## Bilan pilote public
+
+Sur les six lectures directes CPU de #496, les entrées totalisent 919 tokens
+pour le RTL limité aux en-têtes et connexions nommées (R1c), 2493 pour le
+JSON R2 restreint, 2799 pour R3 et 2337 pour la table R4. Les 13 cibles sont
+retrouvées. Le banc compte 16 cibles avec répétitions, dont certaines
+partagent une ligne complète. R1c y reste à 970 tokens comme R1b.
+
+Pour les parcours, le chemin hiérarchique, le port initial et la profondeur
+sont publics. Les intermédiaires sont recherchés. R1b reprend les blocs des
+noms du chemin. R1c suit les raccordements nommés simples sur une seule
+ligne, arrête la recherche sur ambiguïté ou nom manquant et conserve le
+préfixe. R2, R3 et R4 fournissent les ports des instances du chemin.
+Le suffixe p indique une sélection préalable par continuité des symboles
+élaborés. Le moteur réalise donc une partie de la tâche en amont. Il faut
+mesurer ce travail avant de conclure sur l'efficacité globale.
+
+| Parcours | R1b | R1c | R2p | R3p | R4p |
+|---|---:|---:|---:|---:|---:|
+| CV32 opérande | 2274 | 221 | 567 | 618 | 527 |
+| CV32 reset | 2427 | 213 | 553 | 601 | 513 |
+| CV32 décodeur | 4701 | 168 | 442 | 501 | 422 |
+| CVA6 branche | 2781 | 149 | 388 | 448 | 363 |
+| CVA6 tampon | 2687 | 147 | 389 | 449 | 363 |
+| CVA6 FPU | 3147 | 130 incomplet | 510 | 554 | 461 |
+| Cinq cas complets communs | 14870 | 898 | 2339 | 2617 | 2188 |
+
+Les six messages de chaque condition p passent à 2048 tokens. Les six R1c
+passent aussi mais le chemin FPU s'interrompt sur fpu_gen. R1b contient
+les 15 lignes avec répétitions et passe à 8192. Les cinq autres conditions
+R0, R1, R2, R3, R4 dépassent les deux budgets. Aucun résultat de modèle.
+L'apport possible de l'élaboration sur la FPU reste à opposer à un sélecteur
+syntaxique capable de traiter les scopes generate. Aucune supériorité
+générale établie. Les lectures physiques de référence ont été transcrites
+après exploration des reçus. Ces données ne sont pas une réserve aveugle.
+
+## Utilisation sans réseau
+
+Reprendre les rapports du workflow cva6-compressed-decoder. Les six reçus
+requested, named, routes, controls, route-cost et pilot-plan sont archivés
+en JSON dans rtlprep-rq-o8-views. Le plan vérifie 60 empreintes et effectue
+une rotation déterministe des conditions, sans équilibrage complet. Le
+champ missing_anchor signale les lignes manquantes contrôlées dans les
+extraits RTL. Les vues dérivées sont vérifiées par décodage et comparaison
+aux enregistrements sources. Chaque message doit être isolé sans corrigé,
+dépôt, plan ou conversations annexes.
+
+```sh
+python -m scripts.route_pilot reports upstream_cv32e40p_hierarchy upstream_cva6_core --emit operand R4p > message.txt
+python -m scripts.route_pilot reports upstream_cv32e40p_hierarchy upstream_cva6_core --score operand < reponse.json
+```
+
+Noter chaque étape dans l'ordre et la réussite du parcours entier. Conserver
+les abstentions, citations inexactes, invalides, dépassements et résultats
+nuls. Avant toute inférence, prévoir une réserve indépendante, le prix de la
+construction et de la recherche, l'équilibrage des ordres et les mesures de
+latence et de tokens réels (entrée, sortie, raisonnement sans double compte).
+Ne jamais assimiler une sélection complète à une réponse correcte.
+
+## #505 · O8-G21 — Préparer les messages isolés et la notation des parcours
+
+Base #504 eb202b6128542d562dea668cc5be74660fed9517. 60 messages rejoués par empreinte. Les cinq parcours communs complets totalisent 898 tokens en R1c et 2 188 en R4p. Le sixième reste incomplet en R1c. Notation testée sur des réponses de contrôle uniquement.
+
+Validation locale, actionlint et pytest (4761 passed, 10 skipped in 22.98s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Qualifier la résolution syntaxique des portées generate, préparer une réserve indépendante et comptabiliser la recherche.
