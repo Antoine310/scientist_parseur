@@ -1,5 +1,12 @@
 # RTLPrep — Point de reprise
 
+## H14 — Comparer le JSON natif sans filtre au RTL complet des trois fichiers CVA6
+[Contrôle hors ligne](h14-cva6.md) sur #540, parent 376cffe9ac49f12565d82a33490025695351c4f3.
+Entrées cl100k_base A 289 440, E 525 348 (+81,50 %). 26/36 intersections
+directes avec le barème. 8 tests ciblés réussis, deux manifestes reproduits.
+Pas d'exécution EDA, de génération, de dépense ni de fusion.
+Prochaine étape, mesurer la redondance à contenu constant.
+
 ## #540 · H13 — Publier 48 explications et noter les 144 faits sur CVA6
 
 Parent d06f9e8768145a61e870ee4dfddb90be61b98758.

@@ -1,5 +1,7 @@
 # RTLPrep — Objectifs 8 et 9
 
+H14 · [Contrôle sans filtre](h14-cva6.md). Surcoût JSON de 81,50 %. Isoler la sérialisation à faits constants avant toute décision de routage. Qualité LLM ouverte.
+
 **O8-H9** · [Vérification du journal et des limites](objectif-8-reserve.md).
 
 **O8-H6–H8** · [Représentations, coûts et répétition hors ligne](objectif-8-reserve.md).

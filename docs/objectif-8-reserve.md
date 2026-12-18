@@ -1,5 +1,7 @@
 # O8-H — Corpus et contrôle de séparation
 
+H14 · [Contrôle sans filtre](h14-cva6.md). Surcoût JSON de 81,50 %. Isoler la sérialisation à faits constants avant toute décision de routage. Qualité LLM ouverte.
+
 ## Préenregistrement avant création du complément
 
 Moteur et pilotes figés à #515, 7ebff32710c234023c9378ed1a28a1d74548ac3d.
