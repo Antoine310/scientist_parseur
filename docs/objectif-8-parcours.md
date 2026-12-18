@@ -30,3 +30,11 @@ Base #499 9dda6f3cefb70cecb85bf9c01ab8d24f48987b8d. 42 messages sur 14 consultat
 Validation locale, actionlint et pytest (4756 passed, 10 skipped in 21.30s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
 
 Suite prévue — Comparer au RTL filtré sur les mêmes noms.
+
+## #501 · O8-G17 — Comparer les lignes RTL et les vues sur les seuls ports nommés
+
+Base #500 83e2eb9573af96e4b29eaf2cacefb61871f32494. Les 29 cibles ont une ligne dans la sélection R1c. Sur CPU les messages totalisent 919 tokens en R1c contre 2 337 en R4. Les lignes adjacentes et les attributs de type diffèrent. Aucune conclusion sur la qualité des réponses.
+
+Validation locale, actionlint et pytest (4757 passed, 10 skipped in 18.94s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Passer de la lecture directe à la remontée entre fichiers.
