@@ -74,3 +74,16 @@ def test_refuse_negative_and_summary():
     for mode, old, new in [("R9", b'"ports":1', b'"ports":2'), ("R6", b'[[0,', b'[[-2,')]:
         with pytest.raises(ValueError):
             verify(mode, render(doc, mode).replace(old, new), digest(doc))
+
+
+def test_budget_and_refusal():
+    from scripts.price_port_views import measure
+
+    class Bytes:
+        encode_ordinary = staticmethod(str.encode)
+
+    doc = project("p", [ROW, dict(ROW, port="a", signal=None, refusal="open")])
+    limit = len(render(project("p", doc["records"][:1]), "R2"))
+    priced = measure(Bytes(), doc, "R2", limit)
+    assert priced["delivered"] == priced["omitted"] == priced["refused"] == 1
+    assert measure(Bytes(), doc, "R2", limit-1)["sent"] is None

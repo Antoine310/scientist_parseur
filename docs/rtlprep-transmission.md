@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #490 · O8-G6 — Mesurer hors ligne les contextes par instance à budget égal
+
+Base #489 0c9535ad96ad8c747969f7ef198b9060206f6062. 26 consultations, toutes livrent les 52 ports sous 2 048 tokens par instance. R4 totalise 4 672 tokens contre 4 946 en R2 et 5 095 en R3. La compression par colonnes coûte donc davantage sur ce petit banc. R0 complet et R1 lexical par module sont des témoins distincts. Aucune mesure de réponse LLM.
+
+Validation locale, actionlint et pytest (4719 passed, 10 skipped in 15.70s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Transférer sur les 782 ports du CV32E40P.
+
+
 ## #489 · O8-G5 — Contre-lire les six vues et vérifier les connexions attendues
 
 Base #488 65ba1f282b638c7afb4520cf4eed3c861f09e298. 52 occurrences restituées dans chacune des six vues, 22 faits distincts par profil après projection sur les sites source. Contrôle des expressions et chemins par oracles manuels, extraits vérifiés sur les fichiers épinglés. La réversibilité ne démontre aucune équivalence HDL globale.
