@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #515 · O8-G31 — Qualifier les effets immédiats et différés à état fixé
+
+Base #514 2734acc1e0ea1b702f2759480ec9b89ee7665257. 262 144 paires sur huit bits. Pour chaque bit de donnée le registre de sortie change sur zéro paire au front courant et 8 192 sur 32 768 au front de lecture composé. Domaine binaire du banc relay uniquement.
+
+Validation locale, actionlint et pytest (4773 passed, 10 skipped in 17.63s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Constituer la réserve indépendante et mesurer les coûts complets avant inférence.
+
+
 ## #514 · O8-G30 — Confronter les 65 536 transitions au RTL simulé
 
 Base #513 6ee10552e261fe12a153b93703328938184662d0. Verilator 5.040, deux fronts de préparation contrôlés puis un front testé par cas. Les 196 608 valeurs observées concordent avec le modèle et la table. Banc binaire sans X/Z, aucune induction ni preuve CPU.

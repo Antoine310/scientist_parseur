@@ -123,3 +123,16 @@ def test_trace_rejections():
                        ("OBS 0 0 1 0", "incomplete")]:
         with pytest.raises(ValueError, match=error):
             check([raw], reference)
+
+
+def test_interventions_fix_other_bits():
+    from rtlprep.paired_effects import paired_effects
+
+    table = [(i & 1, (i >> 2) & 1) for i in range(8)]
+    result = paired_effects(table, ["x", "y"])
+    assert result["x"] == dict(pairs=4, changed=[4, 0], first=[[0, 1], None])
+    assert result["y"]["changed"] == [0, 0]
+    with pytest.raises(ValueError):
+        paired_effects(table[:-1], ["x"])
+    with pytest.raises(ValueError):
+        paired_effects(table, ["x", "x"])

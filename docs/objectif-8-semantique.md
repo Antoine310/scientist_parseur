@@ -109,3 +109,56 @@ Base #513 6ee10552e261fe12a153b93703328938184662d0. Verilator 5.040, deux fronts
 Validation locale, actionlint et pytest (4772 passed, 10 skipped in 20.44s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
 
 Suite prévue — Comparer les interventions unitaires immédiates et différées.
+
+## Résultats et reprise
+
+Le témoin R1d ajoute à R1c une vérification des blocs nommés englobants
+et livre leurs en-têtes. Sur le chemin public de la FPU, les deux noms
+fpu_gen concordent avec les blocs aux lignes 48 et 458. Les lignes de
+raccordement 551, 476 et 1008 sont retrouvées pour 215 tokens. Sur les
+cinq autres cas le message est inchangé. Le chemin complet reste donné.
+Ni évaluation générale des expressions generate ni résolution de macros
+ou de tableaux par ce témoin. La qualification des valeurs intégrales
+par pyslang porte sur deux petits ensembles de sources de confiance
+fermés et sans diagnostic. Les valeurs sont effectives par instance,
+les coordonnées référencent les déclarations. Aucun calcul de la chaîne
+de substitution ni récupération générale des paramètres de type.
+
+Pour relay, les indices de la trace sont les mots binaires de 16 bits
+u précédent, résultat précédent, data (4 bits chacun), wipe, load, neg,
+fire (du poids fort au poids faible). Chaque entrée livre trois octets
+u, v, résultat après stabilisation. La remise à zéro gagne sur le
+chargement simultané. La publication sur ce front dépend de la capture
+précédente. Le second front est une composition de lignes observées,
+avec fire seul à 1 et data à 0. Il ne s'agit pas d'une nouvelle trace
+continue. Le banc épinglé contient exactement ces deux registres.
+
+| Bit modifié seul | u | v | résultat | résultat au front de lecture composé |
+|---|---:|---:|---:|---:|
+| fire | 0 | 0 | 30720 | 0 |
+| neg | 0 | 30720 | 14336 | 0 |
+| load | 15360 | 15360 | 0 | 15360 |
+| wipe | 30720 | 30720 | 0 | 30720 |
+| chacun des quatre bits data | 8192 | 8192 | 0 | 8192 |
+
+Chaque ligne correspond à 32768 paires par bit, avec les autres entrées
+et l'état initial constants. Par exemple, changer un bit data ne modifie
+u que pour load actif et wipe inactif, soit un quart des paires. Pour neg,
+le complément et l'incrément coïncident sur 7 et 15. Le résultat ne change
+que pour fire actif et 14 anciennes valeurs sur 16. Ces fréquences portent
+sur le domaine exhaustif uniforme et ne sont pas des probabilités en usage.
+
+Reproduire dans le bloc Compare experimental port representations offline
+du workflow cva6-compressed-decoder. Les reçus scope-* et relay-* sont
+archivés avec les vues historiques. Pour la suite, isoler une réserve
+d'évaluation avec circuits et questions distincts, chiffrer construction,
+consultation et réponses avant toute campagne. Conserver la distinction
+entre consultation, exécution et justification causale.
+
+## #515 · O8-G31 — Qualifier les effets immédiats et différés à état fixé
+
+Base #514 2734acc1e0ea1b702f2759480ec9b89ee7665257. 262 144 paires sur huit bits. Pour chaque bit de donnée le registre de sortie change sur zéro paire au front courant et 8 192 sur 32 768 au front de lecture composé. Domaine binaire du banc relay uniquement.
+
+Validation locale, actionlint et pytest (4773 passed, 10 skipped in 17.63s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Constituer la réserve indépendante et mesurer les coûts complets avant inférence.
