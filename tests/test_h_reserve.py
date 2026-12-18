@@ -33,3 +33,30 @@ def test_receipt_identity(tmp_path, monkeypatch):
     monkeypatch.setattr(h_receipt, "ROOT", tmp_path)
     with pytest.raises(ValueError):
         h_receipt.public()
+
+
+def test_abstention_controls():
+    from scripts.h_score import controls
+
+    outcomes = controls()
+    assert [k for k, v in outcomes.items() if v["exact"]] == ["alternative"]
+    assert outcomes["extra"]["extra"] == outcomes["omitted"]["missing"] == 1
+    assert outcomes["extra"]["justified"] and not outcomes["same"]["justified"]
+    assert outcomes["absent"]["status"] == "missing"
+
+
+def test_terminal_is_not_trace():
+    from scripts.h_score import grade
+
+    def score(raw):
+        return grade(dict(id="t", initial=3, steps=[{}, {}]),
+                     dict(answers=dict(t=dict(trace=[1, 2], support=[1]))), raw, 3)
+
+    raw = b'{"trace":[0,2],"support":[1],"witnesses":[]}'
+    assert score(raw)["terminal"] and not score(raw)["trace"]
+    assert score(raw.replace(b"0,2", b"1,2"))["exact"]
+    for bad in (b"true,2", b"1.0,2", b"2", b"NaN,2"):
+        assert score(raw.replace(b"0,2", bad))["status"] == "invalid"
+    for bad in (b"[0]", b"[4]", b"[1,1]", b"[true]"):
+        assert score(raw.replace(b"[1]", bad))["status"] == "invalid"
+    assert score(raw.replace(b'{', b'{"support":[],', 1))["status"] == "invalid"

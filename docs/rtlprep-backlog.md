@@ -1465,3 +1465,4 @@ Les identifiants ci-dessous complètent les dettes historiques.
 - #516 [Figer le plan des deux strates expérimentales](objectif-8-reserve.md) — Contrôler les paires et les contrastes indépendamment des moteurs.
 - #517 [Vérifier les paires et refuser les collisions entre strates](objectif-8-reserve.md) — Sceller les nouveaux cas et vérifier les tables sur deux simulateurs.
 - #518 [Sceller le complément hiérarchique après double simulation](objectif-8-reserve.md) — Tester la notation sur des témoins publics fictifs.
+- #519 [Noter les traces et les abstentions avec témoins alternatifs](objectif-8-reserve.md) — Auditer hors ligne la préparation de messages isolés.
