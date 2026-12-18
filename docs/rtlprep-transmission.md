@@ -4,6 +4,8 @@
 
 Base #499 9dda6f3cefb70cecb85bf9c01ab8d24f48987b8d. 42 messages sur 14 consultations. Les six entrées CPU totalisent 2 493 tokens en R2, 2 799 en R3 et 2 337 en R4. Les couples sont fournis, aucune recherche de chemin implicite.
 
+Premier envoi 99c5f14949aa30f709e52eb6a9671b9bcca79a6e incomplet (module non indexé, CI 50302465196 non retenue). Module testé ajouté au commit suivant sans changement de contenu.
+
 Validation locale, actionlint et pytest (4756 passed, 10 skipped in 21.30s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
 
 Suite prévue — Comparer au RTL filtré sur les mêmes noms.
