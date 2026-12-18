@@ -1,5 +1,7 @@
 # RTLPrep — Objectifs 8 et 9
 
+**O8-H9** · [Vérification du journal et des limites](objectif-8-reserve.md).
+
 **O8-H6–H8** · [Représentations, coûts et répétition hors ligne](objectif-8-reserve.md).
 
 **O8-H1–H5** · [Réserve expérimentale et barème](objectif-8-reserve.md).
@@ -243,6 +245,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | H6 · [Préparer sept conditions sur la réserve sans exposer les corrigés](objectif-8-reserve.md) | #521 | Mesurer construction, rendu et tokens. Chiffrer les scénarios sans appel. |
 | H7 · [Mesurer les coûts des conditions et isoler les doublons](objectif-8-reserve.md) | #522 | Répéter hors ligne les émissions, la notation et les refus de plafond. |
 | H8 · [Répéter le plan isolé et tester les refus budgétaires](objectif-8-reserve.md) | #523 | Vérifier disponibilité, tarifs, comptage fournisseur, registre de dépense et autorisation avant lancement. |
+| H9 · [Tester le registre et les plafonds avec un transport fictif](objectif-8-reserve.md) | #524 | Valider le comptage et les modèles depuis un environnement privé avant toute génération. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à
