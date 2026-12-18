@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #518 · O8-H3 — Sceller le complément hiérarchique après double simulation
+
+Base #517 bebba9ec6ac9d7a6ce02b960907061c63000a7cb. 8 192 transitions supplémentaires concordent avec les tables figées sous Icarus et Verilator 5.040. Vérification privée des deux paquets et des 16 tables distinctes. La CI publique contrôle le reçu, sans accès aux simulations privées. Même auteur pour le complément et ses oracles.
+
+Validation locale, actionlint et pytest (4776 passed, 10 skipped in 18.77s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Tester la notation sur des témoins publics fictifs.
+
+
 ## #517 · O8-H2 — Vérifier les paires et refuser les collisions entre strates
 
 Base #516 4755872f1d7d5ed2d037b72e47a0db90c6c4b8ec. Six mutations synthétiques rejetées. Les huit tables historiques sont distinctes. Contrôle de la paire de paramètres, des stimuli et des populations sans accès CI aux questions privées.

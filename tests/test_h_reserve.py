@@ -21,3 +21,15 @@ def test_pair_mutations():
     assert len(set(run()["synthetic_rejections"])) == 6
     with pytest.raises(ValueError):
         profile(b"parameter bit MODE = 1'b0"*2)
+
+
+def test_receipt_identity(tmp_path, monkeypatch):
+    from scripts import h_receipt
+
+    assert h_receipt.public()["configurations"] == 8
+    for name in ("plan.json", "receipt.json"):
+        raw = (ROOT/name).read_bytes()
+        (tmp_path/name).write_bytes(raw.replace(b"8192", b"8191"))
+    monkeypatch.setattr(h_receipt, "ROOT", tmp_path)
+    with pytest.raises(ValueError):
+        h_receipt.public()
