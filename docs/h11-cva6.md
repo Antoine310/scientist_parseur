@@ -108,3 +108,92 @@ avec python -m scripts.h11_audit RAPPORTS CVA6 REGISTRES pilot.
 Un registre SQLite par position et comptage Responses préalable, même
 profil que H10 adapté aux plafonds H11. Verrou local, aucun renvoi sur
 doute. L'évaluateur relit les reçus privés et reproduit les agrégats.
+
+## Contre-vérification locale du contrôleur
+
+Après gel et lancement, simulation Verilator 5.040 du module officiel
+controller avec les vrais packages. Le banc reproduit le type de résolution
+de branche. Dans un shell Bash depuis le dépôt, R pointe sur le checkout
+et D sur un répertoire temporaire.
+
+```bash
+verilator --binary --timing -j 4 -Wno-PINMISSING -Wno-fatal \
+  --top-module controller_check --Mdir "$D/obj" \
+  "$R"/core/include/{config_pkg,cv64a6_imafdc_sv39_config_pkg,build_config_pkg,riscv_pkg,ariane_pkg}.sv \
+  "$R/core/controller.sv" benchmarks/h11/controller_check.sv
+"$D/obj/Vcontroller_check"
+```
+
+Résultats conformes aux cinq derniers scénarios pour les sorties du
+contrôleur. Le témoin sans retour redirige et la mauvaise prédiction
+vide IF sans vider EX. Les tests d'arrêt et d'échantillonnage emploient
+force sur fence_active_q et flush_dcache. Aucun constat d'atteignabilité
+ou de propagation dynamique à l'autre instance. Trois WIDTHTRUNC dans
+les packages officiels et un MULTIDRIVEN sur la frontière forcée.
+Les sorties non interrogées restent déconnectées. Aucune modification RTL.
+
+## Mesure Terra, pilote compris
+
+Un passage par message. Mécanisme = identification des ports, fonctionnel =
+mécanisme et valeurs. Conjoint exige en plus les trois citations. Les
+tokens de raisonnement sont inclus dans la sortie. Médiane de génération
+en secondes avec réseau, hors comptage préalable et temporisation.
+
+| Vue | Entrée | Sortie | Dont raisonnement | Total | USD | s | Valeurs | Ports | Fonctionnel | Citations | Conjoint |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| A | 552887 | 756 | 114 | 553643 | 0.556667 | 2.712 | 12 | 12 | 12 | 12 | 12 |
+| B | 7543 | 1998 | 1482 | 9541 | 0.017533 | 3.453 | 9 | 9 | 9 | 9 | 9 |
+| C | 3642 | 2559 | 1987 | 6201 | 0.016437 | 4.495 | 10 | 10 | 10 | 10 | 10 |
+| D | 5187 | 893 | 237 | 6080 | 0.009652 | 2.453 | 11 | 12 | 11 | 12 | 11 |
+
+Tokens totaux par scénario. Astérisque si échec du critère conjoint.
+
+| Net | A | B | C | D |
+|---|---:|---:|---:|---:|
+| flu_ready_ex_id | 35634 | 504 | 458 | 427 |
+| pc_commit | 47372 | 654 | 378 | 396 |
+| lsu_commit_trans_id | 32530 | 518 | 403 | 439 |
+| frm_csr_id_issue_ex | 72811 | 629 | 380 | 423 |
+| mxr_csr_ex | 72810 | 542 | 399 | 448 |
+| debug_mode | 72801 | 961 | 355 | 406 |
+| halt_csr_ctrl | 72924 | 645 | 491 | 420∗ |
+| halt_ctrl | 29348 | 593 | 391 | 474 |
+| flush_tlb_ctrl_ex | 29354 | 819∗ | 569 | 556 |
+| flush_ctrl_ex | 29348 | 1778∗ | 1125∗ | 776 |
+| set_pc_ctrl_pcgen | 29346 | 1107∗ | 605∗ | 786 |
+| dcache_flush_ctrl_cache | 29365 | 791 | 647 | 529 |
+
+### Comparaison et limites
+
+D face à B économise 36,28 % du total des tokens (12/12 paires moins
+volumineuses) et 44,95 % du coût d'inférence agrégé (11/12 paires moins
+chères). Trois gains sur TLB, mauvaise prédiction et priorité du retour.
+B répond {} dans les trois cas. C gagne le TLB et s'abstient sur les deux
+autres. Ces cinq abstentions explicites ne satisfont pas le format de
+réponse complète. Aucun refus fournisseur ni troncature. D perd sur
+halt_csr_ctrl, fournissant deux valeurs [0,1] au lieu de [0] avant le
+front malgré les ports et citations conformes. La mention du front peut
+induire une autre interprétation. Conserver le score fixé avant émission.
+Les huit réussites communes B et D totalisent 5192 contre 3542 tokens,
+0,008084 contre 0,005738 USD. Sous-ensemble descriptif choisi après mesure.
+
+C face à B économise 35,01 % de tokens mais seulement 6,25 % de coût.
+D livre plus d'entrée que C et observe moins de sortie. On ne peut
+attribuer l'effet aux seules gardes ou à une diminution du raisonnement
+interne. Face à A, D économise 98,90 % des tokens et 98,27 % du coût
+avec une perte de score. A répète des fichiers volumineux sans cache.
+Aucun cas ne départage en faveur de RTLPrep face aux fichiers entiers
+sur la qualité. Les 12 problèmes ne constituent pas 12 familles
+indépendantes. Le concurrent B n'optimise ni la recherche des gardes
+lointaines ni la résolution des homonymes. La recherche par nom exact,
+la sélection du récepteur et les stimuli fournis facilitent la tâche.
+Ce protocole n'est pas une reproduction à l'identique de 7T.
+
+Coût API total estimé 0,600289 USD dont 0,038835 de pilote et 0,561454
+pour le solde. Environ 0,68 EUR arrondi par excès à 1,0704 USD/EUR avec
+provision de 20 %. Aucun nouvel essai. Facture et solde non consultés.
+Les sorties ont été contrôlées par relecture du registre et par second
+calcul des usages, des scores et des identités sur les reçus bruts,
+avec les mêmes corrigés. Un seul opérateur. Les rapports publics ne
+remplacent pas les registres privés et la CI ne rejoue pas l'API.
+Pour reproduire la notation, reprendre la commande pilote avec all.
