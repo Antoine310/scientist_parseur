@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #471 · O8-I3 — Estimer le coût amorti sur les préfixes Q6
+
+Base #470 401417b9e336a38db5b10bca89d353d567b67447. Pour six questions, médiane des économies appariées du modèle local de 512,09 ms sur CV32E40P et 915,16 ms sur CVA6. La reconstruction répétée est modélisée à partir des démarrages mesurés. Pas de généralisation aux éditions du RTL.
+
+Validation locale, actionlint et pytest (4678 passed, 10 skipped in 18.15s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Rejouer les témoins externes disponibles de hdl-kgraph hors ligne.
+
+
 ## #470 · O8-I2 — Chronométrer les consultations Q6 à réponses constantes
 
 Base #469 5ec9ceb0cbe4d5cfa07462b4636f9262004f489b. 144 collectes et sérialisations conformes aux empreintes. Médianes locales des six paires premier et second passages, CV32E40P 1,716 et 1,755 ms, CVA6 3,468 et 3,301 ms. Le second passage peut coûter davantage. Pics RSS médians finaux de 46562 et 60076 Kio.

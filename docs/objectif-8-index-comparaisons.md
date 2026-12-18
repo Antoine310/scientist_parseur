@@ -44,3 +44,27 @@ Base #469 5ec9ceb0cbe4d5cfa07462b4636f9262004f489b. 144 collectes et sérialisat
 Validation locale, actionlint et pytest (4677 passed, 10 skipped in 16.30s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
 
 Suite prévue — Estimer séparément le coût amorti sur les préfixes de questions.
+
+| Questions | CV32E40P reconstruit / conservé (ms) | CVA6 reconstruit / conservé (ms) |
+|---|---:|---:|
+| 1 | 108,00 / 108,00 | 171,32 / 171,32 |
+| 2 | 239,93 / 124,05 | 362,20 / 175,58 |
+| 4 | 550,94 / 276,12 | 742,83 / 184,27 |
+| 6 | 790,87 / 278,78 | 1105,03 / 189,86 |
+
+Médianes locales I3 des six rotations. Pour chaque rotation, la colonne
+reconstruite additionne les paires construction et première question
+correspondantes. La colonne conservée additionne une construction et les
+durées du premier passage dans ce processus. Les médianes de différences
+se calculent avant agrégation. Chaque PR refait sa propre série.
+Conserver un index en mémoire pour plusieurs questions du même instantané
+est pertinent ici. Ces coûts ne suffisent pas à justifier une persistance
+sur disque ou une mise à jour incrémentale après édition du RTL.
+
+## #471 · O8-I3 — Estimer le coût amorti sur les préfixes Q6
+
+Base #470 401417b9e336a38db5b10bca89d353d567b67447. Pour six questions, médiane des économies appariées du modèle local de 512,09 ms sur CV32E40P et 915,16 ms sur CVA6. La reconstruction répétée est modélisée à partir des démarrages mesurés. Pas de généralisation aux éditions du RTL.
+
+Validation locale, actionlint et pytest (4678 passed, 10 skipped in 18.15s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Rejouer les témoins externes disponibles de hdl-kgraph hors ligne.
