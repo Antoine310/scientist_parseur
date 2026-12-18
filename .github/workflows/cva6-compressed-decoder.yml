@@ -1472,10 +1472,18 @@ jobs:
           name: rtlprep-rq-o8-parents
           if-no-files-found: error
           path: reports/rq-o8-parents/
+      - uses: actions/checkout@v4
+        with:
+          repository: UMN-ZhaoLab/HDLxGraph
+          ref: f32c6ae1ec3edddb539caa16cd48e4bd085f4d69
+          path: upstream_hdlx
+          persist-credentials: false
       - name: Audit internal graph representations
         run: |
           timeout 60 python -m pytest -q tests/test_graph_inventory.py
           mkdir -p reports/rq-o8-graphs
+          test "$(git -C upstream_hdlx rev-parse HEAD)" = f32c6ae1ec3edddb539caa16cd48e4bd085f4d69
+          timeout 30 python -m scripts.map_hdlx_graph upstream_hdlx >reports/rq-o8-graphs/hdlx.json
           python -m scripts.graph_inventory upstream_kgraph >reports/rq-o8-graphs/schema.json
           timeout 90 python -m scripts.export_graph_panel upstream_kgraph "$RUNNER_TEMP/parent-lib" >reports/rq-o8-graphs/graphs.json
           python -m scripts.compare_graph_facts reports/rq-o8-graphs/graphs.json >reports/rq-o8-graphs/facts.json

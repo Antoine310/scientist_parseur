@@ -91,3 +91,12 @@ def test_cross_module_port_rejected():
                  edges=[("a", "b", 0, dict(kind="connects", attrs={}))])
     with pytest.raises(ValueError, match="foreign"):
         external(graph)
+
+
+def test_static_map_refuses_dynamic_defaults_and_overloads():
+    from scripts.map_hdlx_graph import functions
+    doc = b'raise Exception()\ndef search(name, depth=4): pass\n'
+    assert functions(doc, {"search"})["search"]["defaults"] == {"depth": 4}
+    for invalid in [doc+doc, b"def search(depth=compute()): pass", b"pass"]:
+        with pytest.raises(ValueError):
+            functions(invalid, {"search"})

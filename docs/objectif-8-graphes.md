@@ -146,3 +146,35 @@ Base #481 33a453bc1be427935789ed91fbf4a2a1bb88e269. 16/22 liaisons actives exact
 Validation locale, actionlint et pytest (4701 passed, 10 skipped in 16.78s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
 
 Suite prévue — Identifier les mécanismes distincts de HDLxGraph par inspection statique.
+
+### F12 · HDLxGraph, chemins de recherche distincts
+
+[Révision F2](https://github.com/UMN-ZhaoLab/HDLxGraph/tree/f32c6ae1ec3edddb539caa16cd48e4bd085f4d69).
+La commande python -m scripts.map_hdlx_graph avec le chemin du dépôt
+contrôle neuf sources et le manifeste F2 sans importer le logiciel.
+hdlx.json conserve SHA, lignes de méthodes, paramètres par défaut et
+indices textuels. Ces derniers servent à retrouver le code inspecté.
+
+| Étape | Source | Mécanisme observé et limite |
+|---|---|---|
+| Import | graph_storage/netlist2neo4j/src/Main.scala 451–480, Neo4jImporter.scala 334–490 | Import conditionnel. DFG_FLOW relie les nœuds, REFERS_AST_SIGNAL et ANCHOR_BLOCK relient signal et bloc. La présence d'un lien n'établit pas son unicité. |
+| Extraction de flux | DFGExtractor.scala 16–40 et scripts/extract_dfg.py 99–136 dans netlist2neo4j | Le chemin examiné reconnaît des affectations ligne par ligne et écarte les sources de même nom que la destination. Tester les retours sur soi et les expressions multilignes avant transfert. |
+| Recherche AST | rag/neo4j_rag.py 224–348 | Décomposition de la demande, deux classements par similarité, 30 modules et 200 blocs par défaut. Jointure par appartenance, moyenne des similarités avec bonus signal de 0,05 plafonnée à 1, puis 10 résultats. Le filtre strict est facultatif. |
+| Recherche DFG | même fichier 350–445 et 494–580 | Départ par nom de signal, remontée des prédécesseurs, ancres, cycles et limites par défaut de 4 niveaux, 300 nœuds et 8 branches. Un nom seul ne fixe pas une instance élaborée. |
+| Évaluation | hdlsearch/run_benchmark.py 418–456, 567–620 | Le chemin examiné interroge Module, Signal ou Block par cosinus. Ne pas attribuer automatiquement ces scores au classement AST précédent. |
+
+Pistes à tester séparément dans RTLPrep : conserver les références
+signal → affectation → source avec leur instance, offrir un parcours
+amont borné avec motifs d'arrêt et comparer le classement à une recherche
+lexicale sur les mêmes candidats. Distinguer une correspondance textuelle
+d'une identité résolue. Les schémas de repli historiques restent distincts.
+Aucun serveur Neo4j, calcul d'embedding, exécution HDLxGraph ou score
+de récupération. Les écarts de dénominateurs et l'injection F2 restent ouverts.
+
+## #483 · O8-F12 — Distinguer recherche AST, flux amont et évaluation HDLxGraph
+
+Base #482 45c85057e0953e56c1b30ae483f70fe05d9e24c8. Inspection statique de neuf sources épinglées et du manifeste F2. Le classement AST combine module, bloc et signal. Le parcours DFG et le lecteur de benchmark suivent des chemins distincts. Aucune exécution HDLxGraph ni inférence de performance.
+
+Validation locale, actionlint et pytest (4702 passed, 10 skipped in 18.48s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Consolider la matrice des connaissances et prioriser les mécanismes transférables.
