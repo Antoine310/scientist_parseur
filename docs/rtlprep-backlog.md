@@ -1450,3 +1450,4 @@ Les identifiants ci-dessous complètent les dettes historiques.
 - #501 [Comparer les lignes RTL et les vues sur les seuls ports nommés](objectif-8-parcours.md) — Passer de la lecture directe à la remontée entre fichiers.
 - #502 [Remonter les ports entre fichiers par identité de symbole](objectif-8-parcours.md) — Éprouver les collisions et les ruptures de continuité.
 - #503 [Tester les renommages et les collisions de noms](objectif-8-parcours.md) — Comparer les coûts des parcours sans nom intermédiaire fourni.
+- #504 [Comparer dix conditions sur les parcours entre fichiers](objectif-8-parcours.md) — Préparer les appels isolés et le barème hors ligne.

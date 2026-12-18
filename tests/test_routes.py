@@ -54,3 +54,16 @@ def test_no_cross_parent_capture():
     assert ascend([decoy], "b.child", "p", 1) == dict(steps=[], stop="unresolved")
     with pytest.raises(ValueError):
         ascend([], "b.child", "p", True)
+
+
+def test_syntax_follow():
+    pytest.importorskip("pyslang")
+    from scripts.route_cost import follow
+
+    files = {"a": "x u(\n .p(next),\n .q(y));", "b": "y v(\n .next,\n .z(x));"}
+    query = ["top.v.u", "p", 2]
+    assert follow(files, query)[1:] == ([["u", "p", "a", 2], ["v", "next", "b", 2]],
+                                       "depth_reached")
+    assert follow(dict(files, c=files["b"]), query)[2] == "ambiguous"
+    assert follow(dict(files, a=files["a"].replace("next", "a+b")), query)[2] == "unsupported"
+    assert follow(files, ["top.v.g.u", "p", 2])[2] == "unresolved"
