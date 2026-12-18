@@ -1,5 +1,16 @@
 # RTLPrep — Point de reprise
 
+## H17 — Réexaminer H11 à fichiers identiques sans filtrage des faits
+Parent #543, c6859ddac88fd041f0a6c3de33dfe4ed29495f6b. Analyse exploratoire.
+Sur les 12 entrées locales, réduction de 28,26 % sur les fichiers H11,
+23,66 % en ajoutant les récepteurs. Dans ce dernier périmètre, 96,60 %
+des économies viennent de quatre cas CSR. Les huit autres perdent face
+au RTL sans numérotation sur les corps seuls. Repères H11 retrouvés 36/36
+dans chaque périmètre, sans prédiction des valeurs ni score de modèle.
+24 tests ciblés, suite locale 4832 réussis et 10 ignorés, plan reproduit.
+Pas de nouvelle simulation EDA locale, d'inférence, de dépense API ni de fusion.
+[Rapport](h17-cva6.md)
+
 ## H16 — Évaluer Terra sur les tables CVA6 réversibles de H15
 Parent #542, 381a60ad9790c7c0e15a9df49e4d138a3e8d3588.
 12 appels F terminés, 0,244318 USD estimés. A–D historiques inchangés.
