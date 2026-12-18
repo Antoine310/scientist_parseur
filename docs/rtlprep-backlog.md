@@ -1475,3 +1475,5 @@ Les identifiants ci-dessous complètent les dettes historiques.
 - #525 H10. Deux réserves consommées. Conserver les 192 erreurs de format, distinguer témoins et citations, valider le ciblage multimodule sur de nouvelles familles. Voir [H10](objectif-8-reserve.md).
 
 - H11. Mesurer la sélection sans lignes connues sur CVA6. La découverte depuis une question libre, le coût de création des index et la généralisation restent ouverts.
+
+- #532. Conserver les cinq abstentions, la perte CSR en D et le 12/12 des fichiers complets. Futur contrôle sur cas distincts, recherche de gardes en B, coût de construction amorti, contre-audit indépendant.

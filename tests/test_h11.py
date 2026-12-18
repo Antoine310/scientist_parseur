@@ -55,3 +55,28 @@ def test_messages_are_isolated(monkeypatch, tmp_path):
         assert ("Net x," in msg) == (i == 0)
         assert ("edge" in msg) == (a == "D")
         assert ("if (p)" in msg) == (a != "C")
+
+
+def test_published_receipts_and_denominators():
+    from scripts.h11_score import BASE
+
+    def load(name):
+        return json.loads((BASE/f"{name}.json").read_bytes())
+
+    rows = load("results")
+    assert rows[:4] == load("pilot")
+    assert len(rows) == len(load("plan")) == 48
+    assert len({p["sha"] for p in load("plan")}) == 48
+    assert len(load("questions")) == len(load("oracle")) == 12
+    for j, (row, plan) in enumerate(zip(rows, load("plan"))):
+        i = j//4
+        assert row["i"] == plan["i"] == i
+        assert row["arm"] == plan["a"] == "ABCD"[(i+j)%4]
+        assert row["functional"] == (row["value"] and row["mechanism"])
+        assert row["exact"] == (row["functional"] and row["citations"])
+        assert 0 < row["input_tokens"] <= 110000
+        assert 0 <= row["reasoning_tokens"] <= row["output_tokens"] <= 1024
+        assert row["cost_nusd"] == 1000*(row["input_tokens"] + 5*row["output_tokens"])
+    for arm, expected in zip("ABCD", (12, 9, 10, 11)):
+        assert sum(r["exact"] for r in rows if r["arm"] == arm) == expected
+    assert sum(r["cost_nusd"] for r in rows) == 600289000

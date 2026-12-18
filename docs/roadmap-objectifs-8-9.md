@@ -256,3 +256,5 @@ Conserver les conclusions remplacées avec un lien vers la correction.
 ## H11 · Après H10
 
 [Recherche par signal CVA6](h11-cva6.md), Terra exploratoire puis validation indépendante à préparer. Conserver les dettes A–K, les échecs de format H10 et le coût complet de recherche avant routage.
+
+H11 terminé, #526–532. [Bilan par signal](h11-cva6.md). D gagne trois cas et en perd un face au ciblage lexical. Répliquer sur de nouvelles familles avec un concurrent capable de retrouver les gardes et mesurer le coût initial avant routage.

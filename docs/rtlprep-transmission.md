@@ -1,5 +1,20 @@
 # RTLPrep — Point de reprise
 
+## #532 · H11 — Comparer les coûts et les scores sur CVA6 et simuler le contrôleur
+
+Parent 0dfa0af9911fb0e625056945c30a479f9fff3547.
+Bilan dans docs/h11-cva6.md. 48 reçus uniques, 0,600289 USD pilote compris.
+A fichiers 12/12, B ciblé 9/12, C compact 10/12, D enrichi 11/12.
+D face à B économise 36,28 % des tokens, gagne trois cas et perd le CSR.
+Cinq abstentions, aucune troncature. Pas de généralisation à une question
+libre ou un processeur entier. Registres privés h11 à conserver, aucun renvoi.
+Double calcul local, Verilator 5.040 sur le contrôleur (deux cas avec force,
+quatre avertissements documentés), 5 tests ciblés, 4801 réussis et 10 ignorés.
+Suite proposée, mesurer la recherche des gardes par le concurrent lexical
+sur de nouvelles familles. Ne pas réutiliser H11 comme réserve indépendante.
+
+CI et audit à suivre dans le certificat GitHub. Sans fusion.
+
 ## #531 · H11 — Pilote réel Terra et validation des reçus hors ligne
 
 Parent 67e66b799fdfa711650bfca2eb2d984cc2569ff8.
