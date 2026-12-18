@@ -44,3 +44,11 @@ Base #484 15b2cb5954e5b9e40f21baaf6f59a1ed386d069b. Deux profils de 26 connexion
 Validation locale, actionlint et pytest (4708 passed, 10 skipped in 16.78s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
 
 Suite prévue — Rétablir les sélections et compacter à information constante.
+
+## #486 · O8-G2 — Restituer les indices et factoriser les valeurs par colonne
+
+Base #485 610983cce8e1efbf899a42631342b41a785756c3. Les six sélections de bit par profil sont jointes sous les restrictions F11 du banc. R3 conserve les chemins répétés et mutualise les valeurs par colonne. Aucun transfert de la jointure par ligne aux processeurs.
+
+Validation locale, actionlint et pytest (4709 passed, 10 skipped in 18.62s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Comparer table et texte structuré.

@@ -25,3 +25,11 @@ def test_canonical():
 def test_bad_row(change):
     with pytest.raises(ValueError):
         project("p", [dict(ROW, **change)])
+
+
+def test_column_identity():
+    doc = project("p", [ROW, dict(ROW, port="z", selection="[0]")])
+    version, scope, columns = json.loads(render(doc, "R3"))
+    assert (version, scope) == ("ports/1", "p")
+    assert columns["selection"] == [[None, "[0]"], [0, 1]]
+    assert columns["source"] == [[ROW["source"]], [0, 0]]

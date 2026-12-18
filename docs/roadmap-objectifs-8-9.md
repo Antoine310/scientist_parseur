@@ -193,6 +193,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | F12 · [Distinguer recherche AST, flux amont et évaluation HDLxGraph](objectif-8-graphes.md) | #483 | Consolider la matrice des connaissances et prioriser les mécanismes transférables. |
 | F13 · [Consolider la matrice des connaissances et le plan de transfert](objectif-8-graphes.md) | #484 | Retour à la vue compacte avec provenance, lecteur indépendant puis transfert CV32E40P et CVA6. |
 | G1 · [Figer le protocole et la projection commune des ports](objectif-8-representations.md) | #485 | Rétablir les sélections et compacter à information constante. |
+| G2 · [Restituer les indices et factoriser les valeurs par colonne](objectif-8-representations.md) | #486 | Comparer table et texte structuré. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à
