@@ -2,8 +2,9 @@
 
 ## Après H17 · Réutilisation des connaissances
 
-- [ ] **Livraison des affectations · lots 1 à 3.** Cartographier les sources
-  de faits et distinguer refus d'extraction et pertes de livraison. Vérifier
+- [x] **Lot 1** · [Sources, interfaces et recoupements](lot1-acquis.md).
+  Le contrôle vise les champs communs des affectations des deux instantanés.
+- [ ] **Livraison des affectations · lots 2 et 3.** Distinguer refus d'extraction et pertes de livraison. Vérifier
   les 236 affectations localisées mais absentes de F, conserver les 91 refus
   séparés et contrôler les doublons, les gardes et le retour aux sources.
 - [ ] **Sémantique et évaluation · lots 4 à 8.** Relier temps et hypothèses,

@@ -1,6 +1,19 @@
 # RTLPrep — Point de reprise
 
-## Après H17 · Reprendre au lot 1
+## Après H17 · Lot 1, prochain contrôle au lot 2
+
+Parent [#545 certifiée avant fusion](https://github.com/Antoine310/scientist_parseur/pull/545#issuecomment-7856218279),
+`358fe2ca17dfb4a38c245ca36291041ad81383d5`.
+[Inventaire et rejeu](lot1-acquis.md) sur quatre fichiers scellés.
+2 310 affectations partagées sur CV32E40P et 3 582 sur CVA6 RV64.
+Conserver séparément les références de ports. Aucun contrôle fonctionnel
+supplémentaire des gardes. Premier test de liens en échec sur une URL externe
+traitée comme fichier, corrigé. 12 tests ciblés réussis, suite locale
+4 844 réussis et 10 ignorés. Aucun rejeu EDA local ni appel de modèle.
+CI et certification à consulter sur la PR. Au lot 2, suivre les 374 sites
+physiques H16, isoler les 91 refus et vérifier notamment O544.
+
+## Historique après H17 · Préparation du lot 1
 
 Base [#544 certifiée avant fusion](https://github.com/Antoine310/scientist_parseur/pull/544#issuecomment-7855301572),
 `05a7ca0df96c203f2ac8cebb03f8dd2fb2a57b72`. Mise à jour documentaire.

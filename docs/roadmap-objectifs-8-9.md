@@ -4,7 +4,7 @@
 
 > Dans quelles conditions une représentation structurée, relationnelle et sémantique du RTL améliore-t-elle les capacités de compréhension, de raisonnement et d'exploration des architectures matérielles par les LLM ?
 
-**Reprise au lot 1.** Avant d'ajouter un analyseur, vérifier ce que les rapports
+**Reprise au lot 2 après l’[inventaire du lot 1](lot1-acquis.md).** Avant d'ajouter un analyseur, vérifier ce que les rapports
 existants savent déjà restituer. Sur les trois fichiers CVA6 de H16, la vue
 compacte transmettait 138 des 374 affectations physiquement localisées dans
 l'instantané de la #401. Le [bilan et son calcul reproductible](apres-h17-affectations.md)
@@ -245,6 +245,13 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | O9-C · conditionnel | Geler les règles avant le test réservé. Comparer à la meilleure stratégie fixe applicable, reprises et erreurs incluses. Décider d'adopter, différer ou abandonner et publier le résultat, même négatif. |
 
 ## Journal de décision et reprise
+
+**Lot 1 après H17** · [Carte de 14 familles et contrôle des recoupements](lot1-acquis.md).
+Réutiliser les affectations natives et conserver les relations des ports
+par référence. Sur CV32E40P et CVA6 RV64, toutes les affectations du contexte
+retrouvent leurs champs natifs. Cela ne qualifie pas les relations ajoutées.
+Prochaine vérification au lot 2, localiser le premier écart de chaque site H16
+entre rapports, projection, tables et message.
 
 **Après la #544** · [Séquence de huit lots](#huit-lots-après-h17).
 La #401 dispose déjà de 236 affectations physiques non transmises dans F.
