@@ -1,5 +1,15 @@
 # RTLPrep — Point de reprise
 
+## H16 — Évaluer Terra sur les tables CVA6 réversibles de H15
+Parent #542, 381a60ad9790c7c0e15a9df49e4d138a3e8d3588.
+12 appels F terminés, 0,244318 USD estimés. A–D historiques inchangés.
+219 718 tokens contre 292 060 sur A. 19/36 faits, 2/12 réponses complètes
+et citées. 17 omissions dont 10 sans intersection directe. Aucune attribution
+causale à la compression. Reprendre les écritures absentes avant de généraliser.
+22 tests ciblés, suite locale 4828 réussis et 10 ignorés, reçus privés vérifiés.
+Pas de nouvelle simulation EDA locale ni fusion. Notation non indépendante.
+[Rapport](h16-cva6.md)
+
 ## H15 — Compacter sans perte le rapport CVA6 des trois fichiers et comparer au RTL brut
 Parent #541, 005715034cf41d49a2102a7bd3ddd1a4b28e81ca.
 A 289 440, E 525 348, F 213 360 tokens sur 12 entrées cl100k_base.
