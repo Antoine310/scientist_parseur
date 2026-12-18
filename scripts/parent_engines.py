@@ -29,7 +29,7 @@ def project(engine, response):
     return sorted(owners)
 
 
-def execute(engine, tag, upstream, lib):
+def execute(engine, tag, upstream, lib, *, graph=False):
     files = sources(tag)
     with TemporaryDirectory() as tmp:
         base = Path(tmp)
@@ -40,7 +40,7 @@ def execute(engine, tag, upstream, lib):
         if engine == "rtlprep":
             design = dict(top="fabric", sources=list(files), include_dirs=[], defines=[])
             (root/"design.json").write_text(json.dumps(design))
-            command = [sys.executable, "-m", "rtlprep", "index", "design.json", "--out", "../out"]
+            command = [sys.executable, "-m", "rtlprep", "deps" if graph else "index", "design.json", "--out", "../out"]
             options = dict(cwd=root, env=dict(os.environ, PYTHONPATH=str(Path.cwd())))
         else:
             require(engine == "kgraph", "engine")
@@ -62,12 +62,18 @@ def execute(engine, tag, upstream, lib):
             require({r["source_fingerprint"] for r in rows.values()} == {fingerprint.hexdigest()}
                     and len({r["snapshot_sha256"] for r in rows.values()}) == 1, "snapshot drift")
         else:
-            command[-2] = "read"
+            command[-2] = "graph" if graph else "read"
             doc = json.loads(subprocess.check_output(command, timeout=30, **options))
             require(doc["files"] == manifest(tag), "graph inputs")
             rows = doc["rows"]
         require({p.name: sha256(p.read_bytes()).hexdigest() for p in root.glob("*.sv")}
                 == manifest(tag) and sorted(rows) == targets(files), "input drift")
+        if graph:
+            if engine == "kgraph":
+                return doc["graph"]
+            deps = json.loads((base/"out/rtl_dependencies.json").read_bytes())
+            require(deps["source_fingerprint"] == fingerprint.hexdigest(), "dependency drift")
+            return dict(index=index, graph=deps)
         return rows, elapsed
 
 

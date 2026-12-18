@@ -188,6 +188,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | F6 · [Interroger les deux moteurs sur les mêmes profils](objectif-8-parents.md) | #477 | Compter omissions, ajouts, coûts natifs et projections sur trois constructions. |
 | F7 · [Réconcilier la fidélité des parents et le coût de chaque livraison](objectif-8-parents.md) | #478 | Transférer le protocole aux deux processeurs et conserver la provenance dans une vue compacte. |
 | F8 · [Inventorier le schéma interne de hdl-kgraph](objectif-8-graphes.md) | #479 | Capturer les deux graphes natifs sans confondre schéma et observations. |
+| F9 · [Extraire les graphes natifs des deux profils](objectif-8-graphes.md) | #480 | Comparer les faits, les sites et les occurrences avec les deux oracles. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à

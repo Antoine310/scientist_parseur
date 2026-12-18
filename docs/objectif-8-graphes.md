@@ -65,3 +65,29 @@ Base #478 1495dc0fa198f119a3af9350c485e11699ad7845. Inventaire statique épingl�
 Validation locale, actionlint et pytest (4695 passed, 10 skipped in 18.34s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
 
 Suite prévue — Capturer les deux graphes natifs sans confondre schéma et observations.
+
+### F9 · Extraction reproductible
+
+Dans l'environnement de F6, lancer python -m scripts.export_graph_panel
+avec le chemin du dépôt hdl-kgraph puis celui des roues isolées.
+La CI archive graphs.json dans rtlprep-rq-o8-graphs. RTLPrep exécute
+deps avec les options par défaut et conserve les deux JSON index et
+dépendances. Le tiers recharge la base via SqliteStore.load et sérialise
+les nœuds, les arcs avec clé de multigraphe et les diagnostics par fichier.
+Les temps, le stockage SQLite et les structures intermédiaires de parsing
+sont hors de cette capture. Les sources communes sont identifiées par SHA.
+
+Sur chacun des deux profils, hdl-kgraph expose 53 nœuds de 8 catégories
+et 114 arcs de 8 catégories, dont 24 connects et 12 instantiates.
+Les 30 nœuds du graphe principal RTLPrep sont des signaux par occurrence.
+Ses 34 arcs incluent 13 entrées, 13 sorties et 8 dépendances de données.
+Les informations annexes, dont les sélections, sont conservées séparément.
+La différence de cardinalité brute ne mesure aucune perte de connaissance.
+
+## #480 · O8-F9 — Extraire les graphes natifs des deux profils
+
+Base #479 bd750f12b7b39d1cd0a4f1306dc889a0f37a1142. Par profil, 53 nœuds et 114 arcs hdl-kgraph, 30 signaux et 34 arcs dans le graphe principal RTLPrep. Les clés des arcs parallèles, attributs, index et vues annexes sont préservés. Ces dénominateurs ne sont pas interchangeables.
+
+Validation locale, actionlint et pytest (4696 passed, 10 skipped in 15.17s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Comparer les faits, les sites et les occurrences avec les deux oracles.

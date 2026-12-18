@@ -32,12 +32,22 @@ def main(action, root):
         return
     db = default_db_path(root)
     corpus = load_corpus(db)
-    if action != "read" or corpus.missing:
+    if action not in ("read", "graph") or corpus.missing:
         raise ValueError("incomplete corpus")
     query = GraphQuery(db)
     files = {f.relpath: sha256(f.path.read_bytes()).hexdigest() for f in corpus.files}
     rows = {Path(f).stem: query.who_instantiates(Path(f).stem, 500, 0) for f in files}
-    print(json.dumps(dict(files=files, rows=rows), sort_keys=True))
+    result = dict(files=files, rows=rows)
+    if action == "graph":
+        from hdl_kgraph.storage.sqlite_store import SqliteStore
+        from hdl_kgraph.graph.summary import jsonable
+
+        store = SqliteStore(db)
+        graph, _, _ = store.load()
+        result["graph"] = jsonable(dict(
+            nodes=list(graph.nodes(data=True)), edges=list(graph.edges(keys=True, data=True)),
+            warnings=store.load_file_warnings(), errors=store.load_file_errors()))
+    print(json.dumps(result, sort_keys=True))
 
 
 if __name__ == "__main__":
