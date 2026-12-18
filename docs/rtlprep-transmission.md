@@ -1,5 +1,12 @@
 # RTLPrep — Point de reprise
 
+## #528 · H11 — Retrouver automatiquement fichiers et extraits lexicaux
+
+Parent c69f5d519876baaae3a087a96b12ca4d73e4aec1.
+Deux tests réussis, manifeste épinglé, deux ou trois fichiers découverts par cas. Aucun appel. Suite, moteur.
+
+CI et audit à suivre dans le certificat GitHub. Sans fusion.
+
 ## #527 · H11 — Figer douze scénarios et les corrigés physiques CVA6
 
 Parent 564f439d8bf52596fc6971c0f384d55e281d9efc.

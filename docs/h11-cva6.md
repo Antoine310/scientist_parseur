@@ -56,3 +56,13 @@ non virtuel. Une mauvaise prédiction seule ne vide pas EX. Le retour
 interne à chaque front. Ce dernier stimulus de frontière est volontairement
 local et ne suppose pas que cette suite soit atteignable dans le cœur.
 Cas publics de lecture et calcul, sans preuve CPU ni simulation globale.
+
+## Recherche classique
+
+Le manifeste sert à charger les mêmes 232 sources vérifiées pour toutes
+les vues. A et B ignorent les relations. Deux recherches sur ces fichiers,
+liaisons explicites .port(net) puis affectations simples aux noms suffixés
+_o. Conserver les homonymes, branches inactives et fichiers supplémentaires
+trouvés. Ce concurrent adapté aux conventions CVA6 peut manquer les
+connexions implicites, écritures multiligne, indices et gardes éloignées.
+A mesure la lecture de fichiers découverts, jamais celle du cœur entier.
