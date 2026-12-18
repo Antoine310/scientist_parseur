@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #475 · O8-F4 — Figer les parents syntaxiques et les hiérarchies actives
+
+Base #474 1aa03d129d5dae63ebbdb5e424cdd1381212e507. Contrôle local par Icarus des 14 chemins et 9 couples actifs par profil. Les 10 couples syntaxiques distincts incluent les deux branches. Une erreur de décompte initiale a été corrigée et documentée avant mesure des moteurs.
+
+Validation locale, actionlint et pytest (4688 passed, 10 skipped in 16.41s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Construire les deux témoins textuels et compter les tokens.
+
+
 ## #474 · O8-F3 — Figer le corpus commun de recherche structurelle
 
 Base #473 23256ab55613a173433dc57ce6af7ebd510995f9. Huit fichiers, deux configurations. Seul le défaut TAG du sommet change. Premier lancement local sans le chemin Python épinglé écarté pour collecte réduite, puis réexécution complète. Ce banc original est public et distinct de la future réserve.

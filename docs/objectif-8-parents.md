@@ -36,3 +36,24 @@ Base #473 23256ab55613a173433dc57ce6af7ebd510995f9. Huit fichiers, deux configur
 Validation locale, actionlint et pytest (4686 passed, 10 skipped in 16.31s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
 
 Suite prévue — Figer les deux oracles et vérifier les instances actives indépendamment.
+
+### Dénominateurs avant mesure
+
+Les 12 sites donnent 10 couples syntaxiques distincts. Deux sites de
+pair_lane dans fabric et deux de bit_cell dans pair_lane ne comptent
+chacun que pour un couple. Une branche de selector disparaît selon TAG.
+La première assertion de développement attribuait 10 couples au profil
+actif. Le recomptage des sites et le parcours indépendant des scopes VVP
+fixent 9 couples actifs par profil avant toute interrogation des moteurs.
+Chaque hiérarchie active compte 14 modules avec la racine. Icarus Verilog
+14.0 (s20260301-1164-g0b15315c1-dirty) vérifié localement avec
+python -m scripts.parent_oracles. La CI conserve les oracles et teste le
+lecteur de scopes. Aucun événement simulé.
+
+## #475 · O8-F4 — Figer les parents syntaxiques et les hiérarchies actives
+
+Base #474 1aa03d129d5dae63ebbdb5e424cdd1381212e507. Contrôle local par Icarus des 14 chemins et 9 couples actifs par profil. Les 10 couples syntaxiques distincts incluent les deux branches. Une erreur de décompte initiale a été corrigée et documentée avant mesure des moteurs.
+
+Validation locale, actionlint et pytest (4688 passed, 10 skipped in 16.41s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Construire les deux témoins textuels et compter les tokens.
