@@ -92,3 +92,24 @@ def test_partition(mutation):
         paths[0]["last"] = 1
     with pytest.raises(ValueError):
         truth_table(record)
+
+
+def test_old_capture(tmp_path):
+    pytest.importorskip("pyslang")
+    import json
+    from scripts.relay_map import run
+    from scripts.relay_order import check
+    from scripts.relay_step import model
+
+    data = run()
+    (tmp_path/"relay-map.json").write_text(json.dumps(data))
+    (tmp_path/"relay-order.json").write_text(json.dumps(check(data)))
+    step = model(tmp_path)
+    assert step(6, 3, 5, 13) == (0, 1, 7)
+    assert step(6, 3, 5, 7) == (5, 10, 9)
+    with pytest.raises(ValueError):
+        step(1, None, 2, 0)
+    data["ports"]["relay.c.x"] = "relay.u"
+    (tmp_path/"relay-map.json").write_text(json.dumps(data))
+    with pytest.raises(ValueError):
+        model(tmp_path)
