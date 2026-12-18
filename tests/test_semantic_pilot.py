@@ -34,3 +34,19 @@ def test_array_profile():
     doc["instances"]["grid.left_bank.g[1].even_match.u"]["parameters"]["ID"]["value"] = 10
     with pytest.raises(ValueError):
         check(doc, 1)
+
+
+def test_ambiguous():
+    pytest.importorskip("pyslang")
+    from scripts.check_scope_array import source, elaborate
+    from rtlprep.scope_values import resolve
+
+    doc = elaborate({"grid.sv": source(1)}, "grid")
+    site = doc["snapshot"], "grid.sv", 6
+    assert len(resolve(doc, *site)["candidates"]) == 4
+    assert resolve(doc, *site, path="grid.left_bank.g[0].even_match.u")["status"] == "unresolved"
+    with pytest.raises(ValueError):
+        resolve(doc, "other", "grid.sv", 6)
+    doc["instances"].pop("grid")
+    with pytest.raises(ValueError):
+        resolve(doc, *site)

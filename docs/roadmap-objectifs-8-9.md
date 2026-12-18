@@ -224,6 +224,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | G22 · [Localiser les portées nommées sur le RTL physique](objectif-8-semantique.md) | #506 | Relier les paramètres effectifs aux chemins actifs. |
 | G23 · [Lier les valeurs effectives aux deux configurations F9](objectif-8-semantique.md) | #507 | Éprouver les tableaux générés et les noms répétés. |
 | G24 · [Qualifier les indices générés et les branches paramétrées](objectif-8-semantique.md) | #508 | Distinguer chemin, site physique partagé et configuration. |
+| G25 · [Refuser les identités ambiguës et les profils étrangers](objectif-8-semantique.md) | #509 | Rejouer les remontées par port avec prise en compte des blocs nommés. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à
