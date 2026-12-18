@@ -1530,6 +1530,7 @@ jobs:
           timeout 120 python -m scripts.check_scope_match reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/scope-match.json
           timeout 120 python -m scripts.scope_route reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/scope-route.json
           timeout 120 python -m scripts.relay_map reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/relay-map.json
+          timeout 120 python -m scripts.relay_order reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/relay-order.json
       - name: Archive representation checks
         uses: actions/upload-artifact@v4
         with:

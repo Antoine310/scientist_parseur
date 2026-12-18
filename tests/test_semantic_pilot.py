@@ -73,3 +73,22 @@ def test_decision_provenance():
     data["facts"]["relay.a"]["14"]["timing"] = {}
     with pytest.raises((KeyError, ValueError)):
         extract(data, "relay.a", "y")
+
+
+@pytest.mark.parametrize("mutation", ["overlap", "gap", "priority"])
+def test_partition(mutation):
+    from rtlprep.guard_table import truth_table
+
+    paths = [dict(arms=[[0, "yes"]], ordered=[1, 2], last=2),
+             dict(arms=[[0, "no"]], ordered=[], last=None)]
+    record = dict(decision=dict(paths=paths, tests={"0": dict(predicate=["a"])},
+                                writes={"1": {}, "2": {}}))
+    assert truth_table(record)["rows"]["1"]["masked"] == [1]
+    if mutation == "overlap":
+        paths.append(paths[0])
+    elif mutation == "gap":
+        paths.pop()
+    else:
+        paths[0]["last"] = 1
+    with pytest.raises(ValueError):
+        truth_table(record)
