@@ -183,6 +183,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | I3 · [Estimer le coût amorti sur les préfixes Q6](objectif-8-index-comparaisons.md) | #471 | Rejouer les témoins externes disponibles de hdl-kgraph hors ligne. |
 | F1 · [Rejouer les témoins hors ligne de hdl-kgraph](objectif-8-index-comparaisons.md) | #472 | Qualifier la disponibilité des entrées HDLxGraph avant toute comparaison. |
 | F2 · [Qualifier les entrées HDLSearch et les conditions de comparaison](objectif-8-index-comparaisons.md) | #473 | O8-F et G, préparer le corpus commun et son témoin lexical sans ajout de cibles. |
+| F3 · [Figer le corpus commun de recherche structurelle](objectif-8-parents.md) | #474 | Figer les deux oracles et vérifier les instances actives indépendamment. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à
