@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #524 · O8-H9 — Tester le registre et les plafonds avec un transport fictif
+
+Base #523 783983dcff31e0dad3fd49dcad36b57f87566688. 768 requêtes simulées sur les deux réserves. Arrêt et reprise des registres, refus des entrées hors plafond et des réservations incertaines. Aucun appel de modèle. Contrôle public de présence de clé réussi sur GitHub, accès local indisponible.
+
+Validation locale, actionlint et pytest (4789 passed, 10 skipped in 22.84s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Valider le comptage et les modèles depuis un environnement privé avant toute génération.
+
+
 ## #523 · O8-H8 — Répéter le plan isolé et tester les refus budgétaires
 
 Base #522 d65de9eb35bdff210f4c1af86bce1e56649803d2. 384 messages reçus par des processus locaux distincts. Maximum 1 241 tokens avec marge conventionnelle. Trois dépassements synthétiques refusés. Le plafond commun de 4 USD est fictif, sans autorisation ni garantie de prix. Aucun résultat de modèle.

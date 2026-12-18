@@ -271,3 +271,48 @@ Base #522 d65de9eb35bdff210f4c1af86bce1e56649803d2. 384 messages reçus par des 
 Validation locale, actionlint et pytest (4785 passed, 10 skipped in 22.94s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
 
 Suite prévue — Vérifier disponibilité, tarifs, comptage fournisseur, registre de dépense et autorisation avant lancement.
+
+## H9 — Vérification opérationnelle du 18 décembre 2026
+
+Le [contrôle GitHub](https://github.com/Antoine310/scientist_parseur/actions/runs/50333393055)
+sur main 0b4ecc218c027f25f62e21e1697e2b7936d26374 confirme la présence du
+secret de l'ancien pilote public. La collecte est ignorée en mode check.
+Ce résultat ne confirme ni crédit, ni validité de clé, ni accès aux modèles.
+Le moteur H et les paquets privés sont séparés de cet environnement.
+Aucun transfert de clé ou de corpus par les journaux ou les branches.
+
+Vérification des [tarifs standard courts](https://developers.openai.com/api/docs/pricing/)
+et du [taux BCE](https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml).
+Au 18 décembre, USD par million de tokens en entrée non cachée et en sortie
+respectivement 1 et 5 pour gpt-6.1-terra, 2 et 10 pour gpt-6.2-sol. Le taux
+de référence est de 1,0704 USD par euro. L'ajout conventionnel de 20 %
+est une hypothèse de calcul, sans accès aux taxes ou frais du compte.
+
+Le transport fictif de scripts.h_preflight réutilise le codec standard et
+le journal SQLite. Le contrôle local avec les arguments
+`--private "$LEGACY" "$EXTENSION" "$RANKS"` simule une réservation par
+message, une pause après le premier, une reprise et une relecture complète
+pour chaque modèle. Les journaux de test sont temporaires. Les 768 réponses
+synthétiques simulent volontairement une sortie incomplète à la limite de
+512 tokens. Aucun résultat expérimental sur la capacité des modèles.
+
+Pour H9, restreindre le maximum d'entrée par essai à 1408 au lieu des 2048
+de la répétition H8, avec rejet au-delà. Les longueurs locales restent des
+approximations. Le maximum théorique pour 384 essais devient 1,523712 USD
+pour Terra et 3,047424 USD pour Sol. Les seuils de simulation respectifs
+de 1,76 et 3,10 USD s'appliquent séparément. Les 4,571136 USD correspondent
+à environ 5,13 EUR arrondis par excès avec la provision. Les phases de
+sonde, reprises et répétitions sont exclues de ce calcul.
+
+Avant appel réel, exiger un environnement privé doté de l'accès fournisseur,
+un contrôle du comptage réel, des reçus persistants, un verrou contre les
+doubles lancements et un arrêt sur transport incertain. Aucun démarrage
+d'inférence depuis H9. Les plafonds simulés ne sont pas des plafonds bancaires.
+
+## #524 · O8-H9 — Tester le registre et les plafonds avec un transport fictif
+
+Base #523 783983dcff31e0dad3fd49dcad36b57f87566688. 768 requêtes simulées sur les deux réserves. Arrêt et reprise des registres, refus des entrées hors plafond et des réservations incertaines. Aucun appel de modèle. Contrôle public de présence de clé réussi sur GitHub, accès local indisponible.
+
+Validation locale, actionlint et pytest (4789 passed, 10 skipped in 22.84s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Valider le comptage et les modèles depuis un environnement privé avant toute génération.
