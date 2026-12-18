@@ -1539,6 +1539,7 @@ jobs:
           timeout 120 python -m scripts.h_controls reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/h-controls.json
           timeout 120 python -m scripts.h_receipt reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/h-receipt.json
           timeout 120 python -m scripts.h_score reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/h-score.json
+          timeout 120 python -m scripts.h_public reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/h-public.json
       - name: Archive representation checks
         uses: actions/upload-artifact@v4
         with:
