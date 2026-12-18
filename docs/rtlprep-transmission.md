@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #474 · O8-F3 — Figer le corpus commun de recherche structurelle
+
+Base #473 23256ab55613a173433dc57ce6af7ebd510995f9. Huit fichiers, deux configurations. Seul le défaut TAG du sommet change. Premier lancement local sans le chemin Python épinglé écarté pour collecte réduite, puis réexécution complète. Ce banc original est public et distinct de la future réserve.
+
+Validation locale, actionlint et pytest (4686 passed, 10 skipped in 16.31s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Figer les deux oracles et vérifier les instances actives indépendamment.
+
+
 ## #473 · O8-F2 — Qualifier les entrées HDLSearch et les conditions de comparaison
 
 Base #472 5d434d03d87e1ac56b2057d40035f55db96f0aa7. Audit statique épinglé, 200 lignes consolidées contre 350 requêtes annoncées dans le papier. Toutes les cibles textuelles sont retrouvées dans les fichiers par projet, dont 14 à occurrences multiples. 143 paires exactes avec description. Aucune exécution HDLxGraph ni inférence.
