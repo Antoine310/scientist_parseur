@@ -1,5 +1,7 @@
 # RTLPrep — Registre vivant des limites, optimisations et validations
 
+H14 · [Contrôle sans filtre](h14-cva6.md). Surcoût JSON de 81,50 %. Isoler la sérialisation à faits constants avant toute décision de routage. Qualité LLM ouverte.
+
 **Version : 1.59 — 28 novembre 2026 (fusion #124, chantier #125)**  
 **Dépôt :** [Antoine310/scientist_parseur](https://github.com/Antoine310/scientist_parseur)  
 **Dernière PR fusionnée confirmée : #124** (91165d5e7f38148c0ddc2119435edcd94899a263). CI PR/main50/50 ; 2403 locaux SHA exact.
