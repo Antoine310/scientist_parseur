@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #508 · O8-G24 — Qualifier les indices générés et les branches paramétrées
+
+Base #507 4affc4bb1172df44104e8bf31f42a80bc043f5da. Deux configurations de deux banques à quatre indices. 16 feuilles actives pour deux sites physiques. Diagnostic SignCompare corrigé dans le banc synthétique avant validation par conversion explicite du bit de choix. Aucun RTL officiel modifié.
+
+Validation locale, actionlint et pytest (4764 passed, 10 skipped in 18.84s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Distinguer chemin, site physique partagé et configuration.
+
+
 ## #507 · O8-G23 — Lier les valeurs effectives aux deux configurations F9
 
 Base #506 b4891b5ca0072e46a2aca284e76f317b1bfd0ade. 28 occurrences d’instances et 16 paramètres intégraux hors paramètres locaux. Valeurs, largeurs, signe et chemins comparés aux attentes. Colonne macro indisponible conservée nulle. Deux erreurs de développement liées aux accesseurs pyslang corrigées avant validation.
