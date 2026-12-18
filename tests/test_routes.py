@@ -45,3 +45,12 @@ def test_symbol_chain():
         result = ascend(rows, a["instance"], "p", 2)
         assert result["stop"] == reason
         assert len(result["steps"]) == (2 if reason == "depth_reached" else 1)
+
+
+def test_no_cross_parent_capture():
+    from rtlprep.port_query import ascend
+
+    decoy = dict(instance="a.child", port="p", refusal="wrong")
+    assert ascend([decoy], "b.child", "p", 1) == dict(steps=[], stop="unresolved")
+    with pytest.raises(ValueError):
+        ascend([], "b.child", "p", True)

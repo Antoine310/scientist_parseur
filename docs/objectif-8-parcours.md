@@ -46,3 +46,11 @@ Base #501 270b812875c3c209a783988936d9018537b5c644. Six parcours publics de deux
 Validation locale, actionlint et pytest (4758 passed, 10 skipped in 22.05s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
 
 Suite prévue — Éprouver les collisions et les ruptures de continuité.
+
+## #503 · O8-G19 — Tester les renommages et les collisions de noms
+
+Base #502 c11ab8eb181aeeaf05348f8c0202a251e94a1529. 36 contrôles sur des copies de six parcours et six paires de blocs synthétiques homonymes. Renommages cohérents conservés, doublons et ruptures de symbole arrêtés. Ces contrôles ne sont pas de nouvelles observations CPU.
+
+Validation locale, actionlint et pytest (4759 passed, 10 skipped in 19.50s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Comparer les coûts des parcours sans nom intermédiaire fourni.
