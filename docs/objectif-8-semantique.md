@@ -43,3 +43,11 @@ Base #507 4affc4bb1172df44104e8bf31f42a80bc043f5da. Deux configurations de deux 
 Validation locale, actionlint et pytest (4764 passed, 10 skipped in 18.84s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
 
 Suite prévue — Distinguer chemin, site physique partagé et configuration.
+
+## #509 · O8-G25 — Refuser les identités ambiguës et les profils étrangers
+
+Base #508 1be10480c1e685e99f44bdc5fa69ac3f2f6cee36. 24 occurrences sur 50 ont un site partagé. Le chemin exact dans le profil vérifié distingue les 50 occurrences. Les colonnes manquantes ne sont pas inventées.
+
+Validation locale, actionlint et pytest (4765 passed, 10 skipped in 19.41s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Rejouer les remontées par port avec prise en compte des blocs nommés.

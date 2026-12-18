@@ -1455,3 +1455,4 @@ Les identifiants ci-dessous complètent les dettes historiques.
 - #506 [Localiser les portées nommées sur le RTL physique](objectif-8-semantique.md) — Relier les paramètres effectifs aux chemins actifs.
 - #507 [Lier les valeurs effectives aux deux configurations F9](objectif-8-semantique.md) — Éprouver les tableaux générés et les noms répétés.
 - #508 [Qualifier les indices générés et les branches paramétrées](objectif-8-semantique.md) — Distinguer chemin, site physique partagé et configuration.
+- #509 [Refuser les identités ambiguës et les profils étrangers](objectif-8-semantique.md) — Rejouer les remontées par port avec prise en compte des blocs nommés.

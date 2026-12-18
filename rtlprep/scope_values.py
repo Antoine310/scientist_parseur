@@ -39,3 +39,22 @@ def elaborate(files, top):
     roots[0].visit(visit)
     checksums = {k: sha256(v).hexdigest() for k, v in files.items()}
     return dict(top=top, files=checksums, snapshot=digest([top, checksums, rows]), instances=rows)
+
+
+def resolve(doc, snapshot, file, line, *, path=None, column=None):
+    """Match active instances, preserving source aliasing and unknown columns."""
+    rows = doc["instances"]
+    require(snapshot == doc["snapshot"] == digest([doc["top"], doc["files"], rows]),
+            "foreign or altered snapshot")
+    require(file in doc["files"] and type(line) is int and line > 0
+            and (column is None or type(column) is int and column > 0), "invalid locator")
+    possible = {k: v for k, v in rows.items() if v["site"][:2] == [file, line]
+                and (path is None or path == k)
+                and (column is None or v["site"][2] in (None, column))}
+    status = "unresolved"
+    if len(possible) > 1:
+        status = "ambiguous"
+    elif possible:
+        row = next(iter(possible.values()))
+        status = "unknown_column" if column is not None and row["site"][2] is None else "unique"
+    return dict(status=status, candidates=sorted(possible), snapshot=snapshot)
