@@ -1,0 +1,27 @@
+import json
+
+import pytest
+
+from rtlprep.representation import project, render
+
+
+ROW = dict(instance="top.a", parent="top", port="q", direction="Out",
+           signal="x", selection=None, refusal=None, source=["a.sv", 1, None],
+           excerpt='\t"é"\n|')
+
+
+def test_canonical():
+    other = dict(ROW, port="d", signal=None, refusal="expression")
+    doc = project("p", [ROW, other])
+    assert json.loads(render(doc, "R2")) == project("p", [other, ROW])
+    with pytest.raises(ValueError):
+        render(doc, "unknown")
+    with pytest.raises(ValueError):
+        project("p", [ROW, ROW])
+
+
+@pytest.mark.parametrize("change", [dict(signal=None), dict(refusal="x"),
+                                    dict(source=["f", 0, None]), dict(direction="?")])
+def test_bad_row(change):
+    with pytest.raises(ValueError):
+        project("p", [dict(ROW, **change)])
