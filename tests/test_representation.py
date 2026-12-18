@@ -105,3 +105,15 @@ def test_cross_receipt():
         row.update(change)
         with pytest.raises(ValueError):
             reconcile(dict(ref, items=[row]), ref)
+
+
+def test_repeated_path_local_names():
+    from rtlprep.port_reader import verify
+    from rtlprep.representation import digest
+
+    rows = [dict(ROW, instance=f"top.g[{i}].child", parent="top",
+                 excerpt=None, source=None, signal=None, refusal="no_expression")
+            for i in range(3)]
+    doc = project("rv", rows)
+    for mode in ("R2", "R3", "R4", "R5", "R6", "R9"):
+        assert verify(mode, render(doc, mode), digest(doc))["records"] == rows

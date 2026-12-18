@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #492 · O8-G8 — Mesurer le transfert aux 403 instances de CVA6 RV64
+
+Base #491 44fc48988f287ff1a0fb509ce4d5c2ce938e46bc. 4 108 ports, 3 165 liaisons et 943 refus dont 88 sans expression. Sous plafond R3 livre 2 416 liaisons et 911 refus contre 2 064 et 805 en R2. Coûts hors ligne uniquement, pas de qualification causale ni de mesure des sorties.
+
+Validation locale, actionlint et pytest (4722 passed, 10 skipped in 16.45s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Consolider les contrastes et les limites sans choisir de format par défaut.
+
+
 ## #491 · O8-G7 — Réconcilier les 782 ports et mesurer les vues du CV32E40P
 
 Base #490 fd45cd80d38f5100f0874ae672117cfbe9310abc. 23 instances, 760 liaisons et 22 refus dont 5 sans expression. Sous plafond par instance R3 livre 380 lignes dont 20 refus contre 313 dont 16 en R2. Les deux reçus partagent une origine et la cible RTL utilise les localisations connues. Aucune promotion des expressions refusées.
