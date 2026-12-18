@@ -16,3 +16,15 @@ def test_exact_refusal():
 def test_bad_query(targets):
     with pytest.raises(ValueError):
         restrict(sample(2, True), targets)
+
+
+def test_named():
+    pytest.importorskip("pyslang")
+    from scripts.named_rtl import select_ports
+
+    files = {"m": "mod #(.p(1)) u(\n .ignored(.p(1)),\n .p(f(1,\n 2)),\n .q\n);"}
+    excerpt, hits = select_ports(files, [["top.u", "p"]])
+    assert hits == [["u", "p", "m", 3, 4]]
+    assert len(excerpt["m"]) == 3
+    assert select_ports(files, [["top.u", "q"]])[1][0][-2:] == [5, 5]
+    assert select_ports(files, [["top.u", "z"]]) == ({}, [])

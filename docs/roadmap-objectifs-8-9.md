@@ -214,6 +214,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | G14 · [Transférer la sélection de blocs aux deux CPU épinglés](objectif-8-blocs.md) | #498 | Vérifier les citations et réconcilier les budgets appariés. |
 | G15 · [Contrôler les lignes et les budgets communs des six conditions](objectif-8-blocs.md) | #499 | Contrôler la granularité puis tester les traversées de plusieurs fichiers et les homonymes. |
 | G16 · [Restreindre les vues aux ports demandés sans perdre les refus](objectif-8-parcours.md) | #500 | Comparer au RTL filtré sur les mêmes noms. |
+| G17 · [Comparer les lignes RTL et les vues sur les seuls ports nommés](objectif-8-parcours.md) | #501 | Passer de la lecture directe à la remontée entre fichiers. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à
