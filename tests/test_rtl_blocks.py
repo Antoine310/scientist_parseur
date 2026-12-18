@@ -42,3 +42,27 @@ def test_manifest_only(tmp_path):
     (tmp_path/"f.sv").write_bytes(raw+b" ")
     with pytest.raises(ValueError):
         read_files(tmp_path, "test", tmp_path)
+
+
+def test_wrong_instance_on_right_line():
+    from scripts.check_blocks import check_lines
+
+    files = {"m": "t u();\nt v();"}
+    targets = [["top.u", "a"], ["top.v", "b"]]
+    result = dict(retrieve(files, targets), targets=targets)
+    expected = [["x", "m", 1], ["z", "m", 2]]
+    assert check_lines(result, files, expected) == [True, True]
+    assert check_lines(result, files, expected[::-1]) == [False, False]
+    result["excerpt"]["m"][0] += "!"
+    with pytest.raises(ValueError):
+        check_lines(result, files, expected)
+
+
+def test_common_budget_is_paired():
+    from scripts.check_blocks import MODES, summary
+
+    prices = dict.fromkeys(MODES, 2048)
+    rows = {"x": dict(tokens=dict(prices, R2=2049)), "y": dict(tokens=dict(prices, R3=2049))}
+    out = summary(rows)["budgets"]
+    assert out["2048"]["blocks_and_views"] == []
+    assert out["8192"]["all_six"] == ["x", "y"]

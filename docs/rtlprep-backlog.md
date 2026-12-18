@@ -1445,3 +1445,4 @@ Les identifiants ci-dessous complètent les dettes historiques.
 - #496 [Préparer les six consultations CPU et leur notation isolée](objectif-8-contrastes.md) — Conserver R1 et comparer séparément des extraits RTL par blocs avant tout essai à budget égal.
 - #497 [Sélectionner les instanciations par lexèmes sur le banc](objectif-8-blocs.md) — Transférer le témoin syntaxique aux deux CPU.
 - #498 [Transférer la sélection de blocs aux deux CPU épinglés](objectif-8-blocs.md) — Vérifier les citations et réconcilier les budgets appariés.
+- #499 [Contrôler les lignes et les budgets communs des six conditions](objectif-8-blocs.md) — Contrôler la granularité puis tester les traversées de plusieurs fichiers et les homonymes.
