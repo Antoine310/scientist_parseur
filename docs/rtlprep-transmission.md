@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## #480 · O8-F9 — Extraire les graphes natifs des deux profils
+
+Base #479 bd750f12b7b39d1cd0a4f1306dc889a0f37a1142. Par profil, 53 nœuds et 114 arcs hdl-kgraph, 30 signaux et 34 arcs dans le graphe principal RTLPrep. Les clés des arcs parallèles, attributs, index et vues annexes sont préservés. Ces dénominateurs ne sont pas interchangeables.
+
+Validation locale, actionlint et pytest (4696 passed, 10 skipped in 15.17s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Comparer les faits, les sites et les occurrences avec les deux oracles.
+
+
 ## #479 · O8-F8 — Inventorier le schéma interne de hdl-kgraph
 
 Base #478 1495dc0fa198f119a3af9350c485e11699ad7845. Inventaire statique épinglé de 43 types de nœuds, 24 types de relations, 17 méthodes publiques de GraphQuery. La présence dans le schéma ne démontre aucune extraction sur le banc.
