@@ -1507,6 +1507,7 @@ jobs:
           timeout 180 python -m scripts.price_port_views reports/rq-o8-graphs/graphs.json "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/prices.json
           timeout 180 python -m scripts.price_cpu_ports cv32e40p reports/rq-nba-decisions/cv32e40p.json reports/rq-native-ports/cv32e40p.json upstream_cv32e40p_hierarchy "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/cv32e40p.json
           timeout 180 python -m scripts.price_cpu_ports cva6-rv64 reports/rq-nba-decisions/cva6-rv64.json reports/rq-native-ports/cva6-rv64.json upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/cva6-rv64.json
+          timeout 180 python -m scripts.port_balance reports/rq-o8-views > reports/rq-o8-views/balance.json
       - name: Archive representation checks
         uses: actions/upload-artifact@v4
         with:

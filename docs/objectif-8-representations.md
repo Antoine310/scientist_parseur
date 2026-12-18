@@ -100,3 +100,51 @@ Base #491 44fc48988f287ff1a0fb509ce4d5c2ce938e46bc. 4 108 ports, 3 165 liaisons 
 Validation locale, actionlint et pytest (4722 passed, 10 skipped in 16.45s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
 
 Suite prévue — Consolider les contrastes et les limites sans choisir de format par défaut.
+
+## Lecture des résultats G1–G9
+
+Sommes de tokens de contexte sans plafond, une consultation indépendante
+par instance. Les deux dernières colonnes comptent uniquement les liaisons
+livrées sous 2 048 tokens par consultation. Les refus consomment du budget
+et sont conservés dans le préfixe. Les suffixes omis restent non livrés.
+
+| Vue | Banc × 2 | CV32E40P | CVA6 RV64 | CV32 sur 760 | CVA6 sur 3 165 |
+|---|---:|---:|---:|---:|---:|
+| R2 | 4 946 | 88 973 | 718 795 | 297 | 2 064 |
+| R3 | 5 095 | 64 965 | 461 646 | 360 | 2 416 |
+| R4 | 4 672 | 74 000 | 632 042 | 337 | 2 218 |
+| R5 | 5 194 | 95 841 | 751 796 | 283 | 2 024 |
+| R6 | 4 936 | 74 262 | 492 319 | 337 | 2 307 |
+| R9 | 5 050 | 90 169 | 730 151 | 296 | 2 054 |
+
+R3 coûte plus que R2 sur 22 des 26 consultations du banc, une des 23 du
+CV32E40P et cinq des 403 de CVA6, avec deux égalités sur CVA6. La taille
+et la répétition des valeurs sont des hypothèses explicatives à isoler.
+Aucune sélection automatique. Pour la suite retenir R2 comme contrôle et
+confronter en priorité R3 et R4 aux sources sur des questions indépendantes.
+N'ajouter une variante que pour tester une hypothèse discriminante.
+
+Pour reproduire, suivre le bloc Compare experimental port representations
+du workflow cva6-compressed-decoder avec les reçus épinglés. L'archive
+rtlprep-rq-o8-views conserve les fils sérialisés du banc, les prix et les
+empreintes des projections CPU. Rejouer le bilan avec
+`python -m scripts.port_balance reports/rq-o8-views`.
+
+Les projections CPU préservent les attributs des ports directs, dont
+largeur et signe si disponibles, et la ligne physique indiquée. Une ligne
+peut être incomplète. Aucun ajout de connectivité par simple voisinage.
+Les reçus natifs et aval ont une origine commune. Le lecteur séparé valide
+les octets reconstruits face à l'empreinte de projection, sans prouver
+l'exhaustivité de l'élaboration. R0 compte les fichiers du manifeste dans
+une enveloppe JSON. R1 est lexical par module sur le banc, assisté par les
+sites connus sur CPU. Ne pas agréger ces témoins ni supposer que les fichiers
+ciblés suffisent. Le coût des questions, du calcul des vues et des réponses
+reste à mesurer. Les mesures ne justifient aucune conclusion sur les LLM.
+
+## #493 · O8-G9 — Réconcilier coûts, refus et omissions des six vues
+
+Base #492 537dcfd44416b8a819e29b44285956dd877dd8c9. R3 coûte davantage que R2 sur 22 des 26 consultations du banc, une sur 23 sur CV32E40P et cinq sur 403 sur CVA6. Les économies cumulées CPU de 27,0 % et 35,8 % concernent le contexte seul. Aucun gain de raisonnement établi.
+
+Validation locale, actionlint et pytest (4723 passed, 10 skipped in 17.10s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Isoler taille et répétition puis comparer les candidats utiles aux sources sur questions indépendantes. RQ4 différée.

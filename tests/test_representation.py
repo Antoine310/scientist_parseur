@@ -117,3 +117,16 @@ def test_repeated_path_local_names():
     doc = project("rv", rows)
     for mode in ("R2", "R3", "R4", "R5", "R6", "R9"):
         assert verify(mode, render(doc, mode), digest(doc))["records"] == rows
+
+
+def test_reject_false_budget_gains():
+    from scripts.port_balance import validate
+
+    item = dict(count=3, refused=2)
+    receipt = dict(delivered=2, omitted=1, refused=1, sent=dict(tokens=1800),
+                   full=dict(tokens=2500))
+    validate(item, receipt)
+    for change in (dict(refused=0), dict(omitted=0), dict(sent=dict(tokens=2049)),
+                   dict(full=dict(tokens=2048))):
+        with pytest.raises(ValueError):
+            validate(item, dict(receipt, **change))
