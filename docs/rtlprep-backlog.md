@@ -1460,3 +1460,4 @@ Les identifiants ci-dessous complètent les dettes historiques.
 - #511 [Extraire les décisions de front et leur provenance Q7](objectif-8-semantique.md) — Vérifier la partition binaire et les priorités locales.
 - #512 [Vérifier la partition des gardes et les priorités locales](objectif-8-semantique.md) — Composer les deux registres sur un front et vérifier le domaine binaire.
 - #513 [Composer les lectures avant front et la stabilisation de relay](objectif-8-semantique.md) — Exécuter les mêmes transitions sur le RTL épinglé.
+- #514 [Confronter les 65 536 transitions au RTL simulé](objectif-8-semantique.md) — Comparer les interventions unitaires immédiates et différées.

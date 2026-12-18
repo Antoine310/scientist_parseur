@@ -113,3 +113,13 @@ def test_old_capture(tmp_path):
     (tmp_path/"relay-map.json").write_text(json.dumps(data))
     with pytest.raises(ValueError):
         model(tmp_path)
+
+
+def test_trace_rejections():
+    from scripts.relay_sim import check
+    from scripts.relay_step import reference
+
+    for raw, error in [("OBS 1 0 1 0", "sequence"), ("OBS 0 0 1 1", "mismatch"),
+                       ("OBS 0 0 1 0", "incomplete")]:
+        with pytest.raises(ValueError, match=error):
+            check([raw], reference)

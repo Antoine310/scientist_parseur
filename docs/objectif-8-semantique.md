@@ -101,3 +101,11 @@ Base #512 a0c63703e23207cbf1b62dab48f9f91e396d4327. 65 536 transitions binaires 
 Validation locale, actionlint et pytest (4771 passed, 10 skipped in 20.64s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
 
 Suite prévue — Exécuter les mêmes transitions sur le RTL épinglé.
+
+## #514 · O8-G30 — Confronter les 65 536 transitions au RTL simulé
+
+Base #513 6ee10552e261fe12a153b93703328938184662d0. Verilator 5.040, deux fronts de préparation contrôlés puis un front testé par cas. Les 196 608 valeurs observées concordent avec le modèle et la table. Banc binaire sans X/Z, aucune induction ni preuve CPU.
+
+Validation locale, actionlint et pytest (4772 passed, 10 skipped in 20.44s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Comparer les interventions unitaires immédiates et différées.
