@@ -1437,3 +1437,4 @@ Les identifiants ci-dessous complètent les dettes historiques.
 - #488 [Comparer relations hiérarchiques et résumé avec extraits RTL](objectif-8-representations.md) — Vérifier la réversibilité et les oracles du banc.
 - #489 [Contre-lire les six vues et vérifier les connexions attendues](objectif-8-representations.md) — Mesurer séparément le coût et la livraison sous plafond.
 - #490 [Mesurer hors ligne les contextes par instance à budget égal](objectif-8-representations.md) — Transférer sur les 782 ports du CV32E40P.
+- #491 [Réconcilier les 782 ports et mesurer les vues du CV32E40P](objectif-8-representations.md) — Rejouer le même protocole sur CVA6 RV64.

@@ -87,3 +87,21 @@ def test_budget_and_refusal():
     priced = measure(Bytes(), doc, "R2", limit)
     assert priced["delivered"] == priced["omitted"] == priced["refused"] == 1
     assert measure(Bytes(), doc, "R2", limit-1)["sent"] is None
+
+
+def test_absent_locator_is_not_a_binding():
+    with pytest.raises(ValueError):
+        project("p", [dict(ROW, source=None)])
+    row = dict(ROW, source=None, excerpt=None, signal=None, refusal="no_expression")
+    assert project("p", [row])["records"] == [row]
+
+
+def test_cross_receipt():
+    from scripts.price_cpu_ports import reconcile
+
+    ref = dict(configuration_id="c", population_sha256="p", items=[{k: v for k, v in ROW.items() if k != "refusal"}])
+    for change in (dict(port="other"), dict(status="excluded"), dict(direction="In")):
+        row = dict(ROW, status="neither")
+        row.update(change)
+        with pytest.raises(ValueError):
+            reconcile(dict(ref, items=[row]), ref)

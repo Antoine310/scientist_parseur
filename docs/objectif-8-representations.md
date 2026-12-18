@@ -84,3 +84,11 @@ Base #489 0c9535ad96ad8c747969f7ef198b9060206f6062. 26 consultations, toutes liv
 Validation locale, actionlint et pytest (4719 passed, 10 skipped in 15.70s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
 
 Suite prévue — Transférer sur les 782 ports du CV32E40P.
+
+## #491 · O8-G7 — Réconcilier les 782 ports et mesurer les vues du CV32E40P
+
+Base #490 fd45cd80d38f5100f0874ae672117cfbe9310abc. 23 instances, 760 liaisons et 22 refus dont 5 sans expression. Sous plafond par instance R3 livre 380 lignes dont 20 refus contre 313 dont 16 en R2. Les deux reçus partagent une origine et la cible RTL utilise les localisations connues. Aucune promotion des expressions refusées.
+
+Validation locale, actionlint et pytest (4721 passed, 10 skipped in 17.49s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Rejouer le même protocole sur CVA6 RV64.
