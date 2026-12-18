@@ -57,3 +57,37 @@ def test_wrong_direction_and_duplicate_identity():
         rtl(dict(instances=rows*2))
     with pytest.raises(ValueError):
         kg(dict(nodes=[(k, dict(kind="module", name="m")) for k in ("a", "b")], edges=[]))
+
+
+def test_selection_join_fails_closed():
+    from scripts.graph_bindings import bind_selectors
+    pos = dict(file="f", line=3)
+    edge = dict(kind="port_output", location=pos, target="u.q")
+    sel = dict(source=pos, signal="u.q", context="u", role="write",
+               selection=dict(kind="bit", index=0))
+    assert bind_selectors([edge], [sel]) == {("f", 3, "u.q"): 0}
+    for edges, selections in [([], [sel]), ([edge]*2, [sel]), ([edge], [sel]*2),
+                              ([edge], [dict(sel, context="v")]),
+                              ([edge], [dict(sel, selection=dict(kind="bit", index=True))])]:
+        with pytest.raises(ValueError):
+            bind_selectors(edges, selections)
+
+
+def test_wrong_lane_remains_visible():
+    from scripts.graph_bindings import expected, diff
+    ref = expected(1, True)
+    assert len(ref) == 22 and len(expected(1, False)) == 24
+    row = ("fabric", "a", "pair_lane", "q", "q[0]")
+    wrong = (*row[:-1], "q[1]")
+    result = diff((ref-{row}) | {wrong}, ref)
+    assert result["added"] == [wrong] and result["missing"] == [row]
+
+
+def test_cross_module_port_rejected():
+    from scripts.graph_bindings import external
+    graph = dict(nodes=[("a", dict(kind="instance", name="u", qualified_name="top.u",
+                                   attrs=dict(target="other"))),
+                        ("b", dict(kind="port", name="q", qualified_name="leaf.q"))],
+                 edges=[("a", "b", 0, dict(kind="connects", attrs={}))])
+    with pytest.raises(ValueError, match="foreign"):
+        external(graph)

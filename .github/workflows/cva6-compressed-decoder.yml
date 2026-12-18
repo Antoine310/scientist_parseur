@@ -1479,6 +1479,7 @@ jobs:
           python -m scripts.graph_inventory upstream_kgraph >reports/rq-o8-graphs/schema.json
           timeout 90 python -m scripts.export_graph_panel upstream_kgraph "$RUNNER_TEMP/parent-lib" >reports/rq-o8-graphs/graphs.json
           python -m scripts.compare_graph_facts reports/rq-o8-graphs/graphs.json >reports/rq-o8-graphs/facts.json
+          python -m scripts.graph_bindings reports/rq-o8-graphs/graphs.json >reports/rq-o8-graphs/bindings.json
       - uses: actions/upload-artifact@v4
         with:
           name: rtlprep-rq-o8-graphs
