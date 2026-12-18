@@ -246,6 +246,7 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | H7 · [Mesurer les coûts des conditions et isoler les doublons](objectif-8-reserve.md) | #522 | Répéter hors ligne les émissions, la notation et les refus de plafond. |
 | H8 · [Répéter le plan isolé et tester les refus budgétaires](objectif-8-reserve.md) | #523 | Vérifier disponibilité, tarifs, comptage fournisseur, registre de dépense et autorisation avant lancement. |
 | H9 · [Tester le registre et les plafonds avec un transport fictif](objectif-8-reserve.md) | #524 | Valider le comptage et les modèles depuis un environnement privé avant toute génération. |
+| H10 · [Comparaison sur deux réserves](objectif-8-reserve.md) | #525 | Aucun gain de coût sur fichiers courts. Séparer format et sémantique sur de nouvelles familles avant tout routage. |
 
 À chaque décision durable, ajouter une ligne indiquant référence Git ou PR,
 choix, raison, résultat ou statut, limite et prochaine vérification. Mettre à

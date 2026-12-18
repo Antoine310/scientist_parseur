@@ -1,5 +1,20 @@
 # RTLPrep — Point de reprise
 
+## #525 · O8-H10 — Comparaison sur les réserves 7E et H
+
+Base #524 77cc9455313665c60ba4b6e3babe89519a43973e.
+[Résultats et protocole](./objectif-8-reserve.md#h10--mesure-appariée-du-18-décembre-2026).
+768 générations et deux sondes, 1,192207 USD estimés. Registres privés
+dans le dossier h10 du volume de travail, à conserver. Ne pas relancer.
+576 traces déterminées correctes, 192 erreurs de format conservées.
+
+Aucun gain de coût sur ces cas courts. Contrôle croisé local des usages
+et des scores. Validation locale, 78 tests ciblés puis 4 796 réussis et 10 ignorés. CI publique limitée aux tests hors ligne. Aucune fusion.
+
+Suite proposée — Préenregistrer un schéma sans ambiguïté et de nouveaux
+cas multimodules où le ciblage diffère réellement du RTL brut. Garder les
+deux réserves consommées hors des futures évaluations indépendantes.
+
 ## #524 · O8-H9 — Tester le registre et les plafonds avec un transport fictif
 
 Base #523 783983dcff31e0dad3fd49dcad36b57f87566688. 768 requêtes simulées sur les deux réserves. Arrêt et reprise des registres, refus des entrées hors plafond et des réservations incertaines. Aucun appel de modèle. Contrôle public de présence de clé réussi sur GitHub, accès local indisponible.
