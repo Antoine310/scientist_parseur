@@ -1,5 +1,7 @@
 # O8-H — Corpus et contrôle de séparation
 
+H15 · [Tables réversibles](h15-cva6.md). 26,29 % de tokens d’entrée en moins face à A sur les trois fichiers. Mesurer les erreurs de lecture des tables et le coût complet avant routage.
+
 H14 · [Contrôle sans filtre](h14-cva6.md). Surcoût JSON de 81,50 %. Isoler la sérialisation à faits constants avant toute décision de routage. Qualité LLM ouverte.
 
 ## Préenregistrement avant création du complément

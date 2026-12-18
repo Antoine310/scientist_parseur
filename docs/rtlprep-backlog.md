@@ -1,5 +1,7 @@
 # RTLPrep — Registre vivant des limites, optimisations et validations
 
+H15 · [Tables réversibles](h15-cva6.md). 26,29 % de tokens d’entrée en moins face à A sur les trois fichiers. Mesurer les erreurs de lecture des tables et le coût complet avant routage.
+
 H14 · [Contrôle sans filtre](h14-cva6.md). Surcoût JSON de 81,50 %. Isoler la sérialisation à faits constants avant toute décision de routage. Qualité LLM ouverte.
 
 **Version : 1.59 — 28 novembre 2026 (fusion #124, chantier #125)**  

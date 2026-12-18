@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## H15 — Compacter sans perte le rapport CVA6 des trois fichiers et comparer au RTL brut
+Parent #541, 005715034cf41d49a2102a7bd3ddd1a4b28e81ca.
+A 289 440, E 525 348, F 213 360 tokens sur 12 entrées cl100k_base.
+−26,29 % face au RTL numéroté. Rapport H14 reconstruit octet pour octet.
+Mêmes 26/36 intersections de citations. Aucune conclusion de qualité LLM.
+19 tests ciblés, suite locale 4825 réussis et 10 ignorés, manifeste reproduit.
+Ni EDA, ni appel payant, ni fusion. Comparaison des réponses à prévoir sous budget.
+[Rapport](h15-cva6.md)
+
 ## H14 — Comparer le JSON natif sans filtre au RTL complet des trois fichiers CVA6
 [Contrôle hors ligne](h14-cva6.md) sur #540, parent 376cffe9ac49f12565d82a33490025695351c4f3.
 Entrées cl100k_base A 289 440, E 525 348 (+81,50 %). 26/36 intersections
