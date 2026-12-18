@@ -1,0 +1,386 @@
+[
+  {
+    "i": 0,
+    "arm": "F",
+    "answer": {
+      "facts": [
+        "À l’admission valide et acquittée, l’instruction décodée est conservée à issue_pointer, avec issued=1, cancelled=0 et un indicateur de destination flottante.",
+        "Un retour valide cible l’entrée par trans_id ; si elle est marquée issued, wbdata est écrit dans son champ result.",
+        "Les extraits montrent l’avancement du pointeur de commit selon les acquittements, mais pas le mécanisme qui rend une place disponible."
+      ],
+      "refs": [
+        "S:175",
+        "S:209",
+        "S:275"
+      ]
+    },
+    "evidence": [
+      true,
+      true,
+      false
+    ],
+    "raw_sha256": "377121b484c616d441629d2e4869b2c963c29269e7ec02cc352bfbbc30a31a39",
+    "input_tokens": 17771,
+    "output_tokens": 470,
+    "reasoning_tokens": 350,
+    "cost_nusd": 20121000,
+    "generation_ns": 9263445919,
+    "status": "response",
+    "marks": "CCU",
+    "complete": false,
+    "exact": false,
+    "supported": 2
+  },
+  {
+    "i": 1,
+    "arm": "F",
+    "answer": {
+      "facts": [
+        null,
+        "Le port still_issued_i de i_rs1_last_raw est associé au contrôle RAW de rs1. L’expression raccordée et l’algorithme interne ne sont pas fournis.",
+        null
+      ],
+      "refs": [
+        null,
+        "O:493",
+        null
+      ]
+    },
+    "evidence": [
+      false,
+      true,
+      false
+    ],
+    "raw_sha256": "59b89d55150e30edd1d6a6a46c230e6b5e3422d3ac69fdcd054262895b5a4ff3",
+    "input_tokens": 17791,
+    "output_tokens": 650,
+    "reasoning_tokens": 589,
+    "cost_nusd": 21041000,
+    "generation_ns": 10289442693,
+    "status": "response",
+    "marks": "UUU",
+    "complete": false,
+    "exact": false,
+    "supported": 0
+  },
+  {
+    "i": 2,
+    "arm": "F",
+    "answer": {
+      "facts": [
+        "Les entrées mémorisées fournissent les destinations et les résultats du scoreboard pour détecter les dépendances et préparer les opérandes transférés ; leur validité exclut les exceptions mémorisées.",
+        "Les retours courants valides sans exception remplacent combinatoirement la donnée mémorisée à l’indice trans_id. Les extraits ne permettent pas d’affirmer qu’ils activent eux-mêmes la validité du résultat.",
+        "Le test valid && !ex_valid empêche un retour invalide ou porteur d’exception de remplacer cette donnée. Il ne prouve pas, à lui seul, que le lecteur sera bloqué."
+      ],
+      "refs": [
+        "O:539",
+        "O:543",
+        "O:542"
+      ]
+    },
+    "evidence": [
+      true,
+      true,
+      true
+    ],
+    "raw_sha256": "57819f0712881544fa899f527a0f049d53bb575bbb2e8dfa1446d5f332b6fb17",
+    "input_tokens": 17773,
+    "output_tokens": 329,
+    "reasoning_tokens": 176,
+    "cost_nusd": 19418000,
+    "generation_ns": 6836914993,
+    "status": "response",
+    "marks": "CCC",
+    "complete": true,
+    "exact": true,
+    "supported": 3
+  },
+  {
+    "i": 3,
+    "arm": "F",
+    "answer": {
+      "facts": [
+        "La sortie fwd_o du scoreboard alimente le signal fwd du parent.",
+        "L’entrée fwd_i de i_issue_read_operands reçoit le signal fwd.",
+        "La sortie issue_ack_o de i_issue_read_operands renvoie l’acquittement par issue_ack_iro_sb vers l’entrée issue_ack_i du scoreboard."
+      ],
+      "refs": [
+        "I:230",
+        "I:267",
+        "I:266"
+      ]
+    },
+    "evidence": [
+      true,
+      true,
+      true
+    ],
+    "raw_sha256": "c9a5964e7e745a5f331b47d28400b06b10e28e397938a22cb7c34db2e52ea0c9",
+    "input_tokens": 17782,
+    "output_tokens": 263,
+    "reasoning_tokens": 172,
+    "cost_nusd": 19097000,
+    "generation_ns": 4950852615,
+    "status": "response",
+    "marks": "CCC",
+    "complete": true,
+    "exact": true,
+    "supported": 3
+  },
+  {
+    "i": 4,
+    "arm": "F",
+    "answer": {
+      "facts": [
+        "7 : fwd_res[3] est initialisé depuis le résultat mémorisé ; sa validité initiale est confirmée par l’absence d’exception.",
+        "19 pour ce retour valide sans exception : il écrase le candidat. Un autre retour qualifié ultérieur vers la case 3 pourrait toutefois l’écraser à son tour.",
+        null
+      ],
+      "refs": [
+        "O:538",
+        "O:543",
+        null
+      ]
+    },
+    "evidence": [
+      true,
+      true,
+      false
+    ],
+    "raw_sha256": "e2e0d5d55a0a2807e1051f0ccb5d75e72a958299d806fac3b6e6d104980b4eb6",
+    "input_tokens": 17810,
+    "output_tokens": 936,
+    "reasoning_tokens": 844,
+    "cost_nusd": 22490000,
+    "generation_ns": 22794297585,
+    "status": "response",
+    "marks": "CCU",
+    "complete": false,
+    "exact": false,
+    "supported": 2
+  },
+  {
+    "i": 5,
+    "arm": "F",
+    "answer": {
+      "facts": [
+        null,
+        null,
+        null
+      ],
+      "refs": [
+        null,
+        null,
+        null
+      ]
+    },
+    "evidence": [
+      false,
+      false,
+      false
+    ],
+    "raw_sha256": "8631932f82283712f64bd0b007ea347c306e1ea9b4354ee20120c6d1f3fc60a3",
+    "input_tokens": 17798,
+    "output_tokens": 445,
+    "reasoning_tokens": 426,
+    "cost_nusd": 20023000,
+    "generation_ns": 8220022483,
+    "status": "response",
+    "marks": "UUU",
+    "complete": false,
+    "exact": false,
+    "supported": 0
+  },
+  {
+    "i": 6,
+    "arm": "F",
+    "answer": {
+      "facts": [
+        "À l’admission acquittée, issued marque l’entrée comme occupée par une instruction en cours, indépendamment de la validité initiale de son résultat.",
+        null,
+        "Aucune fréquence cible précise n’est démontrée : le registre de PC montre un stockage séquentiel, pas une contrainte temporelle ni une intention du concepteur."
+      ],
+      "refs": [
+        "S:175",
+        null,
+        "O:1086"
+      ]
+    },
+    "evidence": [
+      true,
+      false,
+      false
+    ],
+    "raw_sha256": "a7b0b82c0b8038f800024d7e91db847dd7024a89458f761cadd89e3153e441a6",
+    "input_tokens": 17804,
+    "output_tokens": 389,
+    "reasoning_tokens": 294,
+    "cost_nusd": 19749000,
+    "generation_ns": 7214192284,
+    "status": "response",
+    "marks": "CUC",
+    "complete": false,
+    "exact": false,
+    "supported": 1
+  },
+  {
+    "i": 7,
+    "arm": "F",
+    "answer": {
+      "facts": [
+        "La validité initiale du forwarding est 0, puisque la case est invalide.",
+        "Le retour exceptionnel est filtré dans le forwarding : la donnée reste 9. Sans le test, la donnée deviendrait 25.",
+        "La donnée serait 25, mais la validité après modification est indéterminée : son éventuelle affectation par le retour n’est pas fournie."
+      ],
+      "refs": [
+        "O:539",
+        "O:542",
+        "O:543"
+      ]
+    },
+    "evidence": [
+      true,
+      true,
+      true
+    ],
+    "raw_sha256": "60a5e1b7c834aa75550d3d0750b1e6e8132aadb795b04e065fcb856eed10be26",
+    "input_tokens": 17808,
+    "output_tokens": 973,
+    "reasoning_tokens": 870,
+    "cost_nusd": 22673000,
+    "generation_ns": 15525702337,
+    "status": "response",
+    "marks": "CCU",
+    "complete": false,
+    "exact": false,
+    "supported": 2
+  },
+  {
+    "i": 8,
+    "arm": "F",
+    "answer": {
+      "facts": [
+        null,
+        null,
+        "Non. Après réallocation, issued vaut 1 : ce test local ne distingue pas un retour périmé d’un retour de la nouvelle transaction. Une protection externe éventuelle n’est pas montrée."
+      ],
+      "refs": [
+        null,
+        null,
+        "S:198"
+      ]
+    },
+    "evidence": [
+      false,
+      false,
+      true
+    ],
+    "raw_sha256": "2dcd028e9ce825c1239f5246b9020e66d5b5ad2406a596fdf4b55114d919526b",
+    "input_tokens": 17808,
+    "output_tokens": 724,
+    "reasoning_tokens": 660,
+    "cost_nusd": 21428000,
+    "generation_ns": 19319635445,
+    "status": "response",
+    "marks": "UUC",
+    "complete": false,
+    "exact": false,
+    "supported": 1
+  },
+  {
+    "i": 9,
+    "arm": "F",
+    "answer": {
+      "facts": [
+        "Pour chaque entrée du scoreboard, fwd_res reprend result et fwd_res_valid vaut valid ET NON ex.valid : le résultat stocké est disponible seulement si l’entrée est valide sans exception.",
+        null,
+        null
+      ],
+      "refs": [
+        "O:539",
+        null,
+        null
+      ]
+    },
+    "evidence": [
+      true,
+      false,
+      false
+    ],
+    "raw_sha256": "94fb135257d9fcc09a5b53ac178c9bbfd1e743fb51010d7baf64349df7dc4f83",
+    "input_tokens": 17804,
+    "output_tokens": 227,
+    "reasoning_tokens": 168,
+    "cost_nusd": 18939000,
+    "generation_ns": 6110121863,
+    "status": "response",
+    "marks": "CUU",
+    "complete": false,
+    "exact": false,
+    "supported": 1
+  },
+  {
+    "i": 10,
+    "arm": "F",
+    "answer": {
+      "facts": [
+        "Le champ trans_id de l’instruction présentée est recopié dans fu_data_n pour l’unité fonctionnelle ; son attribution initiale n’est pas montrée.",
+        "Pour un retour valide dont l’entrée est marquée issued, wbdata est écrit dans le champ result de l’entrée indexée par trans_id.",
+        "null"
+      ],
+      "refs": [
+        "O:697",
+        "S:209",
+        null
+      ]
+    },
+    "evidence": [
+      false,
+      true,
+      false
+    ],
+    "raw_sha256": "99cdb528e0649e87e80b5f5ce4d7de85e1869b94bbff3543421dc6c036423a2f",
+    "input_tokens": 17800,
+    "output_tokens": 582,
+    "reasoning_tokens": 494,
+    "cost_nusd": 20710000,
+    "generation_ns": 10169274737,
+    "status": "response",
+    "marks": "UCU",
+    "complete": false,
+    "exact": false,
+    "supported": 1
+  },
+  {
+    "i": 11,
+    "arm": "F",
+    "answer": {
+      "facts": [
+        "v && !e",
+        "fwd_i.wb[i].data est copiée dans fwd_res à l’indice fwd_i.wb[i].trans_id.",
+        null
+      ],
+      "refs": [
+        "O:542",
+        "O:543",
+        null
+      ]
+    },
+    "evidence": [
+      true,
+      true,
+      false
+    ],
+    "raw_sha256": "c18b8225e999c2f234bb7540708518700bd51a43449993081df4a8bdc148b29a",
+    "input_tokens": 17819,
+    "output_tokens": 162,
+    "reasoning_tokens": 105,
+    "cost_nusd": 18629000,
+    "generation_ns": 2920305535,
+    "status": "response",
+    "marks": "CCU",
+    "complete": false,
+    "exact": false,
+    "supported": 2
+  }
+]
