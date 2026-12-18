@@ -52,3 +52,36 @@ Base #516 4755872f1d7d5ed2d037b72e47a0db90c6c4b8ec. Six mutations synthétiques 
 Validation locale, actionlint et pytest (4775 passed, 10 skipped in 18.88s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
 
 Suite prévue — Sceller les nouveaux cas et vérifier les tables sur deux simulateurs.
+
+## Provenance et séparation
+
+Le reçu H engage 31 fichiers externes selon le cadrage de manifeste 7E,
+dont un nonce privé de 32 octets. Vérifier les deux répertoires par
+`python -m scripts.h_receipt --private "$LEGACY" "$EXTENSION"`.
+Le vérificateur ne lance aucun programme de ces répertoires. Le contrôle
+public seul ne démontre ni la disponibilité des paquets ni une simulation.
+Les reçus ne permettent pas de reconstruire les fichiers privés.
+
+La strate H comprend quatre paires de circuits hiérarchiques synthétiques.
+Les oracles arithmétiques sont distincts du RTL et du moteur. Les questions,
+réponses et sources ont été figées avant simulation, puis comparées à leurs
+empreintes après exécution. Icarus et Verilator partagent le banc de test.
+La réserve historique a été vérifiée sur les résultats archivés sans nouvelle
+simulation. Les 16 tables et les 64 identifiants sont distincts. Aucune
+identité exacte de fichier RTL avec les répertoires benchmarks et examples.
+Ce test de doublons ne détecte pas les variantes sémantiques.
+
+Le même assistant a conçu la strate H et son oracle. Le gel du moteur
+précède ces cas, mais cette séparation ne garantit pas une conception
+indépendante par un tiers, ni l'absence de contamination du modèle auteur.
+Exclure cette conversation des évaluations et distinguer les strates
+lorsqu'un modèle auteur participe. Aucune question privée ne doit servir
+à mettre au point le moteur ou à sélectionner une représentation gagnante.
+
+## #518 · O8-H3 — Sceller le complément hiérarchique après double simulation
+
+Base #517 bebba9ec6ac9d7a6ce02b960907061c63000a7cb. 8 192 transitions supplémentaires concordent avec les tables figées sous Icarus et Verilator 5.040. Vérification privée des deux paquets et des 16 tables distinctes. La CI publique contrôle le reçu, sans accès aux simulations privées. Même auteur pour le complément et ses oracles.
+
+Validation locale, actionlint et pytest (4776 passed, 10 skipped in 18.77s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Tester la notation sur des témoins publics fictifs.
