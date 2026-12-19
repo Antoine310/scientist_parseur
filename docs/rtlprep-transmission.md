@@ -1,5 +1,13 @@
 # RTLPrep — Point de reprise
 
+## Après H17 · Lot 7, préparation privée
+
+Parent [#551 certifiée](https://github.com/Antoine310/scientist_parseur/pull/551#issuecomment-7862901067),
+`36a719dccac5fe38a0e2230a82c270831d4f6dd5`.
+[Plan avant construction](lot7-reserve.md). Le manifeste hérite des six
+cellules du lot 6. Contrôles privés, coffre, rejeu, tests et CI à établir.
+Ne jamais publier les sources réservées ou les corrigés. Inférence bloquée.
+
 ## Après H17 · Lot 6, reprise au lot 7
 
 Parent [#550 certifiée avant fusion](https://github.com/Antoine310/scientist_parseur/pull/550#issuecomment-7859051265),

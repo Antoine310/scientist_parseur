@@ -21,7 +21,7 @@
   Sept contextes, quatre recherches, deux transports sur le développement.
   Surcoûts globaux et égalité avec la syntaxe active conservés. Les coûts
   initiaux des archives et les tours réels d'un agent restent inconnus.
-- [ ] **Évaluation · lots 7 et 8.** Sceller les douze familles prévues, vérifier le transfert hors CSR et mesurer
+- [ ] **[Réserve privée et évaluation](lot7-reserve.md) · lots 7 et 8.** Sceller les douze familles prévues, vérifier le transfert hors CSR et mesurer
   l'apport des relations à contenu contrôlé. Qualifier les variantes sur un
   corpus indépendant avant de décider de l'aiguillage.
 

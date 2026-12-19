@@ -246,6 +246,11 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 
 ## Journal de décision et reprise
 
+**Lot 7 après H17** · [Plan de la réserve d'applications](lot7-reserve.md).
+Figer les contrôles avant d'écrire les circuits. Privilégier des lignées
+privées originales pour éviter les pilotes déjà vus. Programmer de petits
+processeurs pour les changements, sans présumer un transfert industriel.
+
 **Lot 6 après H17 · [Essai à blanc](lot6-protocole.md).**
 Plan af7551e gelé avant les mesures. Les colonnes économisent 16,90 %
 face aux relations en JSON en cumul, mais le contexte reste plus coûteux
