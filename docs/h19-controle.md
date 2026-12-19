@@ -263,3 +263,45 @@ slang, Verilator 5.040 et Icarus. Empreinte SHA-256 du reçu local
 Un autre solveur peut choisir d'autres contre-exemples valides.
 Les sommes de contrôle des fichiers d'entrée permettent de dissocier
 cette variation d'une modification des montages.
+
+### Restitution des règles et résultat négatif sur les petits blocs
+
+Le développement ddeb710 produit une explication par cellule. Pour
+demander l'ensemble du processus, omettre la cible et l'indice.
+
+```sh
+python -m scripts.h19_explain RAPPORTS CVA6 cva6-rv64 cva6.issue_stage_i.i_issue_read_operands 792
+python -m scripts.h19_size SORTIE RANGS
+```
+
+[Regroupement](../rtlprep/priority_display.py) par écriture contiguë
+dans l'ordre de priorité. Par exemple, pour le forwarding le lecteur
+examine 4, 3, 2, 1, 0 puis le défaut. Pour le circuit décroissant il
+examine 0, 1, 2 puis le défaut. Le texte contient les empreintes, les
+coordonnées, les tests, les adresses et les valeurs. Le décodeur
+redéveloppe chaque groupe et compare tous les événements à la règle
+vérifiée. Si la substitution d'un indice touche une constante, la
+comparaison refuse ce regroupement et garde les lignes individuelles.
+La réversibilité porte sur les alternatives ordonnées des cibles.
+Les chemins sources détaillés restent dans le contrat JSON associé.
+
+| Tokens cl100k_base hors ligne | Toutes les fiches par cellule | Règle de processus regroupée |
+| --- | ---: | ---: |
+| CVA6 forwarding | 6 456 | 380 |
+| CVA6 pointeur | 97 | 244 |
+| CV32E40P sélecteurs | 627 | 676 |
+| Boucle décroissante | 133 | 226 |
+
+Cette comparaison locale inclut la répétition des légendes des fiches et
+le coût des empreintes dans le rendu regroupé. Elle ne mesure aucune
+économie face au RTL brut ou ciblé. L'annexe H historique ajoutait 224
+tokens au corps de G pour le forwarding, avec une présentation spécialisée.
+Le regroupement générique est plus long dans ce cas. Le maintien des deux
+modes permet d'étudier l'effet de la granularité. Aucun aiguillage
+automatique. La recherche d'une cible et le coût complet restent ouverts.
+
+Suite proposée, mesurer les refus sur un ensemble de processus choisi
+indépendamment des exemples admissibles, puis confronter sur des cas
+inédits les sources brutes, le ciblage B et les vues avec consultation.
+Préserver la réserve du lot 7. Aucune conclusion sur la récupération
+des deux faits manquants de H18 par un LLM avant une nouvelle expérience.
