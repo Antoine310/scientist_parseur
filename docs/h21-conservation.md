@@ -261,3 +261,30 @@ optionnels. SHA-256 des fichiers de détail.
 
 - CV32E40P `193de27bdc683cbc7347f7612f4d87450eedd88b4f1f1c715d7ce666292b31c9`
 - CVA6 RV64 `a93b8540b578e41054944adfd1d49502f05ffc60cac179728ba1bb201ce02aff`
+
+## Contrat de retour aux sources sur demande
+
+Après #562 9cb2eef. Pour éviter de confondre absence dans les opérandes
+et perte pour le système, réutiliser [H19](h19-controle.md) sans modifier
+ses limites. Le [parcours lexical ascendant](../scripts/h21_ancestry.py)
+sur toutes les instances retrouve ses empreintes de développement.
+Il part de chaque écriture physique et remonte les alternatives jusqu'au
+processus, indépendamment du parcours descendant du moteur.
+
+- CV32E40P, 3 800 écritures physiques, dont 2 328 always_comb.
+  `53aa6755660f4786cc672ef751342201dd9c89b8f51bc6c9bb15af7ef401d12f`.
+- CVA6 RV64, 19 644 écritures physiques, dont 5 646 always_comb.
+  `8ffefdae4dda0501974228cb52f5bbcade2dc53d1860c9d5a941beee8719c088`.
+  Conserver à part les 298 ascendances non résolues, sans les attribuer
+  par défaut aux blocs combinatoires.
+
+Sur tous les processus, séparer contrôles restitués, chemins incomplets,
+écritures refusées et expansions. Réconcilier aussi le complément sans
+processus lié. Pour créditer un retour, exiger l'accord sur le processus,
+l'ordre de chaque branche et son repère physique. Vérifier les octets
+d'en-tête et les étiquettes de case renvoyés par la consultation.
+Distinguer une écriture sans condition imbriquée d'une écriture gardée.
+Ne créditer un bloc au titre de ses chemins que si **toutes** ses
+écritures, au moins une, satisfont le contrat. Aucun crédit de priorité,
+d'exécution ou d'autonomie sans le RTL. Le serveur MCP, le coût d'accès
+et la transmission au modèle restent hors de ce contrôle.

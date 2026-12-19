@@ -24,6 +24,10 @@
 
 [Audit de conservation et reprise](h21-conservation.md). Sur #561 6cfc94a, contrôle des 36 246 fiches de #401 et des 1 289 processus, dont 428 combinatoires. Les trois divergences strictes se limitent au découpage des octets couverts. 52 tests ciblés réussis. Contrôler maintenant la récupération des gardes sur demande.
 
+## H21 · Référence des contrôles
+
+[Audit de conservation et reprise](h21-conservation.md). Sur #562 9cb2eef. Étendre le contre-parcours H19 aux 404 instances CVA6. Les 5 646 écritures physiques des always_comb sont retrouvées par ascendance. Vérifier la restitution des en-têtes et garder les 298 ascendances non résolues de la configuration entière.
+
 ## H20 · Inventaire
 
 [Rapport et reprise](h20-processus.md). Départ #557, 19d93d9. Les 176 processus et 80 always_comb ont été figés avant mesure. Prochain contrôle, classer chaque tentative sans retirer les refus.
