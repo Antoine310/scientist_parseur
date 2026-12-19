@@ -11,6 +11,7 @@
 - [ ] [Suites SystemVerilog](h23-systemverilog.md). 852 et 4 657 visites hors famille sans lien ni complément de nom. Préserver les 12 et 110 connexions non résolues, les 32 et 154 refus de conversion et les sélections refusées. Étendre les variantes et les formes de langage non testées.
 - [ ] Environnement. Vérifier la disponibilité de `--xml-only` en plus du seuil de version pour les contrôles XML. 5.040 fonctionne, le 5.055 du paquet épinglé a échoué.
 - [x] [H24a](h24-autonomie.md). Comparer les tokens, coordonnées et octets autonomes au retour explicite aux sources.
+- [ ] [H24c](h24-autonomie.md). Tester séparément la longueur des lignes et la restitution des catégories par les formes lexicales. Aucune modification de H23 ou du bilan H24a.
 - [ ] [Coordonnées autonomes](h24-autonomie.md). Évaluer une table de débuts de ligne et les exceptions de sorte. Préserver les 836 écarts de catégorie et 1 572 abstentions. Réexaminer la localisation des 501 266 tokens sans ligne et colonne dans la projection physique.
 - [x] [H24b](h24-autonomie.md). Contrôler les chemins, rattachements et refus avec un lecteur isolé.
 - [ ] H25. Vérifier la jonction aux reçus même pour les sites déjà liés au texte. En H24b, 41 614 statuts manquent aux seuls compléments #566, dont 435 résultats négatifs.

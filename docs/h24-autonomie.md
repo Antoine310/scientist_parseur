@@ -287,3 +287,38 @@ de signe et une promotion indue de refus. Empreintes des rapports.
 
 - CV32E40P `1903928c0491fab56a955d2aa8113df3e8d26fa5ce60a32c86ba653038a5c83c`
 - CVA6 RV64 `bdedeb3162e73b44da1d2c3aed8630e2ec7c44d378cf46bb72239a38f51dc36a`
+
+## C · Variante exploratoire de restitution des coordonnées
+
+**Décision après A et B.** Les positions sans ligne ni colonne justifient
+un complément mesuré séparément. Les sorties de #568 et #569, y compris
+les divergences, ne changent pas. La variante C ne teste aucun transport
+MCP. Elle reste dans H24. Les configurations de développement ont servi
+au diagnostic. Cette variante ne vaut pas évaluation indépendante de la
+généralisation.
+
+**Avant essai.** Reprendre les empreintes des réponses brutes de A,
+soit exactement 521 820 clés et cinq champs par clé. Geler trois lectures
+en plus des deux mesures de A.
+
+1. Même paire de tables avec une règle lexicale restreinte sur le texte
+   des fragments de littéraux. Essayer de distinguer chiffres décimaux,
+   points d'interrogation, identifiants et exposants décimaux lorsque le
+   contexte du parseur a conduit à une étiquette IntegerLiteral. S'abstenir
+   pour les formes non reconnues. Aucun nouvel octet de source en entrée.
+2. Même paire, catégories de A inchangées, avec les longueurs physiques
+   des lignes. Construire celles-ci sur les seuls octets épinglés, en amont
+   dans le producteur. N'enregistrer ni contenu de lignes, ni décalages de
+   tokens, ni catégories, ni étiquettes du correcteur. Dériver les
+   coordonnées dans le lecteur. Vérifier les 20 554 coordonnées déjà
+   explicites au lieu de les écraser.
+3. Combiner les deux. Compter les réponses exactes par champ, les dossiers
+   complets, les désaccords, les abstentions, le coût marginal de l'index
+   en octets sérialisés et le besoin résiduel de source pour les champs
+   et pour le fichier complet. Garder les deux dénominateurs distincts.
+
+Référence déjà figée en 39e493c. Inclure des contre-exemples de longueurs
+et d'appartenance, LF et CRLF, du texte multioctet et des cas hors du
+sous-ensemble lexical. Vérifier que les fichiers aux mêmes longueurs
+produisent les mêmes séries de nombres. Maintenir les limites du lexeur
+brut. La mesure ne concerne ni les tokens d'un modèle ni la latence.
