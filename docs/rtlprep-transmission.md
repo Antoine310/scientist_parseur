@@ -1,5 +1,16 @@
 # RTLPrep — Point de reprise
 
+## Reprise après H24
+
+[Contrat, mesures et rejeu](h24-autonomie.md). PR empilées
+[#568](https://github.com/Antoine310/scientist_parseur/pull/568) 361bd8c,
+[#569](https://github.com/Antoine310/scientist_parseur/pull/569) 706d4c0
+et [#570](https://github.com/Antoine310/scientist_parseur/pull/570) après
+b42c12d. Consulter les certificats après CI avant de reprendre. Les trois
+PR restent sans fusion à la publication. Prochain périmètre H25, contenu
+réel des messages, sans campagne payante. Les fichiers sources restent
+nécessaires pour la reconstruction intégrale des octets dans ce protocole.
+
 ## H24 · Contrat de lecture autonome
 
 [Mesures et protocole](h24-autonomie.md). Départ #567 a0ea87b certifiée. Séparer lecture sans RTL et relecture explicite. Figer les réponses par clé avant le lecteur. Aucun lancement LLM.
@@ -31,6 +42,10 @@
 ## H24 · Premier essai de restitution des coordonnées
 
 [Mesures et protocole](h24-autonomie.md). Contrat eca1088. 112 tests ciblés réussis. L’essai combiné en mémoire retrouve les champs des deux cœurs. Une frontière déplacée à taille constante peut échapper aux contrôles internes. Geler les deux empreintes et rejouer sur des index persistés.
+
+## H24 · Résultats de la variante isolée
+
+[Mesures et protocole](h24-autonomie.md). Après b42c12d. Les 521 820 tokens ont les cinq champs vérifiés avec les longueurs de ligne et la règle lexicale. Index de 287 333 octets. Les trois JSON complets représentent 86 362 563 octets. Aucune extrapolation à la norme ou aux gains LLM. 113 tests ciblés et 5 201 tests complets réussis. Suite H25 après contrôle des certificats.
 
 ## H22 · Contrat de localisation
 

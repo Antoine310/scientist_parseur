@@ -3,19 +3,19 @@ from pathlib import Path
 import sys
 
 from rtlprep.completeness_reference import digest
-from rtlprep.line_index import line_index
 from rtlprep.native_ledger import require
 from rtlprep.operator_lookup import encode
 from scripts.h21_audit import load
 from scripts.h24_lexical import measure, pinned, REFERENCE
 from scripts.h24_lexical_reference import reference
+from scripts.h24_readback import stored_index
 
 
 def run(reports: Path, root: Path, stem: str, folder: Path) -> dict:
     syntax = pinned(folder, stem, 566)
     extra = pinned(folder, stem, 567)
     ref = syntax["census"]
-    index = line_index(root, ref["configuration"])
+    index = stored_index(folder, stem)
     require(index["configuration_id"] == ref["configuration_id"] == extra["configuration_id"]
             and ref["files"] == sorted(ref["configuration"]["files"]) == extra["files"]
             and ref["population_sha256"] == extra["population_sha256"], "crossed inputs")

@@ -95,3 +95,18 @@ def test_recover_all_fields_on_separate_example(tmp_path):
                    configuration_id=census["configuration_id"], lines=line_index(tmp_path, census["configuration"]))
     got = isolated("coordinate", request)["files"][0]["rows"]
     assert got == [[pos, word, kind, line, col] for (line, col), (pos, kind, word) in stream.items()]
+
+
+def test_external_seal_rejects_repartition_even_when_file_size_is_unchanged(tmp_path, monkeypatch):
+    from rtlprep.completeness_reference import digest
+    from rtlprep.operator_lookup import encode
+    from scripts.h24_readback import INDEX, stored_index
+    row = payload()["lines"]
+    monkeypatch.setitem(INDEX, "sample", digest(row))
+    path = tmp_path/"lines.json"
+    path.write_bytes(encode(row))
+    assert stored_index(tmp_path, "sample") == row
+    row["widths"] = [[2, 5]]
+    path.write_bytes(encode(row))
+    with pytest.raises(ValueError, match="changed line index"):
+        stored_index(tmp_path, "sample")

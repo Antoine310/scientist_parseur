@@ -307,6 +307,8 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 
 **[H24 · Premier essai de restitution des coordonnées](h24-autonomie.md).** Contrat eca1088. 112 tests ciblés réussis. L’essai combiné en mémoire retrouve les champs des deux cœurs. Une frontière déplacée à taille constante peut échapper aux contrôles internes. Geler les deux empreintes et rejouer sur des index persistés.
 
+**[H24 · Résultats de la variante isolée](h24-autonomie.md).** Après b42c12d. Les 521 820 tokens ont les cinq champs vérifiés avec les longueurs de ligne et la règle lexicale. Index de 287 333 octets. Les trois JSON complets représentent 86 362 563 octets. Aucune extrapolation à la norme ou aux gains LLM. 113 tests ciblés et 5 201 tests complets réussis. Suite H25 après contrôle des certificats.
+
 **[H22 · Contrat de localisation](h22-h23.md).** Départ #563 e55d5ba certifiée. Figer les trois sorties H21 par configuration et rapprocher les clés par champ. Examiner aussi les positions sans témoin et les sortes hors famille. Préparer les oracles H23 avant toute récupération.
 
 **[H22 · Différence de référence](h22-h23.md).** Après 334c0be, contrôle sur les six sorties H21. Les 46 refus de #401 ont déjà une transcription exacte dans written. Vérifier la jonction, les autres familles et la présence réelle des champs.

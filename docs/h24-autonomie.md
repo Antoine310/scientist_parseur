@@ -336,3 +336,92 @@ lecteur et tester un décodage de fichiers indépendant du correcteur.
 
 - CV32E40P `b674d0d4e9d779fa6059ed660d0abb48c34b293ba772eb1099df0f2f78bb5b4f`
 - CVA6 RV64 `f7e299d9ac7883ec64e6815ec9b800cdb2413eab07d92bd662e962e38e396b8c`
+
+### C · Résultats de l'index persisté
+
+Le [producteur](../rtlprep/line_index.py) calcule la longueur en octets de
+chaque ligne, terminateur compris. Il distingue LF, CR et CRLF. Le fichier
+JSON comprend l'identifiant de configuration, le schéma et ces longueurs
+dans l'ordre des fichiers. Le [lecteur](../scripts/h24_coordinate_reader.py)
+cherche chaque décalage dans les cumuls de longueurs. Il vérifie les
+coordonnées déjà fournies par #567. Un point déplacé sans témoin interne
+peut passer ce contrôle local. Le lanceur exige donc aussi l'empreinte
+externe de l'index fixé après le premier essai. Le test négatif reste présent.
+
+**Exemple.** Pour `16'h1e20`, le contexte hexadécimal change la lecture
+de `1e20`. Le lexeur hors contexte l'étiquette RealLiteral. La règle
+restreinte retrouve cette étiquette par la forme de l'exposant. Elle ne
+change ni le texte ni la valeur de l'entier SystemVerilog. Elle intervient
+uniquement sur les fragments issus d'un littéral syntaxique entier, y
+compris les préfixes redécoupés. Les autres catégories sont conservées.
+
+| Lecture des deux configurations | Texte au décalage | Sorte brute | Ligne et colonne | Cinq champs ensemble |
+|---|---:|---:|---:|---:|
+| A, #566 | 499 694 | 500 364 | 0 | 0 |
+| A, #566 et #567 | 521 820 | 519 412 | 20 554 | 20 554 |
+| C, règle lexicale seule ajoutée | 521 820 | 521 820 | 20 554 | 20 554 |
+| C, longueurs seules ajoutées | 521 820 | 519 412 | 521 820 | 519 412 |
+| C, longueurs et règle | 521 820 | 521 820 | 521 820 | 521 820 |
+
+Les cinq champs sont le décalage d'octet, le texte du token, la catégorie
+du lexeur brut, la ligne et la colonne. L'identité de fichier et de
+configuration est vérifiée séparément. 69 273 et 452 547 fiches complètes
+sans aucune fiche ajoutée depuis le RTL dans le dernier mode. Cette
+mesure ne prouve ni la fidélité sémantique du processeur ni la conservation
+des commentaires. La règle répond à des observations sur ces deux corpus.
+Un essai séparé avec CRLF, accents, fragments de nombres et
+caractères de valeur inconnue n'est pas une validation externe sur un autre CPU.
+
+**Coût de stockage.** L'index de 16 219 et 83 355 lignes physiques,
+dernière ligne éventuellement vide comprise, ajoute 287 333 octets,
+soit 7,09 % de la taille des fichiers RTL chargés. Les trois fichiers
+JSON entiers de cette lecture, y compris les informations que la projection
+n'utilise pas, atteignent 86 362 563 octets contre 4 052 525 octets de RTL.
+Leur volume de stockage est nettement supérieur au RTL. La taille d'une
+réponse ciblée, son coût en tokens LLM et son utilité restent à mesurer.
+Le contrôle des fichiers entiers relit toujours les 1 999 775 octets
+complémentaires de A, même lorsque toutes les fiches sont exactes. Les longueurs ne transportent pas le contenu des commentaires.
+
+### C · Reproduction séparée
+
+Dans un dossier VUES par configuration, placer uniquement 566.json et
+567.json. Le [producteur de l'index](../scripts/h24_line_index.py) accède au
+RTL. Pour le [décodage](../scripts/h24_readback.py), copier ces deux fichiers
+et lines.json dans un dossier vide LECTURE. La commande de lecture ne prend
+aucun chemin de source, de rapport natif ou de correction. Elle conserve le
+filtre Linux et retourne les fiches explicites. Le [correcteur séparé](../scripts/h24_coordinates.py)
+utilise le même témoin que A pour les trois variantes.
+
+```sh
+timeout 100 python -m scripts.h24_line_index ROOT STEM VUES
+timeout 240 python -m scripts.h24_readback STEM LECTURE fiches.json
+timeout 540 python -m scripts.h24_coordinates RAPPORTS ROOT STEM VUES coordonnees.json
+python -m pytest -q tests/test_h24*.py tests/test_h2[1-3]*.py
+```
+
+[Tests](../tests/test_h24_coordinates.py). Empreintes des fiches produites
+séparément avec les seuls trois fichiers de représentation. Chaque réponse
+par fichier est comparée à celle de la mesure initiale.
+
+- CV32E40P `88c44d4a4637458ca02e11d749d73d202d34eae4106a7caa500a4f4026933418`
+- CVA6 RV64 `35e2481136dcc2a8f392e781f8b3a340ffed34a2c6312378f4dbed17c2e2f4b3`
+
+Les deux rapports des variantes sont identiques octet par octet avant
+et après persistance de l'index. 113 tests ciblés réussis. Suite locale
+complète de 5 201 tests réussis sans omission avec les deux corpus
+optionnels. Les vérifications GitHub et leurs rejeux sont consignés sur
+les PR #568 à #570. Empreintes des rapports des trois variantes.
+
+- CV32E40P `5c74738206a5e809b6bc5acb0d0f99802abe0dd0d3bb1b092284b7edcc5c7628`
+- CVA6 RV64 `abd72a7b5023ef68f3145394bc5cc9d3658bcfb64d6a08f3a3a5f67b95413080`
+
+## Passage à H25
+
+L'unité suivante est le message effectivement remis à l'agent. Conserver
+les budgets et mesurer les omissions après sélection, pagination et
+troncature. Faire notamment porter le contrôle sur les 435 résultats
+négatifs indisponibles dans la projection B restreinte et sur les
+coordonnées que seule la variante C restitue intégralement ici. Préserver
+les 5 509 visites hors famille décrites en H23 et les écarts de H21. La
+généralisation du correctif lexical et les variantes hors configuration
+restent ouvertes. Aucune inférence LLM ou fusion dans H24.
