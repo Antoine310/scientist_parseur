@@ -1,6 +1,19 @@
 # RTLPrep — Point de reprise
 
-## Après H17 · Lot 3, reprise au lot 4
+## Après H17 · Lot 4, reprise au lot 5
+
+Parent [#548 certifiée avant fusion](https://github.com/Antoine310/scientist_parseur/pull/548#issuecomment-7858056206),
+`0c986e73ed172ff5dd2a4ec35e2cf78222e0fa9e`.
+[Contrats, corrections, coûts et rejeu](lot4-temporalite.md). H ajoute la
+priorité combinatoire O536–547 et les transitions de 13 cibles CV32E40P
+à G. Deux contrôles SAT locaux, deux mutants réfutés, 8 192 vecteurs et
+4 100 fronts simulés. H coûte +1,00 % sur les douze entrées CVA6 et
++0,39 % sur le corps CV32E40P face à G. 51 tests ciblés réussis, suite
+locale 4 902 réussis et 10 ignorés. Aucun appel de modèle, aucun changement
+de RTL, de CI ou d'oracle historique. Certification sur la PR. Reprendre
+par la recherche hiérarchique et ses témoins à périmètre commun.
+
+## Historique après H17 · Lot 3
 
 Parent [#547 certifiée avant fusion](https://github.com/Antoine310/scientist_parseur/pull/547#issuecomment-7857518662),
 `8869005817818043edc758fa85cff4a2ee65ecb3`.

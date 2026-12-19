@@ -9,10 +9,13 @@
   autres refus. Les gardes, la temporalité et les références externes restent partielles.
 - [x] **Lot 3** · [Complément G et transfert CV32E40P](lot3-hybride.md).
   Surcoûts conservés. Les 39 faits externes restent sans définition locale.
-- [ ] **Lot 4** · Gardes et temporalité de O543–544, puis vérification
-  des 15 écritures présentes seulement dans DECISION sur CV32E40P.
-  Garder explicites les hypothèses, les refus et le coût des ajouts.
-- [ ] **Évaluation · lots 5 à 8.** Vérifier le transfert hors CSR et mesurer
+- [x] **Lot 4** · [H, gardes et temps local](lot4-temporalite.md).
+  Deux projections binaires. Garder ouverts X/Z, conflits entre processus,
+  faisabilité des collisions et généralisation des formes acceptées.
+- [ ] **Lot 5** · Recherche par hiérarchie. Comparer les témoins lexical,
+  syntaxique et relationnel sur les mêmes périmètres, dont les 39 références
+  externes. Prévoir renommages, homonymes, branches inactives et récepteurs.
+- [ ] **Évaluation · lots 6 à 8.** Vérifier le transfert hors CSR et mesurer
   l'apport des relations à contenu contrôlé. Qualifier les variantes sur un
   corpus indépendant avant de décider de l'aiguillage.
 
