@@ -15,6 +15,10 @@ nécessaires pour la reconstruction intégrale des octets dans ce protocole.
 
 [Mesures et protocole](h25-livraison.md). Base #570 certifiée f45d28c. Comparer les messages après sélection explicite, à la première page et après pagination complète, aux témoins H21 et H24. O9 reste conditionnel.
 
+## H25 · Témoin des sites
+
+[Mesures et protocole](h25-livraison.md). Contrat 93966cf. Les positions couvrent aussi les deux types de sélection. Figer les 121 872 réponses, les 874 résultats négatifs et la différence de 435 avant livraison. Service encore à tester.
+
 ## H24 · Contrat de lecture autonome
 
 [Mesures et protocole](h24-autonomie.md). Départ #567 a0ea87b certifiée. Séparer lecture sans RTL et relecture explicite. Figer les réponses par clé avant le lecteur. Aucun lancement LLM.

@@ -293,6 +293,8 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 
 **[H25 · Contrat de livraison MCP](h25-livraison.md).** Base #570 certifiée f45d28c. Comparer les messages après sélection explicite, à la première page et après pagination complète, aux témoins H21 et H24. O9 reste conditionnel.
 
+**[H25 · Témoin des sites](h25-livraison.md).** Contrat 93966cf. Les positions couvrent aussi les deux types de sélection. Figer les 121 872 réponses, les 874 résultats négatifs et la différence de 435 avant livraison. Service encore à tester.
+
 **[H24 · Contrat de lecture autonome](h24-autonomie.md).** Départ #567 a0ea87b certifiée. Séparer lecture sans RTL et relecture explicite. Figer les réponses par clé avant le lecteur. Aucun lancement LLM.
 
 **[H24 · Références physiques](h24-autonomie.md).** Contrat 4db14fc. Les clés et champs des 521 820 tokens ont été vérifiés contre les empreintes des archives. Tester les deux modes autonomes avant de mesurer le recours au RTL.

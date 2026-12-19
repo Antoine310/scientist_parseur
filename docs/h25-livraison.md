@@ -50,3 +50,14 @@ les 298 ascendances, les trois divergences et les deux refus du traceur.
 Aucune extrapolation à tout SystemVerilog, aux configurations non
 élaborées ou à la fidélité temporelle. Le choix automatique du meilleur
 contexte selon la question reste une hypothèse O9. Aucune inférence.
+
+La vérification initiale du témoin a trouvé des reçus de positions
+au-delà des conversions. Inclure également les reçus de sélection
+élémentaire et d’intervalle. La connexion conserve son statut sans
+reçu de position. Les clés des 24 et 404 instances concernées et leurs
+réponses attendues ont été figées avant le service.
+
+| Configuration | SHA-256 canonique des groupes attendus |
+|---|---|
+| CV32E40P | `5090367c256913c820fa4f3f27f910359e516ed20d375f55598c55218d50abe9` |
+| CVA6 RV64 | `7034b8629f1ef0ba08f013b15d59979c9f00a11dd141041811d01474530f90d1` |
