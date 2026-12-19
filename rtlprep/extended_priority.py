@@ -151,3 +151,21 @@ class Extended(_Block):
             if self.dependencies:
                 result["reads_after_writes"] = self.dependencies
         return result
+
+
+class FixedRead(Extended):
+    """Experimental read-only literal bit selection on a named descending vector."""
+
+    def expr(self, node, depth=0):
+        if (node.kind.name == "ElementSelect" and node.selector.kind.name == "IntegerLiteral"
+                and node.value.kind.name == "NamedValue" and node.value.symbol.kind.name in ("Net", "Variable")):
+            self.visit(depth)
+            vector = node.value.type
+            index = _constant(node.selector)
+            require(vector.kind.name == "PackedArrayType" and vector.fixedRange.right == 0
+                    and vector.fixedRange.left == vector.bitWidth-1 and 1 <= vector.bitWidth <= 256
+                    and node.type.bitWidth == 1 and not node.type.isSigned
+                    and node.value.symbol.name not in self.targets
+                    and 0 <= index < vector.bitWidth, "fixed read bounds")
+            return f"{self.expr(node.value, depth+1)}[{index}]"
+        return super().expr(node, depth)

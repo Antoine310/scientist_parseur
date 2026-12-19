@@ -15,8 +15,22 @@ def population(reports, root):
     return design, ref, delivery, owners, rows
 
 
+PIN = "1f53696935df95886becefd65e7591f3d8f0381f95d37c49c7abd500a5007965"
+
+
+def audit(reports, root):
+    from rtlprep.process_coverage import measure
+    from rtlprep.extended_priority import Extended
+
+    design, ref, delivery, owners, rows = population(reports, root)
+    require(seal(rows) == PIN, "transfer drift")
+    return measure(design, root, ref, delivery, owners, rows, compiler=Extended)
+
+
 if __name__ == "__main__":
-    reports, root = sys.argv[1:]
-    rows = population(Path(reports), Path(root).resolve())[-1]
-    comb = [r for r in rows.values() if r[0] == "AlwaysComb"]
-    print(seal(rows), len(comb), sum(bool(r[1]) and r[3] == 1 for r in comb))
+    import json
+    reports, root, target = sys.argv[1:]
+    result = audit(Path(reports), Path(root).resolve())
+    with Path(target).open("x") as f:
+        json.dump(result, f, sort_keys=True)
+    print(result["summary"])

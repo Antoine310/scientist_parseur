@@ -156,3 +156,56 @@ Base #559 6a87073. Deux expériences distinctes.
    et de chaque équation livrée. Ne compter aucun repli comme règle.
    Aucun appel API, aucune consultation du jeu réservé. Ce pilote public
    ne remplace pas un futur test en aveugle sur processeur.
+
+### Mesures et anomalie des indices
+
+Sur les 348 occurrences de transfert, trois compilations, 345 refus et
+765 autres processus hors cible. Premiers obstacles les plus fréquents
+sur les 345 refus, expression conditionnelle (71), domaine d'indice (66),
+processus incomplet (58) et cible (44). Conserver le JSON complet,
+empreinte des lignes du compilateur #559
+`047c1a7debb91e4eeffd0675fa520c93a8d83214d7c7b2c1562347dc5b828282`.
+Les occurrences répétées ne sont pas des exemples indépendants.
+
+Les huit circuits du gel 5687a2e sont initialement refusés, six sur des
+indices littéraux non dimensionnés et deux sur casez. Le diagnostic
+« domaine dynamique » était donc trop large. [FixedRead](../rtlprep/extended_priority.py)
+expérimental autorise en lecture un bit constant connu dans les bornes
+d'un vecteur nommé non signé [N-1:0], N de 1 à 256. Conserver #559
+inchangé pour toutes les mesures CPU. Les indices hors plage et X des
+tests négatifs sont déjà refusés par slang en élaboration stricte.
+
+[Préparation et contrôle des messages](../scripts/h20_comparison.py).
+Six équations, deux replis. Simulation Icarus des 2 048 entrées binaires
+du RTL et comparaison exhaustive des 1 536 valeurs et lignes d'écriture
+des équations effectivement livrées. Les 512 entrées casez n'ont
+qu'un contrôle de valeur du RTL. Les lignes attendues du repli
+restent manuelles. Les quatre questions appariées distinguent leurs
+variantes. Pour mux0 les quatre résultats sont identiques, ce qui
+limite une notation fondée sur le bit seul.
+
+| Deux variantes, question incluse | A | B | R |
+| --- | ---: | ---: | ---: |
+| Sélection | 407 | 349 | 414 |
+| Ordre | 370 | 312 | 346 |
+| Temporaire | 355 | 297 | 297 |
+| Joker avec repli | 371 | 313 | 333 |
+| Total cl100k_base | 1 503 | 1 271 | 1 390 |
+
+R coûte 7,52 % de moins que A et 9,36 % de plus que B. R ne bat B
+sur aucun de ces petits circuits. Compter la justification et les
+citations séparément lors d'une future expérience. Aucune conclusion
+sur les performances des modèles ou la consommation facturée.
+
+### Complément rétrospectif sur sources réelles
+
+Préparer le même contraste pour **tous** les trois candidats de
+transfert. Ne pas l'amalgamer au panel synthétique. Le premier
+relie les sept champs homonymes de cvxif_resp_i aux sorties locales
+x_* (L833–839), sous l'hypothèse que la branche est élaborée.
+Le second donne flu_ready_o seulement pour 11 (L420). Pour le
+multiplicateur, attendre 11 sur MULH (L101 et 102), 10 sur MULHSU
+(L105 et **97**) et 00 sinon (L108 et 109). Vérifier des projections
+binaires locales avec des codes distincts abstraits pour ces deux
+opérations et des champs de réponse libres. N'en déduire aucune
+validation du paquet, des encodages ou de l'activation d'une interface.

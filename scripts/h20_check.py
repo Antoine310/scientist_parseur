@@ -20,7 +20,7 @@ EXTRA = {(ID, 524): (531, "regc_mux", "regfile_addr_rc_id", 6, "instr regfile_fp
                      ["{b,a[31:27]}", "{b,a[11:7]}", "{b,a[19:15]}", "0"])}
 
 
-def isolated(folder, source, top, filename):
+def isolated(folder, source, top, filename, *, compiler=Extended):
     from rtlprep.native_census import census
     from rtlprep.native_spans import bounds
     from rtlprep.process_coverage import measure
@@ -42,7 +42,7 @@ def isolated(folder, source, top, filename):
                     **{k: ref[k] for k in ("files", "configuration_id", "population_sha256")})
     owners = set(ref["instances"])
     expected = reference(design, folder, ref, owners)
-    return measure(design, folder, ref, delivery, owners, expected, compiler=Extended)
+    return measure(design, folder, ref, delivery, owners, expected, compiler=compiler)
 
 
 def formula(rule, name):

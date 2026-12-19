@@ -268,6 +268,8 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 
 **[H20 · Contrat de transfert](h20-processus.md).** Gel de 401 autres instances CVA6, huit circuits publics appariés et oracle indépendant avant comparaison A/B/R. Réserve intacte.
 
+**[H20 · Résultats intermédiaires](h20-processus.md).** Trois candidats sur 348 dans le transfert. Le pilote public donne huit refus initiaux puis six équations et deux replis avec FixedRead. R reste plus cher que B. Suite, diagnostic rétrospectif sur les trois candidats réels.
+
 **H19 · Oracle des chemins · [H19](h19-controle.md).**
 Plan en trois jalons après #554. Deux parcours du même frontal, références
 sur CVA6 et CV32E40P gelées avant extraction.

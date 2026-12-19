@@ -20,6 +20,10 @@
 
 [Rapport et reprise](h20-processus.md). Gel de 401 autres instances CVA6, huit circuits publics appariés et oracle indépendant avant comparaison A/B/R. Réserve intacte.
 
+## H20 · Résultats intermédiaires
+
+[Rapport et reprise](h20-processus.md). Trois candidats sur 348 dans le transfert. Le pilote public donne huit refus initiaux puis six équations et deux replis avec FixedRead. R reste plus cher que B. Suite, diagnostic rétrospectif sur les trois candidats réels.
+
 ## H19 · Oracle des chemins
 
 [H19](h19-controle.md). Base [#554 certifiée](https://github.com/Antoine310/scientist_parseur/pull/554#issuecomment-7867669747),
