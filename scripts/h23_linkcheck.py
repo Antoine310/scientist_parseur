@@ -9,7 +9,7 @@ from rtlprep.syntax_map import DETACHED, NO_SYNTAX
 
 def rebind(design, root: Path, data: dict) -> None:
     from pyslang.parsing import Token
-    numbers, seen, extra = {}, Counter(), Counter()
+    numbers, seen, extra, compounds = {}, Counter(), Counter(), {}
 
     def register(trees, manager, names):
         def visit(node):
@@ -26,12 +26,35 @@ def rebind(design, root: Path, data: dict) -> None:
     def check(o, s, family, node):
         require(seen[o] == s, "changed ordinal")
         verify(node, data["links"][o][s])
+        if family == "assignment" and node.isCompound:
+            def track(child):
+                if child.kind.name == "BinaryOp" and child.syntax is None:
+                    compounds[o, child] = s
+            node.visit(track)
+        fact = data["implicit"].get(o, {}).get(str(s))
+        if fact is not None:
+            require(node.syntax is None, "unexpected implicit fact")
+            if family == "variable":
+                expected = [family, node.name, int(node.flags)]
+            elif family == "instance":
+                expected = [family, o, data["census"]["instances"][o]["module"]]
+            elif family == "call":
+                expected = [family, node.subroutineName, len(node.arguments)]
+            else:
+                require(family == "binary_operator" and
+                        fact.get("compound_assignment") == compounds.get((o, node)), "wrong compound parent")
+                expected = [family, node.op.name]
+            require(expected == fact["identity"], "misplaced implicit fact")
         seen[o] += 1
 
     def other(o, node, role):
         kind, saved_role, actual = data["outside"][o][extra[o]]
         require((node.kind.name, role) == (kind, saved_role), "changed outside kind")
         verify(node, actual)
+        if kind == "NamedValue" and actual == NO_SYNTAX:
+            sym = node.symbol
+            require(data["names"].get(o, {}).get(str(extra[o])) == [
+                "name", sym.kind.name, sym.name, sym.hierarchicalPath], "moved symbol")
         extra[o] += 1
 
     actual = census(design, root, observe_trees=register, observe=check, observe_other=other)
@@ -84,3 +107,42 @@ def verify_supplement(data: dict, gaps: dict, views: dict) -> None:
                 require(supplied[key][name] == value, "alternate fields changed")
                 remaining.remove(key)
         require(not remaining, "unverified alternate fields")
+
+
+def verify_identities(data: dict, views: dict, pin: str) -> None:
+    from rtlprep.completeness_reference import digest
+    from rtlprep.native_ledger import keyed
+
+    written = keyed(views["written"]["items"])
+    symbols = {"BinaryAnd": "&=", "BinaryOr": "|=", "Add": "+="}
+    expected = {(o, s) for o, links in data["links"].items() for s, i in enumerate(links)
+                if i < 0 and str(s) not in data["supplement"].get(o, {})}
+    expected_names = {(o, s) for o, group in data["outside"].items()
+                      for s, (kind, _, i) in enumerate(group) if kind == "NamedValue" and i == NO_SYNTAX}
+    counts = Counter()
+    attached = set()
+    for owner, group in data["implicit"].items():
+        for key, fact in group.items():
+            entry = tuple(fact["identity"])
+            slot = int(key)
+            require((owner, slot) in expected and
+                    data["census"]["instances"][owner]["sites"][slot][0] == entry[0], "wrong implicit role")
+            expected.remove((owner, slot))
+            counts[entry] += 1
+            if entry[0] == "binary_operator":
+                parent = owner, fact["compound_assignment"]
+                row = written[parent]
+                require(parent not in attached and row["previous"] == "compound" and
+                        row["words"][row["pivot"]][1] == symbols[entry[1]], "operator mismatch")
+                attached.add(parent)
+    require(attached == {k for k, r in written.items() if r["previous"] == "compound"}, "missing compound")
+    for owner, group in data["names"].items():
+        for slot, binding in group.items():
+            key = owner, int(slot)
+            require(key in expected_names, "foreign reference")
+            expected_names.remove(key)
+            counts[tuple(binding)] += 1
+    require(not expected and not expected_names, "missing implicit data")
+    observed = dict(total=sum(counts.values()), identities=digest(sorted(counts.items())),
+                    classes=dict(Counter(f[0] for f in counts.elements())))
+    require(digest(observed) == pin, "implicit identities changed")

@@ -44,6 +44,10 @@
 
 [Mesures et protocole](h22-h23.md). Sur 0c89e1f, visite indépendante depuis les tops. Deux instances racines, 25 opérations, 22 variables et deux appels sans lien direct. Garder séparées les 43 510 références NamedValue sans syntaxe propre.
 
+## H23 · Bilan de conservation SystemVerilog
+
+[Mesures et protocole](h22-h23.md). Témoin 3ee7720. [Rapport par famille](h23-systemverilog.md). 428 994 sous-arbres et 43 510 références supplémentaires contrôlés. Les 51 cas restants des familles ont une identité élaborée, refus préservés. 106 tests ciblés et 5 129 tests locaux complets réussis. H24 doit éprouver un lecteur indépendant sans le RTL. Certifications sur les PR #564 à #566 après CI. Aucune fusion.
+
 ## H21 · Contrat et feuille de route
 
 [Audit de conservation et reprise](h21-conservation.md). Après #560 b6d081e. Priorité à la conservation sur les deux configurations avant tout nouvel enrichissement. O8-J et O9 différés. Prochain contrôle, populations physiques et élaborées indépendantes.

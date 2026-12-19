@@ -12,7 +12,7 @@ from rtlprep.raw_anchors import lex, source_bytes
 from rtlprep.syntax_map import build, SCHEMA, NO_SYNTAX, DETACHED
 from rtlprep.syntax_evidence import supplement
 from scripts.h19_oracle import panel
-from scripts.h23_linkcheck import rebind, verify_supplement
+from scripts.h23_linkcheck import rebind, verify_supplement, verify_identities
 from scripts.h21_audit import load
 
 # Frozen H22 catalogue, syntax visit and independent subtree lengths respectively.
@@ -23,6 +23,12 @@ PINS = {
     "cva6-rv64": ("d0daad6f453133a1b85aa85ee14109ca46bfaa508114162c3ce77012701b5914",
                   "7fb4fb7dba409b4e98d264c23b938ff1bbd8e04277c39969a6ddadb5fdd42068",
                   "2f3bf4d2948e19635fe1180ec84ce0cf955548a319e701980a69b8bebd3554c6"),
+}
+
+
+IMPLICIT = {
+    "cv32e40p": "24153208a6625e911b79dd58f2b1008f193fa798a7462d14ae1862332df8cd4a",
+    "cva6-rv64": "3b26ea8c61a06f1c8e9c7238de25ef7d9d54774455d93651ce358289c166929c",
 }
 
 
@@ -120,6 +126,7 @@ def run(reports: Path, root: Path, stem: str, folder: Path) -> dict:
     rebind(design, root, data)
     data["supplement"] = supplement(data, views)
     verify_supplement(data, gaps, views)
+    verify_identities(data, views, IMPLICIT[stem])
     data["coverage"] = verify(data, gaps, tree_pin, interval_pin)
     data["physical"] = physical(data, gaps, root)
     return data

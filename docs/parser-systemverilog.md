@@ -363,3 +363,23 @@ print(answer["lhs"], answer["operator"], answer["rhs"], answer["path"], answer["
 Une boucle peut sortir avant une écriture. Une condition syntaxique
 ne démontre donc pas l'exécution. La présence d'un ensemble d'affectations
 ne prouve pas davantage sa priorité fonctionnelle.
+
+## Consulter la syntaxe après prétraitement
+
+Après le [rejeu H23b](h22-h23.md), une consultation d'un résultat local
+dont l'empreinte a été vérifiée identifie la syntaxe d'une occurrence.
+
+```python
+import json
+from pathlib import Path
+from rtlprep.syntax_map import lookup
+
+data = json.loads(Path("syntax.json").read_bytes())
+top = data["census"]["configuration"]["top"]
+print(lookup(data, top, 0))
+```
+
+La racine n'est pas instanciée dans un parent. La réponse conserve
+`no_syntax` et l'identité élaborée. Pour un élément de `outside`,
+préciser `outside=True` et l'ordinal dans cette liste. Le
+[rapport de couverture](h23-systemverilog.md) détaille les limites.

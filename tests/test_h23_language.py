@@ -118,3 +118,42 @@ def test_receipt_is_not_a_source_link_and_mutation_is_detected():
     del data["supplement"]["u"]["0"]["positions"]["refusal"]
     with pytest.raises(ValueError, match="alternate fields changed"):
         verify_supplement(data, gaps, views)
+
+
+def test_synthetic_operator_preserves_compound_parent_and_root(tmp_path):
+    pytest.importorskip("pyslang")
+    src = tmp_path / "top.sv"
+    src.write_text("module top(input logic a,b, output logic y); always_comb begin y=a; y |= b; end endmodule")
+    design = Design(tmp_path/"design.json", "top", (src,), (), ())
+    data = build(design, tmp_path)
+    root = lookup(data, "top", 0)
+    assert root["status"] == "no_syntax" and root["implicit"]["identity"] == ["instance", "top", "top"]
+    site, = [i for i, row in enumerate(data["census"]["instances"]["top"]["sites"])
+             if row[0] == "binary_operator"]
+    generated = lookup(data, "top", site)
+    assert generated["status"] == "no_syntax" and "tokens" not in generated
+    assert generated["implicit"]["identity"] == ["binary_operator", "BinaryOr"]
+    parent = lookup(data, "top", generated["implicit"]["compound_assignment"])
+    assert [t[1] for t in parent["tokens"]] == ["y", "|=", "b"]
+
+
+def test_names_not_present_in_syntax_are_not_promoted():
+    from rtlprep.syntax_map import SCHEMA
+    sample = dict(schema=SCHEMA, configuration_id="c", population_sha256="p",
+                  outside={"u": [["NamedValue", "actual", -2], ["EmptyArgument", "body", -2]]},
+                  nodes=[], names={"u": {"0": ["name", "Variable", "a", "u.a"]}})
+    assert lookup(sample, "u", 0, outside=True)["resolved"] == ["name", "Variable", "a", "u.a"]
+    assert lookup(sample, "u", 1, outside=True)["resolved"] is None
+
+
+def test_swapped_implicit_parents_do_not_pass_by_count(tmp_path):
+    pytest.importorskip("pyslang")
+    src = tmp_path / "top.sv"
+    src.write_text("module top(input logic a,b, output logic y); always_comb begin y=a; y |= a; y |= b; end endmodule")
+    design = Design(tmp_path/"design.json", "top", (src,), (), ())
+    data = build(design, tmp_path)
+    rebind(design, tmp_path, data)
+    left, right = [row for row in data["implicit"]["top"].values() if "compound_assignment" in row]
+    left["compound_assignment"], right["compound_assignment"] = right["compound_assignment"], left["compound_assignment"]
+    with pytest.raises(ValueError, match="wrong compound parent"):
+        rebind(design, tmp_path, data)

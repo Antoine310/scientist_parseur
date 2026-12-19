@@ -64,6 +64,7 @@ def build(design, root: Path) -> dict:
     """A link names the syntax exposed by slang, not a proof of semantic equivalence."""
     nodes, tokens, indices = [], [], {}
     links, outside = defaultdict(list), defaultdict(list)
+    implicit, names, compounds = defaultdict(dict), defaultdict(dict), {}
 
     def start(trees, manager, names):
         nonlocal nodes, tokens, indices
@@ -75,10 +76,42 @@ def build(design, root: Path) -> dict:
 
     def named(owner, slot, family, node):
         require(len(links[owner]) == slot, "non-contiguous owner")
-        links[owner].append(link(node))
+        index = link(node)
+        links[owner].append(index)
+        if family == "assignment" and node.isCompound:
+            generated = []
+
+            def collect(child):
+                if child.kind.name == "BinaryOp" and child.syntax is None:
+                    generated.append(child)
+
+            node.right.visit(collect)
+            if len(generated) == 1:
+                compounds[owner, generated[0]] = slot
+        if index != NO_SYNTAX or node is None:
+            return
+        if family == "instance":
+            value = [family, node.hierarchicalPath, node.definition.name]
+        elif family == "variable":
+            value = [family, node.name, int(node.flags)]
+        elif family == "call":
+            value = [family, node.subroutineName, len(node.arguments)]
+        elif family == "binary_operator":
+            value = [family, node.op.name]
+        else:
+            return
+        fact = dict(identity=value)
+        if (owner, node) in compounds:
+            fact["compound_assignment"] = compounds.pop((owner, node))
+        implicit[owner][str(slot)] = fact
 
     def other(owner, node, role):
-        outside[owner].append([node.kind.name, role, link(node)])
+        index = link(node)
+        if node.kind.name == "NamedValue" and index == NO_SYNTAX:
+            symbol = node.symbol
+            names[owner][str(len(outside[owner]))] = [
+                "name", symbol.kind.name, symbol.name, symbol.hierarchicalPath]
+        outside[owner].append([node.kind.name, role, index])
 
     ref = census(design, root, observe=named, observe_trees=start, observe_other=other)
     ref.pop("source_fingerprint")
@@ -86,6 +119,7 @@ def build(design, root: Path) -> dict:
     return dict(schema=SCHEMA, configuration_id=ref["configuration_id"],
                 population_sha256=ref["population_sha256"], census=ref, nodes=nodes, tokens=tokens,
                 links=dict(links), outside={o: outside[o] for o in links},
+                implicit=dict(implicit), names=dict(names),
                 origins=dict(Counter(t[2] for t in tokens)))
 
 
@@ -104,7 +138,10 @@ def lookup(data: dict, owner: str, ordinal: int, *, outside: bool = False) -> di
                   configuration_id=data["configuration_id"], population_sha256=data["population_sha256"])
     require(type(index) is int and NO_SYNTAX <= index < len(data["nodes"]), "bad syntax link")
     if index < 0:
-        if not outside:
+        if outside:
+            result["resolved"] = data.get("names", {}).get(owner, {}).get(str(ordinal))
+        else:
+            result["implicit"] = data.get("implicit", {}).get(owner, {}).get(str(ordinal))
             result["receipts"] = data.get("supplement", {}).get(owner, {}).get(str(ordinal), {})
         return dict(result, status="no_syntax" if index == NO_SYNTAX else "detached")
     kind, parent, begin, end = data["nodes"][index]

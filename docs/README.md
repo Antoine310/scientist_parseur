@@ -1,5 +1,7 @@
 # Documentation de RTLPrep — parcours pédagogique
 
+
+Pour les deux configurations élaborées, consulter le [rapport SystemVerilog H22–H23](h23-systemverilog.md) et les [commandes de rejeu](h22-h23.md).
 Bienvenue ! Cette documentation explique **le code réel de RTLPrep v0.1**, pas un projet théorique. L'objectif est de permettre à quelqu'un qui connaît un peu Python et RTL de comprendre ce qui se passe, de reproduire les expériences puis d'améliorer le parseur sans casser l'existant.
 
 > **Important :** la version v0.1 contient un **inventaire d'instances et de ports à partir d'un AST**, pas encore un parseur complet de dépendances entre signaux. Elle appelle l'exécutable `slang` pour produire un AST ; le module Python `pyslang` est seulement détecté par `doctor`. Les vérifications EDA nécessitent les exécutables correspondants installés.
