@@ -4,6 +4,8 @@
 
 > Dans quelles conditions une représentation structurée, relationnelle et sémantique du RTL améliore-t-elle les capacités de compréhension, de raisonnement et d'exploration des architectures matérielles par les LLM ?
 
+**[H20 · Processus, extension et comparaison indépendante](h20-processus.md).** O8-H avant O8-J. Aiguillage O9 différé.
+
 **[H19 · Contexte de contrôle et généralisation de H](h19-controle.md).**
 O8-H. Qualifier les chemins, récupérer les en-têtes puis vérifier les
 priorités locales avant O8-J. Conserver B et la décision de report O9.
@@ -255,6 +257,8 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | O9-C · conditionnel | Geler les règles avant le test réservé. Comparer à la meilleure stratégie fixe applicable, reprises et erreurs incluses. Décider d'adopter, différer ou abandonner et publier le résultat, même négatif. |
 
 ## Journal de décision et reprise
+
+**[H20 · Inventaire](h20-processus.md).** Départ #557, 19d93d9. Les 176 processus et 80 always_comb ont été figés avant mesure. Prochain contrôle, classer chaque tentative sans retirer les refus.
 
 **H19 · Oracle des chemins · [H19](h19-controle.md).**
 Plan en trois jalons après #554. Deux parcours du même frontal, références

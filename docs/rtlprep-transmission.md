@@ -1,5 +1,9 @@
 # RTLPrep — Point de reprise
 
+## H20 · Inventaire
+
+[Rapport et reprise](h20-processus.md). Départ #557, 19d93d9. Les 176 processus et 80 always_comb ont été figés avant mesure. Prochain contrôle, classer chaque tentative sans retirer les refus.
+
 ## H19 · Oracle des chemins
 
 [H19](h19-controle.md). Base [#554 certifiée](https://github.com/Antoine310/scientist_parseur/pull/554#issuecomment-7867669747),
