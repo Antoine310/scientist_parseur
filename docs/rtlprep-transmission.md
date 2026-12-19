@@ -60,6 +60,10 @@
 
 [Mesures et protocole](h22-h23.md). Après 2a7e7f8, les témoins physiques concordent. Les 44 visites de directives sans plage physique directe sur CVA6 ont deux origines et 22 appels. Les identifier séparément sans créer de sites physiques.
 
+## H23 · Bilan des positions physiques
+
+[Mesures et protocole](h22-h23.md). Témoin 2a7e7f8 et complément 25fb683. Les 20 554 tokens sans correspondance H22 ont un texte brut et une plage englobante contrôlés. Les 44 visites indirectes sont séparées. 119 tests ciblés et 5 144 tests locaux complets réussis. Voir le [rapport par famille](h23-systemverilog.md). H24 doit éprouver la reconstruction sans sources. CI et certification sur #567, sans fusion.
+
 ## H21 · Contrat et feuille de route
 
 [Audit de conservation et reprise](h21-conservation.md). Après #560 b6d081e. Priorité à la conservation sur les deux configurations avant tout nouvel enrichissement. O8-J et O9 différés. Prochain contrôle, populations physiques et élaborées indépendantes.

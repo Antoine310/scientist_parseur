@@ -126,6 +126,30 @@ des listes, arguments vides et déclarations implicites. Leurs ordinaux
 restent présents. Des constructions sans rubrique propre dans le recensement
 peuvent néanmoins être dans l'arbre de syntaxe.
 
+## Les 20 554 positions brutes non appariées en H22
+
+Un même littéral peut être lu comme plusieurs morceaux par le lexer brut
+et comme un entier unique dans son contexte. C'est notamment le cas de
+chiffres contenant `?`. Un autre exemple est une déclaration dans une
+branche de compilation conditionnelle. Elle peut subsister dans le texte
+attaché à une directive sans figurer dans le module élaboré.
+
+| Localisation vérifiée en H23c | CV32E40P | CVA6 RV64 |
+|---|---:|---:|
+| Tokens bruts intérieurs à un littéral entier | 60 | 6 794 |
+| Tokens bruts dans une directive ou un usage de macro | 4 022 | 9 678 |
+| Total relocalisé sur le sous-ensemble H22 | 4 082 / 4 082 | 16 472 / 16 472 |
+
+Ces deux lignes de localisation sont disjointes sur les corpus étudiés.
+Chaque token brut a un texte conservé et un intervalle englobant vérifié.
+Les 4 462 adresses d'origine et 237 adresses d'appel de macro font déjà
+partie des intervalles du préprocesseur. Deux directives de
+`registers.svh` dans une macro sont aussi observées à 22 sites d'expansion.
+Ces 44 visites ont leur table distincte. La preuve porte sur ces positions
+dans les fichiers chargés. On ne décide ni l'activité des branches ni
+la fidélité des autres configurations. Les trois différences strictes
+de découpage H21 subsistent. Voir le [protocole H23c](h22-h23.md).
+
 ## Limites par domaine du langage
 
 | Domaine | Résultat observé | Limite à retenir |
@@ -152,8 +176,9 @@ peuvent néanmoins être dans l'arbre de syntaxe.
 4. **Généralisation.** Étendre les tests à d'autres projets, configurations
    et constructions. Les branches non retenues après prétraitement, les
    commentaires, les espaces et la totalité des directives ne sont pas
-   reconstitués. Les 4 082 et 16 472 positions sans appariement H22 restent
-   à analyser. La fidélité de la source initiale octet par octet reste ouverte.
+   reconstitués. Les 4 082 et 16 472 positions sans appariement H22 ont un
+   témoin physique H23c. Leur interprétation et la fidélité de la source
+   initiale octet par octet restent ouvertes.
 
 Les contrôles partagent le frontal slang 12.1.0. Ils ne constituent pas
 une certification indépendante du frontal, de la norme ou du CPU.

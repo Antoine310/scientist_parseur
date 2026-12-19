@@ -7,10 +7,10 @@
 - [x] [H22](h22-h23.md). Examiner les 59 blocs incomplets sur 27 origines, les 430 chemins partiels et 46 refus, les nœuds sans catégorie, les vues non consultées et les variantes hors configuration. Conserver les trois divergences de découpage.
 - [x] [H23a](h22-h23.md). Joindre les 476 écritures restantes à leurs contrôles, assertions et sorties de boucle dans une vue syntaxique dédiée.
 - [x] [H23b](h23-systemverilog.md). Mesurer les constructions SystemVerilog accessibles dans une vue plus générale et qualifier les limites par famille.
-- [ ] [H23c](h22-h23.md). Localiser les 20 554 positions H22 sans appariement en séparant découpage, macros et prétraitement.
+- [x] [H23c](h22-h23.md). Localiser les 20 554 positions H22 sans appariement en séparant découpage, macros et prétraitement.
 - [ ] [Suites SystemVerilog](h23-systemverilog.md). 852 et 4 657 visites hors famille sans lien ni complément de nom. Préserver les 12 et 110 connexions non résolues, les 32 et 154 refus de conversion et les sélections refusées. Étendre les variantes et les formes de langage non testées.
 - [ ] Environnement. Vérifier la disponibilité de `--xml-only` en plus du seuil de version pour les contrôles XML. 5.040 fonctionne, le 5.055 du paquet épinglé a échoué.
-- [ ] H24–H25. Tester séparément la reconstruction autonome et les messages livrés. Suivre les 4 082 et 16 472 positions sans appariement, les variantes hors configuration et les vues non consultées. Garder les 2 refus sans syntaxe du traceur, les 298 ascendances et les 3 divergences H21.
+- [ ] H24–H25. Tester séparément la reconstruction autonome et les messages livrés. Tester le retour aux 4 082 et 16 472 positions H22 localisées en H23c, les variantes hors configuration et les vues non consultées. Garder les 2 refus sans syntaxe du traceur, les 298 ascendances et les 3 divergences H21.
 - [ ] H26–H28. Reprendre les limites H20, factoriser à fidélité constante et mesurer l'utilité. Conserver les réserves, les résultats négatifs et la décision O9 différée.
 
 ## H20 · Périmètres fixes
