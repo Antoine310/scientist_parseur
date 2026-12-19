@@ -40,6 +40,10 @@
 
 [Mesures et protocole](h22-h23.md). Après 49c4552, 428 994 sous-arbres et les deux populations vérifiés. 103 tests ciblés et 5 126 tests complets réussis après distinction des processus et assertions. Examiner les 51 cas sans lien ni reçu et les références nommées.
 
+## H23 · Témoin des identités élaborées
+
+[Mesures et protocole](h22-h23.md). Sur 0c89e1f, visite indépendante depuis les tops. Deux instances racines, 25 opérations, 22 variables et deux appels sans lien direct. Garder séparées les 43 510 références NamedValue sans syntaxe propre.
+
 ## H21 · Contrat et feuille de route
 
 [Audit de conservation et reprise](h21-conservation.md). Après #560 b6d081e. Priorité à la conservation sur les deux configurations avant tout nouvel enrichissement. O8-J et O9 différés. Prochain contrôle, populations physiques et élaborées indépendantes.
