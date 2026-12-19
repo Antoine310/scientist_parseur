@@ -4,7 +4,10 @@
 
 > Dans quelles conditions une représentation structurée, relationnelle et sémantique du RTL améliore-t-elle les capacités de compréhension, de raisonnement et d'exploration des architectures matérielles par les LLM ?
 
-**Lot 7 · [Réserve scellée et essai à blanc](lot7-reserve.md). Comparaison avec modèles en attente.** Avant d'ajouter un analyseur, vérifier ce que les rapports
+**Lot 8 · [Marges mesurées, aiguillage reporté](lot8-aiguillage.md).**
+[Guide des représentations](representations-rtlprep.md) · [Réserve du lot 7](lot7-reserve.md).
+
+Avant d'ajouter un analyseur, vérifier ce que les rapports
 existants savent déjà restituer. Sur les trois fichiers CVA6 de H16, la vue
 compacte transmettait 138 des 374 affectations physiquement localisées dans
 l'instantané de la #401. Le [bilan et son calcul reproductible](apres-h17-affectations.md)
@@ -240,11 +243,19 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 
 | ID | Décision attendue |
 |---|---|
-| O9-A · en attente | Rechercher des inversions reproductibles de classement entre brut, ciblé, RTLPrep et hybride à qualité comparable. Estimer la marge après frais de sélection. |
+| O9-A · [volume étudié](lot8-aiguillage.md), qualité en attente | Rechercher des inversions reproductibles de classement entre brut, ciblé, RTLPrep et hybride à qualité comparable. Estimer la marge après frais de sélection. |
 | O9-B · conditionnel | Si la marge le justifie, comparer choix par le LLM, règle déterministe en amont et partage des rôles. Autoriser retour aux sources, approfondissement et abstention. |
 | O9-C · conditionnel | Geler les règles avant le test réservé. Comparer à la meilleure stratégie fixe applicable, reprises et erreurs incluses. Décider d'adopter, différer ou abandonner et publier le résultat, même négatif. |
 
 ## Journal de décision et reprise
+
+**Lot 8 après H17 · [Reporter RQ4](lot8-aiguillage.md).**
+Plan 1b8a2fe, calcul 93c9cfb. RTL seul le plus court sur 72/72 entrées,
+marge de 0,64 % sur H17 avec récepteur et numéros face aux tables fixes,
+aucune économie API additionnelle à score historique égal dans H12.
+Le cas sans numéros reste distinct. L'exemple de polarité montre comment
+retrouver l'opérateur dans le RTL ou les expressions. Retour à O8-H puis
+O8-J pour mesurer le raisonnement et le coût complet, sans choix automatique.
 
 **Lot 7 après H17 · [Réserve et contrôle des entrées](lot7-reserve.md).**
 Plan 30becaf, engagement avant simulation b0496e9, reçu 55c96c9 et

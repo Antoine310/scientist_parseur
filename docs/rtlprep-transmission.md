@@ -1,14 +1,29 @@
 # RTLPrep — Point de reprise
 
-## Après H17 · Lot 8 en cours
+## Après H17 · Lot 8, aiguillage reporté
 
 Parent [#552 certifiée](https://github.com/Antoine310/scientist_parseur/pull/552#issuecomment-7865449951),
 `b0876acdf95b1d7c563f31958fe9704e76e84f7b`.
-[Plan de calcul des marges](lot8-aiguillage.md) 1b8a2fe avant calcul.
-Premier calcul, marge nulle en entrée sur le lot 7 et de 3 130 tokens
-sur H17 avec le récepteur, face aux tables fixes. Contre-calcul, essais
-du circuit public et CI en attente. Comparaison O8-J absente.
-Aucune inférence ni activation d'un sélecteur.
+[Plan 1b8a2fe, calcul 93c9cfb et résultats](lot8-aiguillage.md).
+Le retour idéal à la meilleure vue par question n'économiserait aucune
+entrée sur le lot 7, 0,64 % sur H17 numéroté avec récepteur et aucun coût
+API additionnel sur les trois vues H12 à succès conjoint égal. Conserver
+la sensibilité aux numéros et les neuf échecs de C. Aucune inférence
+nouvelle, aucune dépense, aucune modification du moteur ou de la réserve.
+
+[Exemple public](representations-rtlprep.md). Icarus et Verilator
+concordent avec le modèle arithmétique. Deux variantes de même index
+et graphe projeté, 8 064 transitions distinctes sur 32 768. L'opérateur
+reste dans le RTL et le rapport d'expressions. Relecture de la sauvegarde
+et contre-calcul des volumes conformes. Verrou conforme, 87 tests ciblés
+réussis, suite 4 989 réussis et 10 ignorés. Consulter le certificat de
+la PR pour la CI publique et ses archives.
+
+**Reprise.** Revenir à O8-H et aux prérequis du lot 7. Sécuriser la copie
+privée hors de l'hôte, revue indépendante des oracles, tâche longue et
+confinement. Geler budgets, tarifs et modèles avant autorisation. O8-J
+reste à exécuter. Ne pas traiter les marges comme des scores de raisonnement.
+O9-A à reprendre sur résultats appariés avant tout choix adaptatif.
 
 ## Historique après H17 · Lot 7, réserve scellée
 

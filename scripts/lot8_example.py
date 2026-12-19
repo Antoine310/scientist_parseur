@@ -35,11 +35,19 @@ TASK = dict(question="Pourquoi la deuxième demande ne change-t-elle pas y ? Don
             words=[13, 23, 21, 0, 29, 39, 38, 37])
 
 
-def messages(scratch: Path) -> dict:
-    index, graph = prepare(DESIGN, scratch)
-    raw = deliver(DESIGN, TASK, False)
+def sources(reverse_stall: bool) -> dict:
+    design = DESIGN.copy()
+    if reverse_stall:
+        design["bridge.sv"] = design["bridge.sv"].replace("!stall", "stall")
+    return design
+
+
+def messages(scratch: Path, *, reverse_stall: bool = False) -> dict:
+    design = sources(reverse_stall)
+    index, graph = prepare(design, scratch)
+    raw = deliver(design, TASK, False)
     views = dict(raw=raw, index=dict(raw, index=index), edges=dict(raw, index=index, graph=graph))
-    require(tuple(encode(views[k]) for k in ARMS) == rebuild(DESIGN, TASK, False, index, graph),
+    require(tuple(encode(views[k]) for k in ARMS) == rebuild(design, TASK, False, index, graph),
             "counter-reader drift")
     return views
 
@@ -47,6 +55,7 @@ def messages(scratch: Path) -> dict:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("view", choices=ARMS)
+    parser.add_argument("--reverse-stall", action="store_true")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as d:
-        print(encode(messages(Path(d))[args.view]).decode("ascii"))
+        print(encode(messages(Path(d), reverse_stall=args.reverse_stall)[args.view]).decode("ascii"))

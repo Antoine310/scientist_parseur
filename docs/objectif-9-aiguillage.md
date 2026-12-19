@@ -3,7 +3,10 @@
 [Plan actuel, critères de sortie et journal des objectifs 8 et 9](roadmap-objectifs-8-9.md)
 
 
-**Statut proposé, décision différée jusqu'aux résultats de l'objectif 8.**
+**Décision du [lot 8](lot8-aiguillage.md) · reporter la sélection adaptative.**
+Le coût des entrées seul ne justifie aucun sélecteur. Reprendre O9-A
+avec les comparaisons appariées d'O8-J. Les [trois vues illustrées](representations-rtlprep.md)
+restent des conditions expérimentales distinctes.
 
 **RQ4.** Une sélection adaptative des représentations RTL améliore-t-elle
 le compromis entre exactitude du raisonnement, tokens, coût et latence
