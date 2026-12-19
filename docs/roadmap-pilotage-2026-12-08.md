@@ -15,6 +15,8 @@ Objectif doctoral : construire un moteur déterministe, générique et reproduct
 
 ### 0.1. Finalité scientifique — clarification du 9 décembre 2026
 
+**Priorité après H20.** [H21 à H28](roadmap-objectifs-8-9.md) remettent la conservation vérifiable au premier plan. La compilation de règles reste un enrichissement distinct.
+
 **Reprise après H17** · [Huit lots et intensité de réflexion Codex](roadmap-objectifs-8-9.md#huit-lots-après-h17).
 Priorité à la réutilisation des connaissances extraites et à la fidélité de
 leur livraison. Voir le [rapprochement de la #401 et de H16](apres-h17-affectations.md).
