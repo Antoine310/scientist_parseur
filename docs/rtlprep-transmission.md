@@ -15,6 +15,18 @@ entre ordre du texte et du parcours. Test corrigé, 22 tests ciblés réussis.
 Suite, vérifier le texte des en-têtes et le coût de restitution. Voir le
 certificat de la PR pour la CI et les archives après validation.
 
+## H19 · Contrat de restitution
+
+[H19](h19-controle.md). Départ de #555, 334ce6f, validation distante en cours. Les
+13 bornes nominales et les témoins de contenu sont fixés avant le rendu.
+
+## H19 · Restitution à la demande
+
+[H19](h19-controle.md). Base #555, 334ce6f. Les 13 bornes concordent. Les trois case
+d'abord discontinus et le refus de += sont documentés. Les deux audits
+natifs et 62 tests ciblés réussissent. Suite, qualifier les priorités sous
+hypothèses locales. Certificat et CI sur la PR après contrôle.
+
 ## H18 · Les 16 appels sont terminés, aucune relance
 
 Parent [#553 certifiée](https://github.com/Antoine310/scientist_parseur/pull/553#issuecomment-7866000573).

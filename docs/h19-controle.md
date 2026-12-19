@@ -87,3 +87,92 @@ python -m pytest -q tests/test_h19_paths.py
 
 Le contrôle porte ici sur l'identité des ancêtres et des bras. Leur texte,
 l'événement déclencheur et l'exécution nécessitent des contrôles distincts.
+
+## Deuxième jalon · contrat de restitution
+
+Avant extraction, fixer le contrôle des en-têtes sur les mêmes deux
+périmètres. Relire les tokens physiques, vérifier les bornes, conserver
+les branches négatives et qualifier le défaut par la liste entière des
+étiquettes dans l'ordre écrit. Restituer les contrôles vérifiés pour une
+ou plusieurs écritures d'une même instance. Un refus ne devient jamais
+une écriture inconditionnelle. Le texte restauré reste un complément
+séparé et consultable de G. Mesurer aussi son coût si on l'ajoute partout.
+
+Attentes CVA6 par inspection du RTL et des paramètres élaborés, avant
+calcul du domaine des boucles. Les treize en-têtes commencent à zéro
+avec incrément unitaire et borne supérieure exclue. S137 et S242
+parcourent 2 ports de commit, S153 et S170 un port d'émission, S187 et
+S255 huit entrées, S195 cinq retours. O537 parcourt huit entrées, O541
+cinq retours, O585, O748, O832 et O863 un port d'émission. S242 utilise
+un entier signé. La borne du comparateur converti reste positive.
+S257 exige la garde flush_i en plus de la boucle, O543 le test de
+validité et l'absence d'exception. Les témoins LSU du premier jalon
+vérifient le transfert. Aucun calcul de satisfiabilité des conditions.
+
+Pour mesurer G indépendamment du nouveau rendu, reprendre les ancres
+directes H16 et les lignes du complément source. Compter une condition
+candidate seulement si chaque ligne de son en-tête et, pour case, des
+étiquettes est repérable. Une ligne repérée peut contenir un autre site.
+Ce critère ne certifie pas l'association au bon bras. Distinguer une
+ligne absente selon ce critère et une information non déductible. Ne pas
+reclasser les annexes de H, qui portent des règles propres.
+
+## Deuxième jalon · consultation et coût
+
+Plan d4e5996. Le [lecteur Python](../rtlprep/control_text.py) vérifie
+chaque fragment contre les tokens et les octets du fichier épinglé. Une
+requête part de l'instance et de l'ordinal d'écriture. Les chemins
+partagent leurs en-têtes sans confondre les bras. Les intervalles
+complets restent consultables dans `headers`, en coordonnées de tokens.
+Pour case, les étiquettes sont rendues dans l'ordre du texte avec les
+qualificateurs et le modificateur éventuel. Le domaine de boucle reste
+nominal, sous progression normale. Un incrément non reconnu, une borne
+dynamique ou un risque de rebouclage non signé laisse le domaine inconnu.
+
+```sh
+python -m scripts.h19_headers RAPPORTS CVA6 cva6-rv64 --instance cva6.issue_stage_i.i_scoreboard --slots 550
+python -m scripts.h19_headers RAPPORTS CVA6 cva6-rv64 --ranks RANGS
+python -m scripts.h19_headers RAPPORTS CV32 cv32e40p --ranks RANGS
+```
+
+La première commande remonte de l'écriture S257 à always_comb S164, au
+bras positif de `if (flush_i)` S254 puis au `for` S255, de 0 à 7 inclus.
+Le corps officiel et son écriture restent dans les sources et G. O543 et
+O544 partagent la boucle de cinq ports puis le test de O542. Les treize
+domaines CVA6 ont concordé avec la référence. Vérification du texte de
+tous les chemins par relecture des intervalles dans le RTL.
+
+| Périmètre | Écritures procédurales | Au moins un en-tête non repéré dans G | Avec tous les en-têtes vérifiés à la demande |
+| --- | ---: | ---: | ---: |
+| CVA6, trois instances | 239 | 164 | 239 |
+| CV32E40P, cœur | 2 758 | 2 128 | 2 758 |
+
+Le [calcul](../scripts/h19_headers.py) donne sur CVA6 205/278 liens if,
+55/55 liens case et 56/56 liens for dont l'ensemble des lignes requises
+n'est pas directement repéré dans G. Sur CV32E40P, respectivement
+1 224/4 924 et 3 531/3 531, sans for dans ce périmètre. Ces décomptes de
+liens se recouvrent par écriture. 29 processus CVA6 sans en-tête physique
+admis restent hors des chemins sélectionnés. Les 460 refus antérieurs
+restent distincts. Aucune conclusion sur l'exécution ni sur un progrès
+des réponses du modèle.
+
+| Tokens locaux cl100k_base, corps seuls | G | G et tous les contrôles | Surcoût |
+| --- | ---: | ---: | ---: |
+| CVA6 | 22 018 | 30 701 | +39,44 % |
+| CV32E40P | 231 828 | 350 552 | +51,21 % |
+
+L'ajout du seul contexte de S257 à G donne 22 201 tokens (+183).
+Ce chiffre suppose l'écriture déjà localisée. La recherche, la génération
+des vues et les échanges d'un agent restent à mesurer. Garder la
+consultation à la demande avant de tester une annexe systématique.
+Le grand corps CV32E40P est un coût de sérialisation hors ligne. Aucune
+hypothèse sur son admissibilité par une API.
+
+Trois case du décodeur CV32E40P ont d'abord été refusés. Le lexer
+autonome segmente certains chiffres basés autrement que le parseur
+(`5'b110??`, `12'h7b2`). La réconciliation est limitée aux fragments
+contigus du même token de chiffres basés et conserve les comparaisons
+d'octets. Un test dédié protège aussi le mot `inside` après la parenthèse.
+Un second échec sur un exemple synthétique provenait du classement de
+`+=` comme écriture physique simple dans le montage de test. L'exemple
+vérifie désormais son refus explicite conformément au contrat historique.
