@@ -130,3 +130,34 @@ branche inactive et mutations. SHA-256 des deux résultats complets.
 
 - CV32E40P `cfb29e633b20d36e242eaea31cb66244dc6ab61049bad4ab4ceb345d02303b15`
 - CVA6 RV64 `556316376a965c3e2de6922fc779106ec5160e82622aeefbadc9696fe4ebead9`
+
+## Contrat de contrôle de l'instantané et des processus
+
+Après #561, 6cfc94a. Avant la mesure, retenir trois unités séparées.
+
+1. Toutes les clés affectation et accès membre de l'instantané #401,
+   refus inclus. Vérifier les listes exactes de tokens gauche, opérateur,
+   droite contre la syntaxe élaborée des sources originales. Comparer
+   séparément les expansions de macros. Vérifier identité du membre,
+   ancre d'usage et déclaration. Les noms ne prouvent pas les valeurs.
+   Refuser une clé déplacée, même si les tokens semblent plausibles.
+2. Tous les processus des deux populations H20. Relire le type, y compris
+   sans concordance physique complète, le nombre d'écritures et leur
+   rattachement. Recouper les clés compilées à partir des témoins publiés
+   avant ce contrôle. Garder les refus, les statuts hors cible et les
+   deux anciennes compilations sans oracle dédié. Ne pas substituer
+   FixedRead au compilateur figé.
+3. Seulement pour les always_comb à texte intégral vérifié, comparer
+   les positions de tokens de chaque bloc avec l'union des séquences
+   d'affectation physiques qui lui sont liées dans #401. Compter à part
+   les mots de contrôle if, else, case, casez, casex, for et le signe ?.
+   Une position est incluse seulement si l'exacte séquence livrée est
+   présente à cet endroit. Pondération par occurrence d'instance,
+   recouvrements dédupliqués dans chaque bloc. Exclure explicitement
+   les trois divergences de texte de cette seule mesure.
+
+Cet instantané fournit une base de consultation spécialisée. Les gardes
+récupérables par [H19](h19-controle.md), les autres vues de RTLPrep,
+la livraison dans un message réel et la possibilité d'inférer le
+comportement restent des questions distinctes. Ne jamais présenter le
+complément des positions d'affectation comme une perte de toute la chaîne.

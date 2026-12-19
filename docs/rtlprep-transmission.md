@@ -12,6 +12,10 @@
 
 [Audit de conservation et reprise](h21-conservation.md). Référence 7c20c6d. Deux relectures physiques et élaborations locales. 27 et 29 familles réconciliées. Les 27 732 et 298 240 positions sans ces témoins ne sont pas des omissions prouvées. 24 tests ciblés réussis. Suite, vérifier le contenu #401 et les processus.
 
+## H21 · Contrat de livraison
+
+[Audit de conservation et reprise](h21-conservation.md). Après #561 6cfc94a. Comparer tous les champs visés de #401 aux deux élaborations. Distinguer les tokens du bloc de ceux présents dans les seules écritures. Séparer les trois divergences physiques et le décompte des règles.
+
 ## H20 · Inventaire
 
 [Rapport et reprise](h20-processus.md). Départ #557, 19d93d9. Les 176 processus et 80 always_comb ont été figés avant mesure. Prochain contrôle, classer chaque tentative sans retirer les refus.
