@@ -66,3 +66,82 @@ sur spécification seule les a rejetées avant l'écriture du RTL. Un stimulus
 commun discriminant a été fixé, sans modifier la règle de transition.
 Les tables logicielles ont été figées avant les sources. Ce premier
 engagement précède les simulations et ne certifie aucun de leurs résultats.
+
+## Réserve scellée
+
+L'[engagement avant simulation](https://github.com/Antoine310/scientist_parseur/commit/b0496e9)
+reste inchangé. Le [reçu final](../benchmarks/lot7/receipt.json) engage
+également les deux jeux de traces observées, les contrôles formels et
+l'inventaire de séparation. Le [lecteur](../scripts/lot7_reserve.py)
+n'exécute aucun fichier privé. Il contrôle l'empreinte globale salée, les
+identités des cellules, les paires de configurations, les valeurs cachées,
+les traces, les effets des modifications et les bornes des citations.
+
+| Tâche | Familles CSR | Familles hors CSR | Configurations | Questions | Dont indéterminées |
+|---|---:|---:|---:|---:|---:|
+| Documentation | 2 | 2 | 8 | 24 | 8 |
+| Diagnostic | 2 | 2 | 8 | 24 | 8 |
+| Modification | 2 | 2 | 8 | 24 | 8 |
+
+Chaque configuration donne deux questions déterminées et un témoin
+indéterminé sur le circuit original. Une seule question de niveau 1 à 6
+par configuration concernée, soit huit par niveau. Les 24 contrôles
+d'abstention partagent volontairement leur formulation. Ils présentent
+deux historiques qui ne diffèrent que par un bit. Stimuli et questions
+sont communs aux deux profils d'une famille. Les 24 traces collectives
+de base sur 256 séquences diffèrent. Aucune hypothèse de 72 observations
+statistiquement indépendantes.
+
+### Contrôle de séparation
+
+Le [contrôle](../scripts/lot7_overlap.py) sur les références locales au
+moment du gel recense 275 objets RTL historiques Git, 260 fichiers des
+configurations CVA6 et CV32E40P et 16 configurations des réserves 7E et H
+dont les manifestes concordent. Les 64 fichiers RTL distincts des sources
+et variantes privées ne présentent aucune égalité exacte ou normalisée
+avec ces trois ensembles. Le contrôle complémentaire des formulations
+porte sur les fichiers de benchmarks et les tâches 7E/H. La comparaison
+normalisée est textuelle, par retrait des commentaires, numérotation des
+identifiants et neutralisation des littéraux. Le recouvrement maximal
+de deux lignées de base par ensembles de neuf jetons consécutifs est
+de 17,65 % (indice de Jaccard). C'est un diagnostic descriptif.
+
+Les cas partagent un format d'observation et des conventions de test.
+La revue distingue notamment état de contrôle et acheminement de données,
+décision locale et chaîne avec état, ainsi que quatre organisations
+distinctes de calcul. Regrouper les variantes d'une même source reste
+indispensable. Les quatre processeurs ont une mémoire de programme externe
+et un jeu d'instructions expérimental. Cette réserve synthétique ne mesure
+ni une ISA standard ni la difficulté d'un dépôt industriel. Le même auteur
+a conçu les circuits et spécifié les oracles séparément. Aucune expertise
+tierce, recherche exhaustive de clones ni garantie d'absence de contamination
+dans les données d'entraînement.
+
+### Confrontation privée
+
+Les 24 bases, 16 modifications de référence et 16 contrôles négatifs
+donnent 56 variantes. Pour chacune, 256 séquences communes puis quatre
+sondes de huit fronts utiles après reset. Icarus 14.0 devel et Verilator
+5.040 concordent séparément avec les **116 480** observations attendues.
+Les deux simulateurs partagent le banc. Les 40 compilations de processeur
+signalent chacune un élargissement de l'index de programme de quatre
+à trente-deux bits dans le banc Verilator. Le lint des 40 unités isolées
+passe sans cet avertissement. Aucun RTL épinglé modifié.
+
+Les 16 changements ont chacun un effet sur leur sonde. Sur les 4 096
+couples changement–séquence commune, 2 961 trajectoires ne prennent
+aucune instruction autorisant l'extension. Elles conservent toutes la
+trace de base. Pour 386 d'entre elles, le mutant sans contrôle d'autorisation
+produit une trace différente. Sur les 1 135 autres trajectoires, 572
+montrent un changement observable. Une autorisation ne garantit pas
+un changement de valeur. Les contrôles utilisent les adresses du PC
+de la base jusqu'à la première autorisation.
+
+Yosys SAT 0.71+50 vérifie l'égalité des observables et du PC sur les
+quatre fronts utiles après reset pour les 16 extensions en excluant
+uniquement leur activation autorisée. Les 16 mutants sont réfutés.
+Le lecteur contrôle aussi l'absence de commande autorisée et la présence
+d'une commande refusée dans les témoins. Le bus symbolique peut changer
+librement. La simulation utilise en complément une mémoire de programme
+adressée par le processeur. Ni X/Z, ni propriété au-delà de la borne,
+ni exhaustivité fonctionnelle générale ne sont établis.

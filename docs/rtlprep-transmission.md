@@ -1,15 +1,14 @@
 # RTLPrep — Point de reprise
 
-## Après H17 · Lot 7, préparation privée
+## Après H17 · Lot 7, réserve scellée
 
 Parent [#551 certifiée](https://github.com/Antoine310/scientist_parseur/pull/551#issuecomment-7862901067),
 `36a719dccac5fe38a0e2230a82c270831d4f6dd5`.
-[Plan avant construction](lot7-reserve.md). Le manifeste hérite des six
-cellules du lot 6. Les 24 configurations, leurs 72 questions et les tables sont gelées
-hors dépôt avant confrontation. Les manifestes antérieurs 7E et H sont
-disponibles. Simulations, preuves, contrôle de séparation, rejeu, tests
-et CI restent à établir.
-Ne jamais publier les sources réservées ou les corrigés. Inférence bloquée.
+[Contrat, reçu et contrôles](lot7-reserve.md). Entrées engagées en
+b0496e9 avant simulation. Les 24 configurations et 72 questions sont
+scellées hors Git. 116 480 fronts par simulateur, 16 équivalences bornées,
+16 mutants réfutés. Rejeu de la sauvegarde, isolation, tests et CI à
+finaliser. Ne jamais déposer la réserve sur GitHub. Inférence bloquée.
 
 ## Historique après H17 · Lot 6
 
