@@ -4,10 +4,11 @@
 
 Parent [#552 certifiée](https://github.com/Antoine310/scientist_parseur/pull/552#issuecomment-7865449951),
 `b0876acdf95b1d7c563f31958fe9704e76e84f7b`.
-[Plan de calcul des marges](lot8-aiguillage.md) figé avant calcul.
-Comparaison O8-J absente. Aucune inférence ni activation d'un sélecteur.
-Prochaine étape, reconstruire les trois panneaux séparément et illustrer
-les vues sur un exemple public indépendant de la réserve.
+[Plan de calcul des marges](lot8-aiguillage.md) 1b8a2fe avant calcul.
+Premier calcul, marge nulle en entrée sur le lot 7 et de 3 130 tokens
+sur H17 avec le récepteur, face aux tables fixes. Contre-calcul, essais
+du circuit public et CI en attente. Comparaison O8-J absente.
+Aucune inférence ni activation d'un sélecteur.
 
 ## Historique après H17 · Lot 7, réserve scellée
 

@@ -45,3 +45,20 @@ passages appariés par famille, les justifications évaluées et les coûts
 complets. Le [contrat RQ4](objectif-9-aiguillage.md) reste conditionnel.
 Le seuil exploratoire du lot 6 concerne le coût complet à qualité
 préservée, jamais les seuls tokens d'entrée.
+
+## Essai public de lecture des trois vues
+
+Après le premier calcul, ajouter un exemple pédagogique séparé des
+populations. Prédiction avant simulation sur les [trois modules fictifs](../scripts/lot8_example.py).
+Pour un mot entier d de 0 à 255, hors reset, charger le quotient entier
+de d par quatre si le reste vaut 1. Sinon garder la valeur antérieure.
+Sous reset, attendre zéro même avec une demande. Pour un témoin modifiant
+uniquement la polarité du blocage, attendre le chargement pour le reste 3.
+Tester pour chaque version les 64 états précédents et les 256 mots,
+plus le reset et la séquence de huit mots de l'exemple. La lignée,
+les questions et les dénominateurs du lot 7 restent inchangés.
+
+Comparer l'index et les arêtes exposées sur les deux versions. Même en cas
+d'égalité de ces projections, les trois messages complets conservent le
+RTL et doivent donc différer. N'en déduire aucune limite générale sur
+les autres rapports d'expressions et de gardes du moteur.
