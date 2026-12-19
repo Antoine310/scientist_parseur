@@ -52,6 +52,10 @@
 
 [Mesures et protocole](h22-h23.md). Après #566 8f90eb8. Examiner les 20 554 positions de code 00 avec un témoin séparé des directives et des adresses physiques. Conserver les statuts H22 et les inconnues.
 
+## H23 · Témoin de prétraitement
+
+[Mesures et protocole](h22-h23.md). Contrat f768fa3. À partir du RTL et du masque H21, le témoin localise les 20 554 positions. Confronter les champs à H22, H23b et à un autre parcours du prétraitement. Aucun crédit de conservation autonome.
+
 ## H21 · Contrat et feuille de route
 
 [Audit de conservation et reprise](h21-conservation.md). Après #560 b6d081e. Priorité à la conservation sur les deux configurations avant tout nouvel enrichissement. O8-J et O9 différés. Prochain contrôle, populations physiques et élaborées indépendantes.
