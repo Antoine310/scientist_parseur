@@ -106,3 +106,176 @@ aucune garantie statistique. Rapporter les variations en retirant une
 famille à la fois. Si les coûts sont inconnus ou les résultats fragiles,
 ne pas décider. L'objectif 9 reste soumis à des inversions de classement
 répliquées face à la meilleure stratégie fixe, frais inclus.
+
+## Résultats de développement sur les deux profils
+
+Le [préenregistrement](https://github.com/Antoine310/scientist_parseur/commit/af7551e3fd89159c8425aba713d7cd9caa99a718)
+précède les mesures. SHA-256 du plan
+`74b852b68ad076a062b67774a23ccc13616e146ba964c1afff8030351fb96daf`.
+Aucune réponse de modèle. Les chiffres ci-dessous décrivent le coût
+d'entrée local et la restitution des faits, sur ces deux périmètres.
+
+### Fichiers entiers et contexte global
+
+Sommes en tokens de toutes les entrées, y compris celles trop longues
+pour certains plafonds. Une entrée par port et par condition. Les mêmes
+fichiers sont relus à chaque fois. Aucun crédit de cache. Les profils
+ont des poids différents, le total sert à la comptabilité du rejeu.
+
+| Contenu | CVA6 × 64 | CV32E40P × 44 | Total | Admis à 32 768 |
+|---|---:|---:|---:|---:|
+| A · RTL numéroté | 1 146 154 | 521 982 | 1 668 136 | 108 |
+| I · A avec index | 1 753 642 | 741 014 | 2 494 656 | 108 |
+| G · I avec relations JSON | 3 139 562 | 1 000 482 | 4 140 044 | 44 |
+| G en colonnes | 2 532 010 | 908 258 | 3 440 268 | 44 |
+| G en tableau | 3 077 674 | 988 206 | 4 065 880 | 44 |
+| G avec proposition | 3 146 346 | 1 004 662 | 4 151 008 | 44 |
+| G avec proposition et certificat | 3 159 786 | 1 014 430 | 4 174 216 | 44 |
+
+À 8 192, aucune des 756 entrées statiques ne tient. À 65 536 elles
+tiennent toutes. À 32 768 les 44 entrées qui passent avec relations
+proviennent exclusivement du CV32E40P. Comparer les moyennes des seuls
+cas admis confondrait architecture et représentation.
+
+À faits constants, les colonnes réduisent le coût de G face au JSON
+de 19,35 % sur CVA6 et de 9,22 % sur CV32E40P. Elles restent respectivement
+120,91 % et 74,00 % plus coûteuses que A. L'index et les relations
+s'ajoutent aux sources complètes. Ce test n'évalue pas leur remplacement
+par une représentation plus courte. Le code G désigne ici le bras avec
+relations du plan local, distinct de la vue hybride du lot 3.
+
+Le [constructeur](../scripts/lot6_build.py) reprend la collecte native
+du lot 5 et contrôle les cinq entrées par profil. L'index donne noms,
+broches, sens et sites actifs sans table de flux. Les relations ajoutent
+les connexions, lecteurs et cibles par identité de symbole. Sur 108 ports
+et 164 affectations du corps, les 31 exclusions et le refus OBI 201 sont
+conservés. Ni expansion des champs en bits ni ajout de garde ou d'ordre
+temporel. Les sites appartiennent aux huit enfants retenus. Les fichiers
+parents sont entiers, leurs autres instances n'ont pas d'index dédié ici.
+L'élaboration utilise les projets complets. Le [lecteur](../rtlprep/port_reader.py)
+inverse R2, R3 et R4. Le [contre-calcul](../scripts/lot6_audit.py) reconstruit
+l'index et les relations depuis les rapports gelés de la #550, vérifie les
+sources, les échanges, les reçus de tokens et recalcule chaque contraste.
+
+### Recherche imposée et accès aux lignes
+
+| Méthode | Entrée CVA6 | Entrée CV32E40P | Total | Appels par interface | Ensembles exacts / 108 |
+|---|---:|---:|---:|---:|---:|
+| Lexicale | 24 585 | 18 662 | 43 247 | 204 | 68 |
+| Syntaxe | 23 262 | 17 518 | 40 780 | 194 | 81 |
+| Syntaxe active | 23 412 | 16 863 | 40 275 | 193 | 108 |
+| Relations | 23 278 | 16 718 | 39 996 | 193 | 108 |
+
+Seule la recherche lexicale de issue_req_o sur CVA6 dépasse 512 tokens
+(521). Elle avait aussi des lignes en trop. À 2 048 et 8 192, les 432
+transcriptions tiennent. Les ensembles exacts incluent 23 réponses
+attendues vides. Les 27 requêtes gagnées en passant de la syntaxe à la
+syntaxe active sont toutes sur CV32E40P. Aucune perte dans ce contraste.
+Les 279 tokens de moins des relations face à la syntaxe active proviennent
+des identifiants de méthode et des empreintes de continuation. Contrôle
+complémentaire après observation, supprimer ces identifiants laisse
+108 contenus identiques. Les relations coûtent moins dans 73 requêtes,
+plus dans 24 et autant dans 11. Aucun avantage de contenu détecté ici.
+
+Le [moteur de consultation](../rtlprep/ablation.py) rend les coordonnées
+puis les lignes originales sur présentation de la référence liée à la
+requête et à l'instantané. Le [rejeu](../scripts/lot6_replay.py) utilise
+l'interface Python et un [outil MCP expérimental](../scripts/lot6_mcp.py)
+en lecture seule. La première sonde de démarrage MCP ne trouvait pas
+pyslang dans le sous-processus. Le constructeur sérialise maintenant
+les mots et les positions syntaxiques. Le serveur lit l'instantané épinglé
+sans exécuter d'outil EDA. L'import du corrigé manuel du lot 5 est limité
+au calcul de la référence. Les tests vérifient son absence du chemin de
+génération. Aucun changement de l'interface MCP de production.
+
+784 appels appariés par interface, avec égalité des contenus Python,
+structurés MCP et texte JSON décodé. Huit requêtes invalides supplémentaires
+refusées par chaque interface (instance, port, méthode, référence sur deux
+profils). 211 322 octets de réponses JSON utiles et 637 212 pour les
+résultats du SDK resérialisés incluant les deux formes. Les tailles ne
+mesurent pas les octets du tuyau stdio. Le modèle hypothétique ne reçoit
+qu'une forme. La transcription logique compte la question puis les paires
+d'arguments et réponses. Elle exclut découverte, schémas, encadrement du
+fournisseur et renvois d'historique. Elle ne modélise pas les sorties d'un
+agent, ses erreurs de localisation ou ses reprises. Les ratios avec le RTL
+intégral ne sont donc pas des gains de consommation LLM.
+
+### Preuves et limites
+
+Le [banc Yosys SAT](../scripts/lot6_sat.py) prouve les deux propositions
+binaires locales du plan. Sur CVA6 il extrait trois équations aux lignes
+43, 48 et 61 du pilote. Le mutant substitue register_valid_o à commit_valid_o.
+Le contre-exemple est valid_i=1, flush_i=0, issue_ready_i=0.
+Avec l'adaptateur OBI officiel instancié en mode stable, les relations
+de requête, adresse et disponibilité sont vérifiées sans contrainte de
+protocole. La permutation des bits 0 et 1 de l'adresse observée est réfutée
+pour addr=1. Les mutants touchent uniquement le banc. Les preuves ne
+traitent ni X/Z, ni atteignabilité CPU, ni protocole mémoire complet.
+Le certificat ajoute 210 tokens par question CVA6 et 222 par question
+CV32E40P, proposition inchangée. Aucun jugement d'utilité LLM.
+
+### Temps de préparation et de consultation
+
+Premier rejeu complet local, en millisecondes arrondies. Une session
+par profil. Les mesures de temps sont séparées des empreintes stables.
+
+| Étape | CVA6 | CV32E40P |
+|---|---:|---:|
+| Lecture et contrôle des rapports | 1 251,00 | 67,45 |
+| Lecture des sources du périmètre | 1,54 | 0,44 |
+| Réélaboration et index commun | 2 786,50 | 217,36 |
+| Projection | 6,97 | 1,28 |
+| SAT avec contrôle négatif | 77,91 | 93,50 |
+| Rendu des sept corps et décodage | 9,60 | 4,43 |
+| Ouverture Python / MCP | 1,99 / 712,56 | 1,35 / 524,91 |
+| Total des lectures Python / MCP | 16,88 / 748,76 | 12,91 / 598,54 |
+
+Les 446 et 338 lectures par interface s'entendent toutes méthodes
+confondues. Par exemple, la seule réélaboration avec index revient à
+43,54 ms par requête CVA6 sur 64, et à 4,94 ms sur 44 pour CV32E40P.
+Ce poste est mutualisé pour l'expérience. La recherche lexicale autonome
+pourrait se passer de l'élaboration. Le coût initial de production des
+archives, les caches système, les mises à jour et l'inférence restent
+hors chronométrage. Aucun classement de latences de production.
+
+### Reproduire sans modèle
+
+Même environnement que le [lot 5](lot5-recherche.md) avec les dépendances
+épinglées MCP 2.3.0, pyslang 12.1.0, tiktoken 0.12.0, Yosys 0.71+50.
+P contient les cinq archives extraites, R et C les deux racines RTL,
+K l'archive js-tiktoken 1.0.21 vérifiée par le chargeur hors ligne.
+Utiliser un dossier temporaire vide. Le jeu de référence peut être repris
+du lot 5 ou régénéré. Le rejeu écrit les dossiers une seule fois.
+Les huit diagnostics MCP de refus sont attendus.
+
+```bash
+set -eu
+OUT=$(mktemp -d)
+for stem in cva6-rv64 cv32e40p; do
+  root="$R"
+  if [ "$stem" = cv32e40p ]; then root="$C"; fi
+  timeout 75 python -m scripts.lot5_search "$P" "$root" "$stem" "$OUT/$stem.ref"
+  timeout 140 python -m scripts.lot6_replay "$P" "$root" "$K" "$stem" "$OUT/$stem"
+  timeout 110 python -m scripts.lot6_audit "$OUT/$stem" "$root" "$K" "$stem" "$OUT/$stem.ref" >"$OUT/$stem.json"
+  sha256sum "$OUT/$stem/replay.json" "$OUT/$stem.json"
+done
+python -m pytest -q tests/test_lot6_protocol.py
+```
+
+| Profil | Sortie | SHA-256 |
+|---|---|---|
+| CVA6 | Rejeu | `5d7c7bb1fc86ae68fae32951bad615f0f3fba4d54592fa3cbb146e7021fcbb4b` |
+| CVA6 | Audit | `5405c6532d7e4d3d6b366f8d15279542b677840b5b02fa279e2e767d692dd156` |
+| CV32E40P | Rejeu | `df0d3978415f9852fdeabc37b9b90ead3416c18d75712bde2616e58173d52dbc` |
+| CV32E40P | Audit | `a15228e9e0aee00a8334ec3c91f6dbea53127ddcf21f2526706377c92c5528b5` |
+
+Deux exécutions locales ont donné les mêmes corps, instantanés, certificats,
+transcriptions et bilans. Le [calcul apparié](../scripts/lot6_pairs.py)
+produit également les 144 positions par contraste de deux conditions
+(72 questions, deux passages, deux bras par position) pour vérifier
+l'alternance. Aucune question réservée produite ou consommée.
+
+**Suite au lot 7.** Constituer les familles indépendantes et les témoins
+scellés, vérifier les droits et l'isolation, puis chiffrer avant toute
+dépense. Garder la syntaxe active et les résultats défavorables aux gros
+contextes. La décision sur l'aiguillage reste ouverte.

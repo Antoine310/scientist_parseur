@@ -1,14 +1,22 @@
 # RTLPrep — Point de reprise
 
-## Après H17 · Lot 6, préparation
+## Après H17 · Lot 6, reprise au lot 7
 
 Parent [#550 certifiée avant fusion](https://github.com/Antoine310/scientist_parseur/pull/550#issuecomment-7859051265),
 `ca87ba531d6d8dd0e574312e1ce7f113913dc1a3`.
-[Plan préenregistré](lot6-protocole.md). Vérifier sur les 108 ports
-avant de constituer la réserve indépendante. Contrôles et CI du lot 6
-à exécuter. Sans inférence ni fusion.
+[Plan af7551e avant mesure, rapport et rejeu](lot6-protocole.md).
+108 requêtes de développement. Les colonnes restent 106,23 % plus
+coûteuses que le RTL numéroté en cumul, malgré une baisse de 16,90 %
+face au JSON enrichi. Aucun gain de lignes face à la syntaxe active.
+784 appels par interface concordent. Deux preuves SAT binaires locales,
+deux mutants réfutés. Premier démarrage MCP sans pyslang corrigé par
+préparation syntaxique hors serveur. Deux rejeux identiques hors temps.
+87 tests ciblés réussis, suite locale 4 942 réussis et 10 ignorés.
+Aucun modèle ni dépense. Certification à vérifier sur la PR. Ne pas
+fusionner automatiquement. Au lot 7, préparer les 12 familles prévues
+et les oracles avant adaptation. Ni réserve nouvelle ni campagne autorisée.
 
-## Après H17 · Lot 5, reprise au lot 6
+## Historique après H17 · Lot 5
 
 Parent [#549 certifiée avant fusion](https://github.com/Antoine310/scientist_parseur/pull/549#issuecomment-7858573978),
 `797a0f627254d5f545b50cbfc355cb5ad698d79b`.
