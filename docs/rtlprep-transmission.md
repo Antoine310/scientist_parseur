@@ -16,6 +16,10 @@
 
 [Mesures et protocole](h24-autonomie.md). Base #568 361bd8c. Vérifier les chemins et alternatives, les déclarations parentes et expansions, les refus et champs de conversion. Isoler la lecture de H23 des compléments historiques.
 
+## H24 · Références des relations
+
+[Mesures et protocole](h24-autonomie.md). Contrat 53f674c. Nouvelles élaborations, empreintes des chemins H23 inchangées, 4 512 déclarations englobantes distinctes et 15 290 expansions de tokens. Tester le lecteur séparé sur les deux configurations.
+
 ## H22 · Contrat de localisation
 
 [Mesures et protocole](h22-h23.md). Départ #563 e55d5ba certifiée. Figer les trois sorties H21 par configuration et rapprocher les clés par champ. Examiner aussi les positions sans témoin et les sortes hors famille. Préparer les oracles H23 avant toute récupération.

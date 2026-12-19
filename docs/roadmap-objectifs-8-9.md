@@ -299,6 +299,8 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 
 **[H24 · Contrat de lecture des relations](h24-autonomie.md).** Base #568 361bd8c. Vérifier les chemins et alternatives, les déclarations parentes et expansions, les refus et champs de conversion. Isoler la lecture de H23 des compléments historiques.
 
+**[H24 · Références des relations](h24-autonomie.md).** Contrat 53f674c. Nouvelles élaborations, empreintes des chemins H23 inchangées, 4 512 déclarations englobantes distinctes et 15 290 expansions de tokens. Tester le lecteur séparé sur les deux configurations.
+
 **[H22 · Contrat de localisation](h22-h23.md).** Départ #563 e55d5ba certifiée. Figer les trois sorties H21 par configuration et rapprocher les clés par champ. Examiner aussi les positions sans témoin et les sortes hors famille. Préparer les oracles H23 avant toute récupération.
 
 **[H22 · Différence de référence](h22-h23.md).** Après 334c0be, contrôle sur les six sorties H21. Les 46 refus de #401 ont déjà une transcription exacte dans written. Vérifier la jonction, les autres familles et la présence réelle des champs.

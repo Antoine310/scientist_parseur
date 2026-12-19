@@ -178,3 +178,25 @@ Figer avant le développement les témoins supplémentaires de relations et
 de provenance. Une nouvelle élaboration sert au contrôle des références,
 sans crédit d'exécution ou de résultat dynamique. Conserver les échecs,
 ambiguïtés et écarts de populations même lorsqu'un autre mode réussit.
+
+### B · Référence externe
+
+Contrat 53f674c. [Témoin](../scripts/h24_relation_reference.py) obtenu
+avant le lecteur. Le parcours ascendant des chemins vérifie de nouveau les
+deux empreintes figées avant #565. Une élaboration supplémentaire numérote
+les nœuds par visite du frontal, remonte depuis chaque visite élaborée
+et relit la déclaration via son propre visiteur. Le témoin construit
+séparément les positions d'expansion, les noms et les identités implicites.
+Il partage le frontal et l'ordre du recensement avec les mesures antérieures.
+Aucune des entrées 564 à 567 n'est lue pour produire ces réponses.
+
+- CV32E40P, 24 instances, 882 déclarations parentes distinctes, aucune
+  expansion non vide. `81975f15e8e584140b3134a036b3650463040dfd0664f201e86eae194205a0ca`
+- CVA6 RV64, 404 instances, 3 630 déclarations parentes, 15 290 tokens
+  de macro. `4f501e6ce8c6e452cb98a5c74346dfebfd88486dd6b0e0edca20223ffee4f89e`
+
+Pour les quatre familles historiques, la référence est la table par clé
+H21 #561 avec son empreinte inchangée et les champs positions des archives
+déjà épinglées. La lecture autonome additionnelle de ces champs de positions
+éprouve leur rattachement. Elle n'est pas une nouvelle validation de la
+sémantique du producteur.
