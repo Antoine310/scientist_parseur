@@ -1,6 +1,15 @@
 # RTLPrep — Point de reprise
 
-## Après H17 · Lot 7, réserve scellée
+## Après H17 · Lot 8 en cours
+
+Parent [#552 certifiée](https://github.com/Antoine310/scientist_parseur/pull/552#issuecomment-7865449951),
+`b0876acdf95b1d7c563f31958fe9704e76e84f7b`.
+[Plan de calcul des marges](lot8-aiguillage.md) figé avant calcul.
+Comparaison O8-J absente. Aucune inférence ni activation d'un sélecteur.
+Prochaine étape, reconstruire les trois panneaux séparément et illustrer
+les vues sur un exemple public indépendant de la réserve.
+
+## Historique après H17 · Lot 7, réserve scellée
 
 Parent [#551 certifiée](https://github.com/Antoine310/scientist_parseur/pull/551#issuecomment-7862901067),
 `36a719dccac5fe38a0e2230a82c270831d4f6dd5`.
