@@ -57,3 +57,21 @@ tableau initial.
 
 - `01ccb9fc6c480f34c4154e75013fdcaa9a0b0de9e0e24b05f3dda1de90debfde`
 - `a3d1d8b0dcccfffaf521c85f910a732af944b7463dbd5fe6dad51234579d281c`
+
+## Contrat d'extension
+
+Base #558 d5a462c. [Tables manuelles](../scripts/h20_oracles.py) par
+valeur de sélection pour quatorze multiplexeurs candidats du CV32E40P,
+dont des listes d'étiquettes, des défauts, des tranches et des rotations.
+Exiger un sélecteur non signé, des étiquettes constantes distinctes et
+une couverture binaire totale. Conserver les labels et leur ordinal.
+Les valeurs non spécifiées sans défaut, les motifs joker et les conversions
+non vérifiées doivent rester refusés. Réconcilier aussi les processus
+non sélectionnés et conserver les résultats H19.
+
+Transfert sur un circuit indépendant de deux boucles de sens opposés
+avec lecture d'un temporaire écrit dans le bloc. Vérifier la priorité
+de (1,0) devant (1,1), (1,2), (0,0), (0,1), (0,2), puis le repli.
+L'inversion finale doit utiliser le dernier temporaire. Inclure les échecs
+d'initialisation et des mutants de sélection. Les tests de transfert
+ne changent aucun dénominateur CPU.

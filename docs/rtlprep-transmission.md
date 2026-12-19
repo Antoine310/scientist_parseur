@@ -8,6 +8,10 @@
 
 [Rapport et reprise](h20-processus.md). Oracle 62697da. H19 compile 5/80 processus combinatoires. 49 des 75 refus rencontrent d'abord un case. Deux audits natifs et 49 tests ciblés réussis. Priorité aux multiplexeurs à bras vérifiables.
 
+## H20 · Oracles de transfert
+
+[Rapport et reprise](h20-processus.md). À partir de d5a462c, quatorze tables manuelles et un circuit à boucles imbriquées figés avant compilation.
+
 ## H19 · Oracle des chemins
 
 [H19](h19-controle.md). Base [#554 certifiée](https://github.com/Antoine310/scientist_parseur/pull/554#issuecomment-7867669747),

@@ -262,6 +262,8 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 
 **[H20 · Mesure](h20-processus.md).** Oracle 62697da. H19 compile 5/80 processus combinatoires. 49 des 75 refus rencontrent d'abord un case. Deux audits natifs et 49 tests ciblés réussis. Priorité aux multiplexeurs à bras vérifiables.
 
+**[H20 · Oracles de transfert](h20-processus.md).** À partir de d5a462c, quatorze tables manuelles et un circuit à boucles imbriquées figés avant compilation.
+
 **H19 · Oracle des chemins · [H19](h19-controle.md).**
 Plan en trois jalons après #554. Deux parcours du même frontal, références
 sur CVA6 et CV32E40P gelées avant extraction.
