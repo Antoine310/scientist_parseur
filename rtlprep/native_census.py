@@ -41,7 +41,8 @@ def reconcile(raw, bodies):
         raise ValueError("native traversals disagree")
 
 
-def census(design, root, *, observe=None, observe_location=None, observe_source=None):
+def census(design, root, *, observe=None, observe_location=None, observe_source=None,
+           observe_trees=None, observe_other=None):
     frontend, compilation, original = elaborate(design)
     from pyslang import ast, BufferKind
     top, = compilation.getRoot().topInstances
@@ -79,6 +80,9 @@ def census(design, root, *, observe=None, observe_location=None, observe_source=
             buffers[loc.buffer] = names.index(name)
         return [buffers[loc.buffer], manager.getLineNumber(loc), manager.getColumnNumber(loc)]
 
+    if observe_trees is not None:
+        observe_trees(compilation.getSyntaxTrees(), manager, names)
+
     records, bodies, extra, totals = {}, Counter(), Counter(), Counter()
     visits = sites = 0
 
@@ -113,6 +117,8 @@ def census(design, root, *, observe=None, observe_location=None, observe_source=
             if isinstance(node, ast.GenerateBlockSymbol) and node.branchKind.name == "LoopIteration":
                 family = "generate_iteration"
             emit(family, node, role)
+        elif observe_other is not None:
+            observe_other(path, node, role)
         if isinstance(node, ast.GenerateBlockSymbol):
             for expr in (node.conditionExpression, *node.caseItemExpressions):
                 if expr is not None:

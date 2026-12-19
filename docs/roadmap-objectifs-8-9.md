@@ -307,6 +307,8 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 
 **[H23 · Témoin de syntaxe](h22-h23.md).** Contrat 4db594a. Visiteurs de référence figés sur les arbres des deux configurations avant indexation. Observer 113 et 200 sortes de syntaxe ne mesure pas la part du langage prise en charge.
 
+**[H23 · Première projection syntaxique](h22-h23.md).** Témoin b7b868f. Deux observateurs facultatifs sans changement du recensement. Vérifier les bornes de chacun des 428 994 sous-arbres par une seconde mesure. Classer à part les noms générés et les éléments sans syntaxe.
+
 **[H21 · Contrat et feuille de route](h21-conservation.md).** Après #560 b6d081e. Priorité à la conservation sur les deux configurations avant tout nouvel enrichissement. O8-J et O9 différés. Prochain contrôle, populations physiques et élaborées indépendantes.
 
 **[H21 · Références](h21-conservation.md).** Contrat 8aae7db. Parcours des deux tops, 23 145 et 273 155 visites des familles retenues. Les multiplicités concordent. Vérifier les champs et la localisation au prochain jalon.
