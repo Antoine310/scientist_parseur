@@ -4,9 +4,13 @@
 
 - [x] **Lot 1** · [Sources, interfaces et recoupements](lot1-acquis.md).
   Le contrôle vise les champs communs des affectations des deux instantanés.
-- [ ] **Livraison des affectations · lots 2 et 3.** Distinguer refus d'extraction et pertes de livraison. Vérifier
-  les 236 affectations localisées mais absentes de F, conserver les 91 refus
-  séparés et contrôler les doublons, les gardes et le retour aux sources.
+- [x] **Lot 2** · [Premier écart de chaque site H16](lot2-trace-h16.md).
+  236 hors liaisons directes, 138 faits transmis, 86 adaptateurs et cinq
+  autres refus. Les gardes, la temporalité et les références externes restent partielles.
+- [ ] **Lot 3** · Compléter par du RTL sourcé sans doublons. Contrôler
+  O544, les 79 cibles simples absentes, les cinq refus du corps avec reçu lexical
+  et les 39 références externes. Conserver les dénominateurs et mesurer
+  les coûts à périmètre identique.
 - [ ] **Sémantique et évaluation · lots 4 à 8.** Relier temps et hypothèses,
   vérifier le transfert hors CSR et mesurer l'apport des relations à contenu
   contrôlé. Qualifier les variantes sur un corpus indépendant avant de
