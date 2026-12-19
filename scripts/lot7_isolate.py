@@ -6,7 +6,7 @@ import tempfile
 
 from rtlprep.native_ledger import require
 from rtlprep.operator_lookup import encode
-from scripts.lot7_reserve import parse_json, read_file, verified
+from scripts.lot7_reserve import parse_json, verified
 
 FORMAT = (
     "Après un front montant de reset synchrone rst=1, appliquer huit fronts montants avec rst=0. "
@@ -61,7 +61,7 @@ def reference(case: dict, table: dict, j: int) -> dict:
 
 def grade(case: dict, table: dict, j: int, buf: bytes | None) -> dict:
     """Diagnostic, never automatic approval of a solution or execution of a patch."""
-    result = {"status": "invalid" if buf is not None else "missing", "strict_success": None}
+    result = {"status": "invalid" if buf else "missing", "strict_success": None}
     if not buf or len(buf) > 65536:
         return result
     try:
@@ -99,12 +99,12 @@ def grade(case: dict, table: dict, j: int, buf: bytes | None) -> dict:
 
 
 def select(root: Path, index: int, *, scoring: bool):
-    verified(root)
-    require(0 <= index < 72, "task index")
+    data = verified(root)
+    require(type(index) is int and 0 <= index < 72, "task index")
     i, j = divmod(index, 3)
-    case = parse_json(read_file(root / "cases.json"))[i]
+    case = parse_json(data["cases.json"])[i]
     if scoring:
-        table = parse_json(read_file(root / "expected.json"))[str(i)]
+        table = parse_json(data["expected.json"])[str(i)]
         return grade(case, table, j, sys.stdin.buffer.read(65537))
     return deliver(case["designs"][0], case["questions"][j], case["task"] == "modification")
 

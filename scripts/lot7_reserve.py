@@ -173,9 +173,8 @@ def verify_results(data: dict, tables: dict, p: dict) -> dict:
     return dict(outcomes)
 
 
-def receipt(root: Path) -> dict:
+def receipt(data: dict) -> dict:
     p = plan()
-    data = files(root, complete=True)
     cases, tables = parse_json(data["cases.json"]), parse_json(data["expected.json"])
     validate_grid(cases, tables, p)
     outcomes = verify_results(data, tables, p)
@@ -190,8 +189,11 @@ def receipt(root: Path) -> dict:
                 variants=variants, steps_per_simulator=variants*260*p["steps"], formal=outcomes)
 
 
-def verified(root: Path):
-    require(encode(receipt(root)) == encode(public()), "package drift")
+def verified(root: Path) -> dict:
+    """Return only the checked bytes, with no second read from the package."""
+    data = files(root, complete=True)
+    require(encode(receipt(data)) == encode(public()), "package drift")
+    return data
 
 
 def public():

@@ -5,7 +5,7 @@ import sys
 
 from rtlprep.native_ledger import require
 from rtlprep.operator_lookup import encode
-from scripts.lot7_reserve import parse_json, read_file, verify_results, plan
+from scripts.lot7_reserve import parse_json, read_file, verify_results, plan, verified
 
 
 def compare(folder: Path, tables: dict, p: dict) -> dict:
@@ -32,7 +32,8 @@ def compare(folder: Path, tables: dict, p: dict) -> dict:
 
 if __name__ == "__main__":
     package, folder = map(Path, sys.argv[1:])
-    tables = parse_json(read_file(package/"expected.json"))
+    data = verified(package)
+    tables = parse_json(data["expected.json"])
     for name, raw in compare(folder, tables, plan()).items():
-        require(raw == read_file(package/name), "private replay drift")
+        require(raw == data[name], "private replay drift")
     print("Private replay matched.")

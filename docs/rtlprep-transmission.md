@@ -7,9 +7,19 @@ Parent [#551 certifiée](https://github.com/Antoine310/scientist_parseur/pull/55
 [Contrat, reçu et contrôles](lot7-reserve.md). Entrées engagées en
 b0496e9 avant simulation. Les 24 configurations et 72 questions sont
 scellées hors Git. 116 480 fronts par simulateur, 16 équivalences bornées,
-16 mutants réfutés. Engagement final 55c96c9. Rejeu de la sauvegarde en cours.
-Geler l'essai à blanc avant mesure des trois coûts d'entrée. Isolation,
-tests et CI à finaliser. Ne jamais déposer la réserve sur GitHub. Inférence bloquée.
+16 mutants réfutés. Reçu 55c96c9, livraison fc16133.
+Rejeu natif de la sauvegarde conforme. Les 216 messages donnent 54 162,
+138 666 et 223 230 tokens par bras sur un passage. Compteur initial
+corrigé et contre-calculé. Aucun appel de modèle, aucune dépense.
+Verrou conforme, tests lots 5–7 64 réussis, suite 4 966 réussis et 10
+ignorés. CI et audit public à consulter au certificat de la PR, distincts
+du contrôle privé. Aucun changement de main.
+
+Prochaine étape, sécuriser la copie privée hors de l'hôte Cloud,
+faire revoir les oracles et la portée des tâches, établir l'isolation
+effective puis geler modèles, limites, coûts et autorisation. Ne jamais
+déposer les sources réservées ou les corrigés sur GitHub. Campagne
+applicative bloquée. Lot 8 conditionné à O8-J.
 
 ## Historique après H17 · Lot 6
 

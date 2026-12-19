@@ -13,7 +13,7 @@ from rtlprep.offline_tokens import tokenizer
 from rtlprep.operator_lookup import encode
 from scripts.lot6_build import protocol
 from scripts.lot7_isolate import deliver, grade, isolated, reference
-from scripts.lot7_reserve import digest, parse_json, read_file, verified
+from scripts.lot7_reserve import digest, parse_json, verified
 
 GRAPH = ("schema_version", "backend", "counts", "warnings", "limitations", "edges")
 
@@ -51,11 +51,11 @@ def control(case, table, j):
 
 
 def exercise(root: Path, ranks: Path, scratch: Path):
-    verified(root)
+    data = verified(root)
     enc = tokenizer(ranks)
     caps = protocol()["static_inputs"]
-    cases = parse_json(read_file(root/"cases.json"))
-    tables = parse_json(read_file(root/"expected.json"))
+    cases = parse_json(data["cases.json"])
+    tables = parse_json(data["expected.json"])
     version = subprocess.check_output(["slang", "--version"], timeout=10)
     require(version.strip() == b"slang version 12.1.0+42710c788", "slang version")
     counters, total, digests = defaultdict(Counter), Counter(), set()
@@ -68,7 +68,7 @@ def exercise(root: Path, ranks: Path, scratch: Path):
         construction += perf_counter_ns() - start
         locations = {f"{loc['file']}:{loc['line']}" for edge in graph["edges"]
                      if (loc := edge["location"]) and loc.get("line")}
-        cell.update(bases=1, edges=len(graph["edges"]), warnings=len(graph["warnings"]))
+        cell.update(bases=1, graph_edges=len(graph["edges"]), warnings=len(graph["warnings"]))
         for j, task in enumerate(case["questions"]):
             raw = deliver(base, task, case["task"] == "modification")
             for arm, msg in (("raw", raw), ("index", dict(raw, index=index)),
@@ -90,7 +90,7 @@ def exercise(root: Path, ranks: Path, scratch: Path):
         total.update(cell)
     require(len(counters) == 6 and len(digests) == 216, "message population")
     return dict(cells=counters, total=total, setup_ns=construction, messages=len(digests),
-                manifest=digest(read_file(root/"nonce") + encode(sorted(digests))),
+                manifest=digest(data["nonce"] + encode(sorted(digests))),
                 api_calls=0, output_tokens=None, strict_success=None)
 
 
