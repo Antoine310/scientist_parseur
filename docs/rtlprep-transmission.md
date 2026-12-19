@@ -12,6 +12,13 @@ A et B 4/4, G 0/4, H 3/4. B le moins cher. Aucune conclusion générale,
 aucune extension à la réserve ni à O8-J. Recalcul public hors ligne
 avec `python -m scripts.h18_score`.
 
+Mesures 88753e2. Verrou des dépendances conforme, 121 tests ciblés,
+5 004 réussis et 10 ignorés sur la suite locale. Comparaison des
+registres et reconstruction des 16 messages effectuées hors ligne.
+Voir la PR H18 pour la CI et le certificat après vérification.
+Suite proposée dans le [backlog](rtlprep-backlog.md), vérifier les
+gardes et les boucles absentes avant de relancer une comparaison.
+
 ## Après H17 · Lot 8, aiguillage reporté
 
 Parent [#552 certifiée](https://github.com/Antoine310/scientist_parseur/pull/552#issuecomment-7865449951),

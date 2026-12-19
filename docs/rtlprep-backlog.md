@@ -1,5 +1,16 @@
 # RTLPrep — Registre vivant des limites, optimisations et validations
 
+## H18 · Vérifier le contexte de contrôle
+
+- [x] [Pilote CVA6 à quatre vues](h18-cva6.md). Le témoin B résout
+  les quatre cas au coût API minimal observé. G ne résout aucun cas
+  entier et H conserve deux faits non résolus après flush.
+- [ ] Distinguer présence de l'affectation, garde, portée de boucle et
+  ordre des mises à jour. Mesurer les omissions par comparaison au RTL
+  et vérifier les refus. Évaluer le transfert sur d'autres mécanismes
+  sans régler l'extraction sur les réponses de H18. Conserver les coûts
+  de construction et de recherche pour la comparaison de bout en bout.
+
 ## Après H17 · Réutilisation des connaissances
 
 - [x] **Lot 1** · [Sources, interfaces et recoupements](lot1-acquis.md).
