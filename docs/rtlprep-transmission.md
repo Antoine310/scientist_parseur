@@ -24,6 +24,10 @@
 
 [Mesures et protocole](h22-h23.md). Témoin 0b0ee24. Tous les chemins des 8 020 écritures concordent dans la nouvelle vue, dont les 476 clés H22. 97 tests ciblés réussis et 6 mutations rejetées. Les 3 écarts stricts et les refus historiques sont conservés. Étendre maintenant la cartographie du langage.
 
+## H23 · Contrat SystemVerilog
+
+[Mesures et protocole](h22-h23.md). Base #565 aa7054c. Conserver les arbres de syntaxe partagés et qualifier les liens par occurrence, y compris les sortes hors famille. Préserver les absences de lien, les expansions et les variantes hors configuration.
+
 ## H21 · Contrat et feuille de route
 
 [Audit de conservation et reprise](h21-conservation.md). Après #560 b6d081e. Priorité à la conservation sur les deux configurations avant tout nouvel enrichissement. O8-J et O9 différés. Prochain contrôle, populations physiques et élaborées indépendantes.
