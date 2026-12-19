@@ -29,8 +29,13 @@
   intervention sur copie confinée, isolation du candidat, validation des
   coûts et autorisation avant inférence. Mesurer le transfert hors CSR,
   les régressions et les refus sans ajuster sur la réserve.
-- [ ] **Lot 8 · Aiguillage conditionnel.** Attendre O8-J et les résultats
-  appariés par famille, contrastes et coûts complets avant décision.
+- [x] **Lot 8 · [Marges rétrospectives et report](lot8-aiguillage.md).**
+  Conserver l'inversion liée à la numérotation et l'exemple de polarité
+  dont les arêtes seules ne restituent pas l'opérateur.
+- [ ] **O8-J puis O9-A.** Mesurer à qualité comparable les effets du
+  retour ponctuel aux sources ou aux expressions, coûts et appels compris.
+  Revoir la décision uniquement sur des résultats appariés par famille.
+  O9-B et C restent conditionnels.
 
 [Plan et intensités](roadmap-objectifs-8-9.md#huit-lots-après-h17) ·
 [Résultats exploratoires et limites](apres-h17-affectations.md)

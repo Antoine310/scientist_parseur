@@ -3,6 +3,8 @@
 **Statut : prototype évolutif avec index structurel et graphe de dépendances MVP.** Ce projet fournit un socle Python pour analyser et valider des circuits SystemVerilog dans un environnement de test autorisé. Il ne nécessite aucun LLM ni clé API.
 
 
+[Comprendre le RTL brut, l’index et le graphe sur le même circuit](docs/representations-rtlprep.md)
+
 ## Registre de dette technique et feuille de route
 
 [Objectifs 8 et 9 — plan de travail et journal des décisions](docs/roadmap-objectifs-8-9.md)
