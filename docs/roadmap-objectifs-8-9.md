@@ -299,6 +299,8 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 
 **[H21 · Contrat de livraison](h21-conservation.md).** Après #561 6cfc94a. Comparer tous les champs visés de #401 aux deux élaborations. Distinguer les tokens du bloc de ceux présents dans les seules écritures. Séparer les trois divergences physiques et le décompte des règles.
 
+**[H21 · Origine des trois écarts](h21-conservation.md).** Contrat 2424ca7. Première inspection des fiches de #401 réussie. Écarts stricts localisés sur des littéraux. Vérifier séparément la conservation des octets couverts, sans reclasser les blocs.
+
 **[H20 · Inventaire](h20-processus.md).** Départ #557, 19d93d9. Les 176 processus et 80 always_comb ont été figés avant mesure. Prochain contrôle, classer chaque tentative sans retirer les refus.
 
 **[H20 · Mesure](h20-processus.md).** Oracle 62697da. H19 compile 5/80 processus combinatoires. 49 des 75 refus rencontrent d'abord un case. Deux audits natifs et 49 tests ciblés réussis. Priorité aux multiplexeurs à bras vérifiables.

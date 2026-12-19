@@ -161,3 +161,16 @@ récupérables par [H19](h19-controle.md), les autres vues de RTLPrep,
 la livraison dans un message réel et la possibilité d'inférer le
 comportement restent des questions distinctes. Ne jamais présenter le
 complément des positions d'affectation comme une perte de toute la chaîne.
+
+### Complément diagnostique décidé après inspection
+
+Contrat 2424ca7. Première comparaison des 4 211 et 32 035 fiches #401
+réussie localement, refus explicites inclus. Les positions manquantes
+dans la comparaison stricte des trois blocs sont concentrées dans des
+littéraux. Tester l'hypothèse d'un découpage différent par égalité exacte
+des positions et des octets occupés par les tokens pour chaque bloc.
+Refuser les chevauchements, mutations de texte, glissements, trous et
+changements de fichier. Aucun assouplissement du statut historique
+`different_token_stream`. Même un accord des octets ne certifie ni les
+frontières de tokens, ni leur interprétation, ni la reconstruction de
+l'ensemble du fichier avec commentaires et espaces.
