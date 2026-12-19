@@ -7,14 +7,14 @@
 - [x] **Lot 2** · [Premier écart de chaque site H16](lot2-trace-h16.md).
   236 hors liaisons directes, 138 faits transmis, 86 adaptateurs et cinq
   autres refus. Les gardes, la temporalité et les références externes restent partielles.
-- [ ] **Lot 3** · Compléter par du RTL sourcé sans doublons. Contrôler
-  O544, les 79 cibles simples absentes, les cinq refus du corps avec reçu lexical
-  et les 39 références externes. Conserver les dénominateurs et mesurer
-  les coûts à périmètre identique.
-- [ ] **Sémantique et évaluation · lots 4 à 8.** Relier temps et hypothèses,
-  vérifier le transfert hors CSR et mesurer l'apport des relations à contenu
-  contrôlé. Qualifier les variantes sur un corpus indépendant avant de
-  décider de l'aiguillage.
+- [x] **Lot 3** · [Complément G et transfert CV32E40P](lot3-hybride.md).
+  Surcoûts conservés. Les 39 faits externes restent sans définition locale.
+- [ ] **Lot 4** · Gardes et temporalité de O543–544, puis vérification
+  des 15 écritures présentes seulement dans DECISION sur CV32E40P.
+  Garder explicites les hypothèses, les refus et le coût des ajouts.
+- [ ] **Évaluation · lots 5 à 8.** Vérifier le transfert hors CSR et mesurer
+  l'apport des relations à contenu contrôlé. Qualifier les variantes sur un
+  corpus indépendant avant de décider de l'aiguillage.
 
 [Plan et intensités](roadmap-objectifs-8-9.md#huit-lots-après-h17) ·
 [Résultats exploratoires et limites](apres-h17-affectations.md)

@@ -1,6 +1,19 @@
 # RTLPrep — Point de reprise
 
-## Après H17 · Lot 2, reprise au lot 3
+## Après H17 · Lot 3, reprise au lot 4
+
+Parent [#547 certifiée avant fusion](https://github.com/Antoine310/scientist_parseur/pull/547#issuecomment-7857518662),
+`8869005817818043edc758fa85cff4a2ee65ecb3`.
+[Vue G, rejeu, empreintes et écarts corrigés](lot3-hybride.md). Les deux
+élaborations sont réconciliées. Les 465 et 4 169 nœuds ont chacun une
+catégorie. CVA6, 267 720 tokens d'entrée locaux sur douze messages, 36/36
+intersections de lignes. CV32E40P, surcoût de 17,56 % face au RTL numéroté.
+Aucune mesure de réponse G. 53 tests ciblés réussis. Suite locale 4 879
+réussis et 10 ignorés. Aucun changement de RTL, d'oracle ou de CI.
+Certification sur la PR. Suite, vérifier O543–544 et les 15 écritures de
+décision CV32E40P, sans assimiler présence de texte et sémantique qualifiée.
+
+## Historique après H17 · Lot 2
 
 Parent [#546 certifiée avant fusion](https://github.com/Antoine310/scientist_parseur/pull/546#issuecomment-7856765715),
 `981194c1a49c5853b955c5ca1f9a981b74df63c2`.

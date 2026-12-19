@@ -4,7 +4,7 @@
 
 > Dans quelles conditions une représentation structurée, relationnelle et sémantique du RTL améliore-t-elle les capacités de compréhension, de raisonnement et d'exploration des architectures matérielles par les LLM ?
 
-**Reprise au lot 3 après la [réconciliation H16](lot2-trace-h16.md).** Avant d'ajouter un analyseur, vérifier ce que les rapports
+**Reprise au lot 4 après la [vue hybride G](lot3-hybride.md).** Avant d'ajouter un analyseur, vérifier ce que les rapports
 existants savent déjà restituer. Sur les trois fichiers CVA6 de H16, la vue
 compacte transmettait 138 des 374 affectations physiquement localisées dans
 l'instantané de la #401. Le [bilan et son calcul reproductible](apres-h17-affectations.md)
@@ -245,6 +245,13 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | O9-C · conditionnel | Geler les règles avant le test réservé. Comparer à la meilleure stratégie fixe applicable, reprises et erreurs incluses. Décider d'adopter, différer ou abandonner et publier le résultat, même négatif. |
 
 ## Journal de décision et reprise
+
+**Lot 3 après H17** · [Vue G à fichiers constants](lot3-hybride.md).
+Les 236 sites manquants et cinq refus du corps avec texte lexical sont retrouvables
+sur CVA6. Les 12 entrées coûtent 7,50 % de moins que le RTL numéroté et
+1,04 % de plus que le RTL sans numéros. Sur le cœur CV32E40P, le corps G
+coûte 17,56 % de plus que le RTL numéroté. Garder G comme témoin. Au lot 4,
+vérifier les gardes et l'ordre de mise à jour avant toute expérimentation.
 
 **Lot 2 après H17** · [Trace des 465 sites H16](lot2-trace-h16.md).
 Les 236 sites physiques hors FACT sont écartés par la jointure aux ports.
