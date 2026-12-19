@@ -145,3 +145,35 @@ d'une commande refusée dans les témoins. Le bus symbolique peut changer
 librement. La simulation utilise en complément une mémoire de programme
 adressée par le processeur. Ni X/Z, ni propriété au-delà de la borne,
 ni exhaustivité fonctionnelle générale ne sont établis.
+
+## Essai à blanc prévu après scellement
+
+Geler le lecteur et le calcul des entrées avant leur application aux
+questions. Objectif opérationnel, vérifier l'isolation, le format de
+réponse et l'ordre de grandeur du budget d'entrée. Utiliser uniquement
+les fichiers de base de la configuration courante et un seul énoncé par
+message. Aucune exécution de texte de candidat. Aucune inférence.
+
+Le pilote du lot 6 exige des instances et des empreintes précises des
+deux anciens processeurs. Ne pas modifier ces contrôles pour faire passer
+la réserve. Mesurer séparément trois témoins de préparation à fichiers
+constants avec le moteur historique inchangé sur les 24 bases.
+
+- RTL numéroté intégral, consigne, stimulus et format.
+- Même entrée avec l'index complet produit par build_index.
+- Même entrée indexée avec les arêtes directes du graphe de dépendances,
+  sa version, ses compteurs, avertissements et limites. Pas de sélection
+  selon l'énoncé, ni de remplacement silencieux en cas d'incompatibilité.
+
+Compter les entrées entières avec cl100k_base aux plafonds du lot 6.
+Ventiler par cellule sans publier d'identifiant ni de résultat par tâche.
+Conserver les coûts de construction séparément. Ne pas optimiser les
+formats sur la réserve. Le rapprochement des lignes témoins avec les
+repères physiques des arêtes est un contrôle auxiliaire de localisation.
+Il ne mesure ni fidélité sémantique ni influence fonctionnelle.
+
+Le lecteur vérifie seulement la trace ou les deux témoins et la présence
+des ancres demandées. Consigner les citations supplémentaires. Réserver
+la correction de l'explication et de la modification à une revue
+indépendante avec exécution autorisée sur copie. Ne pas convertir en
+succès strict un autocontrôle des réponses de référence.
