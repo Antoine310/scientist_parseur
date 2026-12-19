@@ -1,13 +1,16 @@
 # RTLPrep — Point de reprise
 
-## H18 · Pilote avant génération
+## H18 · Les 16 appels sont terminés, aucune relance
 
 Parent [#553 certifiée](https://github.com/Antoine310/scientist_parseur/pull/553#issuecomment-7866000573).
-[Plan H18](h18-cva6.md), quatre questions de développement, quatre
-vues, 16 empreintes figées. Contrôles de prix, de tailles et de la
-paire de polarité effectués. Avant toute reprise, contrôler le registre
-privé de chaque essai. Ne jamais renvoyer une génération incertaine.
-Aucune extension à la réserve ni à O8-J.
+[Plan H18](h18-cva6.md) figé dans eddcedd avant envoi.
+[Réponses, citations et mesures](../benchmarks/h18/results.json).
+Terra 6.1 medium, 313 312 entrées, 5 507 sorties dont 3 758 de raisonnement.
+Coût au tarif standard de 0,340847 USD sur les 0,60 autorisés. Registres
+privés réconciliés. Le solde ne vaut pas autorisation de nouveaux appels.
+A et B 4/4, G 0/4, H 3/4. B le moins cher. Aucune conclusion générale,
+aucune extension à la réserve ni à O8-J. Recalcul public hors ligne
+avec `python -m scripts.h18_score`.
 
 ## Après H17 · Lot 8, aiguillage reporté
 
