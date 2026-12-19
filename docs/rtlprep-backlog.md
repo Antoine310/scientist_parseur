@@ -5,6 +5,10 @@
 - [x] [Pilote CVA6 à quatre vues](h18-cva6.md). Le témoin B résout
   les quatre cas au coût API minimal observé. G ne résout aucun cas
   entier et H conserve deux faits non résolus après flush.
+- [x] [H19 · chemins de contrôle](h19-controle.md). Ancêtres et
+  branches réconciliés sur 4 174 écritures physiques, 460 refus séparés.
+  L'ordre des ordinaux diffère parfois de l'ordre du texte.
+
 - [ ] Distinguer présence de l'affectation, garde, portée de boucle et
   ordre des mises à jour. Mesurer les omissions par comparaison au RTL
   et vérifier les refus. Évaluer le transfert sur d'autres mécanismes

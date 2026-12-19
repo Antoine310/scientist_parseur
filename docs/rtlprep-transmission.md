@@ -1,5 +1,20 @@
 # RTLPrep — Point de reprise
 
+## H19 · Oracle des chemins
+
+[H19](h19-controle.md). Base [#554 certifiée](https://github.com/Antoine310/scientist_parseur/pull/554#issuecomment-7867669747),
+6e60eb8. Remontée syntaxique et relevé manuel effectués. Prochain contrôle,
+comparer les 4 174 chemins physiques à une descente par appartenance dans
+l’arbre élaboré. Aucun appel de modèle.
+
+## H19 · Chemins réconciliés
+
+[H19](h19-controle.md). Oracle 3bd2200. Les deux parcours ont donné les mêmes chemins
+sur CVA6 et CV32E40P. Le cas du défaut intermédiaire a révélé une différence
+entre ordre du texte et du parcours. Test corrigé, 22 tests ciblés réussis.
+Suite, vérifier le texte des en-têtes et le coût de restitution. Voir le
+certificat de la PR pour la CI et les archives après validation.
+
 ## H18 · Les 16 appels sont terminés, aucune relance
 
 Parent [#553 certifiée](https://github.com/Antoine310/scientist_parseur/pull/553#issuecomment-7866000573).
