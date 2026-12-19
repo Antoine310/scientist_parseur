@@ -41,3 +41,21 @@ englobante ne valide pas ses sous-expressions. Une position sans reçu
 ne démontre aucune perte. Aucune note globale. Le frontal commun slang,
 les packages, les dépendances transitives, les omissions hors taxonomie
 et les chemins historiques RQ1-LOC-01 restent des limites explicites.
+
+## Référence avant rapprochement
+
+[Parcours du top](../scripts/h21_reference.py) sans l'émetteur de sites
+par corps. Pour chaque famille et position, recompter les multiplicités,
+y compris sans ancre. Vérifier les instances par chemin et module, les
+contrôles de génération additionnels et les sortes de nœuds avant filtrage.
+Même frontal, mêmes familles et même définition des branches exclues que
+#379. Ce recoupement ne valide pas le frontal. Le multiensemble ne peut
+pas distinguer deux occurrences de même famille et position. La vérification
+par clé du second passage reste nécessaire.
+
+Élaboration locale avec pyslang 12.1.0, nanobind-backend 1.0.0, Python
+3.11.18. Populations et fichiers attendus retrouvés. SHA-256 canoniques
+de la référence complète, incluant la lecture des fichiers physiques.
+
+- CV32E40P `89b52ed99229dfa00638c9dfbf6e89c81a6d6246dcaa242ba3c1683e2ce0897d`
+- CVA6 RV64 `925d6313d41e8792a1e206cd6b10dab98ea51f20fca08508fa253203c86dfaab`

@@ -293,6 +293,8 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 
 **[H21 · Contrat et feuille de route](h21-conservation.md).** Après #560 b6d081e. Priorité à la conservation sur les deux configurations avant tout nouvel enrichissement. O8-J et O9 différés. Prochain contrôle, populations physiques et élaborées indépendantes.
 
+**[H21 · Références](h21-conservation.md).** Contrat 8aae7db. Parcours des deux tops, 23 145 et 273 155 visites des familles retenues. Les multiplicités concordent. Vérifier les champs et la localisation au prochain jalon.
+
 **[H20 · Inventaire](h20-processus.md).** Départ #557, 19d93d9. Les 176 processus et 80 always_comb ont été figés avant mesure. Prochain contrôle, classer chaque tentative sans retirer les refus.
 
 **[H20 · Mesure](h20-processus.md).** Oracle 62697da. H19 compile 5/80 processus combinatoires. 49 des 75 refus rencontrent d'abord un case. Deux audits natifs et 49 tests ciblés réussis. Priorité aux multiplexeurs à bras vérifiables.
