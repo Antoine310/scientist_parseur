@@ -28,6 +28,10 @@
 
 [Mesures et protocole](h22-h23.md). Base #565 aa7054c. Conserver les arbres de syntaxe partagés et qualifier les liens par occurrence, y compris les sortes hors famille. Préserver les absences de lien, les expansions et les variantes hors configuration.
 
+## H23 · Témoin de syntaxe
+
+[Mesures et protocole](h22-h23.md). Contrat 4db594a. Visiteurs de référence figés sur les arbres des deux configurations avant indexation. Observer 113 et 200 sortes de syntaxe ne mesure pas la part du langage prise en charge.
+
 ## H21 · Contrat et feuille de route
 
 [Audit de conservation et reprise](h21-conservation.md). Après #560 b6d081e. Priorité à la conservation sur les deux configurations avant tout nouvel enrichissement. O8-J et O9 différés. Prochain contrôle, populations physiques et élaborées indépendantes.
