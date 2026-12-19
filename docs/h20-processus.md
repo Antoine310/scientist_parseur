@@ -209,3 +209,62 @@ multiplicateur, attendre 11 sur MULH (L101 et 102), 10 sur MULHSU
 binaires locales avec des codes distincts abstraits pour ces deux
 opérations et des champs de réponse libres. N'en déduire aucune
 validation du paquet, des encodages ou de l'activation d'une interface.
+
+### Trois contrastes réels sur CVA6
+
+[Rejeu rétrospectif](../scripts/h20_real.py), issu des constats du
+commit f6376bd. Trois projections SAT sur extraits originaux et équations
+affichées, avec les lignes de dernière écriture et les références
+manuelles. Réfutation et rejeu Icarus de trois mutants, perte du champ
+result, OU au lieu de ET et mauvaise ligne de sign_b sur MULHSU sans
+modifier sa valeur. Le premier montage de test CV-X-IF lisait le bus à
+l'initialisation, rejeté par slang. La liaison du banc est désormais
+continue. Aucun changement de source. Les largeurs de champs reprennent
+la vue élaborée. L'indépendance concerne les relations et les lignes,
+pas la définition du type. La preuve du multiplicateur distingue deux
+codes symbolisés par 1 et 2 et les autres codes par 0 ou 3.
+
+| Processus | A fichier numéroté | B bloc numéroté | R équations et lignes |
+| --- | ---: | ---: | ---: |
+| CV-X-IF | 28 127 | 192 | 203 |
+| FLU | 10 097 | 83 | 78 |
+| Multiplicateur | 2 131 | 224 | 290 |
+| Total cl100k_base | 40 355 | 499 | 571 |
+
+La réduction face au fichier entier confond sélection et représentation.
+Avec la même sélection locale, R économise cinq tokens sur FLU et
+coûte 72 tokens supplémentaires au total (+14,43 %). Ces trois questions
+sont choisies **après** compilation, distinctes du pilote à huit circuits.
+Ni score LLM ni estimation du coût total. La réserve reste intacte.
+O8-H reste prioritaire pour les expressions conditionnelles et la
+distinction entre indices constants et variables. Évaluer la factorisation
+des gardes et des citations à information constante avant O8-J et O9.
+
+### Reproduction
+
+Utiliser des destinations neuves, les rapports et la révision CVA6
+de H19, tiktoken 0.12.0 et l'archive js-tiktoken 1.0.21 vérifiée par
+[le chargeur hors ligne](../rtlprep/offline_tokens.py).
+
+```sh
+python -m scripts.h20_transfer RAPPORTS CVA6 transfert.json
+python -m scripts.h20_comparison ARCHIVE pilote
+python -m scripts.h20_real RAPPORTS CVA6 ARCHIVE diagnostic
+python -m pytest -q tests/test_h20_comparison.py
+```
+
+Chaque dossier messages contient seulement les requêtes. Les reçus
+et le corrigé du pilote restent à l'extérieur. SHA-256 des receipt.json
+pilote puis diagnostic.
+
+- `547244f29a72d50622739ac79d6e04c548e443a426b5b362c86477e20ef0082f`
+- `bd089298cabd30293ab9eeea5cced3123f94baa3831a967f8f4bf579dedcc7cd`
+
+78 tests ciblés. Suite locale complète, 5 078 réussis et 10 ignorés.
+Deux premiers tests négatifs attendaient un refus du compilateur là
+où slang rejetait déjà la source. Ils exigent désormais cette erreur
+d'élaboration précise. Les dix tests ignorés restent hors du bilan de succès.
+Les certificats pré-fusion, lorsqu'ils existent, figurent sur les
+PR [558](https://github.com/Antoine310/scientist_parseur/pull/558),
+[559](https://github.com/Antoine310/scientist_parseur/pull/559) et
+[560](https://github.com/Antoine310/scientist_parseur/pull/560).

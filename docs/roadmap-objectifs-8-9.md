@@ -270,6 +270,8 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 
 **[H20 · Résultats intermédiaires](h20-processus.md).** Trois candidats sur 348 dans le transfert. Le pilote public donne huit refus initiaux puis six équations et deux replis avec FixedRead. R reste plus cher que B. Suite, diagnostic rétrospectif sur les trois candidats réels.
 
+**[H20 · Comparaison A/B/R](h20-processus.md).** Gel 5687a2e, pilote f6376bd. 24 requêtes synthétiques et 9 sur CVA6, hors ligne. Trois confrontations SAT locales rétrospectives sur CVA6, trois mutants rejoués. R coûte 571 tokens contre 499 pour B. Suite locale 5 078 réussis, 10 ignorés. O8-H reste ouvert, O9 différé.
+
 **H19 · Oracle des chemins · [H19](h19-controle.md).**
 Plan en trois jalons après #554. Deux parcours du même frontal, références
 sur CVA6 et CV32E40P gelées avant extraction.

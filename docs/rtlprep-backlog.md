@@ -2,6 +2,10 @@
 
 ## H20 · Périmètres fixes
 
+- [x] Transfert sur 401 autres instances CVA6. Trois projections locales contrôlées a posteriori et 345 refus conservés.
+- [ ] Distinguer indices littéraux et variables dans les 66 premiers refus de domaine, qualifier les 71 expressions conditionnelles, sans modifier la référence #559.
+- [ ] Mesurer la factorisation des conditions et citations. Surcoût local de R contre B dans les deux panels H20. Aucun résultat de modèle.
+
 - [x] Quinze multiplexeurs CV32E40P, deux niveaux de boucle et temporaire un bit sur exemple isolé.
 - [ ] 60 refus de processus combinatoires subsistent. Conserver les cas non plats, temporaires partiels, conversions et index non bornés.
 - [x] [Inventaire de processus](h20-processus.md). 176 occurrences, 80 always_comb et 75 refus initiaux.

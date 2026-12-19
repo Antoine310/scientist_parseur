@@ -55,3 +55,26 @@ def test_line_or_value_mutation_rejected():
     for wrong in ("row 0 0 0 6", "row 0 0 1 5", "row 0 x 0 5", rows[1], ""):
         with pytest.raises(ValueError):
             check_rows("\n".join([wrong]+rows[1:]), "order", 0, True)
+
+
+def test_real_projection_rejects_misbound_output_and_transfer():
+    from scripts.h20_real import miter, prepare, render
+    file = "core/ex_stage.sv"
+    event = dict(slot=1, iteration=None, index=0, tests=[], value="(csr_ready & mult_ready)")
+    rule = dict(targets={"flu_ready_o": dict(events=[event])}, writes={"1": dict(span=[[0, 1, 1]])})
+    rendered = render(rule, ["flu_ready_o = csr_ready & mult_ready;"])
+    assert "ligne_flu_ready_o = 1;" in rendered
+    assert "csr_ready | mult_ready" in miter(file, "", rendered, True)
+    with pytest.raises(ValueError, match="wrong target"):
+        render(rule, ["other = csr_ready & mult_ready;"])
+    with pytest.raises(ValueError, match="projection order"):
+        miter(file, "", rendered.replace("ligne_flu", "ligne_other"), False)
+    with pytest.raises(ValueError, match="transfer changed"):
+        prepare(None, None, None, None, dict(summary=dict(results_sha256="changed")))
+
+
+def test_multiplier_mutant_changes_only_provenance():
+    from scripts.h20_real import miter
+    text = "sign_a = ^bits;\nligne_sign_a = 101;\nsign_b = (bits==1);\nligne_sign_b = 97;"
+    good, bad = [miter("core/multiplier.sv", "", text, negative) for negative in (False, True)]
+    assert good != bad and bad.replace("(bits==2 ? 105 : (97))", "97") == good
