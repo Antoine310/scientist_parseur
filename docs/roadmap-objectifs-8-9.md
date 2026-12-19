@@ -264,6 +264,10 @@ sur CVA6 et CV32E40P gelées avant extraction.
 Oracle 3bd2200, accord sur les deux périmètres. La restitution des
 en-têtes précède toute interprétation de priorité.
 
+**H19 · Contrat de restitution · [H19](h19-controle.md).**
+Comparer des lignes repérables dans G aux en-têtes vérifiés et mesurer le
+coût à la demande ainsi que le surcoût exhaustif.
+
 **H18 · [Coût et limites des vues hybrides](h18-cva6.md).**
 Plan eddcedd, mesures 88753e2. Terra 6.1 medium, 0,340847 USD.
 Succès avec citations A 4/4, B 4/4, G 0/4 et H 3/4. L'explicitation

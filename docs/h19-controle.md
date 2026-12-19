@@ -87,3 +87,32 @@ python -m pytest -q tests/test_h19_paths.py
 
 Le contrôle porte ici sur l'identité des ancêtres et des bras. Leur texte,
 l'événement déclencheur et l'exécution nécessitent des contrôles distincts.
+
+## Deuxième jalon · contrat de restitution
+
+Avant extraction, fixer le contrôle des en-têtes sur les mêmes deux
+périmètres. Relire les tokens physiques, vérifier les bornes, conserver
+les branches négatives et qualifier le défaut par la liste entière des
+étiquettes dans l'ordre écrit. Restituer les contrôles vérifiés pour une
+ou plusieurs écritures d'une même instance. Un refus ne devient jamais
+une écriture inconditionnelle. Le texte restauré reste un complément
+séparé et consultable de G. Mesurer aussi son coût si on l'ajoute partout.
+
+Attentes CVA6 par inspection du RTL et des paramètres élaborés, avant
+calcul du domaine des boucles. Les treize en-têtes commencent à zéro
+avec incrément unitaire et borne supérieure exclue. S137 et S242
+parcourent 2 ports de commit, S153 et S170 un port d'émission, S187 et
+S255 huit entrées, S195 cinq retours. O537 parcourt huit entrées, O541
+cinq retours, O585, O748, O832 et O863 un port d'émission. S242 utilise
+un entier signé. La borne du comparateur converti reste positive.
+S257 exige la garde flush_i en plus de la boucle, O543 le test de
+validité et l'absence d'exception. Les témoins LSU du premier jalon
+vérifient le transfert. Aucun calcul de satisfiabilité des conditions.
+
+Pour mesurer G indépendamment du nouveau rendu, reprendre les ancres
+directes H16 et les lignes du complément source. Compter une condition
+candidate seulement si chaque ligne de son en-tête et, pour case, des
+étiquettes est repérable. Une ligne repérée peut contenir un autre site.
+Ce critère ne certifie pas l'association au bon bras. Distinguer une
+ligne absente selon ce critère et une information non déductible. Ne pas
+reclasser les annexes de H, qui portent des règles propres.
