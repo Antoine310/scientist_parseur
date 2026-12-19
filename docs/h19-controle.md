@@ -176,3 +176,33 @@ d'octets. Un test dédié protège aussi le mot `inside` après la parenthèse.
 Un second échec sur un exemple synthétique provenait du classement de
 `+=` comme écriture physique simple dans le montage de test. L'exemple
 vérifie désormais son refus explicite conformément au contrat historique.
+
+## Troisième jalon · contrat de généralisation de H
+
+[Oracles indépendants](../scripts/h19_miters.py) fixés avant le compilateur.
+Extraire des processus combinatoires **entiers**, à affectations bloquantes,
+avec valeurs par défaut et conditions binaires. Déduire l'ordre à partir
+des instructions élaborées et des itérations, jamais d'un nom de signal
+ou de la valeur numérique supposée gagnante. Rattacher chaque alternative
+à son écriture et à ses tests. Rejeter les lectures des sorties du bloc,
+les appels, les sélections ou conversions non justifiées, les bornes
+ambiguës, les écritures manquantes et l'absence de valeur par défaut.
+
+- CVA6 O536–547, ancienne référence du lot 4. Le dernier port admissible
+  remplace la valeur et impose la validité à la même adresse. Garder les
+  huit entrées de 64 bits, cinq ports, exceptions et valeurs de repli.
+- CVA6 S277–280, le flush impose zéro au pointeur d'émission malgré le
+  choix dynamique préalable. Ne pas confondre ce bloc avec S257 ou S275.
+- CV32E40P controller L1393–1430, les trois sélecteurs partent du banc de
+  registres. EX l'emporte sur WB. Le désalignement force A sur EX, B sur
+  le banc et empêche le forçage multicycle de C, sans annuler sa sélection
+  précédente. Dix entrées binaires locales.
+- Test de transfert inédit, boucle décroissante de trois ports renommés.
+  L'indice admissible le plus faible l'emporte. Sinon conserver le défaut.
+
+Comparer dans le même montage le fragment RTL, une référence manuelle
+et les équations produites. Prévoir simulation exhaustive des trois petits
+espaces, 8 192 vecteurs dirigés du lot 4 et preuve SAT binaire locale avec
+mutant par montage. Les conflits entre processus, les états X/Z et
+l'atteignabilité processeur sont exclus. Cette expérience vérifie la
+génération d'une règle, sans requalifier rétroactivement les réponses H18.

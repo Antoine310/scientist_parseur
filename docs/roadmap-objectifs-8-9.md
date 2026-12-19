@@ -273,6 +273,11 @@ Plan d4e5996. Tous les chemins physiques sélectionnés disposent de leurs
 en-têtes vérifiés. Ajouter l'ensemble à G coûte 39,44 % et 51,21 % de plus.
 Privilégier la consultation avant une mesure complète avec recherche.
 
+**H19 · Priorité locale, contrat · [H19](h19-controle.md).**
+Geler les quatre oracles avant toute généralisation. Deux architectures
+et une boucle décroissante pour réfuter une priorité systématique au plus
+grand port.
+
 **H18 · [Coût et limites des vues hybrides](h18-cva6.md).**
 Plan eddcedd, mesures 88753e2. Terra 6.1 medium, 0,340847 USD.
 Succès avec citations A 4/4, B 4/4, G 0/4 et H 3/4. L'explicitation

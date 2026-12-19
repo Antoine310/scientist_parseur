@@ -27,6 +27,12 @@ d'abord discontinus et le refus de += sont documentés. Les deux audits
 natifs et 62 tests ciblés réussissent. Suite, qualifier les priorités sous
 hypothèses locales. Certificat et CI sur la PR après contrôle.
 
+## H19 · Priorité locale, contrat
+
+[H19](h19-controle.md). Base #556, 3de0df0. Témoins, mutants attendus et domaines
+de validation fixés avant le compilateur. Les validations des parents
+sont suivies séparément.
+
 ## H18 · Les 16 appels sont terminés, aucune relance
 
 Parent [#553 certifiée](https://github.com/Antoine310/scientist_parseur/pull/553#issuecomment-7866000573).
