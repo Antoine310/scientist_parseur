@@ -56,6 +56,10 @@
 
 [Mesures et protocole](h22-h23.md). Contrat f768fa3. À partir du RTL et du masque H21, le témoin localise les 20 554 positions. Confronter les champs à H22, H23b et à un autre parcours du prétraitement. Aucun crédit de conservation autonome.
 
+## H23 · Directives dans les expansions
+
+[Mesures et protocole](h22-h23.md). Après 2a7e7f8, les témoins physiques concordent. Les 44 visites de directives sans plage physique directe sur CVA6 ont deux origines et 22 appels. Les identifier séparément sans créer de sites physiques.
+
 ## H21 · Contrat et feuille de route
 
 [Audit de conservation et reprise](h21-conservation.md). Après #560 b6d081e. Priorité à la conservation sur les deux configurations avant tout nouvel enrichissement. O8-J et O9 différés. Prochain contrôle, populations physiques et élaborées indépendantes.
