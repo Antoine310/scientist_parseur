@@ -27,6 +27,28 @@ d'abord discontinus et le refus de += sont documentés. Les deux audits
 natifs et 62 tests ciblés réussissent. Suite, qualifier les priorités sous
 hypothèses locales. Certificat et CI sur la PR après contrôle.
 
+## H19 · Priorité locale, contrat
+
+[H19](h19-controle.md). Base #556, 3de0df0. Témoins, mutants attendus et domaines
+de validation fixés avant le compilateur. Les validations des parents
+sont suivies séparément.
+
+## H19 · Confrontation aux oracles
+
+[H19](h19-controle.md). Plan 3988627. 11 520 vecteurs positifs, quatre contre-exemples
+rejoués et 78 tests ciblés. Suite locale 5 035 réussites et 10 ignorés.
+Le contrôle des montages est local, sans conclusion globale ni essai LLM.
+
+## H19 · Règles à la demande
+
+[H19](h19-controle.md). Départ de #554, [#555 certifiée](https://github.com/Antoine310/scientist_parseur/pull/555#issuecomment-7868224693),
+#556 3de0df0 et compilation ddeb710. Les 4 montages concordent avec les
+oracles et les 4 mutants divergent aussi en simulation. Reçu, commandes
+et limites dans le rapport. 89 tests ciblés, suite locale 5 046 réussites,
+10 ignorés. Certificats et CI des branches sur leurs PR après validation.
+Prochain travail proposé, dénominateur indépendant des processus et
+refus, puis mesure de bout en bout sans toucher à la réserve ni relancer H18.
+
 ## H18 · Les 16 appels sont terminés, aucune relance
 
 Parent [#553 certifiée](https://github.com/Antoine310/scientist_parseur/pull/553#issuecomment-7866000573).

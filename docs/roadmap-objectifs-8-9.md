@@ -273,6 +273,21 @@ Plan d4e5996. Tous les chemins physiques sélectionnés disposent de leurs
 en-têtes vérifiés. Ajouter l'ensemble à G coûte 39,44 % et 51,21 % de plus.
 Privilégier la consultation avant une mesure complète avec recherche.
 
+**H19 · Priorité locale, contrat · [H19](h19-controle.md).**
+Geler les quatre oracles avant toute généralisation. Deux architectures
+et une boucle décroissante pour réfuter une priorité systématique au plus
+grand port.
+
+**H19 · Confrontation aux oracles · [H19](h19-controle.md).**
+Quatre règles générées, quatre obligations locales satisfaites et quatre
+mutants réfutés puis rejoués. La liste exhaustive des alternatives est
+coûteuse. Conserver la règle et examiner la factorisation sans perte.
+
+**H19 · Règles à la demande · [H19](h19-controle.md).**
+Après ddeb710, vérification réversible du regroupement par cible. Les
+petits exemples n'amortissent pas le coût de la légende. O8-H reste
+ouvert sur la généralité et les refus. O8-J et O9 restent en attente.
+
 **H18 · [Coût et limites des vues hybrides](h18-cva6.md).**
 Plan eddcedd, mesures 88753e2. Terra 6.1 medium, 0,340847 USD.
 Succès avec citations A 4/4, B 4/4, G 0/4 et H 3/4. L'explicitation

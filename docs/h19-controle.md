@@ -176,3 +176,132 @@ d'octets. Un test dédié protège aussi le mot `inside` après la parenthèse.
 Un second échec sur un exemple synthétique provenait du classement de
 `+=` comme écriture physique simple dans le montage de test. L'exemple
 vérifie désormais son refus explicite conformément au contrat historique.
+
+## Troisième jalon · contrat de généralisation de H
+
+[Oracles indépendants](../scripts/h19_miters.py) fixés avant le compilateur.
+Extraire des processus combinatoires **entiers**, à affectations bloquantes,
+avec valeurs par défaut et conditions binaires. Déduire l'ordre à partir
+des instructions élaborées et des itérations, jamais d'un nom de signal
+ou de la valeur numérique supposée gagnante. Rattacher chaque alternative
+à son écriture et à ses tests. Rejeter les lectures des sorties du bloc,
+les appels, les sélections ou conversions non justifiées, les bornes
+ambiguës, les écritures manquantes et l'absence de valeur par défaut.
+
+- CVA6 O536–547, ancienne référence du lot 4. Le dernier port admissible
+  remplace la valeur et impose la validité à la même adresse. Garder les
+  huit entrées de 64 bits, cinq ports, exceptions et valeurs de repli.
+- CVA6 S277–280, le flush impose zéro au pointeur d'émission malgré le
+  choix dynamique préalable. Ne pas confondre ce bloc avec S257 ou S275.
+- CV32E40P controller L1393–1430, les trois sélecteurs partent du banc de
+  registres. EX l'emporte sur WB. Le désalignement force A sur EX, B sur
+  le banc et empêche le forçage multicycle de C, sans annuler sa sélection
+  précédente. Dix entrées binaires locales.
+- Test de transfert inédit, boucle décroissante de trois ports renommés.
+  L'indice admissible le plus faible l'emporte. Sinon conserver le défaut.
+
+Comparer dans le même montage le fragment RTL, une référence manuelle
+et les équations produites. Prévoir simulation exhaustive des trois petits
+espaces, 8 192 vecteurs dirigés du lot 4 et preuve SAT binaire locale avec
+mutant par montage. Les conflits entre processus, les états X/Z et
+l'atteignabilité processeur sont exclus. Cette expérience vérifie la
+génération d'une règle, sans requalifier rétroactivement les réponses H18.
+
+## Troisième jalon · règles générées et contrôlées
+
+Plan 3988627. Le [compilateur](../rtlprep/local_priority.py) reçoit des
+processus entiers et un instantané authentifié. Il redescend les
+instructions, vérifie les chemins et les symboles puis développe chaque
+boucle dans son sens effectif. Pour chaque cible et chaque cellule, la
+dernière écriture admissible a priorité. Chaque condition inclut le bras
+parcouru et, si nécessaire, le test d'adresse. Les événements portent
+l'indice, l'ordinal d'écriture et un lien vers la ligne RTL. La projection
+ne prédit ni l'arrivée d'une transaction ni les collisions réalisables.
+
+La grammaire accepte des expressions binaires pures non signées, les
+copies de mêmes largeurs, sélections bornées, champs, constantes,
+opérateurs logiques et binaires explicitement pris en charge, if/else
+ordinaires et boucles unitaires non imbriquées de 1 à 256 itérations.
+Elle exige une affectation inconditionnelle initiale par cellule,
+refuse les lectures des sorties du bloc, les appels et les conversions
+non qualifiées. Les domaines du deuxième jalon ne suffisent donc pas à
+faire accepter un processus. Les processus avec case, les NBA et les
+écritures partielles non traitées restent hors de ce compilateur.
+Les contrats historiques H relatifs aux registres restent séparés.
+
+| Bloc | Sites | Événements candidats développés | Cellules | Stimuli simulés | Mutant réfuté |
+| --- | ---: | ---: | ---: | ---: | --- |
+| CVA6 forwarding | 4 | 26 | 16 | 8 192 | parcours des ports inversé |
+| CVA6 pointeur d'émission | 2 | 2 | 1 | 256 | polarité du flush inversée |
+| CV32E40P contrôleur | 12 | 12 | 3 | 1 024 | EX et WB permutés |
+| Transfert décroissant | 2 | 4 | 1 | 2 048 | parcours des ports inversé |
+
+Les quatre obligations SAT combinatoires binaires sont satisfaites pour
+toutes les entrées libres des montages réduits. Chaque obligation compare
+sur la même entrée le bloc RTL à l'oracle manuel et aux équations
+produites. Quatre contre-exemples VCD ont été obtenus sur les mutants.
+Chaque entrée SAT a été rejouée avec le montage original et sa variante.
+Les quatre variantes violent l'équation générée, les originaux concordent.
+11 520 vecteurs positifs, dont 8 192 dirigés avec Verilator et les trois
+petits espaces exhaustifs avec Icarus. Le cas décroissant choisit le
+plus petit indice admissible, le forwarding du CVA6 le plus grand.
+Ces quatre témoins sélectionnés ne mesurent pas la couverture générale
+des processus ni la performance d'un LLM.
+
+Rejeu depuis les mêmes sources, avec un dossier de sortie inexistant.
+
+```sh
+timeout 500 python -m scripts.h19_check RAPPORTS CV32 CVA6 SORTIE
+python -m scripts.h19_explain RAPPORTS CVA6 cva6-rv64 cva6.issue_stage_i.i_issue_read_operands 792 fwd_res 3
+python -m scripts.h19_explain RAPPORTS CV32 cv32e40p cv32e40p_core.id_stage_i.controller_i 1189 operand_c_fw_mux_sel_o 0
+```
+
+[Montages et exécution](../scripts/h19_check.py). Yosys 0.71+50 avec
+slang, Verilator 5.040 et Icarus. Empreinte SHA-256 du reçu local
+`evidence.json` avec empreintes des entrées des contre-exemples
+`5262dba394489fae01f44b04036165c60292027284265cd3784cafba14094146`.
+Un autre solveur peut choisir d'autres contre-exemples valides.
+Les sommes de contrôle des fichiers d'entrée permettent de dissocier
+cette variation d'une modification des montages.
+
+### Restitution des règles et résultat négatif sur les petits blocs
+
+Le développement ddeb710 produit une explication par cellule. Pour
+demander l'ensemble du processus, omettre la cible et l'indice.
+
+```sh
+python -m scripts.h19_explain RAPPORTS CVA6 cva6-rv64 cva6.issue_stage_i.i_issue_read_operands 792
+python -m scripts.h19_size SORTIE RANGS
+```
+
+[Regroupement](../rtlprep/priority_display.py) par écriture contiguë
+dans l'ordre de priorité. Par exemple, pour le forwarding le lecteur
+examine 4, 3, 2, 1, 0 puis le défaut. Pour le circuit décroissant il
+examine 0, 1, 2 puis le défaut. Le texte contient les empreintes, les
+coordonnées, les tests, les adresses et les valeurs. Le décodeur
+redéveloppe chaque groupe et compare tous les événements à la règle
+vérifiée. Si la substitution d'un indice touche une constante, la
+comparaison refuse ce regroupement et garde les lignes individuelles.
+La réversibilité porte sur les alternatives ordonnées des cibles.
+Les chemins sources détaillés restent dans le contrat JSON associé.
+
+| Tokens cl100k_base hors ligne | Toutes les fiches par cellule | Règle de processus regroupée |
+| --- | ---: | ---: |
+| CVA6 forwarding | 6 456 | 380 |
+| CVA6 pointeur | 97 | 244 |
+| CV32E40P sélecteurs | 627 | 676 |
+| Boucle décroissante | 133 | 226 |
+
+Cette comparaison locale inclut la répétition des légendes des fiches et
+le coût des empreintes dans le rendu regroupé. Elle ne mesure aucune
+économie face au RTL brut ou ciblé. L'annexe H historique ajoutait 224
+tokens au corps de G pour le forwarding, avec une présentation spécialisée.
+Le regroupement générique est plus long dans ce cas. Le maintien des deux
+modes permet d'étudier l'effet de la granularité. Aucun aiguillage
+automatique. La recherche d'une cible et le coût complet restent ouverts.
+
+Suite proposée, mesurer les refus sur un ensemble de processus choisi
+indépendamment des exemples admissibles, puis confronter sur des cas
+inédits les sources brutes, le ciblage B et les vues avec consultation.
+Préserver la réserve du lot 7. Aucune conclusion sur la récupération
+des deux faits manquants de H18 par un LLM avant une nouvelle expérience.

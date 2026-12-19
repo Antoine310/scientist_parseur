@@ -15,11 +15,15 @@
 - [ ] Qualifier séparément les 29 processus CVA6 sans en-tête admis hors
   des chemins physiques et les formes de boucle à domaine inconnu.
 
-- [ ] Distinguer présence de l'affectation, garde, portée de boucle et
-  ordre des mises à jour. Mesurer les omissions par comparaison au RTL
-  et vérifier les refus. Évaluer le transfert sur d'autres mécanismes
-  sans régler l'extraction sur les réponses de H18. Conserver les coûts
-  de construction et de recherche pour la comparaison de bout en bout.
+- [x] [H19 · quatre priorités locales](h19-controle.md). Sens croissant
+  et décroissant, mutations, rejeu des contre-exemples, restitution de
+  toutes les alternatives. Les fiches séparées restent moins coûteuses
+  sur trois des quatre témoins. Aucun résultat d'inférence supplémentaire.
+- [ ] Distinguer présence, portée et priorité en comptant toutes les
+  familles de refus sur des processus indépendants, y compris les boucles
+  imbriquées, les accès partiels, les lectures après écriture et case.
+  Mesurer ensuite la recherche et la construction sans sélection par
+  corrigé. Comparer à B, conserver les résultats négatifs et la réserve.
 
 ## Après H17 · Réutilisation des connaissances
 
