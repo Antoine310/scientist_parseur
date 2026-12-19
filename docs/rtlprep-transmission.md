@@ -8,6 +8,10 @@
 
 [Mesures et protocole](h24-autonomie.md). Contrat 4db14fc. Les clés et champs des 521 820 tokens ont été vérifiés contre les empreintes des archives. Tester les deux modes autonomes avant de mesurer le recours au RTL.
 
+## H24 · Lecture lexicale isolée
+
+[Mesures et protocole](h24-autonomie.md). Témoin 39e493c. Les 521 820 textes sont exacts aux positions attendues. Garder les 836 écarts de sorte, les 1 572 abstentions et 501 266 coordonnées incomplètes. Le retour explicite aux sources récupère les champs et octets restants. 69 tests ciblés réussis. Certification sur #568 après CI. Suite, relations et contextes.
+
 ## H22 · Contrat de localisation
 
 [Mesures et protocole](h22-h23.md). Départ #563 e55d5ba certifiée. Figer les trois sorties H21 par configuration et rapprocher les clés par champ. Examiner aussi les positions sans témoin et les sortes hors famille. Préparer les oracles H23 avant toute récupération.

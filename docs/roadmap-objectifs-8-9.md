@@ -295,6 +295,8 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 
 **[H24 · Références physiques](h24-autonomie.md).** Contrat 4db14fc. Les clés et champs des 521 820 tokens ont été vérifiés contre les empreintes des archives. Tester les deux modes autonomes avant de mesurer le recours au RTL.
 
+**[H24 · Lecture lexicale isolée](h24-autonomie.md).** Témoin 39e493c. Les 521 820 textes sont exacts aux positions attendues. Garder les 836 écarts de sorte, les 1 572 abstentions et 501 266 coordonnées incomplètes. Le retour explicite aux sources récupère les champs et octets restants. 69 tests ciblés réussis. Certification sur #568 après CI. Suite, relations et contextes.
+
 **[H22 · Contrat de localisation](h22-h23.md).** Départ #563 e55d5ba certifiée. Figer les trois sorties H21 par configuration et rapprocher les clés par champ. Examiner aussi les positions sans témoin et les sortes hors famille. Préparer les oracles H23 avant toute récupération.
 
 **[H22 · Différence de référence](h22-h23.md).** Après 334c0be, contrôle sur les six sorties H21. Les 46 refus de #401 ont déjà une transcription exacte dans written. Vérifier la jonction, les autres familles et la présence réelle des champs.

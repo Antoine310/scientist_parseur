@@ -58,3 +58,88 @@ Le lecteur A n'utilisera que la table des fichiers et des tokens de #566
 puis les lignes brutes de #567. La sorte syntaxique peut différer de la
 sorte brute. En cas de redécoupage d'un préfixe, s'abstenir sur la sorte.
 Ne pas transmettre les ancres de #565 ou la réponse de référence.
+
+### A · Résultats de la lecture isolée
+
+Témoin 39e493c. [Isolation](../scripts/h24_isolation.py),
+[lecteur autonome](../scripts/h24_lexical_reader.py),
+[correcteur](../scripts/h24_lexical.py), [tests](../tests/test_h24_lexical.py).
+Un interpréteur Python isolé, sans site, initialise les seuls modules
+autorisés dans un répertoire temporaire, environnement vide et descripteurs
+supplémentaires fermés. Le [filtre Linux existant](../scripts/rq3_probe.py)
+bloque par défaut les appels système. Le processus vérifie le refus de lire un
+fichier témoin et d'ouvrir une socket avant de recevoir les données par tube.
+Le parent ne donne aucun chemin d'accès au dépôt ou aux corpus. Les noms
+relatifs de la vue sont des données. Le code du lecteur est de confiance.
+Cette isolation n'est pas une garantie pour un programme tiers arbitraire.
+
+Une clé est un couple fichier et décalage d'octet. Plusieurs passages sur
+un même début sont dédupliqués s'ils concordent. Les copies issues de macros
+ne sont pas des débuts physiques supplémentaires. Avec #567, le lecteur
+restitue les sous-tokens intérieurs et coupe le préfixe au premier fragment.
+Il exige un recouvrement contigu du suffixe. Il ne fait aucune hypothèse de
+sorte brute pour ce préfixe. Les textes, catégories et coordonnées sont
+comparés séparément. Chaque mode s'exécute dans un nouveau processus.
+
+| Champ exact en autonomie | CV32E40P #566 | Avec #567 | CVA6 RV64 #566 | Avec #567 |
+|---|---:|---:|---:|---:|
+| Positions attendues | 69 273 | 69 273 | 452 547 | 452 547 |
+| Débuts restitués | 65 191 | 69 273 | 436 075 | 452 547 |
+| Texte exact à la position | 65 133 | 69 273 | 434 561 | 452 547 |
+| Sorte lexicale exacte | 65 043 | 69 067 | 435 321 | 450 345 |
+| Ligne et colonne connues et exactes | 0 | 4 082 | 0 | 16 472 |
+| Tous les champs exacts ensemble | 0 | 4 082 | 0 | 16 472 |
+| Octets restitués et vérifiés | 257 583 | 275 434 | 1 740 002 | 1 777 316 |
+
+Aucune clé en trop, aucun octet restitué différent. Avec les deux tables,
+les 521 820 textes concordent à leur décalage, même quand les frontières
+syntaxiques diffèrent des frontières brutes. Ce sont les unités du lexeur
+de slang. Les deux modes peuvent conserver le même texte et annoncer
+des catégories différentes de celles du lexeur avant prétraitement.
+
+Les 1 572 préfixes ont une catégorie inconnue. Sur les 836 divergences
+restantes de catégorie, le lecteur reprend IntegerLiteral alors que le
+lexeur brut donne 563 Identifier, 243 Question et 30 RealLiteral. Ces écarts
+restent visibles. Ils ne constituent pas une preuve d'erreur de valeur RTL.
+
+**Contre-exemple de coordonnées.** Deux espaces suivis de x ou un saut
+de ligne puis un espace suivi de x donnent le même texte au décalage 2.
+La première entrée place x en ligne 1, colonne 3. La seconde le place
+en ligne 2, colonne 2. Le test vérifie les deux avec le lexeur. Les
+positions relatives de ces deux tables ne suffisent donc pas en général.
+D'autres vues possèdent des coordonnées, en particulier #565. La solution
+à examiner avant H25 est une table des débuts de ligne par fichier et des
+exceptions de sorte, avec un coût de stockage à mesurer. Aucun gain présumé.
+
+### A · Retour explicite au RTL
+
+Le correcteur recharge séparément les fichiers épinglés, vérifie les
+intervalles rendus, remplit les trous et relance le lexeur pour remplacer
+uniquement les fiches incomplètes ou discordantes. Avec #566 et #567,
+501 266 fiches nécessitent ce complément pour les cinq champs de ce lecteur.
+Les 260 fichiers sont relus. Les 1 999 775 octets complémentaires, dont
+espaces et commentaires, se distinguent des 2 052 750 octets des tokens.
+La jonction est identique aux 4 052 525 octets d'origine et toutes les
+fiches concordent après retour aux fichiers. Ce résultat assisté dépend
+des sources. Aucun de ces octets ajoutés n'a obtenu de crédit autonome.
+
+### A · Reproduction
+
+Reprendre RAPPORTS, ROOT et STEM du [protocole H23](h22-h23.md).
+Dans VUES, placer 566.json et 567.json de la même configuration.
+Installer la bibliothèque système libseccomp sous Linux. Les tests de
+lancement isolé sont conditionnels à sa présence. La mesure refuse
+l'absence de filtre. Le témoin est également recalculé par le correcteur.
+
+```sh
+timeout 540 python -m scripts.h24_lexical_reference RAPPORTS ROOT STEM VUES ref.json
+timeout 540 python -m scripts.h24_lexical RAPPORTS ROOT STEM VUES lexical.json
+python -m pytest -q tests/test_h24_lexical.py tests/test_h2[1-3]*.py
+```
+
+69 tests locaux ciblés réussis. H24a n'affecte aucun analyseur historique.
+Empreintes des rapports contenant, par fichier, les comptes, divergences,
+empreintes des réponses et des clés de retour.
+
+- CV32E40P `c5277202542189dbfdece291e60e1f0cf9152bdea51641d0eca0c585a5a8becf`
+- CVA6 RV64 `f72dcfb45a11fb87c0b84733b3aa2b509ee1a85d0019bd8d9c006cc3a32a09ee`
