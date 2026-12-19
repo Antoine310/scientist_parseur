@@ -8,6 +8,10 @@
 
 [Audit de conservation et reprise](h21-conservation.md). Contrat 8aae7db. Parcours des deux tops, 23 145 et 273 155 visites des familles retenues. Les multiplicités concordent. Vérifier les champs et la localisation au prochain jalon.
 
+## H21 · Inventaire et témoins physiques
+
+[Audit de conservation et reprise](h21-conservation.md). Référence 7c20c6d. Deux relectures physiques et élaborations locales. 27 et 29 familles réconciliées. Les 27 732 et 298 240 positions sans ces témoins ne sont pas des omissions prouvées. 24 tests ciblés réussis. Suite, vérifier le contenu #401 et les processus.
+
 ## H20 · Inventaire
 
 [Rapport et reprise](h20-processus.md). Départ #557, 19d93d9. Les 176 processus et 80 always_comb ont été figés avant mesure. Prochain contrôle, classer chaque tentative sans retirer les refus.

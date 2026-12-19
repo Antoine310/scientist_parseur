@@ -11,6 +11,13 @@ from rtlprep.raw_anchors import lex, source_bytes
 from scripts.h19_oracle import panel
 
 
+# Canonical portable results of the top-down pass, frozen before the crosswalk.
+REFERENCE = {
+    "cv32e40p": "89b52ed99229dfa00638c9dfbf6e89c81a6d6246dcaa242ba3c1683e2ce0897d",
+    "cva6-rv64": "925d6313d41e8792a1e206cd6b10dab98ea51f20fca08508fa253203c86dfaab",
+}
+
+
 def compare_population(ref: dict, occurrences: Counter) -> None:
     """Compare multisets, including repeated locations and missing coordinates."""
     expected = Counter((family, tuple(at or ()))
@@ -108,13 +115,7 @@ def reference(reports: Path, root: Path, stem: str) -> dict:
 if __name__ == "__main__":
     reports, root, stem, target = sys.argv[1:]
     result = reference(Path(reports), Path(root).resolve(), stem)
+    require(digest(result) == REFERENCE[stem], "reference drift")
     with Path(target).open("x") as f:
         json.dump(result, f, sort_keys=True)
     print(stem, digest(result), result["tokens"], result["elaborated"]["sites"])
-
-
-# Canonical portable results of the top-down pass, frozen before the crosswalk.
-REFERENCE = {
-    "cv32e40p": "89b52ed99229dfa00638c9dfbf6e89c81a6d6246dcaa242ba3c1683e2ce0897d",
-    "cva6-rv64": "925d6313d41e8792a1e206cd6b10dab98ea51f20fca08508fa253203c86dfaab",
-}

@@ -59,3 +59,74 @@ de la référence complète, incluant la lecture des fichiers physiques.
 
 - CV32E40P `89b52ed99229dfa00638c9dfbf6e89c81a6d6246dcaa242ba3c1683e2ce0897d`
 - CVA6 RV64 `925d6313d41e8792a1e206cd6b10dab98ea51f20fca08508fa253203c86dfaab`
+
+## Rapprochement de toutes les familles
+
+Référence 7c20c6d. Le [lecteur](../scripts/h21_audit.py) fige les
+contenus canoniques de 27 archives de la [CI #560](https://github.com/Antoine310/scientist_parseur/actions/runs/50508331772).
+Seule l'empreinte locale du chemin du checkout est retirée du recensement
+portable. Les fichiers sources, leurs empreintes, les configurations et
+populations restent contrôlés. Rejouer l'élaboration par corps, vérifier les
+clés et recalculer les bilans #387, #394, #398 et le bilan de livraison.
+
+Le [rapprochement](../rtlprep/native_conservation.py) ajoute à chaque clé son
+statut historique, sa classe d'ancrage et le contrôle lexical disponible
+dans les vues retenues. `none` signifie sans reçu de cette forme. Par exemple,
+une conversion de largeur peut avoir des positions binaires qualifiées sans
+avoir de plage physique autonome. Le statut historique reste accessible.
+Les 17 et 41 sortes de nœuds sans famille dédiée incluent les littéraux et
+références nommées. Ils peuvent se trouver dans les expressions parentes.
+Leurs effectifs restent dans `outside_family`, hors de la somme des sites.
+
+| Positions physiques distinctes | CV32E40P | CVA6 RV64 |
+|---|---:|---:|
+| Fichiers vérifiés | 28 | 232 |
+| Tokens avant prétraitement | 69 273 | 452 547 |
+| Dans une plage dont la séquence a été relue | 38 772 | 143 063 |
+| Opérateur ou élément de nom vérifié | 3 706 | 24 402 |
+| Union dédupliquée des deux précédentes | 40 601 | 150 404 |
+| Seulement une ancre de départ | 940 | 3 903 |
+| Sans ces trois témoins | 27 732 | 298 240 |
+
+Les trois dernières lignes partitionnent chaque fichier. Une seule
+position source peut servir dans de nombreuses instances. Le champ
+`files[].mask` associe dans l'ordre du lexer un chiffre à chaque token.
+Additionner 1 pour une plage (affectations, branches, processus,
+événements, assertions ou constructions), 2 pour un opérateur ou
+élément de nom (point compris), 4 pour une ancre. Les recouvrements
+sont explicites. Un zéro peut concerner un délimiteur, une branche
+inactive, une déclaration de package ou une information sans reçu dans
+ces vues. Il ne qualifie pas une omission. Les blancs, commentaires
+et l'ordre des octets ne sont pas reconstruits par ces masques.
+
+Les lignes de `rows` sont ordonnées par instance et ordinal, les colonnes
+figurent dans `columns`. Les empreintes de partitions sont calculées
+sur les clés et pas uniquement les effectifs. Les 27 et 29 familles
+retrouvent leurs effectifs et statuts à l'identique. Aucun crédit global
+de fidélité. Par exemple un corps vérifié comme texte ne valide ni ses
+priorités ni l'accès à ses instructions dans une réponse MCP.
+
+### Rejeu
+
+Python 3.11, extras dev et hierarchy. Utiliser les corpus officiels
+[CV32E40P](rq1-lot4-373.md) et [CVA6](cva6-core-filelist-import.md).
+Extraire chaque archive dans RAPPORTS en conservant le nom sans le
+préfixe `rtlprep-`, par exemple `rq-native-census/cva6-rv64.json`.
+La constante REPORTS du lecteur fixe la liste exacte des 27 noms.
+Le budget conseillé est de 240 secondes par commande de mesure.
+Les sorties doivent être neuves.
+
+```sh
+python -m scripts.h21_reference RAPPORTS CV32 cv32e40p ref-cv.json
+python -m scripts.h21_reference RAPPORTS CVA6 cva6-rv64 ref-rv.json
+python -m scripts.h21_audit RAPPORTS CV32 cv32e40p cv.json
+python -m scripts.h21_audit RAPPORTS CVA6 cva6-rv64 rv.json
+python -m pytest -q tests/test_h21_audit.py
+```
+
+Le calcul complet inclut la référence. Les deux premières commandes
+servent à l'inspecter seule. 24 tests ciblés réussis, avec copies,
+branche inactive et mutations. SHA-256 des deux résultats complets.
+
+- CV32E40P `cfb29e633b20d36e242eaea31cb66244dc6ab61049bad4ab4ceb345d02303b15`
+- CVA6 RV64 `556316376a965c3e2de6922fc779106ec5160e82622aeefbadc9696fe4ebead9`
