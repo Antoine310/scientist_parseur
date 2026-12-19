@@ -8,6 +8,10 @@
 
 [Mesures et protocole](h22-h23.md). Après 334c0be, contrôle sur les six sorties H21. Les 46 refus de #401 ont déjà une transcription exacte dans written. Vérifier la jonction, les autres familles et la présence réelle des champs.
 
+## H22 · Registre par occurrence
+
+[Mesures et protocole](h22-h23.md). Référence f33f673. Les 296 300 clés des deux configurations sont reliées à 19 vues, 257 517 autres visites restent hors taxonomie. 27 tests H21–H22 réussis. H23 doit restituer les opérandes, les contrôles et les sorties de boucle sans crédit d’exécution.
+
 ## H21 · Contrat et feuille de route
 
 [Audit de conservation et reprise](h21-conservation.md). Après #560 b6d081e. Priorité à la conservation sur les deux configurations avant tout nouvel enrichissement. O8-J et O9 différés. Prochain contrôle, populations physiques et élaborées indépendantes.

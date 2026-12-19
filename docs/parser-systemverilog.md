@@ -1,5 +1,7 @@
 # 2 — Comprendre le parseur SystemVerilog, l'AST et `summarize_ast`
 
+
+Le [registre H22](h22-h23.md) distingue le texte lu, les occurrences élaborées et les champs stockés pour une configuration précise.
 Ce chapitre est le plus important si tu souhaites développer le futur analyseur pour un CPU RISC-V.
 
 ## 2.1 Pourquoi ne pas parser le RTL avec des expressions régulières ?
