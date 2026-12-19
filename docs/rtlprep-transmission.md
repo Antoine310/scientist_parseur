@@ -1,5 +1,13 @@
 # RTLPrep — Point de reprise
 
+## Après H17 · Lot 6, préparation
+
+Parent [#550 certifiée avant fusion](https://github.com/Antoine310/scientist_parseur/pull/550#issuecomment-7859051265),
+`ca87ba531d6d8dd0e574312e1ce7f113913dc1a3`.
+[Plan préenregistré](lot6-protocole.md). Vérifier sur les 108 ports
+avant de constituer la réserve indépendante. Contrôles et CI du lot 6
+à exécuter. Sans inférence ni fusion.
+
 ## Après H17 · Lot 5, reprise au lot 6
 
 Parent [#549 certifiée avant fusion](https://github.com/Antoine310/scientist_parseur/pull/549#issuecomment-7858573978),

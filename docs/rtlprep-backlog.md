@@ -17,7 +17,9 @@
   Conserver 31 exclusions et le refus OBI ligne 201. Reste à qualifier
   l'alias des champs, les gardes, les parcours au-delà d'un enfant et
   la localisation interactive sans port de départ fourni.
-- [ ] **Évaluation · lots 6 à 8.** Vérifier le transfert hors CSR et mesurer
+- [ ] **Lot 6** · [Contrastes et arrêt](lot6-protocole.md).
+  Vérifier la parité des livraisons, budgets et limites de l'essai à blanc.
+- [ ] **Évaluation · lots 7 et 8.** Vérifier le transfert hors CSR et mesurer
   l'apport des relations à contenu contrôlé. Qualifier les variantes sur un
   corpus indépendant avant de décider de l'aiguillage.
 

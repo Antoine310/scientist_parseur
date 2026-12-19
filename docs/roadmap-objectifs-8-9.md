@@ -246,6 +246,11 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 
 ## Journal de décision et reprise
 
+**Lot 6 après H17** · [Plan des comparaisons](lot6-protocole.md).
+Geler avant mesure les témoins directs et interactifs, la syntaxe active,
+les budgets, l'oracle et les familles futures. Développement sur les
+108 requêtes de la #550. Aucun résultat réservé ni appel fournisseur.
+
 **Lot 5 après H17** · [Recherche depuis les ports](lot5-recherche.md).
 Les 39 références externes CVA6 sont retrouvées. Sur 108 requêtes de
 développement, 68 réponses exactes par mots, 81 par syntaxe, 108 par
