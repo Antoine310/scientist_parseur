@@ -309,6 +309,8 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 
 **[H23 · Première projection syntaxique](h22-h23.md).** Témoin b7b868f. Deux observateurs facultatifs sans changement du recensement. Vérifier les bornes de chacun des 428 994 sous-arbres par une seconde mesure. Classer à part les noms générés et les éléments sans syntaxe.
 
+**[H23 · Liens et témoins complémentaires](h22-h23.md).** Après 49c4552, 428 994 sous-arbres et les deux populations vérifiés. 103 tests ciblés et 5 126 tests complets réussis après distinction des processus et assertions. Examiner les 51 cas sans lien ni reçu et les références nommées.
+
 **[H21 · Contrat et feuille de route](h21-conservation.md).** Après #560 b6d081e. Priorité à la conservation sur les deux configurations avant tout nouvel enrichissement. O8-J et O9 différés. Prochain contrôle, populations physiques et élaborées indépendantes.
 
 **[H21 · Références](h21-conservation.md).** Contrat 8aae7db. Parcours des deux tops, 23 145 et 273 155 visites des familles retenues. Les multiplicités concordent. Vérifier les champs et la localisation au prochain jalon.

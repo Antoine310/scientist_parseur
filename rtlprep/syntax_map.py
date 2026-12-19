@@ -104,6 +104,8 @@ def lookup(data: dict, owner: str, ordinal: int, *, outside: bool = False) -> di
                   configuration_id=data["configuration_id"], population_sha256=data["population_sha256"])
     require(type(index) is int and NO_SYNTAX <= index < len(data["nodes"]), "bad syntax link")
     if index < 0:
+        if not outside:
+            result["receipts"] = data.get("supplement", {}).get(owner, {}).get(str(ordinal), {})
         return dict(result, status="no_syntax" if index == NO_SYNTAX else "detached")
     kind, parent, begin, end = data["nodes"][index]
     require(0 <= begin <= end <= len(data["tokens"]), "bad token interval")
