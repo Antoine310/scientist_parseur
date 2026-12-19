@@ -200,3 +200,90 @@ H21 #561 avec son empreinte inchangée et les champs positions des archives
 déjà épinglées. La lecture autonome additionnelle de ces champs de positions
 éprouve leur rattachement. Elle n'est pas une nouvelle validation de la
 sémantique du producteur.
+
+### B · Résultats autonomes
+
+Témoin fd6ae44. [Lecteur](../scripts/h24_relation_reader.py),
+[correcteur](../scripts/h24_relations.py) et
+[tests adverses](../tests/test_h24_relations.py). Même isolation que pour A.
+Chaque lecture se fait dans un processus neuf. Le lecteur de blocs recompose
+les séquences à partir des intervalles et des indices de contrôle. Il renvoie
+les textes et les listes de labels ordonnés. Seul le correcteur calcule
+les empreintes de ces séquences pour le témoin ascendant, puis vérifie
+l'égalité des deux listes canoniques, actions comprises.
+
+| Population | CV32E40P | CVA6 RV64 |
+|---|---:|---:|
+| Écritures combinatoires concordantes | 2 328 / 2 328 | 5 692 / 5 692 |
+| Dont sous au moins un contrôle syntaxique | 2 098 | 4 550 |
+| Assertions immédiates avec chemin distinct | 0 | 240 |
+| Sorties break avec chemin distinct | 0 | 5 |
+| Visites des familles avec déclaration englobante | 16 536 / 23 145 | 189 047 / 273 155 |
+| Visites hors familles avec déclaration englobante | 22 323 / 25 856 | 185 747 / 231 661 |
+| Déclarations parentes distinctes relues | 882 | 3 630 |
+| Visites des familles partageant leur cible syntaxique | 7 611 | 155 217 |
+| Nœuds cibles de ce partage | 1 168 | 9 070 |
+| Tokens de macro avec orthographe, origine et appel | 0 | 15 290 |
+
+Le second lecteur propage la déclaration englobante en descendant l'arbre.
+La comparaison comprend les niveaux, textes de déclarations, clés d'instance,
+ordinaux, sortes, rôles, liens et identités, y compris les 51 implicites et
+43 510 noms des visites supplémentaires. Les réponses coïncident avec le
+témoin, absences incluses. 205 583 des 296 300 visites des familles ont
+un lien direct et un contexte de déclaration. Les 6 981 détachements et
+83 736 absences de nœud propre demeurent. Un contexte commun à plusieurs
+instances ne suffit pas pour identifier une occurrence. Pour les visites
+hors famille, conserver notamment les 5 509 sans lien ni complément de nom.
+
+### B · Effet du choix des vues sur les réponses historiques
+
+Première lecture par instance et ordinal sur les tables sites et supplement
+de #566. Une correspondance explicite de bits porte des informations de
+largeur, signe et domaine suivant la forme. Un refus ne reçoit aucun crédit
+de correspondance fixe. La colonne H23 concerne strictement ce que ce
+lecteur obtient des reçus complémentaires. Il n'essaie pas de recalculer la
+sémantique du code. Un site lié au texte peut n'avoir aucun reçu de ce type.
+
+| Statuts historiques récupérés | CV32E40P H23 | CVA6 RV64 H23 | Avec registre H22, deux cœurs |
+|---|---:|---:|---:|
+| Connexions | 370 / 782 | 1 795 / 4 108 | 4 890 / 4 890 |
+| Conversions | 5 294 / 5 302 | 68 029 / 72 371 | 77 673 / 77 673 |
+| Sélections d'élément | 39 / 1 834 | 4 731 / 31 194 | 33 028 / 33 028 |
+| Sélections de plage | 0 / 820 | 0 / 5 461 | 6 281 / 6 281 |
+| Total des quatre familles | 5 703 / 8 738 | 74 555 / 113 134 | 121 872 / 121 872 |
+| Dont refus et non-résolutions restitués | 39 / 44 | 400 / 830 | 874 / 874 |
+
+La seconde lecture prend les trois premiers champs d'identité du registre
+#564 et son statut historique. Elle consulte aussi les lignes du rapport
+positions pour les conversions. Les clés et les champs sont comparés
+respectivement à H21 et aux positions archivées. Ce dernier contrôle mesure
+la conservation des valeurs et le bon rattachement par le lecteur. Il ne
+valide pas indépendamment le calcul d'origine.
+
+Aucune réponse divergente sur ces champs, mais 41 614 statuts manquent
+dans la première lecture, dont 435 résultats négatifs. Pour les conversions,
+H23 restitue 73 323 fiches, dont 73 149 correspondances fixes et 174 refus.
+Avec positions, les 77 673 fiches sont accessibles, dont 77 487 fixes et
+186 refus. L'absence d'une correspondance ne doit jamais lever un refus.
+Pour H25, tester explicitement l'accès au registre et aux reçus d'origine
+même quand une expression a déjà un lien syntaxique.
+
+### B · Reproduction
+
+Dans VUES, placer les sorties historiques 561.json, 562.json, 564.json,
+565.json et 566.json. Conserver les rapports natifs identifiés en H22.
+Le lecteur n'accède pas au dossier. Le superviseur vérifie les empreintes.
+
+```sh
+timeout 540 python -m scripts.h24_relation_reference RAPPORTS ROOT STEM VUES ref-b.json
+timeout 540 python -m scripts.h24_relations RAPPORTS ROOT STEM VUES relations.json
+python -m pytest -q tests/test_h24*.py tests/test_h2[1-3]*.py
+```
+
+91 tests ciblés réussis. Les mutations incluent une permutation des
+alternatives, un déplacement de branche d'action, deux instances de texte
+identique, une confusion d'appel de macro, des différences de largeur et
+de signe et une promotion indue de refus. Empreintes des rapports.
+
+- CV32E40P `1903928c0491fab56a955d2aa8113df3e8d26fa5ce60a32c86ba653038a5c83c`
+- CVA6 RV64 `bdedeb3162e73b44da1d2c3aed8630e2ec7c44d378cf46bb72239a38f51dc36a`

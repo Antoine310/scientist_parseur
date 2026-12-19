@@ -12,7 +12,8 @@
 - [ ] Environnement. Vérifier la disponibilité de `--xml-only` en plus du seuil de version pour les contrôles XML. 5.040 fonctionne, le 5.055 du paquet épinglé a échoué.
 - [x] [H24a](h24-autonomie.md). Comparer les tokens, coordonnées et octets autonomes au retour explicite aux sources.
 - [ ] [Coordonnées autonomes](h24-autonomie.md). Évaluer une table de débuts de ligne et les exceptions de sorte. Préserver les 836 écarts de catégorie et 1 572 abstentions. Réexaminer la localisation des 501 266 tokens sans ligne et colonne dans la projection physique.
-- [ ] [H24b](h24-autonomie.md). Contrôler les chemins, rattachements et refus avec un lecteur isolé.
+- [x] [H24b](h24-autonomie.md). Contrôler les chemins, rattachements et refus avec un lecteur isolé.
+- [ ] H25. Vérifier la jonction aux reçus même pour les sites déjà liés au texte. En H24b, 41 614 statuts manquent aux seuls compléments #566, dont 435 résultats négatifs.
 - [ ] H24–H25. Tester séparément la reconstruction autonome et les messages livrés. Tester le retour aux 4 082 et 16 472 positions H22 localisées en H23c, les variantes hors configuration et les vues non consultées. Garder les 2 refus sans syntaxe du traceur, les 298 ascendances et les 3 divergences H21.
 - [ ] H26–H28. Reprendre les limites H20, factoriser à fidélité constante et mesurer l'utilité. Conserver les réserves, les résultats négatifs et la décision O9 différée.
 

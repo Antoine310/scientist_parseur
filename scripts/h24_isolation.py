@@ -33,7 +33,7 @@ os._exit(0)
 
 
 def isolated(name: str, request: dict) -> dict:
-    require(name in {"lexical"}, "unknown reader")
+    require(name in {"lexical", "relation"}, "unknown reader")
     here = Path(__file__).parent
     payload = encode(request)
     require(len(payload) <= 144 << 20, "reader input limit")

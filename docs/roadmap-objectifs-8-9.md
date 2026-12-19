@@ -301,6 +301,8 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 
 **[H24 · Références des relations](h24-autonomie.md).** Contrat 53f674c. Nouvelles élaborations, empreintes des chemins H23 inchangées, 4 512 déclarations englobantes distinctes et 15 290 expansions de tokens. Tester le lecteur séparé sur les deux configurations.
 
+**[H24 · Résultats relationnels](h24-autonomie.md).** Référence fd6ae44. Les chemins des 8 020 écritures et les 4 512 déclarations englobantes concordent. Les seuls compléments H23 restituent explicitement 439 des 874 refus ou non-résolutions. Le registre H22 restitue les 874. Conserver cette différence pour H25. 91 tests ciblés réussis. CI et certification sur #569.
+
 **[H22 · Contrat de localisation](h22-h23.md).** Départ #563 e55d5ba certifiée. Figer les trois sorties H21 par configuration et rapprocher les clés par champ. Examiner aussi les positions sans témoin et les sortes hors famille. Préparer les oracles H23 avant toute récupération.
 
 **[H22 · Différence de référence](h22-h23.md).** Après 334c0be, contrôle sur les six sorties H21. Les 46 refus de #401 ont déjà une transcription exacte dans written. Vérifier la jonction, les autres familles et la présence réelle des champs.
