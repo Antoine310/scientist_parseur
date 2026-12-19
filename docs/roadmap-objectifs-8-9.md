@@ -260,6 +260,10 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 Plan en trois jalons après #554. Deux parcours du même frontal, références
 sur CVA6 et CV32E40P gelées avant extraction.
 
+**H19 · Chemins réconciliés · [H19](h19-controle.md).**
+Oracle 3bd2200, accord sur les deux périmètres. La restitution des
+en-têtes précède toute interprétation de priorité.
+
 **H18 · [Coût et limites des vues hybrides](h18-cva6.md).**
 Plan eddcedd, mesures 88753e2. Terra 6.1 medium, 0,340847 USD.
 Succès avec citations A 4/4, B 4/4, G 0/4 et H 3/4. L'explicitation

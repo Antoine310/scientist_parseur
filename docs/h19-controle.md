@@ -56,3 +56,34 @@ Conserver les témoins d'inversion de polarité, de boucle déplacée, de
 numéro d'item et d'instance. Rejeter les identités incohérentes et
 signaler les formes non qualifiées. Aucune promotion vers le graphe
 historique ni modification de l'oracle des questions.
+
+## Premier jalon · chemins mesurés
+
+L'oracle 3bd2200 a été figé avant [la descente](../rtlprep/native_control.py).
+Pour chaque contrôle, celle-ci visite les sous-arbres d'action du modèle
+élaboré. Elle associe l'objet affectation à son processus et à ses branches.
+Le [contre-calcul](../scripts/h19_paths.py) compare les **4 174** clés et
+chaque chemin, y compris les listes vides. Accord sur les 374 et les 3 800
+sites physiques du tableau, 389 et 8 455 liens respectivement. Les 460
+refus de la livraison d'origine restent séparés. Une construction hors
+grammaire, par exemple repeat, produit une limite explicite. L'analyse
+ne déduit aucune priorité de l'ordre des ordinaux.
+
+Le premier test du case à défaut intermédiaire supposait les deux ordres
+identiques. Échec sur le quatrième site. Slang visite les items ordinaires
+avant le défaut. Le test conserve le résultat lexical attendu, vérifie
+séparément la permutation native et reconstruit l'ordre écrit par tri des
+coordonnées. Le contrôle par identifiant élaboré reste inchangé.
+
+Rejouer depuis la racine du dépôt, avec les cinq archives épinglées du
+[lot 3](lot3-hybride.md) sous RAPPORTS et les deux sources officielles.
+Remplacer les noms en majuscules par les chemins locaux.
+
+```sh
+python -m scripts.h19_paths RAPPORTS CVA6 cva6-rv64
+python -m scripts.h19_paths RAPPORTS CV32 cv32e40p
+python -m pytest -q tests/test_h19_paths.py
+```
+
+Le contrôle porte ici sur l'identité des ancêtres et des bras. Leur texte,
+l'événement déclencheur et l'exécution nécessitent des contrôles distincts.
