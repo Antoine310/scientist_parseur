@@ -33,6 +33,12 @@ hypothèses locales. Certificat et CI sur la PR après contrôle.
 de validation fixés avant le compilateur. Les validations des parents
 sont suivies séparément.
 
+## H19 · Confrontation aux oracles
+
+[H19](h19-controle.md). Plan 3988627. 11 520 vecteurs positifs, quatre contre-exemples
+rejoués et 78 tests ciblés. Suite locale 5 035 réussites et 10 ignorés.
+Le contrôle des montages est local, sans conclusion globale ni essai LLM.
+
 ## H18 · Les 16 appels sont terminés, aucune relance
 
 Parent [#553 certifiée](https://github.com/Antoine310/scientist_parseur/pull/553#issuecomment-7866000573).

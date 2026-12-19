@@ -206,3 +206,60 @@ espaces, 8 192 vecteurs dirigés du lot 4 et preuve SAT binaire locale avec
 mutant par montage. Les conflits entre processus, les états X/Z et
 l'atteignabilité processeur sont exclus. Cette expérience vérifie la
 génération d'une règle, sans requalifier rétroactivement les réponses H18.
+
+## Troisième jalon · règles générées et contrôlées
+
+Plan 3988627. Le [compilateur](../rtlprep/local_priority.py) reçoit des
+processus entiers et un instantané authentifié. Il redescend les
+instructions, vérifie les chemins et les symboles puis développe chaque
+boucle dans son sens effectif. Pour chaque cible et chaque cellule, la
+dernière écriture admissible a priorité. Chaque condition inclut le bras
+parcouru et, si nécessaire, le test d'adresse. Les événements portent
+l'indice, l'ordinal d'écriture et un lien vers la ligne RTL. La projection
+ne prédit ni l'arrivée d'une transaction ni les collisions réalisables.
+
+La grammaire accepte des expressions binaires pures non signées, les
+copies de mêmes largeurs, sélections bornées, champs, constantes,
+opérateurs logiques et binaires explicitement pris en charge, if/else
+ordinaires et boucles unitaires non imbriquées de 1 à 256 itérations.
+Elle exige une affectation inconditionnelle initiale par cellule,
+refuse les lectures des sorties du bloc, les appels et les conversions
+non qualifiées. Les domaines du deuxième jalon ne suffisent donc pas à
+faire accepter un processus. Les processus avec case, les NBA et les
+écritures partielles non traitées restent hors de ce compilateur.
+Les contrats historiques H relatifs aux registres restent séparés.
+
+| Bloc | Sites | Événements candidats développés | Cellules | Stimuli simulés | Mutant réfuté |
+| --- | ---: | ---: | ---: | ---: | --- |
+| CVA6 forwarding | 4 | 26 | 16 | 8 192 | parcours des ports inversé |
+| CVA6 pointeur d'émission | 2 | 2 | 1 | 256 | polarité du flush inversée |
+| CV32E40P contrôleur | 12 | 12 | 3 | 1 024 | EX et WB permutés |
+| Transfert décroissant | 2 | 4 | 1 | 2 048 | parcours des ports inversé |
+
+Les quatre obligations SAT combinatoires binaires sont satisfaites pour
+toutes les entrées libres des montages réduits. Chaque obligation compare
+sur la même entrée le bloc RTL à l'oracle manuel et aux équations
+produites. Quatre contre-exemples VCD ont été obtenus sur les mutants.
+Chaque entrée SAT a été rejouée avec le montage original et sa variante.
+Les quatre variantes violent l'équation générée, les originaux concordent.
+11 520 vecteurs positifs, dont 8 192 dirigés avec Verilator et les trois
+petits espaces exhaustifs avec Icarus. Le cas décroissant choisit le
+plus petit indice admissible, le forwarding du CVA6 le plus grand.
+Ces quatre témoins sélectionnés ne mesurent pas la couverture générale
+des processus ni la performance d'un LLM.
+
+Rejeu depuis les mêmes sources, avec un dossier de sortie inexistant.
+
+```sh
+timeout 500 python -m scripts.h19_check RAPPORTS CV32 CVA6 SORTIE
+python -m scripts.h19_explain RAPPORTS CVA6 cva6-rv64 cva6.issue_stage_i.i_issue_read_operands 792 fwd_res 3
+python -m scripts.h19_explain RAPPORTS CV32 cv32e40p cv32e40p_core.id_stage_i.controller_i 1189 operand_c_fw_mux_sel_o 0
+```
+
+[Montages et exécution](../scripts/h19_check.py). Yosys 0.71+50 avec
+slang, Verilator 5.040 et Icarus. Empreinte SHA-256 du reçu local
+`evidence.json` avec empreintes des entrées des contre-exemples
+`5262dba394489fae01f44b04036165c60292027284265cd3784cafba14094146`.
+Un autre solveur peut choisir d'autres contre-exemples valides.
+Les sommes de contrôle des fichiers d'entrée permettent de dissocier
+cette variation d'une modification des montages.
