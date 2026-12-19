@@ -41,3 +41,20 @@ Les résultats portent sur des vues stockées et ces lecteurs. Une variante
 moins complète du lecteur peut donner une borne inférieure. Ni conclusion
 d'exécution ou de valeur au cycle suivant, ni nouvelle preuve CPU, ni
 mesure d'un agent IA. La réponse effectivement livrée relève de H25.
+
+## A · Témoin physique avant lecture
+
+Contrat 4db14fc. Le [correcteur de référence](../scripts/h24_lexical_reference.py)
+relit les octets épinglés. Pour chaque fichier, il vérifie l'empreinte
+historique de la suite ordonnée de tokens, sorte et coordonnées comprises.
+Le frontal est le même qu'en H21. Il ne consulte aucune sortie H23.
+
+- CV32E40P, 69 273 tokens, 628 770 octets.
+  `cc3df258864d63c3be78ce4ff052aedcf62bc568a2f2b39e4dd41a1190863409`
+- CVA6 RV64, 452 547 tokens, 3 423 755 octets.
+  `066007f0474be9b97bc5789cd26be43f6452f94441d6360d197616b2dc260296`
+
+Le lecteur A n'utilisera que la table des fichiers et des tokens de #566
+puis les lignes brutes de #567. La sorte syntaxique peut différer de la
+sorte brute. En cas de redécoupage d'un préfixe, s'abstenir sur la sorte.
+Ne pas transmettre les ancres de #565 ou la réponse de référence.
