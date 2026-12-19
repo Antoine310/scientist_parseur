@@ -20,7 +20,7 @@ historiques. Les intensités proposées concernent le travail Codex.
 | [H21](h21-conservation.md) | Auditer le RTL physique, l'élaboration et les vues existantes par famille. Réconcilier aussi les 428 occurrences always_comb en séparant texte, écritures et règles. | Élevé |
 | [H22](h22-h23.md) | Localiser les pertes par identifiant et champ. Distinguer contenu direct, fragment partiel, retour au RTL nécessaire, absence dans une vue, refus, inconnue et exclusion motivée. Examiner aussi ce qui échappe à la taxonomie. | Élevé |
 | [H23](h22-h23.md) | Récupérer les informations manquantes par famille sur les deux cœurs. Publier les différences d'ensembles et les refus restants avec oracles indépendants. | Élevé |
-| H24 | Reconstruire les informations revendiquées avec un lecteur indépendant. Interdire l'accès au RTL pour le test autonome, puis mesurer le retour au RTL séparément. Tester corruptions et ambiguïtés. | Maximum |
+| [H24](h24-autonomie.md) | Reconstruire les informations revendiquées avec un lecteur indépendant. Interdire l'accès au RTL pour le test autonome, puis mesurer le retour au RTL séparément. Tester corruptions et ambiguïtés. | Maximum |
 | H25 | Vérifier les informations effectivement remises à l'agent, y compris via MCP. Contrôler pagination, troncature, recherche, contexte requis et fidélité jusqu'au message. | Élevé |
 | H26 | Poursuivre les règles H, les priorités et les dépendances temporelles. Reprendre les 71 premiers refus de conditionnelle et les 66 de domaine d'indice de H20. Maintenir les preuves locales séparées. | Maximum |
 | H27 | Factoriser conditions et citations à contenu constant. Mesurer réversibilité, temps, construction, accès, tokens et contre-performances face au RTL ciblé. | Élevé |
@@ -290,6 +290,8 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | O9-C · conditionnel | Geler les règles avant le test réservé. Comparer à la meilleure stratégie fixe applicable, reprises et erreurs incluses. Décider d'adopter, différer ou abandonner et publier le résultat, même négatif. |
 
 ## Journal de décision et reprise
+
+**[H24 · Contrat de lecture autonome](h24-autonomie.md).** Départ #567 a0ea87b certifiée. Séparer lecture sans RTL et relecture explicite. Figer les réponses par clé avant le lecteur. Aucun lancement LLM.
 
 **[H22 · Contrat de localisation](h22-h23.md).** Départ #563 e55d5ba certifiée. Figer les trois sorties H21 par configuration et rapprocher les clés par champ. Examiner aussi les positions sans témoin et les sortes hors famille. Préparer les oracles H23 avant toute récupération.
 
