@@ -16,6 +16,10 @@
 
 [Rapport et reprise](h20-processus.md). Oracles 51df950. Compilation 20/80, 15 admissions CPU avec SAT locale dont une référence rétrospective. Transfert synthétique séparé. 62 tests ciblés, 16 contre-exemples rejoués. Suite, comparaison hors développement.
 
+## H20 · Contrat de transfert
+
+[Rapport et reprise](h20-processus.md). Gel de 401 autres instances CVA6, huit circuits publics appariés et oracle indépendant avant comparaison A/B/R. Réserve intacte.
+
 ## H19 · Oracle des chemins
 
 [H19](h19-controle.md). Base [#554 certifiée](https://github.com/Antoine310/scientist_parseur/pull/554#issuecomment-7867669747),

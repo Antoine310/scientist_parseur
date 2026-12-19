@@ -266,6 +266,8 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 
 **[H20 · Extension](h20-processus.md).** Oracles 51df950. Compilation 20/80, 15 admissions CPU avec SAT locale dont une référence rétrospective. Transfert synthétique séparé. 62 tests ciblés, 16 contre-exemples rejoués. Suite, comparaison hors développement.
 
+**[H20 · Contrat de transfert](h20-processus.md).** Gel de 401 autres instances CVA6, huit circuits publics appariés et oracle indépendant avant comparaison A/B/R. Réserve intacte.
+
 **H19 · Oracle des chemins · [H19](h19-controle.md).**
 Plan en trois jalons après #554. Deux parcours du même frontal, références
 sur CVA6 et CV32E40P gelées avant extraction.

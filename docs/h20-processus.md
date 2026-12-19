@@ -133,3 +133,26 @@ empreintes des entrées SAT rejouées, susceptibles de varier selon le
 solveur, `189903482040f90dac5abb85611172e7c9f99c5292d67cae1c345344a86c37c7`.
 Les conflits entre processus, les X/Z, la qualification des deux anciens
 candidats et les coûts de recherche restent ouverts.
+
+## Contrat de transfert et de comparaison avant mesure
+
+Base #559 6a87073. Deux expériences distinctes.
+
+1. [Transfert CVA6](../scripts/h20_transfer.py). Soustraire les trois
+   instances de développement, sans sélectionner sur le résultat de H.
+   Les 401 autres donnent 1 113 processus dont 348 always_comb. Empreinte
+   `1f53696935df95886becefd65e7591f3d8f0381f95d37c49c7abd500a5007965`.
+   Mesurer le compilateur figé, sans nouvelle admission qualifiée. Une
+   séparation par instance ne garantit aucune indépendance par source.
+2. [Quatre paires publiques](../scripts/h20_trials.py) indépendantes des
+   exemples de développement. [Oracle séparé](../scripts/h20_keys.py)
+   pour chaque entrée binaire, avec ligne de la dernière écriture de y.
+   Changer une polarité ou la priorité. Conserver même les refus, y
+   compris casez. Comparer A fichier brut complet, B déclarations et
+   processus entier, R équation et provenance ou repli B explicite.
+   Même question sur quatre entrées par circuit, justification et
+   citations. Mesurer les entrées complètes en cl100k_base, séparément
+   des sorties inconnues. Rejouer les 256 entrées de chaque original
+   et de chaque équation livrée. Ne compter aucun repli comme règle.
+   Aucun appel API, aucune consultation du jeu réservé. Ce pilote public
+   ne remplace pas un futur test en aveugle sur processeur.
