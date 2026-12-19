@@ -50,3 +50,19 @@ de développement du protocole à blanc, sans communiquer de corrigé à un
 candidat. Une réponse de référence relue par son propre barème ne constitue
 pas une évaluation indépendante. Ne jamais exécuter une modification
 proposée par un candidat dans le lecteur de la réserve.
+
+## Gel privé avant confrontation
+
+[Plan 30becaf](https://github.com/Antoine310/scientist_parseur/commit/30becaf).
+L'engagement des entrées est le SHA-256 de la concaténation du nonce privé
+de 32 octets et des octets du manifeste interne des sources, oracles,
+stimuli, questions, barèmes et programmes de reproduction.
+
+`509358382f5497689c1d70cfb2b7bc983453110116b5985f0a5fe6bd9731e345`
+
+Deux propositions successives de stimulus de modification ne distinguaient
+pas la base et la version modifiée dans les deux configurations. Le contrôle
+sur spécification seule les a rejetées avant l'écriture du RTL. Un stimulus
+commun discriminant a été fixé, sans modifier la règle de transition.
+Les tables logicielles ont été figées avant les sources. Ce premier
+engagement précède les simulations et ne certifie aucun de leurs résultats.

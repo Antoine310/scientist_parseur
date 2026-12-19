@@ -5,10 +5,13 @@
 Parent [#551 certifiée](https://github.com/Antoine310/scientist_parseur/pull/551#issuecomment-7862901067),
 `36a719dccac5fe38a0e2230a82c270831d4f6dd5`.
 [Plan avant construction](lot7-reserve.md). Le manifeste hérite des six
-cellules du lot 6. Contrôles privés, coffre, rejeu, tests et CI à établir.
+cellules du lot 6. Les 24 configurations, leurs 72 questions et les tables sont gelées
+hors dépôt avant confrontation. Les manifestes antérieurs 7E et H sont
+disponibles. Simulations, preuves, contrôle de séparation, rejeu, tests
+et CI restent à établir.
 Ne jamais publier les sources réservées ou les corrigés. Inférence bloquée.
 
-## Après H17 · Lot 6, reprise au lot 7
+## Historique après H17 · Lot 6
 
 Parent [#550 certifiée avant fusion](https://github.com/Antoine310/scientist_parseur/pull/550#issuecomment-7859051265),
 `ca87ba531d6d8dd0e574312e1ce7f113913dc1a3`.
