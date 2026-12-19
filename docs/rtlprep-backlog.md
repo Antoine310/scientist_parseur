@@ -3,6 +3,9 @@
 ## H21–H28 · Conservation
 
 - [x] H21. Rapprocher les deux inventaires natifs et les positions physiques puis contrôler la vue #401 et les 428 blocs combinatoires.
+- [x] [H21 · Retour aux contrôles](h21-conservation.md). Toutes les écritures vérifiées pour 66/66 et 303/362 blocs combinatoires avec le RTL disponible.
+- [ ] H22. Examiner les 59 blocs incomplets sur 27 origines, les 430 chemins partiels et 46 refus, les nœuds sans catégorie, les vues non consultées et les variantes hors configuration. Conserver les trois divergences de découpage.
+- [ ] Environnement. Vérifier la disponibilité de `--xml-only` en plus du seuil de version pour les contrôles XML. 5.040 fonctionne, le 5.055 du paquet épinglé a échoué.
 - [ ] H22–H25. Recenser les lacunes par champ, les corriger et tester séparément la reconstruction autonome, le retour aux sources et les messages livrés.
 - [ ] H26–H28. Reprendre les limites H20, factoriser à fidélité constante et mesurer l'utilité. Conserver les réserves, les résultats négatifs et la décision O9 différée.
 

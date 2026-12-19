@@ -28,6 +28,10 @@
 
 [Audit de conservation et reprise](h21-conservation.md). Sur #562 9cb2eef. Étendre le contre-parcours H19 aux 404 instances CVA6. Les 5 646 écritures physiques des always_comb sont retrouvées par ascendance. Vérifier la restitution des en-têtes et garder les 298 ascendances non résolues de la configuration entière.
 
+## H21 · Bilan de conservation
+
+[Audit de conservation et reprise](h21-conservation.md). Après #562 9cb2eef, référence 2d6790a. Contrôles sur demande vérifiés pour toutes les écritures de 66/66 et 303/362 blocs combinatoires. 59 occurrences RV64 à 27 origines restent incomplètes. Suite locale 5 101 réussis, aucun ignoré avec Verilator 5.040 après quatre échecs XML en 5.055. H22 doit localiser les lacunes par champ, sans note globale. Certificats sur les PR #561–563. Aucune fusion automatique.
+
 ## H20 · Inventaire
 
 [Rapport et reprise](h20-processus.md). Départ #557, 19d93d9. Les 176 processus et 80 always_comb ont été figés avant mesure. Prochain contrôle, classer chaque tentative sans retirer les refus.

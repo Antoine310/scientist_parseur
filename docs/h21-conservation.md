@@ -288,3 +288,97 @@ Ne créditer un bloc au titre de ses chemins que si **toutes** ses
 écritures, au moins une, satisfont le contrat. Aucun crédit de priorité,
 d'exécution ou d'autonomie sans le RTL. Le serveur MCP, le coût d'accès
 et la transmission au modèle restent hors de ce contrôle.
+
+## Résultat du retour aux contrôles
+
+[Audit de consultation](../scripts/h21_controls.py). Référence 2d6790a.
+Une requête groupée par instance porte sur toutes ses affectations.
+Pour chaque chemin admis, comparer le processus, les coordonnées et
+la succession des alternatives aux ancêtres lexicaux. Relire dans
+les sources épinglées le texte renvoyé des en-têtes et étiquettes.
+Le champ `queries` scelle chaque réponse. Les états et motifs par clé
+figurent dans `rows` sous la forme instance, ordinal, état, motif.
+Les lignes de `blocks` donnent instance, ordinal, type et bilan.
+
+| always_comb | CV32E40P | CVA6 RV64 |
+|---|---:|---:|
+| Écritures avec contrôle imbriqué vérifié | 2 098 | 4 086 |
+| Écritures reliées au seul en-tête du processus | 230 | 1 130 |
+| Chemins partiels sur écriture physique | 0 | 430 |
+| Écritures refusées par #401 | 0 | 46 |
+| Total des écritures liées | 2 328 | 5 692 |
+| Blocs dont toutes les écritures passent | 66 / 66 | 303 / 362 |
+| Dont blocs sans règle compilée H20 | 48 | 298 |
+
+Sur RV64, 5 216 sur 5 692 écritures combinatoires (91,64 %) ont donc
+un chemin vérifié, et 303 sur 362 blocs (83,70 %) satisfont le critère
+plus strict portant sur toutes leurs écritures. Les 59 occurrences de
+blocs incomplètes commencent à 27 positions physiques distinctes.
+Le nombre de positions ne remplace pas le nombre d'instances.
+
+Sur les 430 chemins partiels, la première limite rapportée concerne
+une assertion immédiate pour 408 écritures, un break pour 19, et
+l'origine du contrôle pour trois. Le parcours H19 applique une limite
+à tout le processus lorsqu'il rencontre une instruction non prise en
+charge. Les 408 écritures ne correspondent donc ni à 408 assertions
+distinctes ni à 408 dépendances démontrées envers ces assertions.
+Les 46 refus d'affectation restent à part. Les 298 blocs combinatoires
+sans règle mais avec tous les chemins vérifiés sont distincts des
+298 écritures sans ascendance résolue du tableau suivant.
+
+| Contrôle des affectations de toute la configuration | CV32E40P | CVA6 RV64 |
+|---|---:|---:|
+| Liées, chemin avec ou sans condition imbriquée | 2 758 | 7 775 |
+| Liées, partielles | 0 | 438 |
+| Liées, issues d'expansion | 0 | 278 |
+| Liées, refusées | 0 | 459 |
+| Non liées, continues | 1 042 | 11 133 |
+| Non liées, ascendances non résolues | 0 | 298 |
+| Non liées, refusées | 369 | 1 390 |
+| Total | 4 169 | 21 771 |
+
+**Conclusion.** La faible proportion de règles compilées ne permet
+pas d'estimer la conservation du RTL. Les résultats distinguent ce
+qui est présent dans #401, l'accès supplémentaire aux contrôles avec
+le RTL et la compilation de règles. Un chemin vérifié ne garantit pas
+la transmission des déclarations, l'exclusivité des branches, l'ordre
+effectif des mises à jour ou le comportement temporel. Un bloc sans
+écriture liée reste `empty`, jamais validé par défaut. Aucune
+extrapolation aux autres configurations ou aux nœuds non classés.
+
+### Rejeu et état des validations
+
+```sh
+python -m scripts.h21_controls RAPPORTS CV32 cv32e40p details-cv.json controle-cv.json
+python -m scripts.h21_controls RAPPORTS CVA6 cva6-rv64 details-rv.json controle-rv.json
+python -m pytest -q tests/test_h21_controls.py
+```
+
+Entrées de détail produites par h21_snapshot et vérifiées avant lecture.
+SHA-256 des résultats de consultation.
+
+- CV32E40P `2b89f65d3fb779de9a851aa79d8c731e581efd51b730da7fbbd677561fa48805`
+- CVA6 RV64 `5f5b993c65f1ff23fc57162d50a5f6bb4252c7113a58128289fb43c7291192fb`
+
+Après récupération des corpus optionnels, quatre tests XML ont échoué
+avec le Verilator 5.055 de développement fourni par OSS CAD Suite du
+18 novembre 2026. L'option `--xml-only` est rejetée. 5 093 autres tests
+réussis lors de cette tentative. Reprise avec la version 5.040 des jobs
+CI correspondants, sans modification de test. 31 tests d'intégration
+slang puis 76 tests H19–H21 ciblés réussis. Suite finale locale,
+**5 101 réussis, aucun ignoré**. Les effectifs de ces exécutions ne
+s'ajoutent pas. Les certificats pré-fusion figurent sur les PR une
+fois leurs contrôles terminés. Aucune campagne LLM, nouvelle simulation
+CPU ou preuve globale de comportement pour cet audit de conservation.
+
+### Point de reprise H22
+
+Suivre séparément les champs, les constructions non classées, les
+zones sans reçu physique et les contextes partiels. Commencer par
+les 27 origines de blocs incomplets, les 46 refus d'affectation et
+les contrôles englobants. Ne corriger les cas qu'après identification
+des pertes ou des limitations du contrôle. Garder les anciennes
+populations et les trois divergences strictes. Traiter aussi les
+autres familles, déclarations, connexions, macros et packages. La
+reconstruction autonome et les messages effectifs restent à tester
+en H24 et H25.
