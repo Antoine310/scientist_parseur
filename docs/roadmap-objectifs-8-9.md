@@ -268,6 +268,11 @@ en-têtes précède toute interprétation de priorité.
 Comparer des lignes repérables dans G aux en-têtes vérifiés et mesurer le
 coût à la demande ainsi que le surcoût exhaustif.
 
+**H19 · Restitution à la demande · [H19](h19-controle.md).**
+Plan d4e5996. Tous les chemins physiques sélectionnés disposent de leurs
+en-têtes vérifiés. Ajouter l'ensemble à G coûte 39,44 % et 51,21 % de plus.
+Privilégier la consultation avant une mesure complète avec recherche.
+
 **H18 · [Coût et limites des vues hybrides](h18-cva6.md).**
 Plan eddcedd, mesures 88753e2. Terra 6.1 medium, 0,340847 USD.
 Succès avec citations A 4/4, B 4/4, G 0/4 et H 3/4. L'explicitation

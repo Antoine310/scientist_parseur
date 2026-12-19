@@ -9,6 +9,12 @@
   branches réconciliés sur 4 174 écritures physiques, 460 refus séparés.
   L'ordre des ordinaux diffère parfois de l'ordre du texte.
 
+- [x] [H19 · restitution](h19-controle.md). En-têtes et étiquettes de
+  chaque écriture procédurale physique vérifiés. L'annexe exhaustive
+  augmente le coût, conserver l'accès par instance et ordinal.
+- [ ] Qualifier séparément les 29 processus CVA6 sans en-tête admis hors
+  des chemins physiques et les formes de boucle à domaine inconnu.
+
 - [ ] Distinguer présence de l'affectation, garde, portée de boucle et
   ordre des mises à jour. Mesurer les omissions par comparaison au RTL
   et vérifier les refus. Évaluer le transfert sur d'autres mécanismes

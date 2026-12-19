@@ -59,6 +59,10 @@ def fixture(tmp_path, text):
 
     def receipt(o, s, family, node, locate):
         if family == "assignment":
+            if node.isCompound:
+                rows.append(dict(family=family, instance=o, slot=s, status="refused",
+                                 reason="compound"))
+                return
             rows.append(dict(family=family, instance=o, slot=s, status="physical",
                              operator=node.syntax.operatorToken.rawText,
                              span=bounds(node.syntax, locate)))
