@@ -1,6 +1,20 @@
 # RTLPrep — Point de reprise
 
-## Après H17 · Lot 4, reprise au lot 5
+## Après H17 · Lot 5, reprise au lot 6
+
+Parent [#549 certifiée avant fusion](https://github.com/Antoine310/scientist_parseur/pull/549#issuecomment-7858573978),
+`797a0f627254d5f545b50cbfc355cb5ad698d79b`.
+[Protocole, résultats, empreintes et rejeu](lot5-recherche.md).
+Sur 64 ports CVA6 et 44 CV32E40P, syntaxe active et relations à égalité.
+66 liens vers les 39 références H16. Préserver les 31 exclusions côté
+parent et le refus OBI ligne 201. Deux réélaborations, contre-calcul
+et simulations locales Icarus, dont huit combinaisons CVXIF et 96
+observations OBI. 76 tests ciblés réussis, suite locale 4 920 réussis
+et 10 ignorés. Ni inférence, ni fusion, ni modification du RTL ou de la CI.
+Certification à vérifier sur la PR. Prochain contrôle, isoler le coût et
+l'apport des étapes à témoins et budgets gelés avant toute expérience LLM.
+
+## Historique après H17 · Lot 4
 
 Parent [#548 certifiée avant fusion](https://github.com/Antoine310/scientist_parseur/pull/548#issuecomment-7858056206),
 `0c986e73ed172ff5dd2a4ec35e2cf78222e0fa9e`.
