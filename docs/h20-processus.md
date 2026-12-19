@@ -75,3 +75,61 @@ de (1,0) devant (1,1), (1,2), (0,0), (0,1), (0,2), puis le repli.
 L'inversion finale doit utiliser le dernier temporaire. Inclure les échecs
 d'initialisation et des mutants de sélection. Les tests de transfert
 ne changent aucun dénominateur CPU.
+
+## Résultats de l'extension
+
+[Compilateur](../rtlprep/extended_priority.py), [différence d'ensembles](../scripts/h20_extended.py)
+et [rejeu](../scripts/h20_check.py). H19 est conservé. Chaque résultat
+antérieurement compilé et chaque processus hors cible sont inchangés.
+
+| always_comb | H19 | H20 | Nouveaux | Encore refusés |
+| --- | ---: | ---: | ---: | ---: |
+| CVA6, trois instances | 2/14 | 2/14 | 0 | 12 |
+| CV32E40P, cœur | 3/66 | 18/66 | 15 | 48 |
+| Ensemble de développement | 5/80 | 20/80 | 15 | 60 |
+
+Ces 25 % concernent la compilation sur un périmètre choisi. Ils ne
+mesurent ni la quantité d'information conservée ni la fiabilité du CPU.
+Le nouveau cas admis est un multiplexeur plat à sortie entière, avec
+sélecteur simple de 1 à 8 bits, tranches fixes ou concaténations bornées.
+Les codes sont disjoints et couvrent le domaine binaire. Un défaut
+explicite couvre les codes restants. En son absence, le dernier item sert
+de repli algébrique seulement après contrôle de totalité. Les événements
+de la règle représentent les alternatives du multiplexeur. Le champ
+`partition` conserve les codes de chaque bras et son ordinal.
+
+Les quatorze tables de 51df950 ont été fixées avant le moteur. Un
+quinzième cas est apparu à ID L524–531. La table de ce cas est
+**rétrospective**, reconstruite à partir du paquet L63–66 et des champs
+d'instruction L258–268. S4, RD, S1 puis zéro, en ordre de sélection.
+Les quinze montages confrontent le texte officiel, la table manuelle
+et l'équation extraite, avec toutes les valeurs binaires locales en SAT.
+Les 108 vecteurs Icarus parcourent chaque code avec données à zéro puis
+à un. Ces deux motifs ne distinguent pas toutes les sources. La preuve
+symbolique autorise des valeurs différentes. Inverser le bit faible de
+la sélection dans chaque équation produit quinze contre-exemples.
+
+Le circuit de transfert vérifie deux boucles unitaires imbriquées
+et une lecture après écriture d'une cible entière non signée d'un bit.
+La substitution conserve l'état du temporaire au point de lecture.
+Sans initialisation, avec une tranche partielle ou au-delà de deux
+niveaux, la règle reste refusée. Les 8 192 entrées binaires du circuit
+ont été simulées avec Verilator et confrontées en SAT. Le mutant lit
+le défaut antérieur aux mises à jour. Le premier essai modifiait aussi
+la polarité. Le mutant final conserve l'inversion et isole la lecture
+périmée. Les 16 contre-exemples VCD ont été rejoués sur original et mutant.
+Ce transfert ne constitue aucune nouvelle admission dans un cœur.
+
+```sh
+python -m scripts.h20_extended RAPPORTS CVA6 cva6-rv64 cva-apres.json
+python -m scripts.h20_extended RAPPORTS CV32 cv32e40p cv-apres.json
+timeout 240 python -m scripts.h20_check RAPPORTS CV32 SORTIE
+python -m pytest -q tests/test_h20_extended.py tests/test_h20_inventory.py
+```
+
+SORTIE doit être neuf. Yosys 0.71+50 avec slang, Icarus 14.0 et
+Verilator 5.040. SHA-256 local du reçu evidence.json incluant les
+empreintes des entrées SAT rejouées, susceptibles de varier selon le
+solveur, `189903482040f90dac5abb85611172e7c9f99c5292d67cae1c345344a86c37c7`.
+Les conflits entre processus, les X/Z, la qualification des deux anciens
+candidats et les coûts de recherche restent ouverts.

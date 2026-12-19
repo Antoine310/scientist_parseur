@@ -12,6 +12,10 @@
 
 [Rapport et reprise](h20-processus.md). À partir de d5a462c, quatorze tables manuelles et un circuit à boucles imbriquées figés avant compilation.
 
+## H20 · Extension
+
+[Rapport et reprise](h20-processus.md). Oracles 51df950. Compilation 20/80, 15 admissions CPU avec SAT locale dont une référence rétrospective. Transfert synthétique séparé. 62 tests ciblés, 16 contre-exemples rejoués. Suite, comparaison hors développement.
+
 ## H19 · Oracle des chemins
 
 [H19](h19-controle.md). Base [#554 certifiée](https://github.com/Antoine310/scientist_parseur/pull/554#issuecomment-7867669747),

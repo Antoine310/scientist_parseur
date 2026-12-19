@@ -2,6 +2,8 @@
 
 ## H20 · Périmètres fixes
 
+- [x] Quinze multiplexeurs CV32E40P, deux niveaux de boucle et temporaire un bit sur exemple isolé.
+- [ ] 60 refus de processus combinatoires subsistent. Conserver les cas non plats, temporaires partiels, conversions et index non bornés.
 - [x] [Inventaire de processus](h20-processus.md). 176 occurrences, 80 always_comb et 75 refus initiaux.
 - [ ] Qualifier séparément les deux règles H19 sans oracle de processus (ALU et IF) et les limites masquées par le premier refus.
 

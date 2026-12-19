@@ -264,6 +264,8 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 
 **[H20 · Oracles de transfert](h20-processus.md).** À partir de d5a462c, quatorze tables manuelles et un circuit à boucles imbriquées figés avant compilation.
 
+**[H20 · Extension](h20-processus.md).** Oracles 51df950. Compilation 20/80, 15 admissions CPU avec SAT locale dont une référence rétrospective. Transfert synthétique séparé. 62 tests ciblés, 16 contre-exemples rejoués. Suite, comparaison hors développement.
+
 **H19 · Oracle des chemins · [H19](h19-controle.md).**
 Plan en trois jalons après #554. Deux parcours du même frontal, références
 sur CVA6 et CV32E40P gelées avant extraction.
