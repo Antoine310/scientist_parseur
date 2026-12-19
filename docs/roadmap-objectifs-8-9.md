@@ -4,7 +4,7 @@
 
 > Dans quelles conditions une représentation structurée, relationnelle et sémantique du RTL améliore-t-elle les capacités de compréhension, de raisonnement et d'exploration des architectures matérielles par les LLM ?
 
-**Reprise au lot 6 après la [recherche hiérarchique](lot5-recherche.md).** Avant d'ajouter un analyseur, vérifier ce que les rapports
+**Reprise au lot 7 après le [protocole comparatif](lot6-protocole.md).** Avant d'ajouter un analyseur, vérifier ce que les rapports
 existants savent déjà restituer. Sur les trois fichiers CVA6 de H16, la vue
 compacte transmettait 138 des 374 affectations physiquement localisées dans
 l'instantané de la #401. Le [bilan et son calcul reproductible](apres-h17-affectations.md)
@@ -245,6 +245,19 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | O9-C · conditionnel | Geler les règles avant le test réservé. Comparer à la meilleure stratégie fixe applicable, reprises et erreurs incluses. Décider d'adopter, différer ou abandonner et publier le résultat, même négatif. |
 
 ## Journal de décision et reprise
+
+**Lot 6 après H17 · [Essai à blanc](lot6-protocole.md).**
+Plan af7551e gelé avant les mesures. Les colonnes économisent 16,90 %
+face aux relations en JSON en cumul, mais le contexte reste plus coûteux
+que les fichiers seuls. La syntaxe active et les relations donnent les
+mêmes lignes dans les 108 cas. Deux preuves locales et 784 appels MCP
+appariés. Au lot 7, constituer les familles indépendantes CSR et hors CSR,
+avec témoins scellés. O8-J et RQ4 restent conditionnels.
+
+**Lot 6 après H17** · [Plan des comparaisons](lot6-protocole.md).
+Geler avant mesure les témoins directs et interactifs, la syntaxe active,
+les budgets, l'oracle et les familles futures. Développement sur les
+108 requêtes de la #550. Aucun résultat réservé ni appel fournisseur.
 
 **Lot 5 après H17** · [Recherche depuis les ports](lot5-recherche.md).
 Les 39 références externes CVA6 sont retrouvées. Sur 108 requêtes de

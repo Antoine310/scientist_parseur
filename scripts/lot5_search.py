@@ -15,7 +15,6 @@ from rtlprep.raw_anchors import source_bytes
 from rtlprep.runner import fingerprint
 from scripts.h14_unfiltered import project, SCOPE
 from scripts.lot3_hybrid import inputs
-from scripts.lot5_oracles import CASES
 
 
 def collect(root: Path, c: dict, owners: set) -> tuple[dict, dict]:
@@ -61,6 +60,8 @@ def score(rows: list) -> dict:
 
 
 def run(reports: Path, root: Path, stem: str) -> dict:
+    from scripts.lot5_oracles import CASES
+
     data = inputs(reports, stem)
     c, context = data["native-census"], data["nba-decisions"]
     cases = CASES[stem]
