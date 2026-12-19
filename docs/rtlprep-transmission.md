@@ -12,6 +12,10 @@
 
 [Mesures et protocole](h24-autonomie.md). Témoin 39e493c. Les 521 820 textes sont exacts aux positions attendues. Garder les 836 écarts de sorte, les 1 572 abstentions et 501 266 coordonnées incomplètes. Le retour explicite aux sources récupère les champs et octets restants. 69 tests ciblés réussis. Certification sur #568 après CI. Suite, relations et contextes.
 
+## H24 · Contrat de lecture des relations
+
+[Mesures et protocole](h24-autonomie.md). Base #568 361bd8c. Vérifier les chemins et alternatives, les déclarations parentes et expansions, les refus et champs de conversion. Isoler la lecture de H23 des compléments historiques.
+
 ## H22 · Contrat de localisation
 
 [Mesures et protocole](h22-h23.md). Départ #563 e55d5ba certifiée. Figer les trois sorties H21 par configuration et rapprocher les clés par champ. Examiner aussi les positions sans témoin et les sortes hors famille. Préparer les oracles H23 avant toute récupération.

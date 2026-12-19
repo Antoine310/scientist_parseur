@@ -143,3 +143,38 @@ empreintes des réponses et des clés de retour.
 
 - CV32E40P `c5277202542189dbfdece291e60e1f0cf9152bdea51641d0eca0c585a5a8becf`
 - CVA6 RV64 `f72dcfb45a11fb87c0b84733b3aa2b509ee1a85d0019bd8d9c006cc3a32a09ee`
+
+## B · Contrat relationnel avant lecture
+
+Base #568, 361bd8c. Préserver les données de H23 et les résultats négatifs
+de A. Utiliser des requêtes indépendantes de la mesure de texte physique.
+Les trois lectures ci-dessous n'emploient aucune source dans le processus
+de réponse.
+
+1. Lire les blocs de #565 sans la comparaison ni ses résultats. Restituer
+   chaque écriture par instance et ordinal, les deux expressions, la position
+   et le signe de l'opérateur, le processus et le chemin complet. Rendre
+   les en-têtes et toutes les alternatives de case avec leur ordre. Rendre
+   séparément les assertions et sorties de boucle avec leurs propres chemins.
+   Le témoin ascendant de H23 et ses empreintes sont déjà figés.
+2. Lire les nœuds, tokens, populations, liens et compléments de #566.
+   Vérifier par instance et ordinal le rattachement de chaque visite à son
+   nœud et la déclaration syntaxique englobante la plus proche. La définir
+   comme le premier parent strict dont la sorte finit par Declaration.
+   Contrôler le texte en tokens de cette déclaration, sans l'assimiler à la
+   déclaration du symbole utilisé. Garder absences et détachements distincts.
+   Confronter les identités implicites, références nommées et adresses de
+   macro à des témoins externes. Préserver la multiplicité des expansions.
+3. Sur toutes les connexions, conversions, sélections d'élément et de plage,
+   mesurer les statuts historiques récupérables par les seuls compléments
+   de #566 et la valeur des champs binaires de conversion. Relire séparément
+   les statuts avec #564 et les conversions avec la vue positions d'origine.
+   Dans les deux cas, confronter les réponses aux archives H21, sans prendre
+   les résultats précédents comme requêtes. Distinguer une correspondance
+   fixe, un refus conservé, une absence dans la projection et une divergence.
+
+Les lecteurs ne recevront ni clés de correction ni empreintes attendues.
+Figer avant le développement les témoins supplémentaires de relations et
+de provenance. Une nouvelle élaboration sert au contrôle des références,
+sans crédit d'exécution ou de résultat dynamique. Conserver les échecs,
+ambiguïtés et écarts de populations même lorsqu'un autre mode réussit.
