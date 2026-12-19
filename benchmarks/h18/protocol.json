@@ -1,0 +1,22 @@
+{
+  "schema": "h18.pilot.v1",
+  "base": "2588bf5b2cd2e90495e7ae5e3c06e58dcdaee977",
+  "preflight_sha256": "8d42bf6f64ac7cb6e70528dacdf40c34a79b89abe9c8b7cd2c217c9a6fc171ee",
+  "rubric_h13_sha256": "f98cf434516c2c9c0fe409a6bc53a94b6ede0235dcbbbd462f594df1c5b1f407",
+  "historical_indices_zero_based": [5, 8],
+  "new_cases": [
+    [["Ports 0 et 2 dans cet ordre. Autre case pour 1, exceptions sur 3 et 4.", "O542-543"], ["Port 2, donnée 19, dernière écriture admissible.", "O541 O543"], ["Validité à 1, calcul combinatoire sans front.", "O536 O544"]],
+    [["Ports 0, 2 et 3 dans cet ordre. Autre case pour 1, exception sur 4.", "O542-543"], ["Port 3, donnée 25, dernière écriture admissible.", "O541 O543"], ["Validité à 1, calcul combinatoire sans front.", "O536 O544"]]
+  ],
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "service_tier": "default",
+  "generation_cap": 16,
+  "output_cap": 2048,
+  "input_cap": 26000,
+  "input_nusd": 1000,
+  "output_nusd": 5000,
+  "budget_nusd": 600000000,
+  "provider_counts": [24108, 9162, 22316, 22538, 9172, 22326, 22548, 24118, 22413, 22635, 24205, 9259, 22635, 24205, 9259, 22413],
+  "reservation_nusd": 477152000
+}

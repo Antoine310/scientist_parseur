@@ -1,5 +1,14 @@
 # RTLPrep — Point de reprise
 
+## H18 · Pilote avant génération
+
+Parent [#553 certifiée](https://github.com/Antoine310/scientist_parseur/pull/553#issuecomment-7866000573).
+[Plan H18](h18-cva6.md), quatre questions de développement, quatre
+vues, 16 empreintes figées. Contrôles de prix, de tailles et de la
+paire de polarité effectués. Avant toute reprise, contrôler le registre
+privé de chaque essai. Ne jamais renvoyer une génération incertaine.
+Aucune extension à la réserve ni à O8-J.
+
 ## Après H17 · Lot 8, aiguillage reporté
 
 Parent [#552 certifiée](https://github.com/Antoine310/scientist_parseur/pull/552#issuecomment-7865449951),
