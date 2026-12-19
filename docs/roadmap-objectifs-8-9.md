@@ -315,6 +315,8 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 
 **[H23 · Bilan de conservation SystemVerilog](h22-h23.md).** Témoin 3ee7720. [Rapport par famille](h23-systemverilog.md). 428 994 sous-arbres et 43 510 références supplémentaires contrôlés. Les 51 cas restants des familles ont une identité élaborée, refus préservés. 106 tests ciblés et 5 129 tests locaux complets réussis. H24 doit éprouver un lecteur indépendant sans le RTL. Certifications sur les PR #564 à #566 après CI. Aucune fusion.
 
+**[H23 · Contrat sur les positions physiques](h22-h23.md).** Après #566 8f90eb8. Examiner les 20 554 positions de code 00 avec un témoin séparé des directives et des adresses physiques. Conserver les statuts H22 et les inconnues.
+
 **[H21 · Contrat et feuille de route](h21-conservation.md).** Après #560 b6d081e. Priorité à la conservation sur les deux configurations avant tout nouvel enrichissement. O8-J et O9 différés. Prochain contrôle, populations physiques et élaborées indépendantes.
 
 **[H21 · Références](h21-conservation.md).** Contrat 8aae7db. Parcours des deux tops, 23 145 et 273 155 visites des familles retenues. Les multiplicités concordent. Vérifier les champs et la localisation au prochain jalon.
