@@ -299,6 +299,8 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 
 **[H23 · Contrat combinatoire](h22-h23.md).** Base #564 6b96059. Figer les chemins, opérateurs, assertions et sorties de boucle avant de produire un instantané consultable. Ne pas modifier le compilateur H20 ni les refus #401.
 
+**[H23 · Témoin ascendant](h22-h23.md).** Contrat e61d047. 8 020 écritures combinatoires, 240 assertions immédiates et cinq break recensés avant descente. Les effectifs des actions et des chemins partiels sont distincts.
+
 **[H21 · Contrat et feuille de route](h21-conservation.md).** Après #560 b6d081e. Priorité à la conservation sur les deux configurations avant tout nouvel enrichissement. O8-J et O9 différés. Prochain contrôle, populations physiques et élaborées indépendantes.
 
 **[H21 · Références](h21-conservation.md).** Contrat 8aae7db. Parcours des deux tops, 23 145 et 273 155 visites des familles retenues. Les multiplicités concordent. Vérifier les champs et la localisation au prochain jalon.
