@@ -20,6 +20,10 @@
 
 [Audit de conservation et reprise](h21-conservation.md). Contrat 2424ca7. Première inspection des fiches de #401 réussie. Écarts stricts localisés sur des littéraux. Vérifier séparément la conservation des octets couverts, sans reclasser les blocs.
 
+## H21 · Contenu et processus
+
+[Audit de conservation et reprise](h21-conservation.md). Sur #561 6cfc94a, contrôle des 36 246 fiches de #401 et des 1 289 processus, dont 428 combinatoires. Les trois divergences strictes se limitent au découpage des octets couverts. 52 tests ciblés réussis. Contrôler maintenant la récupération des gardes sur demande.
+
 ## H20 · Inventaire
 
 [Rapport et reprise](h20-processus.md). Départ #557, 19d93d9. Les 176 processus et 80 always_comb ont été figés avant mesure. Prochain contrôle, classer chaque tentative sans retirer les refus.

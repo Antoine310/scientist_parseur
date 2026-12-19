@@ -174,3 +174,90 @@ changements de fichier. Aucun assouplissement du statut historique
 `different_token_stream`. Même un accord des octets ne certifie ni les
 frontières de tokens, ni leur interprétation, ni la reconstruction de
 l'ensemble du fichier avec commentaires et espaces.
+
+## Résultats de l'instantané #401
+
+[Contrôle indépendant des champs](../rtlprep/snapshot_conservation.py).
+Élaborer à nouveau le RTL avec le frontal épinglé, comparer les trois
+champs d'affectation séparément à la syntaxe et les écritures physiques
+à leur intervalle lexical. Les expansions sont comparées à la syntaxe
+élaborée et reliées au reçu de macro. Pour un membre, vérifier aussi
+l'usage et la déclaration, y compris l'appel de macro s'il existe. Les
+refus restent dans le dénominateur. Leur motif est confronté au rapport
+source, sans conclure que toute autre restitution serait impossible.
+
+| Clés de l'instantané | CV32E40P | CVA6 RV64 |
+|---|---:|---:|
+| Affectation physique avec deux opérandes et opérateur | 3 800 | 19 644 |
+| Affectation issue d'une expansion | 0 | 278 |
+| Affectation refusée | 369 | 1 849 |
+| Accès membre avec nom et coordonnées | 42 | 10 264 |
+| Dont déclaration issue de macro | 0 | 123 |
+| Total des clés sans double comptage | 4 211 | 32 035 |
+
+[Recalcul H20](../scripts/h21_snapshot.py) sur tous les processus, à
+identités constantes. Contrôler la liste des sites compilés contre les
+témoins historiques. Les lignes `witness` indiquent la portée des travaux
+antérieurs. Aucun nouveau résultat SAT dans H21. Les deux règles ALU et
+IF du CV32E40P restent sans oracle dédié. Les statuts hors cible
+restent dans le résultat pour les 61 et 800 autres processus.
+
+| always_comb | Occurrences | Séquence physique concordante | Règles compilées | Écritures physiques sur écritures liées |
+|---|---:|---:|---:|---:|
+| CV32E40P | 66 | 65 | 18 | 2 328 / 2 328 |
+| CVA6 développement | 14 | 14 | 2 | 190 / 191 |
+| CVA6 transfert | 348 | 346 | 3 | 5 456 / 5 501 |
+| CVA6 ensemble | 362 | 360 | 5 | 5 646 / 5 692 |
+
+Dans le transfert, 343 des 345 refus de règle ont une séquence physique
+concordante. Les 46 refus d'écriture sur l'ensemble combinatoire RV64
+se répartissent bien entre 23 affectations composées et 23 désaccords
+d'origine d'opérande. L'identité de la population n'implique pas que
+les messages livrés à un agent contiennent le bloc entier.
+
+### Trois divergences de découpage
+
+Les octets couverts par les tokens sont identiques, positions comprises,
+dans ces trois blocs. L'écart porte sur 14 débuts de tokens physiques
+supplémentaires. Exemples de littéraux concernés, `5'b001??`, `8'h7b`
+et `5'h1C`. Les décomptes stricts 65 et 360 sont inchangés.
+
+| Fichier et lignes | Tokens du lexer brut | Tokens de la syntaxe | Octets couverts concordants |
+|---|---:|---:|---:|
+| CV32E40P rtl/cv32e40p_decoder.sv 198–2994 | 14 339 | 14 333 | 51 366 |
+| CVA6 core/csr_regfile.sv 2536–2644 | 911 | 907 | 3 719 |
+| CVA6 core/decoder.sv 175–1770 | 11 121 | 11 117 | 36 581 |
+
+### Contenu des seules affectations physiques
+
+Sur les 425 blocs au texte strictement concordant, compter une position
+une fois par instance et par bloc même en présence de chevauchements.
+
+| Tokens présents dans les écritures / dans les blocs | CV32E40P | CVA6 RV64 |
+|---|---:|---:|
+| Ensemble des positions | 8 634 / 14 906 | 45 014 / 88 728 |
+| if | 0 / 254 | 0 / 1 678 |
+| else | 0 / 143 | 0 / 727 |
+| case | 0 / 80 | 0 / 119 |
+| for | 0 / 0 | 0 / 259 |
+| Point d'interrogation | 61 / 61 | 329 / 342 |
+
+Les positions lexicales n'ont pas toutes la même valeur informative.
+Un point d'interrogation est compté comme token exact, sans inférence
+sur son rôle. Les champs d'affectation seuls ne transmettent pas les
+mots-clés de sélection procédurale ci-dessus. Certains contrôles sont
+disponibles séparément sur demande. Vérifier cette distinction sur
+l'ensemble des instances avant de prioriser les lacunes H22.
+
+```sh
+python -m scripts.h21_snapshot RAPPORTS CV32 cv32e40p details-cv.json
+python -m scripts.h21_snapshot RAPPORTS CVA6 cva6-rv64 details-rv.json
+python -m pytest -q tests/test_h21_snapshot.py
+```
+
+52 tests ciblés réussis. Première suite locale avec slang 12.1.0,
+5 083 réussis, 14 ignorés faute de Verilator et de corpus aux chemins
+optionnels. SHA-256 des fichiers de détail.
+
+- CV32E40P `193de27bdc683cbc7347f7612f4d87450eedd88b4f1f1c715d7ce666292b31c9`
+- CVA6 RV64 `a93b8540b578e41054944adfd1d49502f05ffc60cac179728ba1bb201ce02aff`

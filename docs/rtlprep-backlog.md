@@ -2,7 +2,7 @@
 
 ## H21–H28 · Conservation
 
-- [ ] H21. Rapprocher les deux inventaires natifs et les positions physiques puis contrôler la vue #401 et les 428 blocs combinatoires.
+- [x] H21. Rapprocher les deux inventaires natifs et les positions physiques puis contrôler la vue #401 et les 428 blocs combinatoires.
 - [ ] H22–H25. Recenser les lacunes par champ, les corriger et tester séparément la reconstruction autonome, le retour aux sources et les messages livrés.
 - [ ] H26–H28. Reprendre les limites H20, factoriser à fidélité constante et mesurer l'utilité. Conserver les réserves, les résultats négatifs et la décision O9 différée.
 
