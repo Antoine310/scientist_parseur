@@ -11,6 +11,10 @@ PR restent sans fusion à la publication. Prochain périmètre H25, contenu
 réel des messages, sans campagne payante. Les fichiers sources restent
 nécessaires pour la reconstruction intégrale des octets dans ce protocole.
 
+## H25 · Contrat de livraison MCP
+
+[Mesures et protocole](h25-livraison.md). Base #570 certifiée f45d28c. Comparer les messages après sélection explicite, à la première page et après pagination complète, aux témoins H21 et H24. O9 reste conditionnel.
+
 ## H24 · Contrat de lecture autonome
 
 [Mesures et protocole](h24-autonomie.md). Départ #567 a0ea87b certifiée. Séparer lecture sans RTL et relecture explicite. Figer les réponses par clé avant le lecteur. Aucun lancement LLM.
