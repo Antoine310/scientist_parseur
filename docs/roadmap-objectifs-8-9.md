@@ -4,7 +4,7 @@
 
 > Dans quelles conditions une représentation structurée, relationnelle et sémantique du RTL améliore-t-elle les capacités de compréhension, de raisonnement et d'exploration des architectures matérielles par les LLM ?
 
-**Reprise au lot 5 après les [contrats temporels H](lot4-temporalite.md).** Avant d'ajouter un analyseur, vérifier ce que les rapports
+**Reprise au lot 6 après la [recherche hiérarchique](lot5-recherche.md).** Avant d'ajouter un analyseur, vérifier ce que les rapports
 existants savent déjà restituer. Sur les trois fichiers CVA6 de H16, la vue
 compacte transmettait 138 des 374 affectations physiquement localisées dans
 l'instantané de la #401. Le [bilan et son calcul reproductible](apres-h17-affectations.md)
@@ -245,6 +245,14 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | O9-C · conditionnel | Geler les règles avant le test réservé. Comparer à la meilleure stratégie fixe applicable, reprises et erreurs incluses. Décider d'adopter, différer ou abandonner et publier le résultat, même négatif. |
 
 ## Journal de décision et reprise
+
+**Lot 5 après H17** · [Recherche depuis les ports](lot5-recherche.md).
+Les 39 références externes CVA6 sont retrouvées. Sur 108 requêtes de
+développement, 68 réponses exactes par mots, 81 par syntaxe, 108 par
+syntaxe active et 108 par symboles. Un homonyme synthétique sépare les
+deux dernières méthodes. Aucun gain du graphe sur le témoin actif sur
+ces deux extraits réels. Au lot 6, conserver ce témoin et comptabiliser
+son élaboration. Geler périmètre, oracles, budgets et règles d'arrêt.
 
 **Lot 4 après H17** · [Annexe H et contrôles locaux](lot4-temporalite.md).
 Priorité de la paire O543–544 et 15 sites NBA hors FACT reliés aux

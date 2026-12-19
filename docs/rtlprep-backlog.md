@@ -12,9 +12,11 @@
 - [x] **Lot 4** · [H, gardes et temps local](lot4-temporalite.md).
   Deux projections binaires. Garder ouverts X/Z, conflits entre processus,
   faisabilité des collisions et généralisation des formes acceptées.
-- [ ] **Lot 5** · Recherche par hiérarchie. Comparer les témoins lexical,
-  syntaxique et relationnel sur les mêmes périmètres, dont les 39 références
-  externes. Prévoir renommages, homonymes, branches inactives et récepteurs.
+- [x] **Lot 5** · [Recherche hiérarchique](lot5-recherche.md).
+  108 requêtes sur huit instances. La syntaxe active égale les relations.
+  Conserver 31 exclusions et le refus OBI ligne 201. Reste à qualifier
+  l'alias des champs, les gardes, les parcours au-delà d'un enfant et
+  la localisation interactive sans port de départ fourni.
 - [ ] **Évaluation · lots 6 à 8.** Vérifier le transfert hors CSR et mesurer
   l'apport des relations à contenu contrôlé. Qualifier les variantes sur un
   corpus indépendant avant de décider de l'aiguillage.
