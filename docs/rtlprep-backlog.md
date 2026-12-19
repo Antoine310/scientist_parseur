@@ -5,6 +5,8 @@
 - [x] H21. Rapprocher les deux inventaires natifs et les positions physiques puis contrôler la vue #401 et les 428 blocs combinatoires.
 - [x] [H21 · Retour aux contrôles](h21-conservation.md). Toutes les écritures vérifiées pour 66/66 et 303/362 blocs combinatoires avec le RTL disponible.
 - [x] [H22](h22-h23.md). Examiner les 59 blocs incomplets sur 27 origines, les 430 chemins partiels et 46 refus, les nœuds sans catégorie, les vues non consultées et les variantes hors configuration. Conserver les trois divergences de découpage.
+- [x] [H23a](h22-h23.md). Joindre les 476 écritures restantes à leurs contrôles, assertions et sorties de boucle dans une vue syntaxique dédiée.
+- [ ] H23b. Mesurer les constructions SystemVerilog accessibles dans une vue plus générale et qualifier les limites par famille.
 - [ ] Environnement. Vérifier la disponibilité de `--xml-only` en plus du seuil de version pour les contrôles XML. 5.040 fonctionne, le 5.055 du paquet épinglé a échoué.
 - [ ] H23–H25. Récupérer les champs et chemins, tester séparément la reconstruction autonome et les messages livrés. Suivre les 4 082 et 16 472 positions sans appariement, les variantes hors configuration et les vues non consultées. Garder les 2 refus sans syntaxe du traceur, les 298 ascendances et les 3 divergences H21.
 - [ ] H26–H28. Reprendre les limites H20, factoriser à fidélité constante et mesurer l'utilité. Conserver les réserves, les résultats négatifs et la décision O9 différée.

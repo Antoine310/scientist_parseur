@@ -20,6 +20,10 @@
 
 [Mesures et protocole](h22-h23.md). Contrat e61d047. 8 020 écritures combinatoires, 240 assertions immédiates et cinq break recensés avant descente. Les effectifs des actions et des chemins partiels sont distincts.
 
+## H23 · Écritures combinatoires
+
+[Mesures et protocole](h22-h23.md). Témoin 0b0ee24. Tous les chemins des 8 020 écritures concordent dans la nouvelle vue, dont les 476 clés H22. 97 tests ciblés réussis et 6 mutations rejetées. Les 3 écarts stricts et les refus historiques sont conservés. Étendre maintenant la cartographie du langage.
+
 ## H21 · Contrat et feuille de route
 
 [Audit de conservation et reprise](h21-conservation.md). Après #560 b6d081e. Priorité à la conservation sur les deux configurations avant tout nouvel enrichissement. O8-J et O9 différés. Prochain contrôle, populations physiques et élaborées indépendantes.

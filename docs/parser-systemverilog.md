@@ -341,3 +341,25 @@ Question du LLM
 ## Provenance des gardes d'écriture
 
 Les [reçus de garde de DECODE](writer-guard-catalog-pr194.md) relient la paire d'écritures à un modèle de contrôle, aux prémisses et aux artefacts élaborés. Le catalogue conserve le statut de la paire avant d'y associer ce résultat conditionnel.
+
+## Lire les contrôles d'une écriture combinatoire
+
+Après le [rejeu H23a](h22-h23.md), voici une consultation locale du premier
+bloc indexé. `path` donne ses en-têtes englobants, `actions` les assertions et
+sorties du bloc. Les tokens fournis correspondent à la syntaxe d'origine.
+L'exemple suppose un fichier local contrôlé et vérifié par empreinte.
+
+```python
+import json
+from pathlib import Path
+from rtlprep.comb_snapshot import lookup
+
+data = json.loads(Path("comb.json").read_bytes())
+block = next(b for b in data["blocks"] if b["status"] == "indexed" and b["slots"])
+answer = lookup(block, block["slots"][0])
+print(answer["lhs"], answer["operator"], answer["rhs"], answer["path"], answer["actions"])
+```
+
+Une boucle peut sortir avant une écriture. Une condition syntaxique
+ne démontre donc pas l'exécution. La présence d'un ensemble d'affectations
+ne prouve pas davantage sa priorité fonctionnelle.
