@@ -1,0 +1,109 @@
+{
+  "cases": [
+    "Au départ commit_pointer_q[0]=6. À trois fronts successifs, les acquittements des deux ports sont (1,0), (1,1), (0,0). flush_i n'est actif qu'au troisième. Décris la valeur du pointeur principal après chaque front et son mécanisme, une réponse par front. Entrées imposées localement.",
+    "Un ancien résultat de transaction 2 revient juste après un flush global. La case était occupée, aucun recyclage ni nouvelle émission. Explique 1) l'état de son bit issued après le flush, 2) si ce writeback est accepté dans la mémoire du scoreboard au cycle suivant, 3) si le seul test d'occupation protège encore contre un retour périmé après réallocation du même identifiant.",
+    "Entrées imposées localement au bloc combinatoire de forwarding, sans hypothèse d’atteignabilité dans le cœur. La case 3 contient la donnée 7, invalide et sans exception. Les cinq retours, ordonnés par port de 0 à 4, ont valid=1, trans_id=[3,1,3,3,3], data=[11,44,19,25,31] et ex_valid=[0,0,0,1,1]. Pour la case 3, donne 1) les ports qui peuvent la remplacer, dans l’ordre, et les motifs d’exclusion des autres, 2) le port et la donnée finalement retenus, avec la règle de priorité, 3) la validité finale et la nécessité ou non d’un front d’horloge pour ce calcul.",
+    "Entrées imposées localement au bloc combinatoire de forwarding, sans hypothèse d’atteignabilité dans le cœur. La case 3 contient la donnée 7, invalide et sans exception. Les cinq retours, ordonnés par port de 0 à 4, ont valid=1, trans_id=[3,1,3,3,3], data=[11,44,19,25,31] et ex_valid=[0,0,0,0,1]. Pour la case 3, donne 1) les ports qui peuvent la remplacer, dans l’ordre, et les motifs d’exclusion des autres, 2) le port et la donnée finalement retenus, avec la règle de priorité, 3) la validité finale et la nécessité ou non d’un front d’horloge pour ce calcul."
+  ],
+  "items": [
+    {
+      "case": 0,
+      "view": "A",
+      "n": 24119,
+      "sha": "1e1cc0a6cdcd20ead1b8b18fb80065d2f620f61976070f8fc3d6344602860e87"
+    },
+    {
+      "case": 0,
+      "view": "B",
+      "n": 9153,
+      "sha": "12239d81d8d4ef3ec66b505286b940aa15b501f5e073b84b3e96bbcf7c70685d"
+    },
+    {
+      "case": 0,
+      "view": "G",
+      "n": 22309,
+      "sha": "7098f0bd60bb100decbb337481dadf9542db50ac67c795cee882600746136a72"
+    },
+    {
+      "case": 0,
+      "view": "H",
+      "n": 22533,
+      "sha": "60fc054b97d0c215736e9da0a4046a30a544efce82180ecf0eccc80848d82566"
+    },
+    {
+      "case": 1,
+      "view": "B",
+      "n": 9164,
+      "sha": "35f42538bbeef655fc114c05c182d82c5bc8fa45651c93a131896b1ca7cd6157"
+    },
+    {
+      "case": 1,
+      "view": "G",
+      "n": 22320,
+      "sha": "54e0ab13031804b0024280e60a38122b94b376ade32693dcd25ca3029bbb058c"
+    },
+    {
+      "case": 1,
+      "view": "H",
+      "n": 22544,
+      "sha": "0273fced99e88df9bf0a4584dba239a1758431e1fb2b725ed47ee802e726ca7b"
+    },
+    {
+      "case": 1,
+      "view": "A",
+      "n": 24130,
+      "sha": "2d72362f83ea20a7a8e54d55c9799ee29abe9b30f33417985af5dff47b98f739"
+    },
+    {
+      "case": 2,
+      "view": "G",
+      "n": 22414,
+      "sha": "dfd058f85ba7952501821c0735788a993dc83700505aa7ce63335545997fd7bd"
+    },
+    {
+      "case": 2,
+      "view": "H",
+      "n": 22638,
+      "sha": "f165a6f78ee2cc2b8a75ce56f2fd750b95fbe633d516ed7f6a0801f8c2411437"
+    },
+    {
+      "case": 2,
+      "view": "A",
+      "n": 24224,
+      "sha": "0a23c6b0436d9a8f9187712f0c45357ba2ad71b1787cd18e129db2e8d588825b"
+    },
+    {
+      "case": 2,
+      "view": "B",
+      "n": 9258,
+      "sha": "7c7f0d0d63ced13a76d4fa79a6185f6c12f0c4c670bc14b136aeee2dbce90344"
+    },
+    {
+      "case": 3,
+      "view": "H",
+      "n": 22638,
+      "sha": "52f02463ce4dc01a1b0da32237a542196f65d810fdebba750ba4132484340dd1"
+    },
+    {
+      "case": 3,
+      "view": "A",
+      "n": 24224,
+      "sha": "138715025e3d55119fe3929941df9beffee2fa7308720ef08fdffaba8ab6ccc4"
+    },
+    {
+      "case": 3,
+      "view": "B",
+      "n": 9258,
+      "sha": "e56814ead9988de1b673913c59d98258c93cca45248a0a55ddf289c7a48e857b"
+    },
+    {
+      "case": 3,
+      "view": "G",
+      "n": 22414,
+      "sha": "73a677b49d6105933e842d19e08d36fc3f64db4b4582049407f7f5331072a5fb"
+    }
+  ],
+  "model": "gpt-6.1-terra",
+  "mode": "cost_only",
+  "billed_calls": 0
+}

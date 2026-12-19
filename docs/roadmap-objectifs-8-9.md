@@ -4,6 +4,9 @@
 
 > Dans quelles conditions une représentation structurée, relationnelle et sémantique du RTL améliore-t-elle les capacités de compréhension, de raisonnement et d'exploration des architectures matérielles par les LLM ?
 
+**[Pilote H18 sur CVA6](h18-cva6.md) · 16 générations sur données de développement.**
+Le témoin ciblé conserve l'avantage dans ces cas. La réserve reste intacte.
+
 **Lot 8 · [Marges mesurées, aiguillage reporté](lot8-aiguillage.md).**
 [Guide des représentations](representations-rtlprep.md) · [Réserve du lot 7](lot7-reserve.md).
 
@@ -248,6 +251,15 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | O9-C · conditionnel | Geler les règles avant le test réservé. Comparer à la meilleure stratégie fixe applicable, reprises et erreurs incluses. Décider d'adopter, différer ou abandonner et publier le résultat, même négatif. |
 
 ## Journal de décision et reprise
+
+**H18 · [Coût et limites des vues hybrides](h18-cva6.md).**
+Plan eddcedd, mesures 88753e2. Terra 6.1 medium, 0,340847 USD.
+Succès avec citations A 4/4, B 4/4, G 0/4 et H 3/4. L'explicitation
+locale de la priorité coïncide avec la résolution de la paire de
+forwarding. Deux abstentions persistent sur le flush. Examiner dans
+O8-H le contexte de contrôle entourant les écritures, puis tester le
+transfert hors développement. O8-J et l'évaluation de bout en bout
+restent ouverts. Décision O9 inchangée.
 
 **Lot 8 après H17 · [Reporter RQ4](lot8-aiguillage.md).**
 Plan 1b8a2fe, calcul 93c9cfb. RTL seul le plus court sur 72/72 entrées,
