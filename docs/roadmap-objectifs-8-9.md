@@ -305,6 +305,8 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 
 **[H24 · Contrat de la variante lexicale](h24-autonomie.md).** Après #569 706d4c0. Comparer à A une relecture des catégories par le texte, un index des longueurs de ligne puis les deux ensemble. Le témoin reste celui de 39e493c. Expérience supplémentaire sur les configurations de développement.
 
+**[H24 · Premier essai de restitution des coordonnées](h24-autonomie.md).** Contrat eca1088. 112 tests ciblés réussis. L’essai combiné en mémoire retrouve les champs des deux cœurs. Une frontière déplacée à taille constante peut échapper aux contrôles internes. Geler les deux empreintes et rejouer sur des index persistés.
+
 **[H22 · Contrat de localisation](h22-h23.md).** Départ #563 e55d5ba certifiée. Figer les trois sorties H21 par configuration et rapprocher les clés par champ. Examiner aussi les positions sans témoin et les sortes hors famille. Préparer les oracles H23 avant toute récupération.
 
 **[H22 · Différence de référence](h22-h23.md).** Après 334c0be, contrôle sur les six sorties H21. Les 46 refus de #401 ont déjà une transcription exacte dans written. Vérifier la jonction, les autres familles et la présence réelle des champs.

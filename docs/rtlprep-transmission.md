@@ -28,6 +28,10 @@
 
 [Mesures et protocole](h24-autonomie.md). Après #569 706d4c0. Comparer à A une relecture des catégories par le texte, un index des longueurs de ligne puis les deux ensemble. Le témoin reste celui de 39e493c. Expérience supplémentaire sur les configurations de développement.
 
+## H24 · Premier essai de restitution des coordonnées
+
+[Mesures et protocole](h24-autonomie.md). Contrat eca1088. 112 tests ciblés réussis. L’essai combiné en mémoire retrouve les champs des deux cœurs. Une frontière déplacée à taille constante peut échapper aux contrôles internes. Geler les deux empreintes et rejouer sur des index persistés.
+
 ## H22 · Contrat de localisation
 
 [Mesures et protocole](h22-h23.md). Départ #563 e55d5ba certifiée. Figer les trois sorties H21 par configuration et rapprocher les clés par champ. Examiner aussi les positions sans témoin et les sortes hors famille. Préparer les oracles H23 avant toute récupération.

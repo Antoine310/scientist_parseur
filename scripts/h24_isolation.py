@@ -33,13 +33,15 @@ os._exit(0)
 
 
 def isolated(name: str, request: dict) -> dict:
-    require(name in {"lexical", "relation"}, "unknown reader")
+    require(name in {"lexical", "relation", "coordinate"}, "unknown reader")
     here = Path(__file__).parent
     payload = encode(request)
     require(len(payload) <= 144 << 20, "reader input limit")
     with tempfile.TemporaryDirectory() as work:
         folder = Path(work)
         (folder/"reader.py").write_bytes((here/f"h24_{name}_reader.py").read_bytes())
+        if name == "coordinate":
+            (folder/"h24_lexical_reader.py").write_bytes((here/"h24_lexical_reader.py").read_bytes())
         (folder/"rq3_probe.py").write_bytes((here/"rq3_probe.py").read_bytes())
         (folder/"canary").write_bytes(b"denial required")
         process = subprocess.run([sys.executable, "-I", "-B", "-S", "-c", BOOT],

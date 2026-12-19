@@ -322,3 +322,17 @@ et d'appartenance, LF et CRLF, du texte multioctet et des cas hors du
 sous-ensemble lexical. Vérifier que les fichiers aux mêmes longueurs
 produisent les mêmes séries de nombres. Maintenir les limites du lexeur
 brut. La mesure ne concerne ni les tokens d'un modèle ni la latence.
+
+### C · Premier essai et conservation de l'index
+
+Après eca1088, premier essai en mémoire. Les deux interventions combinées
+rendent les cinq champs de toutes les fiches attendues sur les deux cœurs.
+C'est une mesure exploratoire. Les longueurs des lignes occupent 46 522 et
+240 811 octets en JSON canonique, en comptant l'enveloppe de chaque index.
+Un test montre qu'une modification de frontière à taille totale constante
+peut être invisible au lecteur si aucune coordonnée préexistante ne la
+contraint. Conserver cette limite. Figer les deux index à l'extérieur du
+lecteur et tester un décodage de fichiers indépendant du correcteur.
+
+- CV32E40P `b674d0d4e9d779fa6059ed660d0abb48c34b293ba772eb1099df0f2f78bb5b4f`
+- CVA6 RV64 `f7e299d9ac7883ec64e6815ec9b800cdb2413eab07d92bd662e962e38e396b8c`

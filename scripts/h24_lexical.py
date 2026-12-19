@@ -103,8 +103,8 @@ def grade_file(expected: dict, received: list, root: Path) -> dict:
                 source_keys=digest([row[0] for row in holes]), reply_sha256=digest(received))
 
 
-def measure(request: dict, expected: list, root: Path) -> dict:
-    answer = isolated("lexical", request)["files"]
+def measure(request: dict, expected: list, root: Path, *, reader: str = "lexical") -> dict:
+    answer = isolated(reader, request)["files"]
     require([r["file"] for r in answer] == [r["file"] for r in expected], "file partition")
     total = Counter()
     details = {}
