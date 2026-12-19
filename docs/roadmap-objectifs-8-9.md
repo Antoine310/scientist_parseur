@@ -4,7 +4,7 @@
 
 > Dans quelles conditions une représentation structurée, relationnelle et sémantique du RTL améliore-t-elle les capacités de compréhension, de raisonnement et d'exploration des architectures matérielles par les LLM ?
 
-**Reprise au lot 7 après le [protocole comparatif](lot6-protocole.md).** Avant d'ajouter un analyseur, vérifier ce que les rapports
+**Lot 7 · [Réserve scellée et essai à blanc](lot7-reserve.md). Comparaison avec modèles en attente.** Avant d'ajouter un analyseur, vérifier ce que les rapports
 existants savent déjà restituer. Sur les trois fichiers CVA6 de H16, la vue
 compacte transmettait 138 des 374 affectations physiquement localisées dans
 l'instantané de la #401. Le [bilan et son calcul reproductible](apres-h17-affectations.md)
@@ -245,6 +245,17 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | O9-C · conditionnel | Geler les règles avant le test réservé. Comparer à la meilleure stratégie fixe applicable, reprises et erreurs incluses. Décider d'adopter, différer ou abandonner et publier le résultat, même négatif. |
 
 ## Journal de décision et reprise
+
+**Lot 7 après H17 · [Réserve et contrôle des entrées](lot7-reserve.md).**
+Plan 30becaf, engagement avant simulation b0496e9, reçu 55c96c9 et
+livraison fc16133. Douze lignées synthétiques, équilibrées CSR et hors CSR.
+Les trois bras tiennent en 8 192 tokens par question, mais ajouter index et
+graphe multiplie le volume par 4,12 face au RTL seul. Mesure corrigée
+après séparation des arêtes et tokens. Aucune conclusion de qualité.
+Avant la comparaison, faire revoir oracles et réalisme, vérifier l'isolation
+du candidat et fixer modèle, plafonds, prix et autorisation. Garder ouverte
+la documentation longue et le transfert industriel. Reporter l'aiguillage
+jusqu'aux observations appariées d'O8-J.
 
 **Lot 6 après H17 · [Essai à blanc](lot6-protocole.md).**
 Plan af7551e gelé avant les mesures. Les colonnes économisent 16,90 %

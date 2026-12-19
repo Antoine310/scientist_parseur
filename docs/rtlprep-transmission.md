@@ -1,6 +1,27 @@
 # RTLPrep — Point de reprise
 
-## Après H17 · Lot 6, reprise au lot 7
+## Après H17 · Lot 7, réserve scellée
+
+Parent [#551 certifiée](https://github.com/Antoine310/scientist_parseur/pull/551#issuecomment-7862901067),
+`36a719dccac5fe38a0e2230a82c270831d4f6dd5`.
+[Contrat, reçu et contrôles](lot7-reserve.md). Entrées engagées en
+b0496e9 avant simulation. Les 24 configurations et 72 questions sont
+scellées hors Git. 116 480 fronts par simulateur, 16 équivalences bornées,
+16 mutants réfutés. Reçu 55c96c9, livraison fc16133.
+Rejeu natif de la sauvegarde conforme. Les 216 messages donnent 54 162,
+138 666 et 223 230 tokens par bras sur un passage. Compteur initial
+corrigé et contre-calculé. Aucun appel de modèle, aucune dépense.
+Verrou conforme, tests lots 5–7 64 réussis, suite 4 966 réussis et 10
+ignorés. CI et audit public à consulter au certificat de la PR, distincts
+du contrôle privé. Aucun changement de main.
+
+Prochaine étape, sécuriser la copie privée hors de l'hôte Cloud,
+faire revoir les oracles et la portée des tâches, établir l'isolation
+effective puis geler modèles, limites, coûts et autorisation. Ne jamais
+déposer les sources réservées ou les corrigés sur GitHub. Campagne
+applicative bloquée. Lot 8 conditionné à O8-J.
+
+## Historique après H17 · Lot 6
 
 Parent [#550 certifiée avant fusion](https://github.com/Antoine310/scientist_parseur/pull/550#issuecomment-7859051265),
 `ca87ba531d6d8dd0e574312e1ce7f113913dc1a3`.

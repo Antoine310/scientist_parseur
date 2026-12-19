@@ -1,0 +1,20 @@
+{
+  "schema": "applications-reserve/1",
+  "base": "36a719dccac5fe38a0e2230a82c270831d4f6dd5",
+  "protocol_sha256": "74b852b68ad076a062b67774a23ccc13616e146ba964c1afff8030351fb96daf",
+  "levels": {"documentation": [1, 2], "diagnostic": [3, 4], "modification": [5, 6]},
+  "abstentions": 24,
+  "steps": 8,
+  "common_sequences": 256,
+  "probes_per_configuration": 4,
+  "variants": {
+    "documentation": ["base"],
+    "diagnostic": ["base"],
+    "modification": ["base", "change1", "change2", "negative1", "negative2"]
+  },
+  "simulators": ["icarus", "verilator"],
+  "formal": {"engine": "yosys_sat", "reset_steps": 1, "checked_steps": 4},
+  "security": "compare_base_outside_authorized_extension",
+  "inference": false,
+  "budget_nusd": 0
+}

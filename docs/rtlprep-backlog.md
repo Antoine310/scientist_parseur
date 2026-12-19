@@ -21,9 +21,16 @@
   Sept contextes, quatre recherches, deux transports sur le développement.
   Surcoûts globaux et égalité avec la syntaxe active conservés. Les coûts
   initiaux des archives et les tours réels d'un agent restent inconnus.
-- [ ] **Évaluation · lots 7 et 8.** Sceller les douze familles prévues, vérifier le transfert hors CSR et mesurer
-  l'apport des relations à contenu contrôlé. Qualifier les variantes sur un
-  corpus indépendant avant de décider de l'aiguillage.
+- [x] **Lot 7 · [Réserve privée et essai à blanc](lot7-reserve.md).**
+  Douze familles, 72 questions dont 24 ambiguës, 16 modifications de
+  référence. Les 188 repères sans arête coïncidente restent visibles en RTL.
+- [ ] **Lot 7 · Évaluation applicative.** Sécuriser la sauvegarde hors hôte.
+  Revue tierce des oracles, autonomie réelle des lignées, tâche longue,
+  intervention sur copie confinée, isolation du candidat, validation des
+  coûts et autorisation avant inférence. Mesurer le transfert hors CSR,
+  les régressions et les refus sans ajuster sur la réserve.
+- [ ] **Lot 8 · Aiguillage conditionnel.** Attendre O8-J et les résultats
+  appariés par famille, contrastes et coûts complets avant décision.
 
 [Plan et intensités](roadmap-objectifs-8-9.md#huit-lots-après-h17) ·
 [Résultats exploratoires et limites](apres-h17-affectations.md)
