@@ -1,6 +1,19 @@
 # RTLPrep — Point de reprise
 
-## Après H17 · Lot 1, prochain contrôle au lot 2
+## Après H17 · Lot 2, reprise au lot 3
+
+Parent [#546 certifiée avant fusion](https://github.com/Antoine310/scientist_parseur/pull/546#issuecomment-7856765715),
+`981194c1a49c5853b955c5ca1f9a981b74df63c2`.
+[Trace, témoins et rejeu](lot2-trace-h16.md). Réélaboration CVA6 RV64
+et contrôle des huit archives, puis des douze messages publics et privés.
+Aucun écart. La jointure aux ports laisse de côté 236 des 374 sites physiques,
+dont O544. 86 adaptateurs et cinq refus du corps à conserver séparément.
+41 tests ciblés réussis. Suite locale 4 855 réussis, 10 ignorés.
+Aucune inférence ni modification du RTL ou des oracles. CI et certification
+sur la PR. Prochain contrôle, vue hybride à fichiers identiques avec
+préservation des statuts et coût comparé au RTL numéroté et sans numéros.
+
+## Historique après H17 · Lot 1
 
 Parent [#545 certifiée avant fusion](https://github.com/Antoine310/scientist_parseur/pull/545#issuecomment-7856218279),
 `358fe2ca17dfb4a38c245ca36291041ad81383d5`.
