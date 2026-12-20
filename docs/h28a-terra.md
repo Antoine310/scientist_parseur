@@ -6,6 +6,10 @@ Base [#580 certifiée](https://github.com/Antoine310/scientist_parseur/pull/580#
 conditions suivantes sont fixées avant les appels. La réserve indépendante
 du lot 7 n’est ni ouverte ni évaluée. O9 reste différé.
 
+> **Lecture rétrospective du 20 décembre 2026.** Les [deux références de coût](#comparaison-par-groupe)
+> distinguent l’aide à la localisation de la représentation. Les identifiants,
+> données et critères du protocole initial restent inchangés.
+
 ## Contrat et budget
 
 L’autorisation du mainteneur couvre exclusivement ce plan avec
@@ -256,6 +260,38 @@ Les écarts face à A incluent une sélection de contexte.
   Q réduit le coût face à A de 48,01 % sur le LSU et 11,42 % sur la
   SRAM. L’économie face au fichier entier ne suffit pas à démontrer
   un avantage propre à la structure.
+
+### Comparaison par groupe
+
+Relecture selon la [feuille de route](roadmap-objectifs-8-9.md). **A** fournit
+les fichiers entiers (RTL-Fichiers). **B** fournit les extraits choisis à
+l’avance (RTL-Blocs). **R et F** décrivent les blocs locaux, avec les deux
+replis historiques. **P et Q** transforment certains processus dans les
+[plages présélectionnées](../scripts/h28_contexts.py) des chaînes. Ces quatre
+vues relèvent de RTLPrep-Blocs. Aucun bras H28a n’évalue RTLPrep-Fichiers
+autonome ou la recherche automatique.
+
+Écart du coût API estimé sur les usages reçus, sorties incluses, égal à
+`100 × (somme des coûts de la vue / somme des coûts du témoin − 1)`.
+Une valeur négative indique une économie. Les deux passages sont inclus.
+On reprend F pour les cas locaux et Q pour les chaînes, y compris les
+résultats défavorables. Les autres vues restent dans le tableau complet.
+
+| Groupe | Vue | Face à A, fichiers | Face à B, blocs | Succès avec justification, vue / A / B |
+|---|---|---:|---:|---|
+| Petits circuits | F | +4,76 % | −6,11 % | 14 / 15 / 9 sur 16 |
+| CVA6 local | F | −89,44 % | +26,24 % | 6 / 5 / 5 sur 6 |
+| LSU–OBI | Q | −48,01 % | +1,99 % | 6 / 6 / 5 sur 6 |
+| SRAM | Q | −11,42 % | +23,62 % | 5 / 6 / 5 sur 6 |
+
+Sur CVA6 local, F coûte 0,009130 USD, contre 0,086468 USD pour les fichiers
+et 0,007232 USD pour les blocs. Les mêmes réponses servent aux deux
+calculs. La localisation manuelle et la construction sont hors tarif
+API. Le contraste avec A cumule sélection et transformation. Avec B,
+la localisation est fournie aux deux méthodes. R/F et P/Q isolent mieux
+les variantes d’encodage. Aucun de ces écarts ne mesure le coût complet
+d’un système qui doit trouver seul le bon contexte. Les scores de
+justification et les erreurs SRAM interdisent de supposer la qualité égale.
 
 ### Reproduire sans nouvel envoi
 

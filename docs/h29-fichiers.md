@@ -4,6 +4,27 @@ Départ [#582 certifiée](https://github.com/Antoine310/scientist_parseur/pull/5
 à `211f071ee13b5eba2bc85f6247aadb14d4b156a5`, CI 50616388567.
 La campagne H28a est close. Aucune réutilisation de son autorisation.
 
+## Statut après la préparation
+
+La [revue du protocole](roadmap-objectifs-8-9.md) classe **I** comme
+**RTLPrep-Fichiers-Index**, témoin hybride. Son nom initial est conservé
+ci-dessous pour la traçabilité. Le [générateur](../rtlprep/file_context.py)
+livre tout le texte numéroté de N, une légende et un index de positions
+d’écriture et de branches. L’index seul omet les expressions affectées
+et les prédicats. Le RTL inclus permet au modèle de les retrouver.
+
+Le [plan figé](../benchmarks/h29/plan.json) prévoit A/I. À numérotation
+identique, I ajoute 13 192 tokens à N sur deux passages (**+7,61 %**,
+hausse sur 17 questions sur 17). N est hors grille. Un futur essai sur
+l’apport propre de l’index devrait comparer N et I dans un autre protocole.
+La vérification du RTL restitué valide la conservation du texte dans ces
+cas. L’utilité pour le raisonnement et la fidélité d’une représentation
+autonome restent à mesurer.
+
+**Les 68 générations restent en attente.** Le plan, les questions et les
+empreintes d’origine sont inchangés. La prochaine étape est le contrôle
+hors ligne de la représentation autonome à fichiers entiers.
+
 ## Protocole avant mesure
 
 Reprendre les 17 questions publiques H28a, leurs consignes, stimuli, clés et
