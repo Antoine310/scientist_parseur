@@ -12,6 +12,10 @@
 
 [Protocole Terra](h28a-terra.md). Depuis #581, premier essai réel réservé et vérifié puis reprise à la position suivante. Les 136 positions incluent cet essai. Rapprochement des reçus et lecture des explications en attente. Aucun lancement additionnel.
 
+## H28a · Point de sauvegarde 1
+
+[Protocole Terra](h28a-terra.md). 32 réponses relues sur 136. Registre privé conservé. Réponses et avis provisoires sauvegardés par empreinte, sans ordre des bras. Mesures par format et contrôle final en attente.
+
 ## Reprise après préparation de H28
 
 [Protocole, mesures et reproduction](h28-preparation.md). Les brouillons

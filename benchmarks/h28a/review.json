@@ -1,0 +1,130 @@
+{
+  "03deb35e82432274465bba7ba1acd5cb4bb3a5f919da2cdfa6691160b59fce46": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "09027ed340609b442792a85f7d16276c7895ca473d11a4bdc66682af2d5a7049": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "0dc33f974120692c735f0a2716d17404dc24dffb836c3244ea982d17c1b6fea2": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "15ead0a34bab19592d44be67b742386b085f4d3309563c3c16fd36a20cc3fa25": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "1b02b8a509ae01c1b9132b66898e2fd6d44b06ff984bbc19e01ead6b48c325c5": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "1f2a89bd929e121b828569a62e2e18015bee72b5d4d72fecd3ab0538ddcdff14": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "327b9f46f9af268df548478969de9ac7fe0226ff6978afde32a440291a82ad03": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "3aac64aedcabaf79396bac13d31bbcb13da8e84a6c2eb8d5570ca08201f2007b": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "490ded7bd97c8387cd90880bff0d197ee97e61a22d92a1ce6cd253cf3bbce6fe": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "4cceecc110f3496308faf0afdc9db065829b526193c891d56fe56c20ce93dc0b": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "4f246e5f4a7f62417cc1e390c97e43fbf8dd3ee15df11f3a0b9416b09b719c3d": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "5723af342fed0ee2a0fe0d0af1a691e27f284c4597c98c1bf8944fd6752e517b": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "5cfda3bb77df1fbf7f1e9ef7526a25b9065f5d2b9a1a8dbd94e1bd774aacd0e9": {
+    "note": "Le repli de MULHSU et le cas par défaut sont expliqués, mais la justification ne décrit pas le cas MULH.",
+    "verdict": "partial"
+  },
+  "7a7fa25ab26140f57b25f24865064597a88ca65b11ca7ef7f0a7611a0249612e": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "8723277edfc9d75cbf83c849141dc99c8de843f08462ab83ee39fac64637c4a0": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "8d2066f50312e1a5d0cda2dfce0e532d5d9da3fa28cf4871fcf400919ff0c180": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "91c908319e42d72c30dc5a53516c5bfa80a9dfd61bc8545827eb13f56e2ef82d": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "95b3fd7d584636948fd0b0e3d17a5267d8b35d85bc6d50290b1bea774f6d7d2b": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "a5ff663f84066145e0b8dd1a37a39fd5816d71254ce4693e1e9b87e66c42b73c": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "aa6087c70c07749f0d1f8a259ade6db0a0def80ceccb796994baf16b2582ff9a": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "afa2d5067bbf2216a9a575cc222638f339be2fbb2a4f69280ae592e50a21770b": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "afded075b3e13ad3c25ac25724dece053aff7663a61e9a6a5474f72060df6f8b": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "b6ca86da98440be66f478b5c3e39d8e11577cd5327661aa69c3d97ace27aa488": {
+    "note": "L’absence de pilote de monitor est affirmée à tort. La source complète contient son affectation à la ligne 12, sans effet sur y.",
+    "verdict": "error"
+  },
+  "c8609ba286908f3d445e09465e65f8633692219af3b29e4a1798e66cac63d2de": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "d4fcc12c853afb0d5d25b68cbc79f8563aa9a95a99e46a802b6936f7973a2a0a": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "d6c98c19a249f8fd3a78ac2f60441e4c4594ba68b250ba74a92655b47e91b2e3": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "e27a90ba27349f82c49c9e5a3ac0495049e05e0d6dd08cc5bee02c93eb405b32": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "e5e87aa3201acf882e8ff318c2dbb38ae32df87d23320b236e5bc3ff25a52c11": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "e6477bbb5ae4be26f7f2528707602e9aeabb9fc7dab1fe19767ccdc900113f51": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "f00437f761bf5e224e77fd94e8f0effc26ff96eeaf3f3afee6bf9bead1dee4cf": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "f8451df8a2453ebdab793ff5cfa1d2ee1bd90b68a2cd39a24202b6c035ce2277": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "fe7370447167b43b0f173b2c110c38ab909e00bd79bf7db3e2669cfa1352efb5": {
+    "note": "",
+    "verdict": "ok"
+  }
+}

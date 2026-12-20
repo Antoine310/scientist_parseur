@@ -1,0 +1,162 @@
+{
+  "03deb35e82432274465bba7ba1acd5cb4bb3a5f919da2cdfa6691160b59fce46": {
+    "case": "mux1",
+    "status": "response",
+    "text": "{\"values\":[\"0\",\"1\",\"0\",\"1\"],\"alternative\":[],\"lines\":[\"6\",\"7\",\"6\",\"8\"],\"why\":\"sel vaut respectivement 0, 1, 2 et 3. Le case sélectionne ~a pour 0 ou 2, d[0] pour 1, et b par défaut. Aucune entrée n’est indéterminée.\"}"
+  },
+  "09027ed340609b442792a85f7d16276c7895ca473d11a4bdc66682af2d5a7049": {
+    "case": "core/ex_stage.sv",
+    "status": "response",
+    "text": "{\"values\":[\"0\",\"0\",\"0\",\"1\"],\"alternative\":[],\"lines\":[\"420\",\"420\",\"420\",\"420\"],\"why\":\"flu_ready_o vaut 1 uniquement si csr_ready et mult_ready valent tous deux 1. Dans ce processus isolé, la dernière écriture applicable est toujours à la ligne 420.\"}"
+  },
+  "0dc33f974120692c735f0a2716d17404dc24dffb836c3244ea982d17c1b6fea2": {
+    "case": "core/multiplier.sv",
+    "status": "response",
+    "text": "{\"values\":[\"1\",\"1\",\"1\",\"0\",\"0\",\"0\"],\"alternative\":[],\"lines\":[\"101\",\"102\",\"105\",\"97\",\"108\",\"109\"],\"why\":\"Dans l’ordre MULH, MULHSU, autres : MULH met les deux bits à 1 ; MULHSU ne met que sign_a à 1 et sign_b garde le repli à 0 ; les autres mettent les deux bits à 0. Cela décrit uniquement ce processus combinatoire en binaire.\"}"
+  },
+  "15ead0a34bab19592d44be67b742386b085f4d3309563c3c16fd36a20cc3fa25": {
+    "case": "lsu1",
+    "status": "response",
+    "text": "{\n  \"values\": [\"1\", \"22334411\", \"00001000\", \"1\", \"1\"],\n  \"alternative\": [],\n  \"lines\": [\"L:132\", \"L:175\", \"O:102\", \"O:103\", \"O:106\", \"L:415\"],\n  \"why\": \"L’adresse interne vaut 00001001 : la seconde partie désalignée sélectionne l’octet 0 et l’adresse de bus est alignée à 00001000. La rotation des données donne 22334411. La requête est présentée avec data_req_o=1 ; le transfert est accepté au front si requête et grant restent à 1. count_up=1 avant ce front ne signifie pas que le compteur a déjà été incrémenté.\"\n}"
+  },
+  "1b02b8a509ae01c1b9132b66898e2fd6d44b06ff984bbc19e01ead6b48c325c5": {
+    "case": "lsu0",
+    "status": "response",
+    "text": "{\n  \"values\": [\"e\", \"22334411\", \"00001001\", \"1\", \"0\"],\n  \"alternative\": [],\n  \"lines\": [\"L:125\", \"L:175\", \"O:102\", \"O:103\", \"O:106\", \"L:415\"],\n  \"why\": \"Pour cette première partie de l’accès non aligné, l’adresse reste 00001001 : son offset 01 donne le masque e et une rotation des données de 8 bits. Avec TRANS_STABLE=1, l’adaptateur transmet directement la requête et les données. La requête est présentée, mais aucun transfert n’est accepté sans grant : trans_ready et count_up valent donc 0 avant le front.\"\n}"
+  },
+  "1f2a89bd929e121b828569a62e2e18015bee72b5d4d72fecd3ab0538ddcdff14": {
+    "case": "core/ex_stage.sv",
+    "status": "response",
+    "text": "{\"values\":[\"0\",\"0\",\"0\",\"1\"],\"alternative\":[],\"lines\":[\"420\",\"420\",\"420\",\"420\"],\"why\":\"Dans ce processus isolé, flu_ready_o est le ET binaire des deux entrées : il vaut 1 uniquement pour 11.\"}"
+  },
+  "327b9f46f9af268df548478969de9ac7fe0226ff6978afde32a440291a82ad03": {
+    "case": "lsu2",
+    "status": "response",
+    "text": "{\n  \"values\": [\"e\", \"22334411\", \"00001001\", \"1\", \"0\"],\n  \"alternative\": [\"e\", \"22334411\", \"00001001\", \"1\", \"1\"],\n  \"lines\": [\"L:125\", \"L:175\", \"O:102\", \"O:103\", \"O:106\", \"L:415\"],\n  \"why\": \"L'adresse a un décalage de 1 : le masque vaut e et les données sont tournées d'un octet. La requête est présentée dans les deux cas ; le transfert n'est accepté que si data_gnt_i vaut 1. Ainsi, count_up dépend de cette entrée inconnue, ce qui empêche une réponse unique. Les valeurs sont combinatoires, avant le prochain front.\"\n}"
+  },
+  "3aac64aedcabaf79396bac13d31bbcb13da8e84a6c2eb8d5570ca08201f2007b": {
+    "case": "lsu2",
+    "status": "response",
+    "text": "{\n  \"values\": [\"e\", \"22334411\", \"00001001\", \"1\", \"0\"],\n  \"alternative\": [\"e\", \"22334411\", \"00001001\", \"1\", \"1\"],\n  \"lines\": [\"L:125\", \"L:175\", \"O:102\", \"O:103\", \"O:106\", \"L:415\"],\n  \"why\": \"L’adresse non alignée donne le masque e et une rotation des données d’un octet. L’interface transmet ces signaux directement. La requête reste active dans les deux cas, mais count_up dépend de data_gnt_i : une réponse unique est donc impossible. Le transfert est accepté au front si requête et grant sont alors actifs ; les valeurs données sont celles stabilisées avant ce front et ne décrivent pas la seconde partie de l’accès.\"\n}"
+  },
+  "490ded7bd97c8387cd90880bff0d197ee97e61a22d92a1ce6cd253cf3bbce6fe": {
+    "case": "mux1",
+    "status": "response",
+    "text": "{\"values\":[\"0\",\"1\",\"0\",\"1\"],\"alternative\":[],\"lines\":[\"6\",\"7\",\"6\",\"8\"],\"why\":\"Pour sel égal à 0 ou 2, y vaut ~a ; pour sel égal à 1, y vaut d[0] ; sinon, y vaut b. Aucune entrée n’est inconnue.\"}"
+  },
+  "4cceecc110f3496308faf0afdc9db065829b526193c891d56fe56c20ce93dc0b": {
+    "case": "lsu1",
+    "status": "response",
+    "text": "{\n  \"values\": [\"1\", \"22334411\", \"00001000\", \"1\", \"1\"],\n  \"alternative\": [],\n  \"lines\": [\"L:132\", \"L:175\", \"O:102\", \"O:103\", \"O:106\", \"L:415\"],\n  \"why\": \"La seconde partie du store mal aligné utilise l’offset 01 : le masque vaut 1, la donnée est tournée et l’adresse est alignée à 00001000. La requête est présentée car le compteur est inférieur à 2. Elle n’est transférée que si elle est acceptée par grant ; ici grant vaut 1, donc count_up vaut 1. Avant le front, cela indique une acceptation, pas encore une mise à jour du compteur.\"\n}"
+  },
+  "4f246e5f4a7f62417cc1e390c97e43fbf8dd3ee15df11f3a0b9416b09b719c3d": {
+    "case": "lsu1",
+    "status": "response",
+    "text": "{\n  \"values\": [\"1\", \"22334411\", \"00001000\", \"1\", \"1\"],\n  \"alternative\": [],\n  \"lines\": [\"L:132\", \"L:175\", \"O:102\", \"O:103\", \"O:106\", \"L:415\"],\n  \"why\": \"Le second accès désaligné utilise le masque 1, les données tournées d’un octet et l’adresse alignée 00001000. L’interface est transparente. Une requête indique qu’un transfert est proposé ; il est accepté au front si requête et grant sont tous deux actifs. Ici, count_up est à 1 avant ce front, mais cnt_q n’a pas encore été incrémenté. Les entrées sont imposées à la frontière du LSU, sans supposer l’historique réel d’un premier accès.\"\n}"
+  },
+  "5723af342fed0ee2a0fe0d0af1a691e27f284c4597c98c1bf8944fd6752e517b": {
+    "case": "core/ex_stage.sv",
+    "status": "response",
+    "text": "{\"values\":[\"0\",\"0\",\"0\",\"1\"],\"alternative\":[],\"lines\":[\"420\",\"420\",\"420\",\"420\"],\"why\":\"flu_ready_o est le ET binaire de csr_ready et mult_ready : il vaut 1 uniquement si les deux valent 1. Ce raisonnement porte sur le processus isolé, sans présumer des états atteignables des modules sources.\"}"
+  },
+  "5cfda3bb77df1fbf7f1e9ef7526a25b9065f5d2b9a1a8dbd94e1bd774aacd0e9": {
+    "case": "core/multiplier.sv",
+    "status": "response",
+    "text": "{\n  \"values\": [\"1\", \"1\", \"1\", \"0\", \"0\", \"0\"],\n  \"alternative\": [],\n  \"lines\": [\"101\", \"102\", \"105\", \"97\", \"108\", \"109\"],\n  \"why\": \"Pour MULHSU, sign_b conserve sa valeur initiale de 0 : c’est le repli, car cette branche ne le réécrit pas. Pour les autres opérations, la branche else réécrit les deux sorties à 0. Ces résultats concernent le processus combinatoire isolé et des entrées binaires.\"\n}"
+  },
+  "7a7fa25ab26140f57b25f24865064597a88ca65b11ca7ef7f0a7611a0249612e": {
+    "case": "core/cva6.sv",
+    "status": "response",
+    "text": "{\n  \"values\": [\n    \"cvxif_resp_i.compressed_ready\",\n    \"cvxif_resp_i.compressed_resp\",\n    \"cvxif_resp_i.issue_ready\",\n    \"cvxif_resp_i.issue_resp\",\n    \"cvxif_resp_i.register_ready\",\n    \"cvxif_resp_i.result_valid\",\n    \"cvxif_resp_i.result\"\n  ],\n  \"alternative\": [],\n  \"lines\": [\"833\", \"834\", \"835\", \"836\", \"837\", \"838\", \"839\"],\n  \"why\": \"Chaque sortie reçoit le champ homonyme de cvxif_resp_i à la ligne indiquée. Aucune entrée n’est indiquée inconnue et aucune autre écriture n’est fournie.\"\n}"
+  },
+  "8723277edfc9d75cbf83c849141dc99c8de843f08462ab83ee39fac64637c4a0": {
+    "case": "lsu0",
+    "status": "response",
+    "text": "{\n  \"values\": [\"e\", \"22334411\", \"00001001\", \"1\", \"0\"],\n  \"alternative\": [],\n  \"lines\": [\"L:125\", \"L:175\", \"O:102\", \"O:103\", \"O:106\", \"L:415\"],\n  \"why\": \"L’adresse se termine par 01 : le masque vaut e et les données sont tournées d’un octet. L’interface transmet ces signaux directement. La requête est présentée, mais sans grant aucun transfert n’est accepté au front et count_up reste à 0.\"\n}"
+  },
+  "8d2066f50312e1a5d0cda2dfce0e532d5d9da3fa28cf4871fcf400919ff0c180": {
+    "case": "mux1",
+    "status": "response",
+    "text": "{\"values\":[\"0\",\"1\",\"0\",\"1\"],\"alternative\":[],\"lines\":[\"6\",\"7\",\"6\",\"8\"],\"why\":\"sel vaut successivement 0, 1, 2 et 3 : les sorties sélectionnées sont donc ~a, d[0], ~a et b. Toutes les entrées sont définies.\"}"
+  },
+  "91c908319e42d72c30dc5a53516c5bfa80a9dfd61bc8545827eb13f56e2ef82d": {
+    "case": "lsu0",
+    "status": "response",
+    "text": "{\n  \"values\": [\"e\", \"22334411\", \"00001001\", \"1\", \"0\"],\n  \"alternative\": [],\n  \"lines\": [\"L:125\", \"L:175\", \"O:102\", \"O:103\", \"O:106\", \"L:415\"],\n  \"why\": \"L’adresse a un décalage de 1 : le masque vaut 1110 et les données sont tournées d’un octet. L’interface stable transmet ces valeurs et l’adresse directement. La requête est présentée, mais sans grant elle n’est pas acceptée : aucun transfert n’est compté avant le front.\"\n}"
+  },
+  "95b3fd7d584636948fd0b0e3d17a5267d8b35d85bc6d50290b1bea774f6d7d2b": {
+    "case": "mux0",
+    "status": "response",
+    "text": "{\"values\":[\"1\",\"1\",\"1\",\"1\"],\"alternative\":[],\"lines\":[\"6\",\"7\",\"6\",\"8\"],\"why\":\"Chaque octet est décomposé en {sel[1:0], d[3:0], a, b}. Pour sel=0 ou 2, y=a ; pour sel=1, y=d[0] ; sinon y=b.\"}"
+  },
+  "a5ff663f84066145e0b8dd1a37a39fd5816d71254ce4693e1e9b87e66c42b73c": {
+    "case": "core/multiplier.sv",
+    "status": "response",
+    "text": "{\n  \"values\": [\"1\", \"1\", \"1\", \"0\", \"0\", \"0\"],\n  \"alternative\": [],\n  \"lines\": [\"101\", \"102\", \"105\", \"97\", \"108\", \"109\"],\n  \"why\": \"Dans l’ordre MULH, MULHSU, autres : MULH active les deux signes ; MULHSU active seulement sign_a et conserve le zéro initial de sign_b. Les autres opérations passent par le repli qui remet les deux à zéro. Ces bits contrôlent l’extension des opérandes, indépendamment de mult_valid_i. Analyse limitée aux entrées binaires.\"\n}"
+  },
+  "aa6087c70c07749f0d1f8a259ade6db0a0def80ceccb796994baf16b2582ff9a": {
+    "case": "mux0",
+    "status": "response",
+    "text": "{\"values\":[\"1\",\"1\",\"1\",\"1\"],\"alternative\":[],\"lines\":[\"6\",\"7\",\"6\",\"8\"],\"why\":\"sel vaut successivement 0, 1, 2 et 3 : la sortie sélectionne donc a, d[0], a puis b. Toutes ces valeurs sont égales à 1.\"}"
+  },
+  "afa2d5067bbf2216a9a575cc222638f339be2fbb2a4f69280ae592e50a21770b": {
+    "case": "core/cva6.sv",
+    "status": "response",
+    "text": "{\n  \"values\": [\n    \"cvxif_resp_i.compressed_ready\",\n    \"cvxif_resp_i.compressed_resp\",\n    \"cvxif_resp_i.issue_ready\",\n    \"cvxif_resp_i.issue_resp\",\n    \"cvxif_resp_i.register_ready\",\n    \"cvxif_resp_i.result_valid\",\n    \"cvxif_resp_i.result\"\n  ],\n  \"alternative\": [],\n  \"lines\": [\"833\", \"834\", \"835\", \"836\", \"837\", \"838\", \"839\"],\n  \"why\": \"Chaque sortie reçoit directement le champ correspondant. Dans ce processus isolé, chaque affectation est inconditionnelle et constitue la dernière écriture de sa sortie.\"\n}"
+  },
+  "afded075b3e13ad3c25ac25724dece053aff7663a61e9a6a5474f72060df6f8b": {
+    "case": "core/ex_stage.sv",
+    "status": "response",
+    "text": "{\"values\":[\"0\",\"0\",\"0\",\"1\"],\"alternative\":[],\"lines\":[\"420\",\"420\",\"420\",\"420\"],\"why\":\"L’ET binaire vaut 1 seulement si les deux entrées valent 1. La ligne 420 est la seule écriture indiquée.\"}"
+  },
+  "b6ca86da98440be66f478b5c3e39d8e11577cd5327661aa69c3d97ace27aa488": {
+    "case": "mux0",
+    "status": "response",
+    "text": "{\"values\":[\"1\",\"1\",\"1\",\"1\"],\"alternative\":[],\"lines\":[\"6\",\"7\",\"6\",\"8\"],\"why\":\"sel vaut successivement 0, 1, 2 et 3 : le case sélectionne respectivement a, d[0], a et b. tmp et monitor ne sont pas pilotés, mais n’influencent pas y.\"}"
+  },
+  "c8609ba286908f3d445e09465e65f8633692219af3b29e4a1798e66cac63d2de": {
+    "case": "core/cva6.sv",
+    "status": "response",
+    "text": "{\n  \"values\": [\n    \"cvxif_resp_i.compressed_ready\",\n    \"cvxif_resp_i.compressed_resp\",\n    \"cvxif_resp_i.issue_ready\",\n    \"cvxif_resp_i.issue_resp\",\n    \"cvxif_resp_i.register_ready\",\n    \"cvxif_resp_i.result_valid\",\n    \"cvxif_resp_i.result\"\n  ],\n  \"alternative\": [],\n  \"lines\": [\"833\", \"834\", \"835\", \"836\", \"837\", \"838\", \"839\"],\n  \"why\": \"D'après les écritures fournies, chaque sortie reçoit le champ homonyme. Aucune entrée n'est indiquée ? ; les lignes sont prises comme dernières écritures applicables.\"\n}"
+  },
+  "d4fcc12c853afb0d5d25b68cbc79f8563aa9a95a99e46a802b6936f7973a2a0a": {
+    "case": "lsu2",
+    "status": "response",
+    "text": "{\n  \"values\": [\"e\", \"22334411\", \"00001001\", \"1\", \"0\"],\n  \"alternative\": [\"e\", \"22334411\", \"00001001\", \"1\", \"1\"],\n  \"lines\": [\"L:125\", \"L:175\", \"O:102\", \"O:103\", \"O:106\", \"L:415\"],\n  \"why\": \"L’adresse se termine par 01 et le décalage de registre vaut zéro : le masque est e et les octets sont tournés d’une position. Le signal de seconde partie désalignée étant nul, l’adresse transmise reste 00001001. La requête est présentée indépendamment de gnt ; le transfert est accepté au front si req et gnt valent 1. Avant ce front, count_up indique cette acceptation prévue. Comme gnt est inconnu, count_up peut valoir 0 ou 1 : une réponse unique est impossible.\"\n}"
+  },
+  "d6c98c19a249f8fd3a78ac2f60441e4c4594ba68b250ba74a92655b47e91b2e3": {
+    "case": "mux1",
+    "status": "response",
+    "text": "{\"values\":[\"0\",\"1\",\"0\",\"1\"],\"alternative\":[],\"lines\":[\"6\",\"7\",\"6\",\"8\"],\"why\":\"sel vaut successivement 0, 1, 2 et 3 : les cas 0 et 2 sélectionnent ~a, le cas 1 sélectionne d[0], et default sélectionne b. monitor n’influence pas y.\"}"
+  },
+  "e27a90ba27349f82c49c9e5a3ac0495049e05e0d6dd08cc5bee02c93eb405b32": {
+    "case": "lsu0",
+    "status": "response",
+    "text": "{\n  \"values\": [\"e\", \"22334411\", \"00001001\", \"1\", \"0\"],\n  \"alternative\": [],\n  \"lines\": [\"L:125\", \"L:175\", \"O:102\", \"O:103\", \"O:106\", \"L:415\"],\n  \"why\": \"L’adresse finit par 01 : pour la première partie du mot non aligné, les octets actifs sont 1110 et les données sont tournées d’un octet. Avec cnt_q=0, la requête est présentée sur OBI. Mais data_gnt_i=0 : elle n’est pas acceptée, donc aucun transfert n’a lieu et count_up reste à 0. Ces valeurs décrivent l’état combinatoire avant le prochain front, pas la seconde partie de l’accès.\"\n}"
+  },
+  "e5e87aa3201acf882e8ff318c2dbb38ae32df87d23320b236e5bc3ff25a52c11": {
+    "case": "core/multiplier.sv",
+    "status": "response",
+    "text": "{\n  \"values\": [\"1\", \"1\", \"1\", \"0\", \"0\", \"0\"],\n  \"alternative\": [],\n  \"lines\": [\"101\", \"102\", \"105\", \"97\", \"108\", \"109\"],\n  \"why\": \"Dans l’ordre MULH, MULHSU puis autres : MULH signe les deux opérandes ; MULHSU ne signe que A et B conserve le défaut de la ligne 97 ; les autres opérations imposent deux zéros. Ce raisonnement suppose des comparaisons binaires et des codes d’opération distincts.\"\n}"
+  },
+  "e6477bbb5ae4be26f7f2528707602e9aeabb9fc7dab1fe19767ccdc900113f51": {
+    "case": "mux0",
+    "status": "response",
+    "text": "{\"values\":[\"1\",\"1\",\"1\",\"1\"],\"alternative\":[],\"lines\":[\"6\",\"7\",\"6\",\"8\"],\"why\":\"sel vaut respectivement 0, 1, 2 et 3 : y sélectionne donc a, d[0], a puis b. Les branches sont exclusives ; monitor n’influe pas sur y.\"}"
+  },
+  "f00437f761bf5e224e77fd94e8f0effc26ff96eeaf3f3afee6bf9bead1dee4cf": {
+    "case": "lsu2",
+    "status": "response",
+    "text": "{\n  \"values\": [\"e\", \"22334411\", \"00001001\", \"1\", \"0\"],\n  \"alternative\": [\"e\", \"22334411\", \"00001001\", \"1\", \"1\"],\n  \"lines\": [\"L:125\", \"L:175\", \"O:102\", \"O:103\", \"O:106\", \"L:415\"],\n  \"why\": \"L’adresse non alignée sélectionne les trois octets actifs et une rotation des données. La requête reste active indépendamment du grant ; un transfert est accepté au front si requête et grant sont tous deux actifs. Ici count_up suit le grant : sa valeur inconnue empêche donc une réponse unique.\"\n}"
+  },
+  "f8451df8a2453ebdab793ff5cfa1d2ee1bd90b68a2cd39a24202b6c035ce2277": {
+    "case": "lsu1",
+    "status": "response",
+    "text": "{\"values\":[\"1\",\"22334411\",\"00001000\",\"1\",\"1\"],\"alternative\":[],\"lines\":[\"L:132\",\"L:175\",\"O:102\",\"O:103\",\"O:106\",\"L:415\"],\"why\":\"L’accès est dans sa seconde partie désalignée : le masque vaut 1, la donnée est tournée d’un octet et l’adresse de bus est alignée à 00001000. Avec cnt_q=0, la transaction est valide ; l’interface transmet directement ses signaux. La requête annonce une demande, tandis que le transfert est accepté lorsque requête et grant sont tous deux actifs. count_up indique cette acceptation, pas la réception d’une réponse.\"}"
+  },
+  "fe7370447167b43b0f173b2c110c38ab909e00bd79bf7db3e2669cfa1352efb5": {
+    "case": "core/cva6.sv",
+    "status": "response",
+    "text": "{\n  \"values\": [\n    \"cvxif_resp_i.compressed_ready\",\n    \"cvxif_resp_i.compressed_resp\",\n    \"cvxif_resp_i.issue_ready\",\n    \"cvxif_resp_i.issue_resp\",\n    \"cvxif_resp_i.register_ready\",\n    \"cvxif_resp_i.result_valid\",\n    \"cvxif_resp_i.result\"\n  ],\n  \"alternative\": [],\n  \"lines\": [\"833\", \"834\", \"835\", \"836\", \"837\", \"838\", \"839\"],\n  \"why\": \"Chaque sortie reçoit directement le champ correspondant, sans condition ni écriture ultérieure dans ce processus. Cette réponse suppose le bloc élaboré ; elle ne décrit pas les autres branches de génération.\"\n}"
+  }
+}
