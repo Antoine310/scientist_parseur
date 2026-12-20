@@ -261,3 +261,14 @@ sans perte. Compter les messages, les tokens des enveloppes et le coût
 total. Refuser toute conclusion sur une page incomplète. Aucun tronquage,
 aucun classement selon le contenu d’une réponse attendue. Le coût des
 messages ne constitue pas un résultat de modèle.
+
+### C · Lecteur et ordre des fragments
+
+[Le second lecteur](../scripts/h27_lexical_reader.py) dépend de la
+bibliothèque standard. Seules les listes de mots des opérandes, actions,
+en-têtes et étiquettes sont éligibles. Les listes vides, tokens vides
+ou contenant un blanc restent littéraux. Pour un transport fragmenté,
+l’ordre, la position de départ, la taille complète, le dernier fragment
+et l’empreinte externe sont contrôlés avant restitution. Ces fragments
+doivent être réassemblés chez le client. Ils ne sont pas interprétables
+comme des réponses autonomes.

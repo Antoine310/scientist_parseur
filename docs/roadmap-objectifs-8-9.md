@@ -305,6 +305,8 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 
 **[H27 · Contrat de lecture des listes](h27-factorisation.md).** Base #578 6f7d7e1. Conserver les 90 et 77 alternatives des grandes listes CSR. Protocole Q à frontières réversibles et accès borné sans suppression.
 
+**[H27 · Lecteur des listes et des fragments](h27-factorisation.md).** Contrat 7dd5e28. Contrôle indépendant des frontières entre tokens, des octets et de la fin de message. Le consommateur doit réassembler avant lecture.
+
 **[H26 · Contrat des règles locales](h26-regles.md).** Départ #573 certifiée 720f0fe. Reprendre les 137 premiers refus H20 en distinguant le site, le nouveau candidat, la qualification binaire et le lien au front. Conserver les références H20 et les 405 refus historiques H21.
 
 **[H26 · Attentes des premiers obstacles](h26-regles.md).** Contrat cbde0e2. Témoin manuel H21 et sources par position sur 20 sites de processus. Attentes pour les 66 indices, 42 littéraux et 24 paramètres. Vérifier ensuite les événements du compilateur avant toute extension.
