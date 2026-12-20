@@ -305,6 +305,8 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 
 **[H25 · Contrat du contexte de contrôle](h25-livraison.md).** Après #572 b20ade4, sous réserve de CI. Tester la recherche par instance, la lecture complète par écriture et le retour aux lignes effectivement citées. Rendre les refus antérieurs indissociables de la consultation.
 
+**[H25 · Témoin des écritures](h25-livraison.md).** Contrat ecf64bb. Les 8 020 écritures renvoient à 6 456 lignes distinctes. Conserver les premiers motifs de refus H21 de 405 processus. Le parcours du client reste à vérifier.
+
 **[H24 · Contrat de lecture autonome](h24-autonomie.md).** Départ #567 a0ea87b certifiée. Séparer lecture sans RTL et relecture explicite. Figer les réponses par clé avant le lecteur. Aucun lancement LLM.
 
 **[H24 · Références physiques](h24-autonomie.md).** Contrat 4db14fc. Les clés et champs des 521 820 tokens ont été vérifiés contre les empreintes des archives. Tester les deux modes autonomes avant de mesurer le recours au RTL.

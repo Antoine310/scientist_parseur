@@ -225,3 +225,17 @@ adresses autonomes et le retour au texte séparément. La cible de ce test
 est la transmission d’un contexte syntaxique. Une condition n’établit
 ni sa satisfaction ni un ordre de priorité effectif. Conserver les refus
 historiques même lorsque la syntaxe est entièrement disponible.
+
+### Témoin C avant livraison
+
+Sur le contrat ecf64bb, le témoin natif confirme 2 328 et 5 692 écritures.
+Les clés des lignes attendues sont au nombre de 2 328 et 4 128. Un
+opérateur peut être rencontré dans plusieurs instances. Le compilateur
+historique de H21 refuse 48 et 357 processus auxquels sont rattachées
+2 258 et 5 671 écritures. Il s’agit du statut du processus entier au
+moment de H21. Aucune conclusion sur la faisabilité de chaque écriture
+prise isolément ou sur les règles futures. Les empreintes incluent les
+résultats du retour au texte attendus, indépendamment du lecteur H23.
+
+- `dcd08dbefc0f86cbf02b3a8762b50cea7c26319ffd77ad10573283cc6fcb776a`
+- `381f455e813ffc8235f200340beb29c9813dd155a7a5809a4837ed6a57c25bdc`
