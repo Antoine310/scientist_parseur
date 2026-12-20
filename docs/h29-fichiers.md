@@ -53,3 +53,25 @@ dont raisonnement, coût total et latence. Conserver les résultats négatifs
 et distinguer les dépenses de construction et d’inférence. Aucun gain
 présumé. Les questions connues et les témoins au plafond de H28a limitent
 la portée de ce diagnostic.
+
+## Référence avant construction de I
+
+[Contrôle indépendant](../scripts/h29_reference.py) après 83a6813. Les 17
+messages A sont identiques aux références de H28. Les 16 sources distinctes
+comprennent huit circuits, trois fichiers locaux et cinq fichiers des
+chaînes. Référence physique par remontée depuis les affectations avec
+slang 12.1.0, à partir des intervalles du catalogue H27, des circuits et
+d’un bloc complémentaire de ex_stage.sv aux lignes 332–338. Ce bloc sous
+`CVA6Cfg.SuperscalarEn` ne possède pas de correspondant dans le catalogue
+élaboré considéré. L'index de I devra le retrouver sans ces intervalles.
+
+La première remontée limitée aux affectations simples a manqué les deux
+`&=` aux lignes 1465 et 1466 de cva6.sv. L’écart a été détecté par H27.
+La référence corrigée inclut les expressions d’affectation composées.
+Au total 42 blocs et 179 écritures physiques attendus, dont 16 blocs
+et 30 écritures sur les petits circuits. Pour les deux CPU, 25 des 26
+blocs correspondent à 77 occurrences et 387 écritures après élaboration.
+Les 30 refus H26 de cet échantillon sont conservés. Comparer les cibles,
+opérateurs, expressions, coordonnées, ancêtres, clauses et étiquettes.
+Le frontal est partagé, les parcours sont distincts. Empreinte de la
+référence `b6c10c68498cc614b06b2481f05aa0cc13fa8991bdffd8ba9ec6da5edf719057`.

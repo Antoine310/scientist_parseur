@@ -1,5 +1,9 @@
 # RTLPrep — Point de reprise
 
+## H29 · Référence
+
+[Comparaison à fichiers entiers](h29-fichiers.md). Contrat 83a6813. 17 témoins A reproduits. La remontée inclut désormais les deux affectations composées détectées par H27. Référence physique de 42 blocs et 179 écritures, 9 tests locaux réussis. Construction des messages I puis vérification autonome à faire.
+
 ## H29 · Contrat
 
 [Comparaison à fichiers entiers](h29-fichiers.md). Depuis #582 certifiée 211f071, CI 50616388567 à 50/50 et 38 archives contrôlées. Branche rtlprep/h29-fichiers. Reprendre les 17 questions publiques à fichiers entiers avec témoin de numérotation. Vérifications et devis à faire, aucun nouvel appel.

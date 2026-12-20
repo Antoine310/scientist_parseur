@@ -713,3 +713,5 @@ et la comparaison intermodèles avant une conclusion doctorale.
 H13 #537–540. [Résultats et limites](h13-cva6.md). Q4 et Q8, cinq succès communs A, B, D. Gain de coût D/B limité. Prochaine expérience, découverte du périmètre et notation indépendante des explications.
 
 **[H29 · Contrat](h29-fichiers.md).** Depuis #582 certifiée 211f071, CI 50616388567 à 50/50 et 38 archives contrôlées. Branche rtlprep/h29-fichiers. Reprendre les 17 questions publiques à fichiers entiers avec témoin de numérotation. Vérifications et devis à faire, aucun nouvel appel.
+
+**[H29 · Référence](h29-fichiers.md).** Contrat 83a6813. 17 témoins A reproduits. La remontée inclut désormais les deux affectations composées détectées par H27. Référence physique de 42 blocs et 179 écritures, 9 tests locaux réussis. Construction des messages I puis vérification autonome à faire.
