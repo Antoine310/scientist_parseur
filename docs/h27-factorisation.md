@@ -166,3 +166,75 @@ les actions et vérifie le SHA-256 du résultat. La table est locale à la
 sélection. Chaque entrée regroupe position, en-tête et étiquettes. Le
 rôle reste au point d’emploi. Les références commencent à zéro dans
 l’ordre de première apparition, sans trou ni entrée inutilisée.
+
+### B · Résultats et coût d’accès
+
+Le [sélecteur de processus](../rtlprep/control_sharing.py) se construit
+sur le catalogue vérifié. Il renvoie le contexte du bloc ou d’une seule
+clé avec ses actions, son statut et le nombre total d’écritures. Une
+limite en octets trop basse provoque un refus explicite. Le rôle d’une
+garde reste local à l’emploi, y compris si deux branches partagent un
+en-tête. Le contenu ne suffit pas à décider de leur exécution.
+
+Le [banc](../scripts/h27_contexts.py) vérifie G et P contre D sur les
+428 processus puis sur les 8 020 demandes isolées, soit 16 896
+restitutions exactes. L’identité de configuration, le fichier, les
+coordonnées du bloc et les statuts font partie du coût. A et B reprennent
+cet en-tête puis du RTL numéroté. Pour les demandes isolées seules les
+trois vues d’écritures sont comparées. Aucune question en langage naturel
+ni enveloppe API dans ces totaux.
+
+| Demandes | A | B | D | G | P |
+|---|---:|---:|---:|---:|---:|
+| 66 blocs CV32E40P | 964 946 | 90 988 | 1 088 375 | 1 086 139 | 152 863 |
+| 362 blocs CVA6 | 2 454 190 | 284 246 | 3 553 088 | 2 885 509 | 443 122 |
+| 2 328 clés CV32E40P | — | — | 1 457 889 | 1 459 028 | 1 502 920 |
+| 5 692 clés CVA6 | — | — | 4 446 435 | 4 451 185 | 4 202 376 |
+
+P économise 87,16 % des tokens de D et 84,99 % de G sur le total des
+blocs. Les gros décodeurs pèsent fortement. P est moins cher que B dans
+**7 blocs sur 428** et coûte 58,83 % de plus au total. Sur les clés
+isolées, P gagne contre D dans seulement 419 cas, tous sur CVA6, pour
+une économie totale de 3,37 %. Les 7 601 autres coûtent davantage.
+Aucune égalité dans ces comparaisons. Les compteurs en octets et les
+coûts par clé restent dans le rapport.
+
+| Préparation et accès, ms cumulées | CV32E40P | CVA6 |
+|---|---:|---:|
+| Référence et vérifications | 1 761,54 | 10 238,42 |
+| Construction des index | 12,99 | 89,96 |
+| Lecture P par bloc | 68,75 | 142,63 |
+| Restitution vérifiée par bloc | 70,82 | 213,68 |
+| Lecture P par clé | 150,89 | 380,43 |
+| Restitution vérifiée par clé | 302,29 | 761,36 |
+
+Un passage local en mémoire, hors tokenisation pour ces temps. Les
+mesures incluent le coût de sérialisation des lectures. Le lecteur a
+ensuite été durci sur une action mal formée. 144 tests ciblés réussis.
+Rejouer les mesures déterministes sur le head final.
+
+**Besoin constaté.** P dépasse 4 096 tokens sur 14 blocs et sur 174 clés
+isolées. Toutes ces clés proviennent de deux processus de csr_regfile.sv,
+173 à la ligne 412 et une à la ligne 1011. Les listes case sont encore
+explicites. Tester une écriture réversible plus proche du texte, sans
+éliminer les alternatives non choisies. Garder P et B comme témoins.
+
+### Reproduire B
+
+Mettre dans VUES les reçus 562, 564, 565 et 576 de la même configuration
+sous les noms N.json. Le fichier cible doit être neuf. Les fichiers
+.catalogue et .times sont produits à côté, sans être commis.
+
+```sh
+python -m scripts.h27_reference RAPPORTS RACINE DESIGN VUES
+python -m scripts.h27_contexts RAPPORTS RACINE DESIGN VUES ARCHIVE_CL100K SORTIE.json
+python -m pytest -q tests/test_h25* tests/test_h26* tests/test_h27*
+```
+
+Recevoir un bloc ou un slot en Python avec
+`open_process(octets_catalogue, empreinte, instance, processus).read(slot)`.
+Omettre le slot pour le bloc. Empreintes du relevé de coûts par clé,
+CV32E40P puis CVA6.
+
+- `10e554b63ae1ce98dcafbf5c5dc67835fdca4fb9cfad29270ddff6cdfee5357c`
+- `d021787c93d27a0ad79b41a0199724afffad6248943c14baca30e8514b44f011`

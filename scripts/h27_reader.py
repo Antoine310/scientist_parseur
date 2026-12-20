@@ -30,7 +30,7 @@ def restore(raw: bytes, reference: str) -> bytes:
 
     def unroll(item):
         nonlocal budget
-        check(type(item) is list and type(item[-1]) is list)
+        check(type(item) is list and item and type(item[-1]) is list)
         if not table:
             return item
         trail = []
@@ -49,6 +49,7 @@ def restore(raw: bytes, reference: str) -> bytes:
         check(type(r) is list and len(r) == 6 and type(r[0]) is int and r[0] >= 0
               and (not rows or r[0] > rows[-1][0]))
         rows.append(unroll(r))
+    check(type(obj["actions"]) is list and all(type(a) is list and len(a) == 4 for a in obj["actions"]))
     actions = [unroll(a) for a in obj["actions"]]
     check(len(used) == len(guards) and len(rows)*len(canonical(actions)) <= 16*1024**2)
     result = canonical(dict(meta=obj["meta"], columns=obj["columns"]+" actions", action=obj["action"],
