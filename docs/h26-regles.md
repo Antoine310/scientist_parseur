@@ -256,3 +256,25 @@ d’état avec les extraits épinglés, plus une simulation sur le module
 original incluant collisions, masques, maintien et reset. Tester des
 mutations distinguant valeur antérieure, choix d’adresse et délai.
 Ne pas extrapoler à d’autres latences, aux accès multiports ou au CPU.
+
+### C · Témoin indépendant de la mémoire
+
+Après le contrat 6e647d3, [l’oracle par octet](../scripts/h26_memory_reference.py)
+fixe les positions, paramètres et attentes avant extension du compilateur.
+Le registre de données correspond à la **ligne 140** (boucle ligne 139).
+Sur le fichier complet épinglé
+`32e9cb89cf89902e9fa566a66f931f6fe00a616cd426ba440b1e634d0caeb607`,
+Verilator 5.040 refuse d’abord trois avertissements. Le banc conserve les
+diagnostics et impose ensuite exactement leur liste, position et texte.
+Les lignes 93 et 96 concernent la largeur du mode de simulation et une
+troncature dans l’initialisation aléatoire non utilisée. Ligne 118,
+la comparaison non signée est constante pour la boucle vide.
+
+Le banc local de 1 031 cycles compare l’adresse retenue, la sortie et
+le mot à l’adresse d’entrée avant et après le front. Respectivement
+2 060, 2 055 et 1 802 comparaisons réussies, 2, 7 et 260 observations
+initiales exclues car inconnues. Les 256 adresses et 256 masques ont
+été visités, sans produit cartésien exhaustif. Les 255 collisions avec
+masque non nul distinguent lecture ancienne et écriture immédiate.
+Le reset observé entre fronts remet l’adresse à zéro sans effacer la
+donnée connue. Il s’agit d’une simulation de composant.
