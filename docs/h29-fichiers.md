@@ -136,3 +136,57 @@ pour Terra Medium. Avec toutes les sorties à 2 048 tokens, 1,075848 USD
 sur les mêmes entrées estimées. Hors taxes, change, construction et
 vérification locale. Le plafond éventuel doit être vérifié sur les entrées
 du fournisseur avant la première génération.
+
+### Sensibilité aux numéros et simulation des textes restitués
+
+Mesure supplémentaire décidée après le bilan local. Sur deux passages, en
+gardant les questions et les noms de fichier de A mais en supprimant ses
+préfixes de ligne, 4 518, 67 426, 49 990 et 34 572 entrées dans le même
+ordre. Ce total de 156 506 donne un surcoût de 19,12 % pour I. La consigne
+demande toujours de citer les lignes. Cette mesure change l’accès aux
+coordonnées et reste hors grille. Elle ne modifie aucun texte prévu.
+
+[Vérification dynamique](../scripts/h29_simulate.py) sur les octets décodés
+de I, authentifiés avant compilation. Icarus 14.0, révision 0b15315c1,
+retrouve les sorties y de H20 et les huit pilotes monitor pour les 2 048
+entrées binaires. L’oracle supplémentaire calcule monitor à partir de la
+parité des quatre bits de d et de la conjonction de a et b. Les observations
+et diagnostics de Verilator 5.040 concordent avec H28 pour les quatre couples
+de désalignement et d’acquittement du LSU et les quatre masques SRAM.
+Conserver le CASEINCOMPLETE du LSU et les trois avertissements SRAM.
+Ces exécutions portent sur le RTL restitué, pas sur une interprétation
+exécutable de l’index. Pas de nouvelle preuve SAT ni d’exécution du CPU
+entier. Empreinte de sim.json
+`c1b96bf0a91432d75939e0aebd2f639b24dc55b3c4632a03aa40753e35f11f34`.
+
+### Reproduire sans envoi
+
+Utiliser les sources épinglées de H28, l’archive de rangs de H27,
+le répertoire de catalogues de #578 et celui de #580. Le lecteur de
+plan fonctionne aussi sans ces sources ni les outils EDA. Les fichiers
+de messages ne doivent pas être versionnés. Le plan ne contient ni
+corrigé ni texte RTL. Seul A puis I ou I puis A suivant la rotation font
+partie de la grille. Vérifier le manifeste avant toute autre utilisation.
+
+```sh
+python -m scripts.h29_plan
+python -m scripts.h29_prepare CV32 CVA6 ARCHIVE_CL100K PARTAGE H28 H29
+cmp benchmarks/h29/plan.json H29/manifest.json
+python -m scripts.h29_simulate H28 H29 H29/sim.json
+python -m pytest -q tests/test_h29*
+```
+
+Les temps de construction et de lecture sont séparés dans times.json
+et exclus des empreintes. L’estimation de consommation ne remplace ni
+une vérification du tarif au lancement ni un budget supplémentaire.
+Conserver le plafond antérieur clos et la réserve intégralement scellée.
+
+## État de validation hors ligne
+
+Le test négatif ajouté pour monitor a d’abord échoué en appelant la clé
+H20 avec le nom du cas au lieu de sa famille (535 réussites et un échec).
+Correction du seul appel de test, sans changer l’oracle. Puis 536 tests
+ciblés réussis et 5 451 réussites sur la suite locale complète avec
+les deux corpus. Les trois préparations successives donnent les mêmes
+messages et le même plan. Aucun appel de modèle, aucun débit nouveau.
+[CI et vérification des archives de la PR](https://github.com/Antoine310/scientist_parseur/pull/583).

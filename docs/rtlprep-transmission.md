@@ -1,5 +1,9 @@
 # RTLPrep — Point de reprise
 
+## H29 · Validation locale
+
+[Comparaison à fichiers entiers](h29-fichiers.md). Branche rtlprep/h29-fichiers sur #582, contrat 83a6813, référence 71bfd22, messages 2327d40. Coût avec numéros de A −3,45 % en entrée, sans numéros +19,12 % selon la sonde hors grille. Simulations sur les textes restitués, 536 tests ciblés et 5 451 locaux réussis après correction du test monitor. [#583](https://github.com/Antoine310/scientist_parseur/pull/583) en attente du certificat opérationnel. Vérifier autorisation propre, tarif et provision avant tout appel. La grille de H28a est close.
+
 ## H29 · Fichiers et devis
 
 [Comparaison à fichiers entiers](h29-fichiers.md). Référence 71bfd22. 16 fichiers restitués, 42 blocs et 179 écritures rapprochés. Deux divergences de découpage casez maintenues. 534 tests ciblés réussis. Plan d7a799fd pour 68 positions, 0,488648 USD en projection. Aucune inférence. Contrôler les simulations des textes restitués, les coûts et la CI.

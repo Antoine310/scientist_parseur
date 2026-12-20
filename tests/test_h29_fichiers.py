@@ -126,3 +126,16 @@ def test_frozen_plan_and_estimate():
     changed["cases"]["mux1"]["arms"]["A"]["sha256"] = "0"*64
     with pytest.raises(ValueError):
         forecast(changed)
+
+
+def test_unnumbered_preserves_nested_tags_and_blank_lines():
+    from scripts.h29_prepare import unnumbered
+
+    class Counting:
+        def encode_ordinary(self, text):
+            assert text == "prompt\n\n\nS first.sv\na\n\n\nT last.sv\nb\n"
+            return [1, 2]
+
+    files = {"lsu": {"S": ("first.sv", b"a\n\n"), "T": ("last.sv", b"b\n")}}
+    assert unnumbered(Counting(), files, {"lsu0": ("cpu", b"prompt\n\n", b"")}) == {
+        "two_passes": {"cpu": 4}, "scheduled": False, "tokens": 4}

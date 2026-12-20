@@ -33,6 +33,19 @@ def forecast(m: dict) -> dict:
                 input_ceiling=RATE.input_cap, exact_provider_counts=False)
 
 
+def unnumbered(enc, packages: dict, cases: dict) -> dict:
+    """Post hoc volume diagnostic only. This changes access to source line citations."""
+    totals = Counter()
+    for name, (panel, prefix, _) in cases.items():
+        parts = [prefix]
+        for tag, (file, raw) in packages[group(name)].items():
+            if tag:
+                parts.append(f"\n{tag} {file}\n".encode())
+            parts.append(raw)
+        totals[panel] += 2*len(enc.encode_ordinary(b"".join(parts).decode()))
+    return dict(two_passes=totals, scheduled=False, tokens=sum(totals.values()))
+
+
 def build(enc, packages: dict, cases: dict, witness: dict, dest: Path) -> tuple[dict, dict]:
     dest.mkdir()
     views, changes, times, files = {}, {}, {}, {}
@@ -86,6 +99,7 @@ def run(cv32: Path, cva6: Path, ranks: Path, h27: Path, h28: Path, out: Path) ->
     require(len(slots(checked, pin)) == 68, "trial identity")
     quote = forecast(checked)
     (out/"estimate.json").write_bytes(encode(quote))
+    (out/"unnumbered.json").write_bytes(encode(unnumbered(enc, packages, cases)))
     (out/"times.json").write_bytes(encode(dict(context_ns=times, audit_ns=audit_ns)))
     print(pin, checked["per_pass"], quote, flush=True)
     return pin

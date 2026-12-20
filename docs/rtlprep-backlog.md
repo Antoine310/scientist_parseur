@@ -2,7 +2,8 @@
 
 ## H29–H31 · Comparabilité
 
-- [ ] [H29](h29-fichiers.md). Distinguer fidélité du fichier livré, index de relations, numérotation et qualité des réponses. Tester le pilote monitor hors de l’ancien extrait et les chemins sans instance correspondante. Conserver l’effet plafond H28a.
+- [x] [H29 · Préparation](h29-fichiers.md). 51 messages vérifiés, 68 positions A et I, témoin N hors grille, fidélité des octets et chemins contrôlés. Le coût augmente face aux textes sans numéros. Pas de résultat de modèle.
+- [ ] [H29 · Mesure](h29-fichiers.md). Sur budget distinct, mesurer valeurs, lignes, qualité des explications et coût complet. Étudier les réponses sur monitor et les chemins sans instance correspondante. Conserver l’effet plafond H28a.
 - [ ] H30 et H31. Qualifier la découverte et les consultations successives sans oracle de sélection. Conserver les dettes O8, O9, de la réserve et des axes A–K.
 
 ## H21–H28 · Conservation
