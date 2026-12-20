@@ -99,6 +99,10 @@ nécessaires pour la reconstruction intégrale des octets dans ce protocole.
 
 [Mesures et protocole](h27-factorisation.md). Code dc367f6. Les 8 020 clés isolées tiennent dans 4 096 tokens. Douze blocs entiers exigent encore une suite. Q coûte 40,65 % de plus que le RTL ciblé sur les blocs. 5 362 tests locaux réussis. H28 à préparer sans inférence.
 
+## H28 · Contrat de préparation
+
+[Mesures et protocole](h28-preparation.md). Base #579 9a66ba5. Distinguer onze diagnostics locaux, six requêtes intermodules sur deux cœurs et la réserve indépendante intacte. Aucune inférence autorisée par cette préparation.
+
 ## H26 · Contrat des règles locales
 
 [Mesures et protocole](h26-regles.md). Départ #573 certifiée 720f0fe. Reprendre les 137 premiers refus H20 en distinguant le site, le nouveau candidat, la qualification binaire et le lien au front. Conserver les références H20 et les 405 refus historiques H21.

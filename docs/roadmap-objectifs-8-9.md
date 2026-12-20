@@ -24,7 +24,7 @@ historiques. Les intensités proposées concernent le travail Codex.
 | [H25](h25-livraison.md) | Vérifier les informations effectivement remises à l'agent, y compris via MCP. Contrôler pagination, troncature, recherche, contexte requis et fidélité jusqu'au message. | Élevé |
 | [H26](h26-regles.md) | Poursuivre les règles H, les priorités et les dépendances temporelles. Reprendre les 71 premiers refus de conditionnelle et les 66 de domaine d'indice de H20. Maintenir les preuves locales séparées. | Maximum |
 | [H27](h27-factorisation.md) | Factoriser conditions et citations à contenu constant. Mesurer réversibilité, temps, construction, accès, tokens et contre-performances face au RTL ciblé. | Élevé |
-| H28 | Reprendre les benchmarks LLM avec mêmes prémisses, contrôles brut et ciblé, réserve indépendante et budget autorisé. Conserver les gains nuls ou négatifs. Réexaminer O9 selon les résultats. | Élevé |
+| [H28](h28-preparation.md) | Reprendre les benchmarks LLM avec mêmes prémisses, contrôles brut et ciblé, réserve indépendante et budget autorisé. Conserver les gains nuls ou négatifs. Réexaminer O9 selon les résultats. | Élevé |
 
 **Seuil de publication.** Déclarer avant mesure les configurations,
 champs attendus, exclusions et modes d'accès. Exiger une vérification
@@ -310,6 +310,8 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 **[H27 · Sélecteur et restitution](h27-factorisation.md).** Lecteur d2aaba8. Les deux exemples de sélection et les contrôles de corruption sont exécutés. 161 tests ciblés réussis. Une clé de processus erronée provoque un refus. Les coûts de transport sont séparés du contenu.
 
 **[H27 · Bilan de la factorisation](h27-factorisation.md).** Code dc367f6. Les 8 020 clés isolées tiennent dans 4 096 tokens. Douze blocs entiers exigent encore une suite. Q coûte 40,65 % de plus que le RTL ciblé sur les blocs. 5 362 tests locaux réussis. H28 à préparer sans inférence.
+
+**[H28 · Contrat de préparation](h28-preparation.md).** Base #579 9a66ba5. Distinguer onze diagnostics locaux, six requêtes intermodules sur deux cœurs et la réserve indépendante intacte. Aucune inférence autorisée par cette préparation.
 
 **[H26 · Contrat des règles locales](h26-regles.md).** Départ #573 certifiée 720f0fe. Reprendre les 137 premiers refus H20 en distinguant le site, le nouveau candidat, la qualification binaire et le lien au front. Conserver les références H20 et les 405 refus historiques H21.
 
