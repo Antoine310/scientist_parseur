@@ -1,0 +1,575 @@
+{
+ "prefix": "Raisonne sur le comportement exact du module en logique binaire, sans outil. Les stimuli sont imposés, même hors protocole et pendant les blocages. Les masques ont le bit 0 à droite. Lis les expressions non signées sauf $signed, qui demande la valeur signée en complément à deux. Booléens 0 ou 1. Donne uniquement un tableau JSON plat d’entiers décimaux sans explication.\n\nDOCUMENT DU MODULE\n",
+ "cases": [
+  {
+   "id": "RL4",
+   "module": "axis_rate_limit",
+   "question": "Quelle pause suit la fin de trame en mode par trame ?\naxis_rate_limit. Paramètres par défaut. FORMAL non défini. Entrées non listées à zéro à chaque ligne, sauf reset inactif. Départ de simulation distinct pour chaque question. Horloge clk. Avant la ligne 1, un front montant avec rst=1 et les autres entrées à zéro, puis désactivation du reset. Chaque ligne dure un cycle, entrées stables. Observer juste AVANT le front montant, après stabilisation. La ligne suivante vient après le front descendant.\nColonnes d’entrée en décimal, littéraux SystemVerilog ou symboles du module. Le préfixe N* donne N exemplaires de la ligne au total. Chaque répétition compte pour une ligne.\nrate_num  rate_denom  rate_by_frame  s_axis_tvalid  s_axis_tlast  m_axis_tready\n3* 1  3  1  1  0  1\n1  3  1  1  1  1\n8* 1  3  1  1  0  1\nTotal de 12 ligne(s). Expressions à observer même hors validité\ns_axis_tready  m_axis_tvalid\nRends les expressions uniquement aux lignes 3, 4, 5, 9, 10, 11, 12 dans cet ordre, puis dans l’ordre des expressions. Numérotation à partir de 1.",
+   "formats": [
+    [
+     "rtl",
+     2926
+    ],
+    [
+     "vue",
+     728
+    ],
+    [
+     "vue_plus",
+     2179
+    ]
+   ]
+  },
+  {
+   "id": "ME6",
+   "module": "serv_mem_if",
+   "question": "Compter les extensions à 15 et les activations des voies extrêmes\nserv_mem_if. Paramètres par défaut sauf W=4. FORMAL non défini. Entrées non listées à zéro à chaque ligne, sauf reset inactif. Départ de simulation distinct pour chaque question. Horloge i_clk. Aucun front préalable. Ne présume aucune valeur des registres non initialisés. Chaque ligne dure un cycle, entrées stables. Observer juste AVANT le front montant, après stabilisation. La ligne suivante vient après le front descendant.\nColonnes d’entrée en décimal, littéraux SystemVerilog ou symboles du module. Le préfixe N* donne N exemplaires de la ligne au total. Chaque répétition compte pour une ligne.\ni_lsb  i_bytecnt  i_word  i_half  i_signed  i_mdu_op  i_bufreg2_q\n0  0  0  0  0  0  8\n1  1  0  0  1  0  6\n3  2  0  1  1  0  3\n2  2  0  1  0  1  7\n0  3  0  1  1  0  14\n1  1  1  0  0  0  9\n2  3  0  0  1  0  2\nTotal de 7 ligne(s). Expressions à observer même hors validité\n(o_rd==15)  o_wb_sel[0]  o_wb_sel[3]  o_misalign\nDonne la somme de chaque expression sur toutes les lignes, dans leur ordre de déclaration. Sommes entières sans troncature.",
+   "formats": [
+    [
+     "rtl",
+     1017
+    ],
+    [
+     "vue",
+     708
+    ],
+    [
+     "vue_plus",
+     1148
+    ]
+   ]
+  },
+  {
+   "id": "D6",
+   "module": "decoder",
+   "question": "Que reste-t-il du décodage lorsque faute de fetch et demande debug se rencontrent ?\ndecoder. Instance cv64a6_imafdc_sv39. XLEN=64, IS_XLEN64=1, RVS=RVU=RVF=RVD=RVA=ZKN=CvxifEn=DebugEn=TvalEn=SoftwareInterruptEn=1, RVH=RVZCMT=RVZCMP=EnableAccelerator=0, tous Sdtrig*=0. O désigne instruction_o, X désigne O.ex, flow désigne is_control_flow_instr_o. Le mot J est instruction_i, bit 0 à droite. Champs RISC-V usuels, rd [11:7], funct3 [14:12], rs1 [19:15], rs2 [24:20], immédiat I [31:20], opcode [6:0]. Opcodes en hexadécimal OpImm=13, Branch=63, System=73, Jalr=67, Jal=6f, Madd=43, Msub=47, Nmadd=4f, Nmsub=4b. Les codes fu sont NONE=0, ALU=3, CTRL_FLOW=4, CSR=6, CVXIF=9. Causes ILLEGAL_INSTR=2, BREAKPOINT=3, DEBUG_REQUEST=24. IRQ_M_TIMER=7, IRQ_M_EXT=11. INTERRUPTS reprend le numéro de chaque IRQ avec le bit 63 en plus. Le privilège initial est U (0). Opcodes hexadécimaux Load=03, Store=23, Auipc=17, Lui=37. Codes fu LOAD=1 et STORE=2. Le champ result fait 64 bits. Le registre x0 reste à zéro dans le processeur, mais ici on lit les ports tels quels. FORMAL non défini. Entrées non listées à zéro à chaque ligne, sauf reset inactif. Essais combinatoires indépendants après stabilisation, horloge éventuelle à zéro.\nColonnes d’entrée en décimal, littéraux SystemVerilog ou symboles du module. Le préfixe N* donne N exemplaires de la ligne au total. Chaque répétition compte pour une ligne.\ninstruction_i  ex_i.valid  ex_i.cause  ex_i.tval  debug_req_i  debug_mode_i\n32'h01238493  0  0  0  0  0\n32'h01238493  1  12  81  0  0\n32'h01238493  1  12  81  1  0\n32'h01238493  1  12  81  1  1\nTotal de 4 ligne(s). Expressions à observer même hors validité\ninstruction_o.rd  instruction_o.ex.valid  instruction_o.ex.cause  instruction_o.ex.tval\nRends les expressions à chaque ligne, dans l’ordre des lignes puis des expressions.",
+   "formats": [
+    [
+     "vue_plus",
+     16179
+    ],
+    [
+     "vue",
+     13012
+    ],
+    [
+     "rtl",
+     26258
+    ]
+   ]
+  },
+  {
+   "id": "ME1",
+   "module": "serv_mem_if",
+   "question": "Choisir les voies pour un octet puis un demi-mot\nserv_mem_if. Paramètres par défaut sauf W=4. FORMAL non défini. Entrées non listées à zéro à chaque ligne, sauf reset inactif. Départ de simulation distinct pour chaque question. Horloge i_clk. Aucun front préalable. Ne présume aucune valeur des registres non initialisés. Chaque ligne dure un cycle, entrées stables. Observer juste AVANT le front montant, après stabilisation. La ligne suivante vient après le front descendant.\nColonnes d’entrée en décimal, littéraux SystemVerilog ou symboles du module. Le préfixe N* donne N exemplaires de la ligne au total. Chaque répétition compte pour une ligne.\ni_lsb  i_bytecnt  i_word  i_half  i_signed  i_mdu_op  i_bufreg2_q\n3  0  0  0  0  0  9\n2  0  0  1  0  0  5\nTotal de 2 ligne(s). Expressions à observer même hors validité\no_wb_sel  o_misalign  o_rd\nRends les expressions à chaque ligne, dans l’ordre des lignes puis des expressions.",
+   "formats": [
+    [
+     "vue_plus",
+     1022
+    ],
+    [
+     "rtl",
+     891
+    ],
+    [
+     "vue",
+     582
+    ]
+   ]
+  },
+  {
+   "id": "PE6",
+   "module": "priority_encoder",
+   "question": "Compter sélections exactes et choix dans les trois bits bas, puis sommer les indices\npriority_encoder. Paramètres par défaut sauf WIDTH=11, LSB_HIGH_PRIORITY=1. FORMAL non défini. Entrées non listées à zéro à chaque ligne, sauf reset inactif. Essais combinatoires indépendants après stabilisation, horloge éventuelle à zéro.\nColonnes d’entrée en décimal, littéraux SystemVerilog ou symboles du module. Le préfixe N* donne N exemplaires de la ligne au total. Chaque répétition compte pour une ligne.\ninput_unencoded\n0\n1\n513\n129\n6\n64\n48\n32\n1024\n1920\n4\nTotal de 11 ligne(s). Expressions à observer même hors validité\n(output_valid&&output_unencoded==input_unencoded)  (output_valid&&output_encoded<3)  output_encoded\nDonne la somme de chaque expression sur toutes les lignes, dans leur ordre de déclaration. Sommes entières sans troncature.",
+   "formats": [
+    [
+     "vue_plus",
+     876
+    ],
+    [
+     "rtl",
+     1294
+    ],
+    [
+     "vue",
+     490
+    ]
+   ]
+  },
+  {
+   "id": "D1",
+   "module": "decoder",
+   "question": "Quels registres et quel déplacement fournit ce chargement ?\ndecoder. Instance cv64a6_imafdc_sv39. XLEN=64, IS_XLEN64=1, RVS=RVU=RVF=RVD=RVA=ZKN=CvxifEn=DebugEn=TvalEn=SoftwareInterruptEn=1, RVH=RVZCMT=RVZCMP=EnableAccelerator=0, tous Sdtrig*=0. O désigne instruction_o, X désigne O.ex, flow désigne is_control_flow_instr_o. Le mot J est instruction_i, bit 0 à droite. Champs RISC-V usuels, rd [11:7], funct3 [14:12], rs1 [19:15], rs2 [24:20], immédiat I [31:20], opcode [6:0]. Opcodes en hexadécimal OpImm=13, Branch=63, System=73, Jalr=67, Jal=6f, Madd=43, Msub=47, Nmadd=4f, Nmsub=4b. Les codes fu sont NONE=0, ALU=3, CTRL_FLOW=4, CSR=6, CVXIF=9. Causes ILLEGAL_INSTR=2, BREAKPOINT=3, DEBUG_REQUEST=24. IRQ_M_TIMER=7, IRQ_M_EXT=11. INTERRUPTS reprend le numéro de chaque IRQ avec le bit 63 en plus. Le privilège initial est U (0). Opcodes hexadécimaux Load=03, Store=23, Auipc=17, Lui=37. Codes fu LOAD=1 et STORE=2. Le champ result fait 64 bits. Le registre x0 reste à zéro dans le processeur, mais ici on lit les ports tels quels. FORMAL non défini. Entrées non listées à zéro à chaque ligne, sauf reset inactif. Essais combinatoires indépendants après stabilisation, horloge éventuelle à zéro.\nColonnes d’entrée en décimal, littéraux SystemVerilog ou symboles du module. Le préfixe N* donne N exemplaires de la ligne au total. Chaque répétition compte pour une ligne.\ninstruction_i\n32'hFDF73583\nTotal de 1 ligne(s). Expressions à observer même hors validité\ninstruction_o.fu  instruction_o.rs1  instruction_o.rd  $signed(instruction_o.result)  instruction_o.use_imm\nRends les expressions à chaque ligne, dans l’ordre des lignes puis des expressions.",
+   "formats": [
+    [
+     "vue_plus",
+     16079
+    ],
+    [
+     "vue",
+     12912
+    ],
+    [
+     "rtl",
+     26158
+    ]
+   ]
+  },
+  {
+   "id": "FQ6",
+   "module": "sfifo",
+   "question": "Compter les transferts apparents avec un reset synchrone en pleine activité\nsfifo. Paramètres par défaut sauf LGFLEN=2, OPT_WRITE_ON_FULL=1, OPT_READ_ON_EMPTY=1. FORMAL non défini. Entrées non listées à zéro à chaque ligne, sauf reset inactif. Départ de simulation distinct pour chaque question. Horloge i_clk. Avant la ligne 1, un front montant avec i_reset=1 et les autres entrées à zéro, puis désactivation du reset. Chaque ligne dure un cycle, entrées stables. Observer juste AVANT le front montant, après stabilisation. La ligne suivante vient après le front descendant.\nColonnes d’entrée en décimal, littéraux SystemVerilog ou symboles du module. Le préfixe N* donne N exemplaires de la ligne au total. Chaque répétition compte pour une ligne.\ni_wr  i_data  i_rd  i_reset\n1  5  0  0\n1  7  0  0\n1  9  0  0\n1  11  0  0\n1  13  0  0\n1  15  1  1\n0  0  1  0\n1  17  1  0\n1  19  0  0\n0  0  1  0\nTotal de 10 ligne(s). Expressions à observer même hors validité\n(i_wr&&!o_full)  (i_rd&&!o_empty)  o_empty  o_full  o_fill\nDonne la somme de chaque expression sur toutes les lignes, dans leur ordre de déclaration. Sommes entières sans troncature.",
+   "formats": [
+    [
+     "vue",
+     648
+    ],
+    [
+     "vue_plus",
+     1180
+    ],
+    [
+     "rtl",
+     3848
+    ]
+   ]
+  },
+  {
+   "id": "BC3",
+   "module": "axis_broadcast",
+   "question": "Repérer la donnée conservée lors d’un blocage partiel\naxis_broadcast. Paramètres par défaut sauf M_COUNT=3. FORMAL non défini. Entrées non listées à zéro à chaque ligne, sauf reset inactif. Départ de simulation distinct pour chaque question. Horloge clk. Avant la ligne 1, un front montant avec rst=1 et les autres entrées à zéro, puis désactivation du reset. Chaque ligne dure un cycle, entrées stables. Observer juste AVANT le front montant, après stabilisation. La ligne suivante vient après le front descendant.\nColonnes d’entrée en décimal, littéraux SystemVerilog ou symboles du module. Le préfixe N* donne N exemplaires de la ligne au total. Chaque répétition compte pour une ligne.\ns_axis_tvalid  s_axis_tdata  s_axis_tlast  m_axis_tready\n0  0  0  7\n1  7  0  7\n1  8  1  1\n0  0  0  2\n0  0  0  4\n0  0  0  7\nTotal de 6 ligne(s). Expressions à observer même hors validité\ns_axis_tready  m_axis_tvalid  m_axis_tdata[15:8]\nRends les expressions uniquement aux lignes 3, 4, 5, 6 dans cet ordre, puis dans l’ordre des expressions. Numérotation à partir de 1.",
+   "formats": [
+    [
+     "vue",
+     683
+    ],
+    [
+     "rtl",
+     2529
+    ],
+    [
+     "vue_plus",
+     1849
+    ]
+   ]
+  },
+  {
+   "id": "AX3",
+   "module": "axi_addr",
+   "question": "Que devient le numéro de page si l’addition déborde ?\naxi_addr. Paramètres par défaut sauf AW=16, DW=64. FORMAL non défini. Entrées non listées à zéro à chaque ligne, sauf reset inactif. Essais combinatoires indépendants après stabilisation, horloge éventuelle à zéro.\nColonnes d’entrée en décimal, littéraux SystemVerilog ou symboles du module. Le préfixe N* donne N exemplaires de la ligne au total. Chaque répétition compte pour une ligne.\ni_last_addr  i_size  i_burst  i_len\n8190  2  1  3\n8190  2  2  3\n65535  0  1  1\nTotal de 3 ligne(s). Expressions à observer même hors validité\no_next_addr\nRends les expressions à chaque ligne, dans l’ordre des lignes puis des expressions.",
+   "formats": [
+    [
+     "rtl",
+     2684
+    ],
+    [
+     "vue_plus",
+     1056
+    ],
+    [
+     "vue",
+     438
+    ]
+   ]
+  },
+  {
+   "id": "TS5",
+   "module": "ptp_ts_extract",
+   "question": "Une remise à zéro ouvre-t-elle une nouvelle fenêtre avant ou après le front ?\nptp_ts_extract. Paramètres par défaut sauf TS_WIDTH=8, TS_OFFSET=2, USER_WIDTH=12. FORMAL non défini. Entrées non listées à zéro à chaque ligne, sauf reset inactif. Départ de simulation distinct pour chaque question. Horloge clk. Avant la ligne 1, un front montant avec rst=1 et les autres entrées à zéro, puis désactivation du reset. Chaque ligne dure un cycle, entrées stables. Observer juste AVANT le front montant, après stabilisation. La ligne suivante vient après le front descendant.\nColonnes d’entrée en décimal, littéraux SystemVerilog ou symboles du module. Le préfixe N* donne N exemplaires de la ligne au total. Chaque répétition compte pour une ligne.\ns_axis_tvalid  s_axis_tlast  s_axis_tuser  rst\n1  0  513  0\n1  0  1027  1\n1  0  1034  0\n0  1  4094  1\n1  1  1021  1\n1  1  2051  0\nTotal de 6 ligne(s). Expressions à observer même hors validité\nm_axis_ts_valid  m_axis_ts\nLa première expression est un filtre. Donne le nombre de lignes où elle vaut 1, puis les valeurs des autres expressions uniquement sur ces lignes, dans l’ordre chronologique puis celui des expressions.",
+   "formats": [
+    [
+     "vue",
+     515
+    ],
+    [
+     "vue_plus",
+     767
+    ],
+    [
+     "rtl",
+     922
+    ]
+   ]
+  },
+  {
+   "id": "SK3",
+   "module": "skidbuffer",
+   "question": "Relire les données après fermeture puis réouverture de la sortie\nskidbuffer. Paramètres par défaut sauf OPT_LOWPOWER=1. FORMAL non défini. Entrées non listées à zéro à chaque ligne, sauf reset inactif. Départ de simulation distinct pour chaque question. Horloge i_clk. Avant la ligne 1, un front montant avec i_reset=1 et les autres entrées à zéro, puis désactivation du reset. Chaque ligne dure un cycle, entrées stables. Observer juste AVANT le front montant, après stabilisation. La ligne suivante vient après le front descendant.\nColonnes d’entrée en décimal, littéraux SystemVerilog ou symboles du module. Le préfixe N* donne N exemplaires de la ligne au total. Chaque répétition compte pour une ligne.\ni_valid  i_data  i_ready\n1  7  1\n1  9  0\n1  11  1\n1  11  1\n0  0  1\n0  0  0\nTotal de 6 ligne(s). Expressions à observer même hors validité\no_ready  o_valid  o_data\nRends les expressions uniquement aux lignes 3, 4, 5, 6 dans cet ordre, puis dans l’ordre des expressions. Numérotation à partir de 1.",
+   "formats": [
+    [
+     "vue_plus",
+     1052
+    ],
+    [
+     "rtl",
+     4055
+    ],
+    [
+     "vue",
+     540
+    ]
+   ]
+  },
+  {
+   "id": "FL6",
+   "module": "axis_frame_len",
+   "question": "Distinguer remise à zéro, fin bloquée et remise à zéro sur fin\naxis_frame_len. Paramètres par défaut sauf DATA_WIDTH=32, LEN_WIDTH=4. FORMAL non défini. Entrées non listées à zéro à chaque ligne, sauf reset inactif. Départ de simulation distinct pour chaque question. Horloge clk. Avant la ligne 1, un front montant avec rst=1 et les autres entrées à zéro, puis désactivation du reset. Chaque ligne dure un cycle, entrées stables. Observer juste APRÈS le front montant, après stabilisation. La ligne suivante vient après le front descendant.\nColonnes d’entrée en décimal, littéraux SystemVerilog ou symboles du module. Le préfixe N* donne N exemplaires de la ligne au total. Chaque répétition compte pour une ligne.\nmonitor_axis_tvalid  monitor_axis_tready  monitor_axis_tlast  monitor_axis_tkeep  rst\n1  1  0  15  0\n1  0  1  7  0\n1  1  1  7  1\n1  1  1  5  0\n1  0  1  3  0\n1  1  1  3  0\n1  1  0  1  0\n1  1  1  7  0\nTotal de 8 ligne(s). Expressions à observer même hors validité\nframe_len_valid  frame_len\nPour chaque expression, donne sa valeur à la première ligne, sa valeur à la dernière ligne et le nombre de changements entre lignes successives. Aplatis les triplets.",
+   "formats": [
+    [
+     "vue",
+     600
+    ],
+    [
+     "rtl",
+     1273
+    ],
+    [
+     "vue_plus",
+     1033
+    ]
+   ]
+  },
+  {
+   "id": "FL2",
+   "module": "axis_frame_len",
+   "question": "Quand un dernier transfert bloqué est-il compté ?\naxis_frame_len. Paramètres par défaut sauf DATA_WIDTH=32, LEN_WIDTH=4. FORMAL non défini. Entrées non listées à zéro à chaque ligne, sauf reset inactif. Départ de simulation distinct pour chaque question. Horloge clk. Avant la ligne 1, un front montant avec rst=1 et les autres entrées à zéro, puis désactivation du reset. Chaque ligne dure un cycle, entrées stables. Observer juste APRÈS le front montant, après stabilisation. La ligne suivante vient après le front descendant.\nColonnes d’entrée en décimal, littéraux SystemVerilog ou symboles du module. Le préfixe N* donne N exemplaires de la ligne au total. Chaque répétition compte pour une ligne.\nmonitor_axis_tvalid  monitor_axis_tready  monitor_axis_tlast  monitor_axis_tkeep\n1  1  0  7\n1  0  1  1\n1  1  1  1\nTotal de 3 ligne(s). Expressions à observer même hors validité\nframe_len_valid  frame_len\nRends les expressions à chaque ligne, dans l’ordre des lignes puis des expressions.",
+   "formats": [
+    [
+     "rtl",
+     1168
+    ],
+    [
+     "vue",
+     495
+    ],
+    [
+     "vue_plus",
+     928
+    ]
+   ]
+  },
+  {
+   "id": "SY6",
+   "module": "eth_phy_10g_rx_frame_sync",
+   "question": "Comment se répartissent les erreurs de part et d’autre de la frontière des 64 en-têtes ?\neth_phy_10g_rx_frame_sync. Paramètres par défaut sauf BITSLIP_HIGH_CYCLES=2, BITSLIP_LOW_CYCLES=3. FORMAL non défini. Entrées non listées à zéro à chaque ligne, sauf reset inactif. Départ de simulation distinct pour chaque question. Horloge clk. Avant la ligne 1, un front montant avec rst=1 et les autres entrées à zéro, puis désactivation du reset. Chaque ligne dure un cycle, entrées stables. Observer juste APRÈS le front montant, après stabilisation. La ligne suivante vient après le front descendant.\nColonnes d’entrée en décimal, littéraux SystemVerilog ou symboles du module. Le préfixe N* donne N exemplaires de la ligne au total. Chaque répétition compte pour une ligne.\nserdes_rx_hdr\n64* 2\n49* 1\n15* 0\n15* 3\n2\n0\n8* 1\nTotal de 153 ligne(s). Expressions à observer même hors validité\nserdes_rx_bitslip  rx_block_lock\nPour chaque expression binaire, dans l’ordre, donne le nombre de lignes vraies, le premier puis le dernier numéro de ligne où elle vaut 1. Indices à partir de 1. Si elle reste nulle, donne [0,0,0] pour cette expression. Aplatis tous les triplets.",
+   "formats": [
+    [
+     "vue",
+     623
+    ],
+    [
+     "vue_plus",
+     1463
+    ],
+    [
+     "rtl",
+     1617
+    ]
+   ]
+  },
+  {
+   "id": "C1",
+   "module": "commit_stage",
+   "question": "Le pas à pas empêche-t-il les deux retraits ?\ncommit_stage. Instance cv64a6_imafdc_sv39. XLEN=64, NrCommitPorts=2, RVA=FpPresent=RVS=TvalEn=1, RVH=RVZCMP=0, tous Sdtrig*=0, DCacheType=WT. Pour les opérations utilisées ici, is_amo est vrai uniquement pour AMO_ADDD, is_rd_fpr uniquement pour FADD, fd_changes_rd_state est faux pour FCVT_F2I et vrai pour FADD. I0 et I1 désignent commit_instr_i[0] et [1]. A, G, F désignent respectivement les masques commit_ack_o, we_gpr_o, we_fpr_o. X désigne exception_o. Un port acquitté est un bit de A à 1. On observe les signaux du module, même sans écriture architecturale effective. Les codes d’opération et d’unité à zéro représentent respectivement ADD et NONE. Pour les entrées ici, is_rd_fpr et fd_changes_rd_state n’interviennent que sur des FADD ou FCVT_F2I. FORMAL non défini. Entrées non listées à zéro à chaque ligne, sauf reset inactif. Essais combinatoires indépendants après stabilisation, horloge éventuelle à zéro.\nColonnes d’entrée en décimal, littéraux SystemVerilog ou symboles du module. Le préfixe N* donne N exemplaires de la ligne au total. Chaque répétition compte pour une ligne.\ncommit_instr_i[0].valid  commit_instr_i[0].fu  commit_instr_i[0].op  commit_instr_i[1].valid  commit_instr_i[1].fu  commit_instr_i[1].op  single_step_i\n1  ALU  ADD  1  LOAD  ADD  0\n1  ALU  ADD  1  LOAD  ADD  1\nTotal de 2 ligne(s). Expressions à observer même hors validité\ncommit_ack_o  we_gpr_o\nRends les expressions à chaque ligne, dans l’ordre des lignes puis des expressions.",
+   "formats": [
+    [
+     "rtl",
+     6178
+    ],
+    [
+     "vue",
+     2623
+    ],
+    [
+     "vue_plus",
+     4918
+    ]
+   ]
+  },
+  {
+   "id": "BU6",
+   "module": "serv_bufreg2",
+   "question": "Distinguer chargement prioritaire, compteur et décalage de la partie basse\nserv_bufreg2. Paramètres par défaut sauf W=4. FORMAL non défini. Entrées non listées à zéro à chaque ligne, sauf reset inactif. Départ de simulation distinct pour chaque question. Horloge i_clk. Aucun front préalable. Ne présume aucune valeur des registres non initialisés. Chaque ligne dure un cycle, entrées stables. Observer juste APRÈS le front montant, après stabilisation. La ligne suivante vient après le front descendant.\nColonnes d’entrée en décimal, littéraux SystemVerilog ou symboles du module. Le préfixe N* donne N exemplaires de la ligne au total. Chaque répétition compte pour une ligne.\ni_load  i_dat  i_shift_op  i_init  i_en  i_imm  i_lsb  i_bytecnt\n1  32'h10010203  1  0  1  6  1  0\n0  0  1  0  1  13  1  3\n1  32'h230A19BA  0  0  1  4  1  0\n0  0  0  0  1  12  2  2\n0  0  0  0  1  8  1  2\n0  0  1  0  1  0  3  0\nTotal de 6 ligne(s). Expressions à observer même hors validité\no_dat[31:24]  o_q  o_sh_done\nPour chaque expression, donne sa valeur à la première ligne, sa valeur à la dernière ligne et le nombre de changements entre lignes successives. Aplatis les triplets.",
+   "formats": [
+    [
+     "vue_plus",
+     1446
+    ],
+    [
+     "rtl",
+     1622
+    ],
+    [
+     "vue",
+     759
+    ]
+   ]
+  },
+  {
+   "id": "BE3",
+   "module": "eth_phy_10g_rx_ber_mon",
+   "question": "Suivre la disparition de l’alarme sur une fenêtre propre\neth_phy_10g_rx_ber_mon. Paramètres par défaut sauf COUNT_125US=19. FORMAL non défini. Entrées non listées à zéro à chaque ligne, sauf reset inactif. Départ de simulation distinct pour chaque question. Horloge clk. Avant la ligne 1, un front montant avec rst=1 et les autres entrées à zéro, puis désactivation du reset. Chaque ligne dure un cycle, entrées stables. Observer juste APRÈS le front montant, après stabilisation. La ligne suivante vient après le front descendant.\nColonnes d’entrée en décimal, littéraux SystemVerilog ou symboles du module. Le préfixe N* donne N exemplaires de la ligne au total. Chaque répétition compte pour une ligne.\nserdes_rx_hdr\n16* 3\n25* 2\nTotal de 41 ligne(s). Expressions à observer même hors validité\nrx_high_ber\nPour chaque expression binaire, dans l’ordre, donne le nombre de lignes vraies, le premier puis le dernier numéro de ligne où elle vaut 1. Indices à partir de 1. Si elle reste nulle, donne [0,0,0] pour cette expression. Aplatis tous les triplets.",
+   "formats": [
+    [
+     "rtl",
+     1251
+    ],
+    [
+     "vue",
+     525
+    ],
+    [
+     "vue_plus",
+     996
+    ]
+   ]
+  },
+  {
+   "id": "PC4",
+   "module": "serv_ctrl",
+   "question": "Reconstruire la cible d’un saut relatif qui franchit une page\nserv_ctrl. Paramètres par défaut sauf W=4, RESET_PC=4092. FORMAL non défini. Entrées non listées à zéro à chaque ligne, sauf reset inactif. Départ de simulation distinct pour chaque question. Horloge clk. Avant la ligne 1, un front montant avec i_rst=1 et les autres entrées à zéro, puis désactivation du reset. Chaque ligne dure un cycle, entrées stables. Observer juste APRÈS le front montant, après stabilisation. La ligne suivante vient après le front descendant.\nColonnes d’entrée en décimal, littéraux SystemVerilog ou symboles du module. Le préfixe N* donne N exemplaires de la ligne au total. Chaque répétition compte pour une ligne.\ni_pc_en  i_cnt0  i_jump  i_pc_rel  i_buf\n1  1  1  1  13\n7* 1  0  1  1  0\nTotal de 8 ligne(s). Expressions à observer même hors validité\no_ibus_adr\nRends les expressions uniquement aux lignes 1, 8 dans cet ordre, puis dans l’ordre des expressions. Numérotation à partir de 1.",
+   "formats": [
+    [
+     "rtl",
+     1621
+    ],
+    [
+     "vue_plus",
+     1418
+    ],
+    [
+     "vue",
+     642
+    ]
+   ]
+  },
+  {
+   "id": "B4",
+   "module": "branch_unit",
+   "question": "Identifier le type de transfert que conserve la résolution\nbranch_unit. CVA6. VLEN=XLEN=64, RVZCMT=RVH=0, RVC=TvalEn=1. op_is_branch est vrai uniquement pour EQ et NE parmi ces entrées. Codes cf et cf_type NoCF=0, Branch=1, Jump=2, JumpR=3, Return=4. INSTR_ADDR_MISALIGNED=0. FORMAL non défini. Entrées non listées à zéro à chaque ligne, sauf reset inactif. Essais combinatoires indépendants après stabilisation, horloge éventuelle à zéro.\nColonnes d’entrée en décimal, littéraux SystemVerilog ou symboles du module. Le préfixe N* donne N exemplaires de la ligne au total. Chaque répétition compte pour une ligne.\nfu_data_i.operation  pc_i  fu_data_i.operand_a  fu_data_i.imm  branch_valid_i  branch_comp_res_i  is_compressed_instr_i  branch_predict_i.valid  branch_predict_i.cf  branch_predict_i.predict_address\nJALR  62  99  -6  1  1  0  1  Return  93\nJALR  62  99  -6  1  1  0  1  Jump  93\nJALR  62  99  -6  1  1  0  1  Jump  92\nTotal de 3 ligne(s). Expressions à observer même hors validité\nresolved_branch_o.cf_type  resolved_branch_o.is_mispredict  resolved_branch_o.target_address\nRends les expressions à chaque ligne, dans l’ordre des lignes puis des expressions.",
+   "formats": [
+    [
+     "vue",
+     946
+    ],
+    [
+     "rtl",
+     2268
+    ],
+    [
+     "vue_plus",
+     1790
+    ]
+   ]
+  },
+  {
+   "id": "WA5",
+   "module": "wbarbiter",
+   "question": "Déterminer les adresses réellement présentées après alternance et période de repos\nwbarbiter. Paramètres par défaut sauf OPT_ZERO_ON_IDLE=1. FORMAL non défini. Entrées non listées à zéro à chaque ligne, sauf reset inactif. Départ de simulation distinct pour chaque question. Horloge i_clk. Avant la ligne 1, un front montant avec i_reset=1 et les autres entrées à zéro, puis désactivation du reset. Chaque ligne dure un cycle, entrées stables. Observer juste AVANT le front montant, après stabilisation. La ligne suivante vient après le front descendant.\nColonnes d’entrée en décimal, littéraux SystemVerilog ou symboles du module. Le préfixe N* donne N exemplaires de la ligne au total. Chaque répétition compte pour une ligne.\ni_a_cyc  i_a_stb  i_b_cyc  i_b_stb  i_ack  i_stall  i_a_adr  i_b_adr\n1  1  1  1  1  0  10  50\n0  0  0  0  0  0  0  0\n1  1  1  1  0  1  11  51\n1  1  1  1  1  0  11  51\n1  1  0  0  0  0  12  52\n1  1  0  0  1  0  12  52\nTotal de 6 ligne(s). Expressions à observer même hors validité\n(o_stb&&!i_stall)  o_adr  o_a_ack  o_b_ack\nLa première expression est un filtre. Donne le nombre de lignes où elle vaut 1, puis les valeurs des autres expressions uniquement sur ces lignes, dans l’ordre chronologique puis celui des expressions.",
+   "formats": [
+    [
+     "rtl",
+     4258
+    ],
+    [
+     "vue_plus",
+     1547
+    ],
+    [
+     "vue",
+     737
+    ]
+   ]
+  },
+  {
+   "id": "SY1",
+   "module": "eth_phy_10g_rx_frame_sync",
+   "question": "Mesurer la première impulsion de glissement sur en-tête invalide\neth_phy_10g_rx_frame_sync. Paramètres par défaut sauf BITSLIP_HIGH_CYCLES=2, BITSLIP_LOW_CYCLES=3. FORMAL non défini. Entrées non listées à zéro à chaque ligne, sauf reset inactif. Départ de simulation distinct pour chaque question. Horloge clk. Avant la ligne 1, un front montant avec rst=1 et les autres entrées à zéro, puis désactivation du reset. Chaque ligne dure un cycle, entrées stables. Observer juste APRÈS le front montant, après stabilisation. La ligne suivante vient après le front descendant.\nColonnes d’entrée en décimal, littéraux SystemVerilog ou symboles du module. Le préfixe N* donne N exemplaires de la ligne au total. Chaque répétition compte pour une ligne.\nserdes_rx_hdr\n3\n4* 1\nTotal de 5 ligne(s). Expressions à observer même hors validité\nserdes_rx_bitslip  rx_block_lock\nRends les expressions à chaque ligne, dans l’ordre des lignes puis des expressions.",
+   "formats": [
+    [
+     "vue",
+     547
+    ],
+    [
+     "vue_plus",
+     1387
+    ],
+    [
+     "rtl",
+     1541
+    ]
+   ]
+  },
+  {
+   "id": "AL3",
+   "module": "serv_alu",
+   "question": "Que fait un cycle inactif entre addition et soustraction ?\nserv_alu. Paramètres par défaut sauf W=4. FORMAL non défini. Entrées non listées à zéro à chaque ligne, sauf reset inactif. Départ de simulation distinct pour chaque question. Horloge clk. Avant la ligne 1, un front montant toutes entrées à zéro. Ne présume aucune valeur des registres non initialisés. Chaque ligne dure un cycle, entrées stables. Observer juste AVANT le front montant, après stabilisation. La ligne suivante vient après le front descendant.\nColonnes d’entrée en décimal, littéraux SystemVerilog ou symboles du module. Le préfixe N* donne N exemplaires de la ligne au total. Chaque répétition compte pour une ligne.\ni_en  i_cnt0  i_sub  i_cmp_eq  i_cmp_sig  i_bool_op  i_rd_sel  i_rs1  i_op_b  i_buf\n1  1  0  0  0  0  1  6  8  0\n0  0  1  0  0  0  1  3  6  0\n1  1  1  0  0  0  1  9  6  0\n1  0  1  0  0  0  1  5  7  0\nTotal de 4 ligne(s). Expressions à observer même hors validité\no_rd  o_cmp\nRends les expressions à chaque ligne, dans l’ordre des lignes puis des expressions.",
+   "formats": [
+    [
+     "vue",
+     694
+    ],
+    [
+     "rtl",
+     1171
+    ],
+    [
+     "vue_plus",
+     1242
+    ]
+   ]
+  },
+  {
+   "id": "PE2",
+   "module": "priority_encoder",
+   "question": "Que devient le choix si on retire la requête basse ?\npriority_encoder. Paramètres par défaut sauf WIDTH=11, LSB_HIGH_PRIORITY=1. FORMAL non défini. Entrées non listées à zéro à chaque ligne, sauf reset inactif. Essais combinatoires indépendants après stabilisation, horloge éventuelle à zéro.\nColonnes d’entrée en décimal, littéraux SystemVerilog ou symboles du module. Le préfixe N* donne N exemplaires de la ligne au total. Chaque répétition compte pour une ligne.\ninput_unencoded\n526\n524\n520\nTotal de 3 ligne(s). Expressions à observer même hors validité\noutput_valid  output_encoded  output_unencoded\nRends les expressions à chaque ligne, dans l’ordre des lignes puis des expressions.",
+   "formats": [
+    [
+     "vue",
+     440
+    ],
+    [
+     "vue_plus",
+     826
+    ],
+    [
+     "rtl",
+     1244
+    ]
+   ]
+  },
+  {
+   "id": "FQ2",
+   "module": "sfifo",
+   "question": "Lire et écrire simultanément à vide puis recommencer\nsfifo. Paramètres par défaut sauf LGFLEN=2, OPT_WRITE_ON_FULL=1, OPT_READ_ON_EMPTY=1. FORMAL non défini. Entrées non listées à zéro à chaque ligne, sauf reset inactif. Départ de simulation distinct pour chaque question. Horloge i_clk. Avant la ligne 1, un front montant avec i_reset=1 et les autres entrées à zéro, puis désactivation du reset. Chaque ligne dure un cycle, entrées stables. Observer juste AVANT le front montant, après stabilisation. La ligne suivante vient après le front descendant.\nColonnes d’entrée en décimal, littéraux SystemVerilog ou symboles du module. Le préfixe N* donne N exemplaires de la ligne au total. Chaque répétition compte pour une ligne.\ni_wr  i_data  i_rd\n1  42  1\n1  7  1\n0  99  0\nTotal de 3 ligne(s). Expressions à observer même hors validité\no_fill  o_empty  o_data\nRends les expressions à chaque ligne, dans l’ordre des lignes puis des expressions.",
+   "formats": [
+    [
+     "rtl",
+     3728
+    ],
+    [
+     "vue_plus",
+     1060
+    ],
+    [
+     "vue",
+     528
+    ]
+   ]
+  },
+  {
+   "id": "WD4",
+   "module": "eth_phy_10g_rx_watchdog",
+   "question": "Une fenêtre saine au dernier instant empêche-t-elle le reset ?\neth_phy_10g_rx_watchdog. Paramètres par défaut sauf COUNT_125US=3. FORMAL non défini. Entrées non listées à zéro à chaque ligne, sauf reset inactif. Départ de simulation distinct pour chaque question. Horloge clk. Avant la ligne 1, un front montant avec rst=1 et les autres entrées à zéro, puis désactivation du reset. Chaque ligne dure un cycle, entrées stables. Observer juste APRÈS le front montant, après stabilisation. La ligne suivante vient après le front descendant.\nColonnes d’entrée en décimal, littéraux SystemVerilog ou symboles du module. Le préfixe N* donne N exemplaires de la ligne au total. Chaque répétition compte pour une ligne.\nrx_block_lock  serdes_rx_hdr  rx_high_ber  rx_bad_block  rx_sequence_error\n60* 1  2  0  0  0\n8* 1  1  0  0  0\n60* 1  2  0  0  0\nTotal de 128 ligne(s). Expressions à observer même hors validité\nserdes_rx_reset_req  rx_status\nPour chaque expression binaire, dans l’ordre, donne le nombre de lignes vraies, le premier puis le dernier numéro de ligne où elle vaut 1. Indices à partir de 1. Si elle reste nulle, donne [0,0,0] pour cette expression. Aplatis tous les triplets.",
+   "formats": [
+    [
+     "vue_plus",
+     1468
+    ],
+    [
+     "vue",
+     700
+    ],
+    [
+     "rtl",
+     1640
+    ]
+   ]
+  },
+  {
+   "id": "T4",
+   "module": "controller",
+   "question": "Quand le pipeline reprend-il après acquittement et arrêt externe ?\ncontroller. CVA6. Configuration de test, DcacheFlushOnFence=0, DcacheFlushOnFenceI=1, RVS=RVA=DebugEn=1, RVH=0. FORMAL non défini. Entrées non listées à zéro à chaque ligne, sauf reset inactif. Départ de simulation distinct pour chaque question. Horloge clk_i. Avant la ligne 1, un front montant avec rst_ni=0 et les autres entrées à zéro, puis désactivation du reset. Chaque ligne dure un cycle, entrées stables. Observer juste AVANT le front montant, après stabilisation. La ligne suivante vient après le front descendant.\nColonnes d’entrée en décimal, littéraux SystemVerilog ou symboles du module. Le préfixe N* donne N exemplaires de la ligne au total. Chaque répétition compte pour une ligne.\nfence_i_i  flush_dcache_ack_i  halt_acc_i\n1  0  0\n0  0  0\n0  1  1\n0  0  1\n0  0  0\nTotal de 5 ligne(s). Expressions à observer même hors validité\nhalt_o  halt_frontend_o  flush_dcache_o\nPour chaque expression binaire, dans l’ordre, donne le nombre de lignes vraies, le premier puis le dernier numéro de ligne où elle vaut 1. Indices à partir de 1. Si elle reste nulle, donne [0,0,0] pour cette expression. Aplatis tous les triplets.",
+   "formats": [
+    [
+     "vue_plus",
+     2120
+    ],
+    [
+     "vue",
+     992
+    ],
+    [
+     "rtl",
+     3092
+    ]
+   ]
+  },
+  {
+   "id": "TS2",
+   "module": "ptp_ts_extract",
+   "question": "Observer le bus de temps sur le mot suivant d’une même trame\nptp_ts_extract. Paramètres par défaut sauf TS_WIDTH=8, TS_OFFSET=2, USER_WIDTH=12. FORMAL non défini. Entrées non listées à zéro à chaque ligne, sauf reset inactif. Départ de simulation distinct pour chaque question. Horloge clk. Avant la ligne 1, un front montant avec rst=1 et les autres entrées à zéro, puis désactivation du reset. Chaque ligne dure un cycle, entrées stables. Observer juste AVANT le front montant, après stabilisation. La ligne suivante vient après le front descendant.\nColonnes d’entrée en décimal, littéraux SystemVerilog ou symboles du module. Le préfixe N* donne N exemplaires de la ligne au total. Chaque répétition compte pour une ligne.\ns_axis_tvalid  s_axis_tlast  s_axis_tuser\n1  0  84\n1  1  188\nTotal de 2 ligne(s). Expressions à observer même hors validité\nm_axis_ts_valid  m_axis_ts\nRends les expressions à chaque ligne, dans l’ordre des lignes puis des expressions.",
+   "formats": [
+    [
+     "vue_plus",
+     686
+    ],
+    [
+     "vue",
+     434
+    ],
+    [
+     "rtl",
+     841
+    ]
+   ]
+  },
+  {
+   "id": "WA2",
+   "module": "wbarbiter",
+   "question": "Mesurer le délai d’attribution quand seul B réclame le bus\nwbarbiter. Paramètres par défaut sauf OPT_ZERO_ON_IDLE=1. FORMAL non défini. Entrées non listées à zéro à chaque ligne, sauf reset inactif. Départ de simulation distinct pour chaque question. Horloge i_clk. Avant la ligne 1, un front montant avec i_reset=1 et les autres entrées à zéro, puis désactivation du reset. Chaque ligne dure un cycle, entrées stables. Observer juste AVANT le front montant, après stabilisation. La ligne suivante vient après le front descendant.\nColonnes d’entrée en décimal, littéraux SystemVerilog ou symboles du module. Le préfixe N* donne N exemplaires de la ligne au total. Chaque répétition compte pour une ligne.\ni_a_cyc  i_a_stb  i_b_cyc  i_b_stb  i_ack  i_stall\n2* 0  0  1  1  1  0\nTotal de 2 ligne(s). Expressions à observer même hors validité\no_cyc  o_stb  o_a_stall  o_b_stall\nRends les expressions à chaque ligne, dans l’ordre des lignes puis des expressions.",
+   "formats": [
+    [
+     "rtl",
+     4102
+    ],
+    [
+     "vue_plus",
+     1391
+    ],
+    [
+     "vue",
+     581
+    ]
+   ]
+  },
+  {
+   "id": "BU2",
+   "module": "serv_bufreg2",
+   "question": "Quel opérande entre dans le haut du registre ?\nserv_bufreg2. Paramètres par défaut sauf W=4. FORMAL non défini. Entrées non listées à zéro à chaque ligne, sauf reset inactif. Départ de simulation distinct pour chaque question. Horloge i_clk. Aucun front préalable. Ne présume aucune valeur des registres non initialisés. Chaque ligne dure un cycle, entrées stables. Observer juste APRÈS le front montant, après stabilisation. La ligne suivante vient après le front descendant.\nColonnes d’entrée en décimal, littéraux SystemVerilog ou symboles du module. Le préfixe N* donne N exemplaires de la ligne au total. Chaque répétition compte pour une ligne.\ni_load  i_dat  i_en  i_op_b_sel  i_rs2  i_imm\n1  36  0  0  9  5\n0  0  1  1  9  5\n0  0  1  0  9  5\nTotal de 3 ligne(s). Expressions à observer même hors validité\no_op_b  o_dat[31:24]\nRends les expressions à chaque ligne, dans l’ordre des lignes puis des expressions.",
+   "formats": [
+    [
+     "vue_plus",
+     1314
+    ],
+    [
+     "rtl",
+     1490
+    ],
+    [
+     "vue",
+     627
+    ]
+   ]
+  },
+  {
+   "id": "C5",
+   "module": "commit_stage",
+   "question": "Quelle barrière se termine quand la TLB travaille encore ?\ncommit_stage. Instance cv64a6_imafdc_sv39. XLEN=64, NrCommitPorts=2, RVA=FpPresent=RVS=TvalEn=1, RVH=RVZCMP=0, tous Sdtrig*=0, DCacheType=WT. Pour les opérations utilisées ici, is_amo est vrai uniquement pour AMO_ADDD, is_rd_fpr uniquement pour FADD, fd_changes_rd_state est faux pour FCVT_F2I et vrai pour FADD. I0 et I1 désignent commit_instr_i[0] et [1]. A, G, F désignent respectivement les masques commit_ack_o, we_gpr_o, we_fpr_o. X désigne exception_o. Un port acquitté est un bit de A à 1. On observe les signaux du module, même sans écriture architecturale effective. Les codes d’opération et d’unité à zéro représentent respectivement ADD et NONE. Pour les entrées ici, is_rd_fpr et fd_changes_rd_state n’interviennent que sur des FADD ou FCVT_F2I. FORMAL non défini. Entrées non listées à zéro à chaque ligne, sauf reset inactif. Essais combinatoires indépendants après stabilisation, horloge éventuelle à zéro.\nColonnes d’entrée en décimal, littéraux SystemVerilog ou symboles du module. Le préfixe N* donne N exemplaires de la ligne au total. Chaque répétition compte pour une ligne.\ncommit_instr_i[0].valid  commit_instr_i[0].fu  commit_instr_i[0].op  commit_instr_i[1].valid  commit_instr_i[1].fu  commit_instr_i[1].op  no_st_pending_i  shared_tlb_flush_busy_i  flush_dcache_i\n1  CSR  SFENCE_VMA  1  LOAD  ADD  1  1  0\n1  CSR  SFENCE_VMA  1  LOAD  ADD  1  0  0\n1  ALU  FENCE_I  1  LOAD  ADD  1  1  0\n1  ALU  FENCE_I  1  LOAD  ADD  0  1  1\nTotal de 4 ligne(s). Expressions à observer même hors validité\nsfence_vma_o  fence_i_o  commit_ack_o  we_gpr_o\nRends les expressions à chaque ligne, dans l’ordre des lignes puis des expressions.",
+   "formats": [
+    [
+     "vue",
+     2711
+    ],
+    [
+     "rtl",
+     6266
+    ],
+    [
+     "vue_plus",
+     5006
+    ]
+   ]
+  }
+ ]
+}
