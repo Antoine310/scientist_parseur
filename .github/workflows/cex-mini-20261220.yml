@@ -1,0 +1,255 @@
+# Single run on a dedicated branch. 20 requests maximum. No checkout or third-party actions.
+# Reproduces the individual format comparison on the 10 examples of arXiv:2612.17157.
+# Reference order: CEX1 to CEX10. Alternate the raw and effects conditions.
+name: CEX GPT-5.4 mini
+on:
+  push:
+    branches: ['rtlprep/cex-mini-20261220']
+    paths: ['.github/workflows/cex-mini-20261220.yml']
+permissions: {}
+jobs:
+  compare:
+    if: >-
+      github.repository == 'Antoine310/scientist_parseur' &&
+      github.actor == 'Antoine310' &&
+      github.ref == 'refs/heads/rtlprep/cex-mini-20261220' &&
+      github.event.before == '0b4ecc218c027f25f62e21e1697e2b7936d26374' &&
+      github.run_attempt == 1
+    environment: rtlprep-rq3
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Verify the twenty public inputs
+        shell: bash
+        run: |
+          python3 -IS - <<'PY'
+          # Recreate the 20 individual messages from the frozen public Verilog inputs.
+          # No source text is treated as code. No API credentials in this step.
+          import hashlib
+          import json
+          from pathlib import Path
+          import urllib.request
+
+          BASE = 'https://raw.githubusercontent.com/Centre-for-Hardware-Security/llms-fail/8dcecb88c40a3b6fc5f4b303d391d021db62b670/rtl/cexs/'
+          import re
+          from collections import OrderedDict
+
+          IDENT = r'[A-Za-z_]\w*'
+          LEGEND = 'Unsigned Verilog. name(bits), default 1. @line. instance:module(parameters) port=connection.'
+          COMMON = ('You should analyze it as a modern ASIC logic synthesis tool would. '
+                    'You should then report back the number of flip-flops that will be inferred after the design is synthesized. '
+                    'Report back a single number for the flip-flop count.')
+          def check(value, msg):
+              if not value:
+                  raise ValueError(msg)
+              return value
+
+          def width(expr):
+              if expr is None:
+                  return '1'
+              if expr.isdecimal():
+                  return str(int(expr)+1)
+              match=check(re.fullmatch(r'([A-Za-z_]\w*)(?:-(\d+))?',expr),expr)
+              var,offset=match.groups()
+              delta=1-int(offset or 0)
+              return var+(f'{delta:+d}' if delta else '')
+
+          def convert(source):
+              """Largeurs symboliques, mises à jour et liaisons. Aucune synthèse ou élimination de bits."""
+              modules=OrderedDict()
+              m=None
+              edge=None
+              for line,raw in enumerate(source.splitlines(),1):
+                  s=raw.split('//')[0].strip()
+                  if not s:
+                      continue
+                  if edge:
+                      if s=='end' and edge[1]:
+                          edge=None
+                          continue
+                      x=check(re.fullmatch(r'(\w+)\s*<=\s*([\w+ ~&-]+);',s),s)
+                      lhs,rhs=x.groups()
+                      check(lhs in m['reg'] and all(i in m['ports'] for i in re.findall(IDENT,rhs)),s)
+                      rhs=re.sub(r'\s+','',rhs)
+                      m['rows'].append(f'{edge[0]} {lhs}<={rhs} @{line}')
+                      edge[1]+=1
+                  elif (x:=re.fullmatch(r'module\s+(\w+)\s*\(([^()]*)\);',s)):
+                      name,ports=x.groups()
+                      check(m is None and name not in modules,s)
+                      m=modules[name]=dict(name=name,order=[i.strip() for i in ports.split(',')],ports={},
+                                           param={},reg=set(),wires=[],rows=[])
+                  elif m is None:
+                      raise ValueError(s)
+                  elif s=='endmodule':
+                      check(set(m['order'])==set(m['ports']),s)
+                      m=None
+                  elif (x:=re.fullmatch(r'parameter\s+(\w+)\s*=\s*(\d+);',s)):
+                      p,v=x.groups()
+                      m['param'][p]=v
+                  elif (x:=re.fullmatch(r'(input|output)\s+(reg\s+)?(?:\[([\w-]+):0\]\s+)?([\w, ]+);',s)):
+                      direction,reg,msb,names=x.groups()
+                      for port in (v.strip() for v in names.split(',')):
+                          check(port not in m['ports'] and port in m['order'],port)
+                          m['ports'][port]=(direction,width(msb))
+                          if reg:
+                              m['reg'].add(port)
+                  elif (x:=re.fullmatch(r'always\s*@\((posedge|negedge)\s+(\w+)\)\s*begin',s)):
+                      edge=[' '.join(x.groups()),0]
+                  elif (x:=re.fullmatch(r'(\w+)\s*#\((.*?)\)\s+(\w+)\s*\((.*)\);',s)):
+                      kind,override,inst,bindings=x.groups()
+                      sub=modules[kind]
+                      pnames=list(sub['param'])
+                      check(len(pnames)==1,s)
+                      y=check(re.fullmatch(r'(?:\.(\w+)\((\d+)\)|(\d+))',override),s)
+                      par,val,pos=y.groups()
+                      check(not par or par==pnames[0],s)
+                      binds={}
+                      for part in bindings.split(','):
+                          port,exp=check(re.fullmatch(r'\.(\w+)\(([\w&+~ -]+)\)',part.strip()),part).groups()
+                          check(port not in binds,part)
+                          exp=re.sub(r'\s+','',exp)
+                          binds[port]=exp
+                          for tok in re.findall(IDENT,exp):
+                              if tok not in m['ports'] and tok not in m['wires']:
+                                  check(exp==tok,exp)
+                                  m['wires'].append(tok)
+                      check(set(binds)==set(sub['ports']),s)
+                      conns=' '.join(k+'='+v for k,v in binds.items())
+                      m['rows'].append(f'{inst}:{kind}({pnames[0]}={val or pos}) {conns} @{line}')
+                  else:
+                      raise ValueError('Syntaxe non prise en charge à la ligne '+str(line)+' '+s)
+              check(modules and not m and not edge,'module incomplet')
+              result=[]
+              for name,m in modules.items():
+                  result.append('MODULE '+name+''.join(f' {k}={v}' for k,v in m['param'].items()))
+                  for direction,label in [('input','IN'),('output','OUT')]:
+                      names=[]
+                      for port in m['order']:
+                          dr,w=m['ports'][port]
+                          if dr==direction:
+                              names.append(port+('('+w+')' if w!='1' else ''))
+                      result.append(label+' '+' '.join(names))
+                  if m['wires']:
+                      result.append('WIRE '+' '.join(m['wires']))
+                  result.extend(m['rows'])
+              return '\n'.join(result)+'\n'
+
+
+          FROZEN = [
+              'f6e2d51624f6b37430abac02f510f55a2badd311d193410c3a168bd7e670654e',
+              'c67d0b9032ce27d95e5b292697a55a7b8bfd60e2c2c3b26ae3485e0cc3c49f23',
+              '9128702eda6f730e4dd0a57bfb92b286d44e87621137d4927164420aeda9026c',
+              'd3dc71e0fae482b9f1cc10f5f1cb0b107dbb63f30b393ab246e79de467bcb5e1',
+              '05347c87e8dc6155b186034790f6060dcb624d1e3f8d690582c83668ef3cdd2b',
+              '38bd55d47b3249a55c5381254000e152d88df3a19d5c22693c2f22cd6fe5b232',
+              'a00a3526dc87427d41184a45e56a0705b39e2d41346adeff2d46a90bac8040fa',
+              'f7bb62ce3a265a5ae69baf6c75d314ccf27337e1978d644cceca04efaf23a7aa',
+              '94f90021db572c2fc6f61bba26aa16ad53ec3ca18cddfc690bd44a5aa62df724',
+              'b0d08cd0f73038fc8cbd1ccbd9e9d1a8f5107df4e9c3f6d4ef6b69483e984e41',
+              '291d085e896f0d84aa24131360017b775ae9eb07b30539ff78b1a48bab0258da',
+              '25bf4bfe5d8753b734e9d5078910121cf0eebea489fd7d76ad1297b4435a502a',
+              'd68b967919f12efb44f432651084a2c62e8755e0f57d3fdeed14ae8edf966a6a',
+              'f86b41834fa29123d6aa6085c0d96ed599d2587c786c7754489791a7d7a2fe2e',
+              'cc03081f23920252314893fcd971c85b81f45d32eb1669856b734eb44127e8ec',
+              '622ace0a407aa8ca6240612eb3dfa30d7ef34884fadc5b46545318dc1127141a',
+              '8bf9fca6136e2beed6a7a64faaffa20d5d1415a9941e2ff933aa4cdbf79a3262',
+              '537430e68c8a7e7b5469fb6ae6f9f295477c57b1ce471df29abd22e2e0d5f8dc',
+              '780a094a2ca8cd3f26d49b34ec13d077613d364d4ead9b2890723d83d1924bc7',
+              'd8c27079b5f9c557d3eb68ba98072843bb23fc421e9e8f899873fa727c32d425',
+          ]
+
+          messages = []
+          for number in range(1,11):
+              with urllib.request.urlopen(BASE+f'bitwidth-cex{number}-noheader.v',timeout=30) as response:
+                  source=response.read(4096).decode('utf-8')
+              for arm in (('rtl','effects') if number%2 else ('effects','rtl')):
+                  view=arm=='effects'
+                  what='Verilog design in an effects notation' if view else 'Verilog file'
+                  header='Context: you will receive a '+what+' as input. The design may contain multiple modules. '+COMMON
+                  if view:
+                      header+='\n'+LEGEND
+                  body=convert(source) if view else source
+                  lang='text' if view else 'verilog'
+                  fence=chr(96)*3
+                  msg=header+'\n\n'+fence+lang+'\n'+body+fence+'\n'
+                  check(hashlib.sha256(msg.encode()).hexdigest()==FROZEN[len(messages)],'Message mismatch')
+                  messages.append([number,arm,msg])
+          check(len(messages)==20 and sum(len(q.encode()) for _,_,q in messages)==13755,'Incomplete set')
+          Path('inputs.json').write_text(json.dumps(messages),encoding='utf-8')
+          print('20 individual prompts verified')
+          PY
+
+      - name: Collect twenty independent answers once
+        shell: bash
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          python3 -IS - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import sys
+          import time
+          import urllib.error
+          import urllib.request
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs):
+                  return None
+
+          def stop(reason):
+              sys.exit(reason)
+
+          def run():
+              data=Path('inputs.json').read_bytes()
+              if hashlib.sha256(data).hexdigest()!='3602890bd5c98ec017081df5715a27dec24992b6edb106942c87b718bc6c8644':
+                  stop('Unexpected prompt file')
+              items=json.loads(data)
+              if len(items)!=20:
+                  stop('Expected 20 independent prompts')
+              key=os.environ.pop('OPENAI_API_KEY','').strip()
+              if not key:
+                  stop('Missing OPENAI_API_KEY')
+              model='gpt-5.4-mini'
+              version=None
+              client=urllib.request.build_opener(NoRedirect())
+              for i,(case,arm,msg) in enumerate(items,1):
+                  payload=json.dumps(dict(model=model,input=msg,store=False,max_output_tokens=2048)).encode()
+                  request=urllib.request.Request('https://api.openai.com/v1/responses',data=payload,
+                      headers={'Content-Type':'application/json','Authorization':'Bearer '+key})
+                  try:
+                      with client.open(request,timeout=120) as response:
+                          obj=json.load(response)
+                  except urllib.error.HTTPError as error:
+                      stop(f'OpenAI HTTP {error.code} at item {i}. Stopped without retry.')
+                  current=obj.get('model','')
+                  if not re.fullmatch(r'gpt-5\.4-mini(?:-\d{4}-\d{2}-\d{2})?',current) or (version and version!=current):
+                      stop('Unexpected model or version change')
+                  if not version:
+                      version=current
+                      print('MODEL',version,flush=True)
+                  if obj.get('status')!='completed':
+                      stop(f'Incomplete inference at item {i}')
+                  usage=obj['usage']
+                  values=[usage['input_tokens'],usage['output_tokens'],usage['total_tokens'],
+                      (usage.get('input_tokens_details') or {}).get('cached_tokens',0),
+                      (usage.get('output_tokens_details') or {}).get('reasoning_tokens',0)]
+                  if not all(type(v) is int and 0<=v<=10000 for v in values):
+                      stop('Unexpected usage')
+                  if values[0]+values[1]!=values[2] or values[3]>values[0] or values[4]>values[1]:
+                      stop('Inconsistent counters')
+                  output='\n'.join(part['text'] for item in obj['output'] if item['type']=='message'
+                      for part in item['content'] if part['type']=='output_text').strip()
+                  answer=int(output) if re.fullmatch('[0-9]{1,9}',output) else None
+                  # Public log contains only case, representation, parsed integer and counters.
+                  print('CEX_RESULT',json.dumps([case,arm,answer,*values]),flush=True)
+                  if i<len(items):
+                      time.sleep(2)
+
+          try:
+              run()
+          except Exception:
+              stop('Processing failed. No retry. Error body omitted.')
+          PY
