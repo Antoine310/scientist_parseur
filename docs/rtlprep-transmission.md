@@ -44,6 +44,10 @@ nécessaires pour la reconstruction intégrale des octets dans ce protocole.
 
 [Mesures et protocole](h26-regles.md). Base #574 0e52733. Sélection des 71 premiers refus de conditionnelle. Quatre familles de témoins prévues, incluant la priorité du PC et les états de classification contradictoires. Aucune admission anticipée.
 
+## H26 · Tables des choix et priorités
+
+[Mesures et protocole](h26-regles.md). Après c2c1550, 71 clés et 16 projections de source. Entrées binaires locales, lignes gagnantes et mutants figés. Les résultats du moteur et les preuves restent à établir.
+
 ## H25 · Contrat de livraison MCP
 
 [Mesures et protocole](h25-livraison.md). Base #570 certifiée f45d28c. Comparer les messages après sélection explicite, à la première page et après pagination complète, aux témoins H21 et H24. O9 reste conditionnel.

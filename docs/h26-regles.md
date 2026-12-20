@@ -127,3 +127,16 @@ les preuves seulement à contexte, texte et équations identiques.
 Conserver les mutants, les cas inadmissibles et les premières difficultés
 qui apparaissent après l’extension. Toute valeur de champ ou de paramètre
 issue du frontal est une hypothèse de la preuve locale.
+
+### Témoin B avant extension
+
+Après c2c1550, les [interfaces et tables](../scripts/h26_choice_reference.py)
+fixent 71 clés et 16 projections locales distinctes. Neuf couples
+(largeur, MODE) pour le réordonnancement, cinq blocs EX, un classement
+et une file d’instructions. Les indicateurs de classification sont
+libres, avec une abstraction des seuls champs consultés. Les adresses,
+données, validations et signes du montage sont binaires. Les constantes
+de configuration de la garde de voie supplémentaire sont contrôlées
+sur le frontal, qui confirme aussi les dix codes de classe.
+Référence complète par clé, extraits et témoins compris
+`bd40b345c508991b7065ae1d55e39fc2bd2f2436143703407df446ea4639d3c6`.
