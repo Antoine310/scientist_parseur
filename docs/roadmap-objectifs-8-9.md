@@ -297,6 +297,8 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 
 **[H27 · Résultat des paires](h27-factorisation.md).** Lecteur 0fdf1c5. Onze restitutions exactes, deux replis. Sur CVA6, F consomme 469 tokens contre 499 pour B. Sur le pilote, 1 380 contre 1 271. 123 tests ciblés réussis. Suite sur les contextes groupés de H25.
 
+**[H27 · Contrat de regroupement](h27-factorisation.md).** Base #577 491b7d1. Comparer 428 blocs et 8 020 sélections isolées, avec les limites H21 et H26, les deux témoins RTL, les actions de processus et les gardes.
+
 **[H26 · Contrat des règles locales](h26-regles.md).** Départ #573 certifiée 720f0fe. Reprendre les 137 premiers refus H20 en distinguant le site, le nouveau candidat, la qualification binaire et le lien au front. Conserver les références H20 et les 405 refus historiques H21.
 
 **[H26 · Attentes des premiers obstacles](h26-regles.md).** Contrat cbde0e2. Témoin manuel H21 et sources par position sur 20 sites de processus. Attentes pour les 66 indices, 42 littéraux et 24 paramètres. Vérifier ensuite les événements du compilateur avant toute extension.

@@ -115,3 +115,36 @@ python -m pytest -q tests/test_h20* tests/test_h26* tests/test_h27*
 `25e3d92e28789c99d07baa562e4908c00c9e58de1f10ce854641c2533873be30`.
 Les questions H20 sont publiques et connues. Aucune conclusion
 sur la réussite ou le coût complet d’un modèle.
+
+## B · Protocole avant mesure sur les 428 processus
+
+Base #577 491b7d1. Réutiliser les deux vues d’écritures [H25](h25-livraison.md),
+identifiées par leur SHA-256. Vérifier les 8 020 clés avec le parcours
+ascendant H23 indépendant du format de stockage. Attendre 2 328 et 5 692
+écritures, 66 et 362 processus, 48 et 250 refus H26. Garder séparément
+les 405 refus initiaux. Préserver les contrôles de boucle, le rôle de
+chaque branche, les choix case, les actions et leur rattachement. Chaque
+demande contient le même en-tête d’identité et de limites.
+
+- D contient une écriture et ses actions par ligne. G regroupe les actions
+  une seule fois dans le processus. P partage en plus les positions,
+  en-têtes et étiquettes des contrôles, avec référence et rôle par usage.
+- Exiger pour G et P la restitution exacte de D. Comparer les messages
+  JSON UTF-8 canoniques, colonnes et dictionnaires inclus, sans couche
+  de transport. Contrôler chaque bloc complet et chaque écriture isolée.
+  Pour cette dernière, partir de la clé connue et activer exclusivement
+  les contrôles nécessaires à l’écriture et aux actions du processus.
+- A fournit le fichier entier numéroté, B toutes les lignes du bloc.
+  La plage provient des premier et dernier tokens H23 sur la source
+  épinglée. Les trois divergences lexicales H21 restent signalées.
+  A et B contiennent du RTL. D, G et P contiennent les connaissances
+  choisies de H25. Seules les comparaisons entre D, G et P imposent la
+  même information, sans promesse de reconstruction des octets RTL.
+- Compter les tokens cl100k_base à froid par demande, sans troncature,
+  ainsi que les octets, les cas où P coûte davantage et les dépassements
+  d’un budget illustratif de 4 096 tokens. Cette unité diffère du plafond
+  en octets de H25. Séparer temps de préparation, de sélection et de
+  restitution. Ne pas additionner des parcours qui se recouvrent.
+- Préserver les résultats des deux configurations séparément et traiter
+  explicitement les contre-performances constatées. Ni nouvelle
+  sémantique matérielle ni nouvelle mesure de transport MCP dans B.
