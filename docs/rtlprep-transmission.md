@@ -107,6 +107,10 @@ nécessaires pour la reconstruction intégrale des octets dans ce protocole.
 
 [Mesures et protocole](h28-preparation.md). Corrigés publics pour onze cas locaux et six cas intermodules, dont deux requièrent les deux complétions. Sept tests de barème réussis. Simulations intermodules et préparation des entrées en attente. Aucun appel.
 
+## H28 · Chaînes vérifiées sur les sources
+
+[Mesures et protocole](h28-preparation.md). Sept instances réélaborées, huit observations conformes à l’oracle 44b8262. Avertissement CASEINCOMPLETE du LSU qualifié et conservé avec les trois avertissements SRAM. Dix tests réussis. Comparaison des messages et CI encore à faire.
+
 ## H26 · Contrat des règles locales
 
 [Mesures et protocole](h26-regles.md). Départ #573 certifiée 720f0fe. Reprendre les 137 premiers refus H20 en distinguant le site, le nouveau candidat, la qualification binaire et le lien au front. Conserver les références H20 et les 405 refus historiques H21.

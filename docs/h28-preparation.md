@@ -49,3 +49,35 @@ par son propre barème reste au stade de revue. Un verdict de réussite
 scientifique ne peut pas découler de la préparation. Prévoir des contrôles
 négatifs sur troncature, citation, contenu, confusion de front et certitude
 injustifiée. Ne jamais exécuter le texte d’un candidat.
+
+## Vérification des chaînes avant génération des messages
+
+Attentes et barème dans `44b8262`. Sept instances vérifiées par chemin,
+définition et paramètres après réélaboration des deux configurations.
+Les bancs exécutent les modules originaux, octets vérifiés, isolés de
+leurs parents. Les commandes sont injectées aux bornes des chaînes.
+Elles ne démontrent ni l’accessibilité d’un état par programme, ni la
+correction du CPU. Les inconnues désignent deux cas binaires possibles,
+sans simulation à quatre états.
+
+- **CV32E40P.** LSU et interface OBI, paramètres PULP_OBI à zéro,
+  profondeur deux, TRANS_STABLE à un. Les quatre couples désalignement
+  et acquittement donnent avant le front des masques `e, e, 1, 1`, une
+  donnée `22334411`, des adresses `1001, 1001, 1000, 1000`, une requête
+  constante et un incrément `0, 1, 0, 1`. Le premier contrôle s’est arrêté
+  sur CASEINCOMPLETE, ligne 332. Le décodeur séparé de
+  `data_misaligned_o` pose une valeur par défaut ligne 329 et traite
+  explicitement les types 00 et 01. Le banc fixe 00. Seul le diagnostic
+  exact est attendu au rejeu. Aucun changement de RTL.
+- **CVA6 RV64.** SRAM de données du cache d’instructions, deux tranches
+  de 64 bits, deux enveloppes et deux mémoires. Modèle de simulation
+  derrière la directive de synthèse de l’enveloppe. Les quatre masques
+  `0000, 0001, 0100, 0101` conservent l’octet huit à `88` après C2 et
+  C3. C4 donne respectivement `88, 88, ff, ff` pour cet octet et
+  `00, ab, 00, ab` pour l’octet zéro. Les trois diagnostics de H26
+  restent exigés à l’identique. Aucune lecture initiale indéfinie notée.
+
+Huit observations Verilator 5.040 concordantes, dont trois témoins
+supplémentaires. Les deux questions à entrée inconnue utilisent des
+trajectoires déjà comptées. Dix tests de références et de traces réussis.
+Une observation de ces points ne fournit aucune preuve universelle.
