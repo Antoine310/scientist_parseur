@@ -1,5 +1,18 @@
 # RTLPrep — Point de reprise
 
+## Reprise après H27
+
+[Contrat, mesures par périmètre et coûts négatifs](h27-factorisation.md).
+Depuis #576 certifiée e08eab4, brouillons [#577](https://github.com/Antoine310/scientist_parseur/pull/577)
+491b7d1, [#578](https://github.com/Antoine310/scientist_parseur/pull/578)
+6f7d7e1 et [#579](https://github.com/Antoine310/scientist_parseur/pull/579)
+après dc367f6. Consulter les certificats des heads avant reprise.
+Aucune fusion. Les paires F sont réversibles sur les onze messages H20.
+Le partage P et la notation Q préservent les 8 020 clés et les limites,
+dont 298 refus H26. Les 174 dépassements isolés de P disparaissent avec
+Q. Le RTL ciblé reste moins coûteux sur 416 blocs sur 428. H28 doit
+mesurer justesse, abstention et coût complet. La réserve reste scellée.
+
 ## Reprise après H26
 
 [Contrat, rejeu, résultats et limites](h26-regles.md). Brouillons empilés
@@ -81,6 +94,10 @@ nécessaires pour la reconstruction intégrale des octets dans ce protocole.
 ## H27 · Sélecteur et restitution
 
 [Mesures et protocole](h27-factorisation.md). Lecteur d2aaba8. Les deux exemples de sélection et les contrôles de corruption sont exécutés. 161 tests ciblés réussis. Une clé de processus erronée provoque un refus. Les coûts de transport sont séparés du contenu.
+
+## H27 · Bilan de la factorisation
+
+[Mesures et protocole](h27-factorisation.md). Code dc367f6. Les 8 020 clés isolées tiennent dans 4 096 tokens. Douze blocs entiers exigent encore une suite. Q coûte 40,65 % de plus que le RTL ciblé sur les blocs. 5 362 tests locaux réussis. H28 à préparer sans inférence.
 
 ## H26 · Contrat des règles locales
 

@@ -31,8 +31,9 @@
 - [ ] Après H26, conserver 298 refus sur 428 always_comb. Reprendre en priorité les 12 temporaires partiels, cinq motifs structurés et quatre sélections de plage. Les autres latences, le multiport, le reset formel, les X/Z et les deux règles historiques sans oracle restent ouverts.
 - [x] [H27a](h27-factorisation.md). Rejouer les deux panels H20. Surcoût devant B sur les huit petits circuits et sur FLU. Mesurer aussi la qualité des réponses avant toute décision.
 - [x] [H27b](h27-factorisation.md). Partage des gardes et citations sur les deux configurations.
-- [ ] Réduire les 174 dépassements isolés du CSR. Mesurer aussi les quatorze blocs dépassant 4 096 tokens sans troncature.
-- [ ] Mesurer la factorisation des conditions et citations. Surcoût local de R contre B dans les deux panels H20. Aucun résultat de modèle.
+- [x] [H27c](h27-factorisation.md). Résoudre les 174 dépassements du CSR sans perdre de token lexical. Deux des quatorze gros blocs passent aussi sous 4 096 tokens.
+- [ ] Douze blocs exigent encore une fenêtre plus grande après réassemblage. Le coût des réponses, la découverte de la clé et la lecture effective des formats par les modèles restent à mesurer.
+- [x] Mesurer la factorisation des conditions et citations. Surcoût local de R contre B dans les deux panels H20. Aucun résultat de modèle.
 
 - [x] Quinze multiplexeurs CV32E40P, deux niveaux de boucle et temporaire un bit sur exemple isolé.
 - [ ] 60 refus de processus combinatoires subsistent. Conserver les cas non plats, temporaires partiels, conversions et index non bornés.

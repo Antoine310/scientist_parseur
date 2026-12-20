@@ -305,3 +305,54 @@ sont des chaînes JSON avec décalage d’octet, taille et empreinte.
 Aucune coupure ne permet une lecture partielle validée. La stratégie
 réduit une fenêtre jusqu’à respecter le budget, sans supposer la
 monotonie du nombre de tokens. Le nombre de fragments n’est pas optimal.
+
+### C · Bilan après dc367f6
+
+| Sélection | P | Q | Q après transport | Q moins cher que P | Égalité | Q plus cher |
+|---|---:|---:|---:|---:|---:|---:|
+| 66 blocs CV32E40P | 152 863 | 139 000 | 144 561 | 64 | 0 | 2 |
+| 362 blocs CVA6 | 443 122 | 388 773 | 395 601 | 358 | 1 | 3 |
+| 2 328 clés CV32E40P | 1 502 920 | 1 293 099 | 1 293 099 | 2 023 | 25 | 280 |
+| 5 692 clés CVA6 | 4 202 376 | 3 478 303 | 3 478 303 | 4 189 | 63 | 1 440 |
+
+Les 8 448 retours Q vers P, puis P vers D, concordent octet par octet.
+Le coût cumulé du contenu baisse de 11,45 % pour les blocs et 16,37 %
+pour les sélections isolées, face à P. Les 174 dépassements isolés
+disparaissent tous, sans nouveau dépassement. Maxima sur une écriture,
+1 913 et 3 688 tokens, avant question et consigne. Les grands blocs
+restent coûteux. Quatre blocs CV32E40P et huit CVA6 nécessitent au total
+66 fragments. Après réassemblage, leur contenu dépasse encore 4 096
+tokens. Les autres blocs sont envoyés directement. Ne pas confondre
+limite de transport et fenêtre de contexte du modèle.
+
+**Résultat négatif face à B.** Les 428 blocs Q représentent 527 773
+tokens contre 375 234 pour le RTL ciblé (+40,65 %). Seuls deux blocs
+CV32E40P et dix CVA6 coûtent moins dans Q. Aucun ex æquo. Avec le
+transport, Q atteint 540 162 tokens. Cette comparaison porte sur
+l’annotation structurée du bloc contre le bloc source. Elle est
+distincte des paires de valeurs et lignes testées en A.
+
+| Opération sur index résident, ms cumulées | CV32E40P | CVA6 |
+|---|---:|---:|
+| Blocs, lecture P puis transformation Q | 67,05 + 29,42 | 139,31 + 84,79 |
+| Blocs, contrôle des deux retours | 117,76 | 332,91 |
+| Clés, lecture P puis transformation Q | 133,96 + 239,45 | 380,43 + 574,39 |
+| Clés, contrôle des deux retours | 596,05 | 1 561,70 |
+| Fragmentation des seuls blocs trop longs | 100,52 | 115,46 |
+| Réassemblage et contrôle SHA-256 | 2,23 | 2,73 |
+
+Un passage local. Les deux dernières lignes sont un chronométrage
+séparé sur les douze blocs, compteur de tokens inclus à la fragmentation.
+161 tests ciblés et 5 362 tests de la suite locale complète réussis.
+Empreintes des rapports de coûts Q, CV32E40P puis CVA6.
+
+- `bc89857f57cf30e284e2e477df2a935f1d4a93320fc6da45e3e684bbba0fe6b3`
+- `ff783089d462ea2001047ad6b33088b2ea7d991e1ec8e92a9bd46d7750f4ad44`
+
+Le contrôle de la fidélité des messages est une condition préalable.
+Il ne mesure ni les raisonnements ni les tokens de sortie. Préparer
+H28 avec les témoins bruts et ciblés, les effets de présentation isolés
+et une vérification d’abstention. Les résultats restent exploratoires.
+Consulter les certifications sur [#577](https://github.com/Antoine310/scientist_parseur/pull/577),
+[#578](https://github.com/Antoine310/scientist_parseur/pull/578) et
+[#579](https://github.com/Antoine310/scientist_parseur/pull/579).
