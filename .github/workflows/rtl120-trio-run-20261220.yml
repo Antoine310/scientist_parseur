@@ -1,0 +1,358 @@
+name: RTL120 three formats | rtl120-trio-run-20261220
+on:
+  push:
+    branches: ['rtlprep/rtl120-trio-medium-20261220']
+    paths: ['.github/workflows/rtl120-trio-run-20261220.yml']
+permissions: {}
+jobs:
+  batch1:
+    outputs:
+      used: ${{ steps.complete.outputs.used }}
+    if: >-
+      github.repository == 'Antoine310/scientist_parseur' &&
+      github.actor == 'Antoine310' &&
+      github.ref == 'refs/heads/rtlprep/rtl120-trio-medium-20261220' &&
+      github.event.before == 'a3f0dacaa431a5bffb746d005073cc5fc2fa617f' &&
+      github.run_attempt == 1
+    environment: rtlprep-rq3
+    runs-on: ubuntu-24.04
+    timeout-minutes: 115
+    steps:
+      - name: Verify public sources and 90 fixed inputs
+        shell: bash
+        run: |
+          python3 -IS - <<'PY'
+          from pathlib import Path
+          import urllib.request, json, hashlib, time, concurrent.futures as cf
+          def digest(b):
+              return hashlib.sha256(b).hexdigest()
+          def get(url,sha):
+              if not url.startswith('https://raw.githubusercontent.com/'):raise ValueError('host')
+              for n in range(4):
+                  try:
+                      with urllib.request.urlopen(url,timeout=35) as stream:
+                          data=stream.read()
+                      break
+                  except OSError:
+                      if n==3:raise
+                      time.sleep(3*(n+1))
+              if digest(data)!=sha:raise ValueError('source mismatch '+url)
+              return data.decode()
+          def build(base,hashes,block):
+              def read(name):return json.loads(get(base+name,hashes[name]))
+              with cf.ThreadPoolExecutor(5) as pool:
+                  mods={}
+                  for d in pool.map(read,['axis.json','vlog.json','wb.json','serv.json','cva6.json']):mods.update(d)
+                  raw=dict(zip(mods,pool.map(lambda d:get(d['src'],d['sha256']),mods.values())))
+              data=read('block%d.json'%block)
+              out=[]
+              for q in data['cases']:
+                  m=q['module']
+                  for fmt,n in q['formats']:
+                      body=raw[m] if fmt=='rtl' else mods[m]['view']
+                      if fmt=='vue_plus':body+='\n'+mods[m]['facts']
+                      msg=data['prefix']+body+'\n\nQUESTION\n'+q['question']
+                      out.append(['rtl120-v1-'+q['id']+'-'+fmt+'-1',msg,n])
+              return json.dumps(out,ensure_ascii=False,separators=(',',':')).encode()
+
+
+          data=build('https://raw.githubusercontent.com/Antoine310/scientist_parseur/a3f0dacaa431a5bffb746d005073cc5fc2fa617f/experiments/rtl120-medium/',{'axis.json': '6e0316e6ccea3306d409f87a59e94fd847321d89ab9004bb90799f8fba7fdb2d', 'block1.json': '4ed11180afad405e6ecb8b3f276155f0fbaecd723bc9c56ea6c81782f29f3801', 'block2.json': 'd3e6a738d302e4c6752dbff1aefbeedcff04bc9750c18ce663793d8404aa9b30', 'block3.json': '7e1ee395a767e45924d18c4693eaad52ec44633ba71bfaa32a5be0812002dc3e', 'block4.json': '8fcdacd31125040e41af0220a87d554e707723b0562fa19627a5e86e0c002897', 'cva6.json': '0bb420f501af3157af96f8c18b5166b7cc8e1a7b478c9f376ce29b00d0201c55', 'serv.json': '8f66b5fef1233e66fdd577655b07022fbab2dee64d2a929950e14dce367b4494', 'vlog.json': '967749952a45871a3190e6aa5251b5c325cce3621176a3744a0b06d2b7be4982', 'wb.json': 'e179379bc85b41e98842f39a9d7023b55cf1aa1664636bf5349da61b6a1979da'},1)
+          if digest(data)!='3f9bc83ceb7cd2164bf743734ff23f1a22d23d2d77e328db0f217540003b9f41':raise ValueError("Frozen plan mismatch")
+          Path("requests.json").write_bytes(data)
+          PY
+      - name: Create the fixed runner without credentials
+        shell: bash
+        run: |
+          python3 -IS - <<'PY'
+          from pathlib import Path
+          Path("runner.py").write_text('import os, json, time, urllib.request, urllib.error, sys, re\nclass RejectRedirect(urllib.request.HTTPRedirectHandler):\n    def redirect_request(self,*args,**kwargs): return None\nclass Stop(Exception): pass\n# USD x 10^10. Flex standard context.\ndef cost(i,c,o): return (i-c)*3750+c*375+o*22500\nsettings=dict(model=\'gpt-5.4-mini-2026-03-17\',service_tier=\'flex\',reasoning={\'effort\':\'medium\'},store=False,max_output_tokens=8192)\ndef maximum(p):\n    return cost(p[2]+128,0,8192)\ndef query(p,key):\n    uid,msg,expected=p\n    req=urllib.request.Request(\'https://api.openai.com/v1/responses\',data=json.dumps(dict(settings,input=msg)).encode(),\n        headers={\'Content-Type\':\'application/json\',\'Authorization\':\'Bearer \'+key})\n    client=urllib.request.build_opener(RejectRedirect)\n    for n in range(5):\n        try:\n            with client.open(req,timeout=650) as r:\n                reply=json.load(r)\n            break\n        except urllib.error.HTTPError as ex:\n            try: info=json.loads(ex.read()).get(\'error\',{})\n            except Exception:info={}\n            kind=info.get(\'code\') or info.get(\'type\')\n            recognized=(\'credit_balance_exhausted\',\'organization_usage_limit_exceeded\',\'organization_spend_limit_exceeded\',\'project_spend_limit_exceeded\',\'api_key_spend_limit_exceeded\',\'insufficient_quota\',\'billing_hard_limit_reached\',\'usage_limit_reached\',\'rate_limit_exceeded\',\'flex_unavailable\',\'invalid_api_key\',\'model_not_found\',\'permission_denied\',\'access_terminated\',\'billing_not_active\')\n            tag=kind if kind in recognized else \'unspecified\'\n            if tag==\'unspecified\':\n                msg=str(info.get(\'message\',\'\')).lower()\n                if info.get(\'type\') in recognized:tag=info.get(\'type\')\n                elif \'credit\' in msg and (\'exhaust\' in msg or \'balance\' in msg):tag=\'balance\'\n                elif \'spend\' in msg or \'budget\' in msg:tag=\'spend\'\n                elif \'quota\' in msg or \'billing\' in msg:tag=\'quota\'\n                elif \'capacity\' in msg or \'resource unavailable\' in msg:tag=\'flex_unavailable\'\n                elif \'rate limit\' in msg or \'per min\' in msg:tag=\'rate_limit_exceeded\'\n            if ex.code==429 and tag in (\'rate_limit_exceeded\',\'flex_unavailable\') and n<4:\n                print(\'DELAY\',uid,tag,n,flush=True)\n                time.sleep(20*2**n)\n                continue\n            raise Stop(\'HTTP %s %s %s\'%(ex.code,tag,uid)) from None\n    if reply.get(\'model\')!=settings[\'model\'] or reply.get(\'service_tier\')!=\'flex\' or (reply.get(\'reasoning\') or {}).get(\'effort\')!=\'medium\':\n        raise Stop(\'SETTINGS_MISMATCH \'+uid)\n    v=reply[\'usage\']\n    i=v[\'input_tokens\']; o=v[\'output_tokens\']; c=v[\'input_tokens_details\'][\'cached_tokens\']; t=v[\'output_tokens_details\'][\'reasoning_tokens\']\n    if not (all(type(x)==int for x in (i,o,c,t)) and 0<=c<=i<=expected+128 and 0<=t<=o<=8192 and i+o==v[\'total_tokens\']):raise Stop(\'USAGE_MISMATCH \'+uid)\n    status=reply.get(\'status\')\n    answer=None\n    if status==\'completed\':\n        txt=\'\\n\'.join(p[\'text\'] for item in reply[\'output\'] if item[\'type\']==\'message\' for p in item[\'content\'] if p[\'type\']==\'output_text\').strip()\n        try:a=json.loads(txt)\n        except Exception:a=None\n        if type(a)==list and len(a)<=64 and all(type(x)==int and abs(x)<10**25 for x in a):answer=a\n        else:status=\'format\'\n    elif status==\'incomplete\' and (reply.get(\'incomplete_details\') or {}).get(\'reason\')==\'max_output_tokens\':\n        status=\'limit\'\n    else: raise Stop(\'UNEXPECTED_STATUS \'+uid)\n    return [uid,answer,i,c,o,t,status,cost(i,c,o)]\n\n\n"""Resume a verified plan with per-triplet reservations. Units of 1e-10 USD."""\nfrom collections import Counter\nimport concurrent.futures as cf\n\nimport json\nCAP=32000000000\ndef validated(rows,plan):\n    ledger={}\n    index={p[0]:p for p in plan}\n    for r in rows:\n        k,answer,i,c,o,t,status,paid=r\n        if k not in index or k in ledger:raise Stop(\'Ledger mismatch\')\n        if not (0<=c<=i<=index[k][2]+128 and 0<=t<=o<=8192 and paid==cost(i,c,o) and paid<=maximum(index[k])):raise Stop(\'Usage mismatch\')\n        if status not in (\'completed\',\'limit\',\'format\'):raise Stop(\'Bad ledger status\')\n        ledger[k]=paid\n    return ledger\ndef groups(plan):\n    if len(plan)%3:raise Stop(\'Incomplete triple\')\n    for s in range(0,len(plan),3):\n        triple=plan[s:s+3];fields=[p[0].split(\'-\') for p in triple]\n        if len(set(f[2] for f in fields))!=1 or set(f[3] for f in fields)!={\'rtl\',\'vue\',\'vue_plus\'}:raise Stop(\'Not paired\')\n        yield triple\ndef batch(plan,rows,log,key,request=query,cap=CAP,workers=6):\n    paid=validated(rows,plan)\n    total=sum(paid.values())\n    if not 0<=total<=cap<=CAP:raise Stop(\'Invalid cap\')\n    left=[[p for p in g if p[0] not in paid] for g in groups(plan)]\n    left=[g for g in left if g]\n    running={};hold=0;failure=None\n    with cf.ThreadPoolExecutor(max_workers=workers) as pool:\n        while left or running:\n            while left and not failure and len(running)+len(left[0])<=workers:\n                required=sum(map(maximum,left[0]))\n                if total+hold+required>cap:break\n                hold+=required\n                for p in left.pop(0):running[pool.submit(request,p,key)]=p\n            if not running:break\n            done,_=cf.wait(running,return_when=cf.FIRST_COMPLETED)\n            for future in done:\n                p=running.pop(future)\n                try:\n                    r=future.result()\n                    if r[0]!=p[0]:raise Stop(\'Order error\')\n                    validated([r],[p])\n                except Stop as exc:\n                    failure=str(exc)\n                    continue\n                except Exception:\n                    failure=\'Transport or validation error\'\n                    continue\n                hold-=maximum(p);total+=r[-1]\n                log(r)\n    if failure:raise Stop(failure)\n    return total,len(left)\n\n\nBLOCK=1\nEXPECTED=\'3f9bc83ceb7cd2164bf743734ff23f1a22d23d2d77e328db0f217540003b9f41\'\nFIRST=[\'rtl120-v1-FQ5-vue-1\', None, 616, 0, 2438, 2415, \'completed\', 57165000]\nimport hashlib\nfrom pathlib import Path\ndef run():\n    data=Path(\'requests.json\').read_bytes()\n    if hashlib.sha256(data).hexdigest()!=EXPECTED:raise Stop(\'Prompt mismatch\')\n    plan=json.loads(data)\n    if len(plan)!=90:raise Stop(\'Wrong size\')\n    key=os.environ.pop(\'OPENAI_API_KEY\',\'\').strip()\n    if not key:raise Stop(\'Missing environment key\')\n    carry=int(os.environ[\'PREVIOUS\'])\n    if not (0<=carry<CAP):raise Stop(\'Invalid cumulative spend\')\n    if BLOCK>1 and not carry:raise Stop(\'No balance\')\n    ledger=Path(\'observations.jsonl\')\n    if ledger.exists():\n        rows=list(map(json.loads,ledger.read_text().splitlines()))\n    else:\n        rows=[FIRST] if BLOCK==1 else []\n        ledger.write_text(\'\'.join(json.dumps(r)+\'\\n\' for r in rows))\n    end=int(sys.argv[1])\n    if end not in (30,60,90):raise Stop(\'Bad checkpoint\')\n    with ledger.open(\'a\') as f:\n        def log(r):\n            print(json.dumps(r),file=f,flush=True)\n            print(\'OBS120\',json.dumps(r),flush=True)\n        amount,remaining=batch(plan[:end],rows,log,key,cap=CAP-carry,workers=12)\n    total=carry+amount\n    print(\'BUDGET\',BLOCK,end,total,\'unstarted groups\',remaining,flush=True)\n    if remaining:raise Stop(\'CAP_REACHED\')\n    if end==90:\n        with open(os.environ[\'GITHUB_OUTPUT\'],\'a\') as f:print(\'used=\'+str(total),file=f)\nif __name__==\'__main__\':\n    try: run()\n    except Stop as e:sys.exit(str(e))\n    except Exception:sys.exit(\'Transport or validation error. Check ledger before resuming.\')\n\n')
+          PY
+      - name: Block 1 through question 10 with budget reservations
+        shell: bash
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PREVIOUS: '0'
+        run: |
+          echo "8e87225adb1504e45c8a04c518f94f8c5615495228ffc515c49b11fce51a5ea0  runner.py" | sha256sum --check -
+          python3 -IS runner.py 30
+      - name: Block 1 through question 20 with budget reservations
+        shell: bash
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PREVIOUS: '0'
+        run: |
+          echo "8e87225adb1504e45c8a04c518f94f8c5615495228ffc515c49b11fce51a5ea0  runner.py" | sha256sum --check -
+          python3 -IS runner.py 60
+      - name: Block 1 through question 30 with budget reservations
+        id: complete
+        shell: bash
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PREVIOUS: '0'
+        run: |
+          echo "8e87225adb1504e45c8a04c518f94f8c5615495228ffc515c49b11fce51a5ea0  runner.py" | sha256sum --check -
+          python3 -IS runner.py 90
+  batch2:
+    needs: batch1
+    outputs:
+      used: ${{ steps.complete.outputs.used }}
+    if: >-
+      github.repository == 'Antoine310/scientist_parseur' &&
+      github.actor == 'Antoine310' &&
+      github.ref == 'refs/heads/rtlprep/rtl120-trio-medium-20261220' &&
+      github.event.before == 'a3f0dacaa431a5bffb746d005073cc5fc2fa617f' &&
+      github.run_attempt == 1
+    environment: rtlprep-rq3
+    runs-on: ubuntu-24.04
+    timeout-minutes: 115
+    steps:
+      - name: Verify public sources and 90 fixed inputs
+        shell: bash
+        run: |
+          python3 -IS - <<'PY'
+          from pathlib import Path
+          import urllib.request, json, hashlib, time, concurrent.futures as cf
+          def digest(b):
+              return hashlib.sha256(b).hexdigest()
+          def get(url,sha):
+              if not url.startswith('https://raw.githubusercontent.com/'):raise ValueError('host')
+              for n in range(4):
+                  try:
+                      with urllib.request.urlopen(url,timeout=35) as stream:
+                          data=stream.read()
+                      break
+                  except OSError:
+                      if n==3:raise
+                      time.sleep(3*(n+1))
+              if digest(data)!=sha:raise ValueError('source mismatch '+url)
+              return data.decode()
+          def build(base,hashes,block):
+              def read(name):return json.loads(get(base+name,hashes[name]))
+              with cf.ThreadPoolExecutor(5) as pool:
+                  mods={}
+                  for d in pool.map(read,['axis.json','vlog.json','wb.json','serv.json','cva6.json']):mods.update(d)
+                  raw=dict(zip(mods,pool.map(lambda d:get(d['src'],d['sha256']),mods.values())))
+              data=read('block%d.json'%block)
+              out=[]
+              for q in data['cases']:
+                  m=q['module']
+                  for fmt,n in q['formats']:
+                      body=raw[m] if fmt=='rtl' else mods[m]['view']
+                      if fmt=='vue_plus':body+='\n'+mods[m]['facts']
+                      msg=data['prefix']+body+'\n\nQUESTION\n'+q['question']
+                      out.append(['rtl120-v1-'+q['id']+'-'+fmt+'-1',msg,n])
+              return json.dumps(out,ensure_ascii=False,separators=(',',':')).encode()
+
+
+          data=build('https://raw.githubusercontent.com/Antoine310/scientist_parseur/a3f0dacaa431a5bffb746d005073cc5fc2fa617f/experiments/rtl120-medium/',{'axis.json': '6e0316e6ccea3306d409f87a59e94fd847321d89ab9004bb90799f8fba7fdb2d', 'block1.json': '4ed11180afad405e6ecb8b3f276155f0fbaecd723bc9c56ea6c81782f29f3801', 'block2.json': 'd3e6a738d302e4c6752dbff1aefbeedcff04bc9750c18ce663793d8404aa9b30', 'block3.json': '7e1ee395a767e45924d18c4693eaad52ec44633ba71bfaa32a5be0812002dc3e', 'block4.json': '8fcdacd31125040e41af0220a87d554e707723b0562fa19627a5e86e0c002897', 'cva6.json': '0bb420f501af3157af96f8c18b5166b7cc8e1a7b478c9f376ce29b00d0201c55', 'serv.json': '8f66b5fef1233e66fdd577655b07022fbab2dee64d2a929950e14dce367b4494', 'vlog.json': '967749952a45871a3190e6aa5251b5c325cce3621176a3744a0b06d2b7be4982', 'wb.json': 'e179379bc85b41e98842f39a9d7023b55cf1aa1664636bf5349da61b6a1979da'},2)
+          if digest(data)!='0f06357a0b287dbd9321a63bfad9f288997e4048b8970d026ab4a3e457f13c0a':raise ValueError("Frozen plan mismatch")
+          Path("requests.json").write_bytes(data)
+          PY
+      - name: Create the fixed runner without credentials
+        shell: bash
+        run: |
+          python3 -IS - <<'PY'
+          from pathlib import Path
+          Path("runner.py").write_text('import os, json, time, urllib.request, urllib.error, sys, re\nclass RejectRedirect(urllib.request.HTTPRedirectHandler):\n    def redirect_request(self,*args,**kwargs): return None\nclass Stop(Exception): pass\n# USD x 10^10. Flex standard context.\ndef cost(i,c,o): return (i-c)*3750+c*375+o*22500\nsettings=dict(model=\'gpt-5.4-mini-2026-03-17\',service_tier=\'flex\',reasoning={\'effort\':\'medium\'},store=False,max_output_tokens=8192)\ndef maximum(p):\n    return cost(p[2]+128,0,8192)\ndef query(p,key):\n    uid,msg,expected=p\n    req=urllib.request.Request(\'https://api.openai.com/v1/responses\',data=json.dumps(dict(settings,input=msg)).encode(),\n        headers={\'Content-Type\':\'application/json\',\'Authorization\':\'Bearer \'+key})\n    client=urllib.request.build_opener(RejectRedirect)\n    for n in range(5):\n        try:\n            with client.open(req,timeout=650) as r:\n                reply=json.load(r)\n            break\n        except urllib.error.HTTPError as ex:\n            try: info=json.loads(ex.read()).get(\'error\',{})\n            except Exception:info={}\n            kind=info.get(\'code\') or info.get(\'type\')\n            recognized=(\'credit_balance_exhausted\',\'organization_usage_limit_exceeded\',\'organization_spend_limit_exceeded\',\'project_spend_limit_exceeded\',\'api_key_spend_limit_exceeded\',\'insufficient_quota\',\'billing_hard_limit_reached\',\'usage_limit_reached\',\'rate_limit_exceeded\',\'flex_unavailable\',\'invalid_api_key\',\'model_not_found\',\'permission_denied\',\'access_terminated\',\'billing_not_active\')\n            tag=kind if kind in recognized else \'unspecified\'\n            if tag==\'unspecified\':\n                msg=str(info.get(\'message\',\'\')).lower()\n                if info.get(\'type\') in recognized:tag=info.get(\'type\')\n                elif \'credit\' in msg and (\'exhaust\' in msg or \'balance\' in msg):tag=\'balance\'\n                elif \'spend\' in msg or \'budget\' in msg:tag=\'spend\'\n                elif \'quota\' in msg or \'billing\' in msg:tag=\'quota\'\n                elif \'capacity\' in msg or \'resource unavailable\' in msg:tag=\'flex_unavailable\'\n                elif \'rate limit\' in msg or \'per min\' in msg:tag=\'rate_limit_exceeded\'\n            if ex.code==429 and tag in (\'rate_limit_exceeded\',\'flex_unavailable\') and n<4:\n                print(\'DELAY\',uid,tag,n,flush=True)\n                time.sleep(20*2**n)\n                continue\n            raise Stop(\'HTTP %s %s %s\'%(ex.code,tag,uid)) from None\n    if reply.get(\'model\')!=settings[\'model\'] or reply.get(\'service_tier\')!=\'flex\' or (reply.get(\'reasoning\') or {}).get(\'effort\')!=\'medium\':\n        raise Stop(\'SETTINGS_MISMATCH \'+uid)\n    v=reply[\'usage\']\n    i=v[\'input_tokens\']; o=v[\'output_tokens\']; c=v[\'input_tokens_details\'][\'cached_tokens\']; t=v[\'output_tokens_details\'][\'reasoning_tokens\']\n    if not (all(type(x)==int for x in (i,o,c,t)) and 0<=c<=i<=expected+128 and 0<=t<=o<=8192 and i+o==v[\'total_tokens\']):raise Stop(\'USAGE_MISMATCH \'+uid)\n    status=reply.get(\'status\')\n    answer=None\n    if status==\'completed\':\n        txt=\'\\n\'.join(p[\'text\'] for item in reply[\'output\'] if item[\'type\']==\'message\' for p in item[\'content\'] if p[\'type\']==\'output_text\').strip()\n        try:a=json.loads(txt)\n        except Exception:a=None\n        if type(a)==list and len(a)<=64 and all(type(x)==int and abs(x)<10**25 for x in a):answer=a\n        else:status=\'format\'\n    elif status==\'incomplete\' and (reply.get(\'incomplete_details\') or {}).get(\'reason\')==\'max_output_tokens\':\n        status=\'limit\'\n    else: raise Stop(\'UNEXPECTED_STATUS \'+uid)\n    return [uid,answer,i,c,o,t,status,cost(i,c,o)]\n\n\n"""Resume a verified plan with per-triplet reservations. Units of 1e-10 USD."""\nfrom collections import Counter\nimport concurrent.futures as cf\n\nimport json\nCAP=32000000000\ndef validated(rows,plan):\n    ledger={}\n    index={p[0]:p for p in plan}\n    for r in rows:\n        k,answer,i,c,o,t,status,paid=r\n        if k not in index or k in ledger:raise Stop(\'Ledger mismatch\')\n        if not (0<=c<=i<=index[k][2]+128 and 0<=t<=o<=8192 and paid==cost(i,c,o) and paid<=maximum(index[k])):raise Stop(\'Usage mismatch\')\n        if status not in (\'completed\',\'limit\',\'format\'):raise Stop(\'Bad ledger status\')\n        ledger[k]=paid\n    return ledger\ndef groups(plan):\n    if len(plan)%3:raise Stop(\'Incomplete triple\')\n    for s in range(0,len(plan),3):\n        triple=plan[s:s+3];fields=[p[0].split(\'-\') for p in triple]\n        if len(set(f[2] for f in fields))!=1 or set(f[3] for f in fields)!={\'rtl\',\'vue\',\'vue_plus\'}:raise Stop(\'Not paired\')\n        yield triple\ndef batch(plan,rows,log,key,request=query,cap=CAP,workers=6):\n    paid=validated(rows,plan)\n    total=sum(paid.values())\n    if not 0<=total<=cap<=CAP:raise Stop(\'Invalid cap\')\n    left=[[p for p in g if p[0] not in paid] for g in groups(plan)]\n    left=[g for g in left if g]\n    running={};hold=0;failure=None\n    with cf.ThreadPoolExecutor(max_workers=workers) as pool:\n        while left or running:\n            while left and not failure and len(running)+len(left[0])<=workers:\n                required=sum(map(maximum,left[0]))\n                if total+hold+required>cap:break\n                hold+=required\n                for p in left.pop(0):running[pool.submit(request,p,key)]=p\n            if not running:break\n            done,_=cf.wait(running,return_when=cf.FIRST_COMPLETED)\n            for future in done:\n                p=running.pop(future)\n                try:\n                    r=future.result()\n                    if r[0]!=p[0]:raise Stop(\'Order error\')\n                    validated([r],[p])\n                except Stop as exc:\n                    failure=str(exc)\n                    continue\n                except Exception:\n                    failure=\'Transport or validation error\'\n                    continue\n                hold-=maximum(p);total+=r[-1]\n                log(r)\n    if failure:raise Stop(failure)\n    return total,len(left)\n\n\nBLOCK=2\nEXPECTED=\'0f06357a0b287dbd9321a63bfad9f288997e4048b8970d026ab4a3e457f13c0a\'\nFIRST=[\'rtl120-v1-FQ5-vue-1\', None, 616, 0, 2438, 2415, \'completed\', 57165000]\nimport hashlib\nfrom pathlib import Path\ndef run():\n    data=Path(\'requests.json\').read_bytes()\n    if hashlib.sha256(data).hexdigest()!=EXPECTED:raise Stop(\'Prompt mismatch\')\n    plan=json.loads(data)\n    if len(plan)!=90:raise Stop(\'Wrong size\')\n    key=os.environ.pop(\'OPENAI_API_KEY\',\'\').strip()\n    if not key:raise Stop(\'Missing environment key\')\n    carry=int(os.environ[\'PREVIOUS\'])\n    if not (0<=carry<CAP):raise Stop(\'Invalid cumulative spend\')\n    if BLOCK>1 and not carry:raise Stop(\'No balance\')\n    ledger=Path(\'observations.jsonl\')\n    if ledger.exists():\n        rows=list(map(json.loads,ledger.read_text().splitlines()))\n    else:\n        rows=[FIRST] if BLOCK==1 else []\n        ledger.write_text(\'\'.join(json.dumps(r)+\'\\n\' for r in rows))\n    end=int(sys.argv[1])\n    if end not in (30,60,90):raise Stop(\'Bad checkpoint\')\n    with ledger.open(\'a\') as f:\n        def log(r):\n            print(json.dumps(r),file=f,flush=True)\n            print(\'OBS120\',json.dumps(r),flush=True)\n        amount,remaining=batch(plan[:end],rows,log,key,cap=CAP-carry,workers=12)\n    total=carry+amount\n    print(\'BUDGET\',BLOCK,end,total,\'unstarted groups\',remaining,flush=True)\n    if remaining:raise Stop(\'CAP_REACHED\')\n    if end==90:\n        with open(os.environ[\'GITHUB_OUTPUT\'],\'a\') as f:print(\'used=\'+str(total),file=f)\nif __name__==\'__main__\':\n    try: run()\n    except Stop as e:sys.exit(str(e))\n    except Exception:sys.exit(\'Transport or validation error. Check ledger before resuming.\')\n\n')
+          PY
+      - name: Block 2 through question 40 with budget reservations
+        shell: bash
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PREVIOUS: ${{ needs.batch1.outputs.used }}
+        run: |
+          echo "74483406e226693251bf0e45a5714b89ff7006a3588b747b5ddbb89daf4569f9  runner.py" | sha256sum --check -
+          python3 -IS runner.py 30
+      - name: Block 2 through question 50 with budget reservations
+        shell: bash
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PREVIOUS: ${{ needs.batch1.outputs.used }}
+        run: |
+          echo "74483406e226693251bf0e45a5714b89ff7006a3588b747b5ddbb89daf4569f9  runner.py" | sha256sum --check -
+          python3 -IS runner.py 60
+      - name: Block 2 through question 60 with budget reservations
+        id: complete
+        shell: bash
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PREVIOUS: ${{ needs.batch1.outputs.used }}
+        run: |
+          echo "74483406e226693251bf0e45a5714b89ff7006a3588b747b5ddbb89daf4569f9  runner.py" | sha256sum --check -
+          python3 -IS runner.py 90
+  batch3:
+    needs: batch2
+    outputs:
+      used: ${{ steps.complete.outputs.used }}
+    if: >-
+      github.repository == 'Antoine310/scientist_parseur' &&
+      github.actor == 'Antoine310' &&
+      github.ref == 'refs/heads/rtlprep/rtl120-trio-medium-20261220' &&
+      github.event.before == 'a3f0dacaa431a5bffb746d005073cc5fc2fa617f' &&
+      github.run_attempt == 1
+    environment: rtlprep-rq3
+    runs-on: ubuntu-24.04
+    timeout-minutes: 115
+    steps:
+      - name: Verify public sources and 90 fixed inputs
+        shell: bash
+        run: |
+          python3 -IS - <<'PY'
+          from pathlib import Path
+          import urllib.request, json, hashlib, time, concurrent.futures as cf
+          def digest(b):
+              return hashlib.sha256(b).hexdigest()
+          def get(url,sha):
+              if not url.startswith('https://raw.githubusercontent.com/'):raise ValueError('host')
+              for n in range(4):
+                  try:
+                      with urllib.request.urlopen(url,timeout=35) as stream:
+                          data=stream.read()
+                      break
+                  except OSError:
+                      if n==3:raise
+                      time.sleep(3*(n+1))
+              if digest(data)!=sha:raise ValueError('source mismatch '+url)
+              return data.decode()
+          def build(base,hashes,block):
+              def read(name):return json.loads(get(base+name,hashes[name]))
+              with cf.ThreadPoolExecutor(5) as pool:
+                  mods={}
+                  for d in pool.map(read,['axis.json','vlog.json','wb.json','serv.json','cva6.json']):mods.update(d)
+                  raw=dict(zip(mods,pool.map(lambda d:get(d['src'],d['sha256']),mods.values())))
+              data=read('block%d.json'%block)
+              out=[]
+              for q in data['cases']:
+                  m=q['module']
+                  for fmt,n in q['formats']:
+                      body=raw[m] if fmt=='rtl' else mods[m]['view']
+                      if fmt=='vue_plus':body+='\n'+mods[m]['facts']
+                      msg=data['prefix']+body+'\n\nQUESTION\n'+q['question']
+                      out.append(['rtl120-v1-'+q['id']+'-'+fmt+'-1',msg,n])
+              return json.dumps(out,ensure_ascii=False,separators=(',',':')).encode()
+
+
+          data=build('https://raw.githubusercontent.com/Antoine310/scientist_parseur/a3f0dacaa431a5bffb746d005073cc5fc2fa617f/experiments/rtl120-medium/',{'axis.json': '6e0316e6ccea3306d409f87a59e94fd847321d89ab9004bb90799f8fba7fdb2d', 'block1.json': '4ed11180afad405e6ecb8b3f276155f0fbaecd723bc9c56ea6c81782f29f3801', 'block2.json': 'd3e6a738d302e4c6752dbff1aefbeedcff04bc9750c18ce663793d8404aa9b30', 'block3.json': '7e1ee395a767e45924d18c4693eaad52ec44633ba71bfaa32a5be0812002dc3e', 'block4.json': '8fcdacd31125040e41af0220a87d554e707723b0562fa19627a5e86e0c002897', 'cva6.json': '0bb420f501af3157af96f8c18b5166b7cc8e1a7b478c9f376ce29b00d0201c55', 'serv.json': '8f66b5fef1233e66fdd577655b07022fbab2dee64d2a929950e14dce367b4494', 'vlog.json': '967749952a45871a3190e6aa5251b5c325cce3621176a3744a0b06d2b7be4982', 'wb.json': 'e179379bc85b41e98842f39a9d7023b55cf1aa1664636bf5349da61b6a1979da'},3)
+          if digest(data)!='1bd85324c0f833b6609198287443dad5fca9aa728d886afc1f8b4b4e2b6abe58':raise ValueError("Frozen plan mismatch")
+          Path("requests.json").write_bytes(data)
+          PY
+      - name: Create the fixed runner without credentials
+        shell: bash
+        run: |
+          python3 -IS - <<'PY'
+          from pathlib import Path
+          Path("runner.py").write_text('import os, json, time, urllib.request, urllib.error, sys, re\nclass RejectRedirect(urllib.request.HTTPRedirectHandler):\n    def redirect_request(self,*args,**kwargs): return None\nclass Stop(Exception): pass\n# USD x 10^10. Flex standard context.\ndef cost(i,c,o): return (i-c)*3750+c*375+o*22500\nsettings=dict(model=\'gpt-5.4-mini-2026-03-17\',service_tier=\'flex\',reasoning={\'effort\':\'medium\'},store=False,max_output_tokens=8192)\ndef maximum(p):\n    return cost(p[2]+128,0,8192)\ndef query(p,key):\n    uid,msg,expected=p\n    req=urllib.request.Request(\'https://api.openai.com/v1/responses\',data=json.dumps(dict(settings,input=msg)).encode(),\n        headers={\'Content-Type\':\'application/json\',\'Authorization\':\'Bearer \'+key})\n    client=urllib.request.build_opener(RejectRedirect)\n    for n in range(5):\n        try:\n            with client.open(req,timeout=650) as r:\n                reply=json.load(r)\n            break\n        except urllib.error.HTTPError as ex:\n            try: info=json.loads(ex.read()).get(\'error\',{})\n            except Exception:info={}\n            kind=info.get(\'code\') or info.get(\'type\')\n            recognized=(\'credit_balance_exhausted\',\'organization_usage_limit_exceeded\',\'organization_spend_limit_exceeded\',\'project_spend_limit_exceeded\',\'api_key_spend_limit_exceeded\',\'insufficient_quota\',\'billing_hard_limit_reached\',\'usage_limit_reached\',\'rate_limit_exceeded\',\'flex_unavailable\',\'invalid_api_key\',\'model_not_found\',\'permission_denied\',\'access_terminated\',\'billing_not_active\')\n            tag=kind if kind in recognized else \'unspecified\'\n            if tag==\'unspecified\':\n                msg=str(info.get(\'message\',\'\')).lower()\n                if info.get(\'type\') in recognized:tag=info.get(\'type\')\n                elif \'credit\' in msg and (\'exhaust\' in msg or \'balance\' in msg):tag=\'balance\'\n                elif \'spend\' in msg or \'budget\' in msg:tag=\'spend\'\n                elif \'quota\' in msg or \'billing\' in msg:tag=\'quota\'\n                elif \'capacity\' in msg or \'resource unavailable\' in msg:tag=\'flex_unavailable\'\n                elif \'rate limit\' in msg or \'per min\' in msg:tag=\'rate_limit_exceeded\'\n            if ex.code==429 and tag in (\'rate_limit_exceeded\',\'flex_unavailable\') and n<4:\n                print(\'DELAY\',uid,tag,n,flush=True)\n                time.sleep(20*2**n)\n                continue\n            raise Stop(\'HTTP %s %s %s\'%(ex.code,tag,uid)) from None\n    if reply.get(\'model\')!=settings[\'model\'] or reply.get(\'service_tier\')!=\'flex\' or (reply.get(\'reasoning\') or {}).get(\'effort\')!=\'medium\':\n        raise Stop(\'SETTINGS_MISMATCH \'+uid)\n    v=reply[\'usage\']\n    i=v[\'input_tokens\']; o=v[\'output_tokens\']; c=v[\'input_tokens_details\'][\'cached_tokens\']; t=v[\'output_tokens_details\'][\'reasoning_tokens\']\n    if not (all(type(x)==int for x in (i,o,c,t)) and 0<=c<=i<=expected+128 and 0<=t<=o<=8192 and i+o==v[\'total_tokens\']):raise Stop(\'USAGE_MISMATCH \'+uid)\n    status=reply.get(\'status\')\n    answer=None\n    if status==\'completed\':\n        txt=\'\\n\'.join(p[\'text\'] for item in reply[\'output\'] if item[\'type\']==\'message\' for p in item[\'content\'] if p[\'type\']==\'output_text\').strip()\n        try:a=json.loads(txt)\n        except Exception:a=None\n        if type(a)==list and len(a)<=64 and all(type(x)==int and abs(x)<10**25 for x in a):answer=a\n        else:status=\'format\'\n    elif status==\'incomplete\' and (reply.get(\'incomplete_details\') or {}).get(\'reason\')==\'max_output_tokens\':\n        status=\'limit\'\n    else: raise Stop(\'UNEXPECTED_STATUS \'+uid)\n    return [uid,answer,i,c,o,t,status,cost(i,c,o)]\n\n\n"""Resume a verified plan with per-triplet reservations. Units of 1e-10 USD."""\nfrom collections import Counter\nimport concurrent.futures as cf\n\nimport json\nCAP=32000000000\ndef validated(rows,plan):\n    ledger={}\n    index={p[0]:p for p in plan}\n    for r in rows:\n        k,answer,i,c,o,t,status,paid=r\n        if k not in index or k in ledger:raise Stop(\'Ledger mismatch\')\n        if not (0<=c<=i<=index[k][2]+128 and 0<=t<=o<=8192 and paid==cost(i,c,o) and paid<=maximum(index[k])):raise Stop(\'Usage mismatch\')\n        if status not in (\'completed\',\'limit\',\'format\'):raise Stop(\'Bad ledger status\')\n        ledger[k]=paid\n    return ledger\ndef groups(plan):\n    if len(plan)%3:raise Stop(\'Incomplete triple\')\n    for s in range(0,len(plan),3):\n        triple=plan[s:s+3];fields=[p[0].split(\'-\') for p in triple]\n        if len(set(f[2] for f in fields))!=1 or set(f[3] for f in fields)!={\'rtl\',\'vue\',\'vue_plus\'}:raise Stop(\'Not paired\')\n        yield triple\ndef batch(plan,rows,log,key,request=query,cap=CAP,workers=6):\n    paid=validated(rows,plan)\n    total=sum(paid.values())\n    if not 0<=total<=cap<=CAP:raise Stop(\'Invalid cap\')\n    left=[[p for p in g if p[0] not in paid] for g in groups(plan)]\n    left=[g for g in left if g]\n    running={};hold=0;failure=None\n    with cf.ThreadPoolExecutor(max_workers=workers) as pool:\n        while left or running:\n            while left and not failure and len(running)+len(left[0])<=workers:\n                required=sum(map(maximum,left[0]))\n                if total+hold+required>cap:break\n                hold+=required\n                for p in left.pop(0):running[pool.submit(request,p,key)]=p\n            if not running:break\n            done,_=cf.wait(running,return_when=cf.FIRST_COMPLETED)\n            for future in done:\n                p=running.pop(future)\n                try:\n                    r=future.result()\n                    if r[0]!=p[0]:raise Stop(\'Order error\')\n                    validated([r],[p])\n                except Stop as exc:\n                    failure=str(exc)\n                    continue\n                except Exception:\n                    failure=\'Transport or validation error\'\n                    continue\n                hold-=maximum(p);total+=r[-1]\n                log(r)\n    if failure:raise Stop(failure)\n    return total,len(left)\n\n\nBLOCK=3\nEXPECTED=\'1bd85324c0f833b6609198287443dad5fca9aa728d886afc1f8b4b4e2b6abe58\'\nFIRST=[\'rtl120-v1-FQ5-vue-1\', None, 616, 0, 2438, 2415, \'completed\', 57165000]\nimport hashlib\nfrom pathlib import Path\ndef run():\n    data=Path(\'requests.json\').read_bytes()\n    if hashlib.sha256(data).hexdigest()!=EXPECTED:raise Stop(\'Prompt mismatch\')\n    plan=json.loads(data)\n    if len(plan)!=90:raise Stop(\'Wrong size\')\n    key=os.environ.pop(\'OPENAI_API_KEY\',\'\').strip()\n    if not key:raise Stop(\'Missing environment key\')\n    carry=int(os.environ[\'PREVIOUS\'])\n    if not (0<=carry<CAP):raise Stop(\'Invalid cumulative spend\')\n    if BLOCK>1 and not carry:raise Stop(\'No balance\')\n    ledger=Path(\'observations.jsonl\')\n    if ledger.exists():\n        rows=list(map(json.loads,ledger.read_text().splitlines()))\n    else:\n        rows=[FIRST] if BLOCK==1 else []\n        ledger.write_text(\'\'.join(json.dumps(r)+\'\\n\' for r in rows))\n    end=int(sys.argv[1])\n    if end not in (30,60,90):raise Stop(\'Bad checkpoint\')\n    with ledger.open(\'a\') as f:\n        def log(r):\n            print(json.dumps(r),file=f,flush=True)\n            print(\'OBS120\',json.dumps(r),flush=True)\n        amount,remaining=batch(plan[:end],rows,log,key,cap=CAP-carry,workers=12)\n    total=carry+amount\n    print(\'BUDGET\',BLOCK,end,total,\'unstarted groups\',remaining,flush=True)\n    if remaining:raise Stop(\'CAP_REACHED\')\n    if end==90:\n        with open(os.environ[\'GITHUB_OUTPUT\'],\'a\') as f:print(\'used=\'+str(total),file=f)\nif __name__==\'__main__\':\n    try: run()\n    except Stop as e:sys.exit(str(e))\n    except Exception:sys.exit(\'Transport or validation error. Check ledger before resuming.\')\n\n')
+          PY
+      - name: Block 3 through question 70 with budget reservations
+        shell: bash
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PREVIOUS: ${{ needs.batch2.outputs.used }}
+        run: |
+          echo "6d9222c396905af3a31f15f67c94b598e9e28c42f08fea68ec077c6234475b5b  runner.py" | sha256sum --check -
+          python3 -IS runner.py 30
+      - name: Block 3 through question 80 with budget reservations
+        shell: bash
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PREVIOUS: ${{ needs.batch2.outputs.used }}
+        run: |
+          echo "6d9222c396905af3a31f15f67c94b598e9e28c42f08fea68ec077c6234475b5b  runner.py" | sha256sum --check -
+          python3 -IS runner.py 60
+      - name: Block 3 through question 90 with budget reservations
+        id: complete
+        shell: bash
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PREVIOUS: ${{ needs.batch2.outputs.used }}
+        run: |
+          echo "6d9222c396905af3a31f15f67c94b598e9e28c42f08fea68ec077c6234475b5b  runner.py" | sha256sum --check -
+          python3 -IS runner.py 90
+  batch4:
+    needs: batch3
+    outputs:
+      used: ${{ steps.complete.outputs.used }}
+    if: >-
+      github.repository == 'Antoine310/scientist_parseur' &&
+      github.actor == 'Antoine310' &&
+      github.ref == 'refs/heads/rtlprep/rtl120-trio-medium-20261220' &&
+      github.event.before == 'a3f0dacaa431a5bffb746d005073cc5fc2fa617f' &&
+      github.run_attempt == 1
+    environment: rtlprep-rq3
+    runs-on: ubuntu-24.04
+    timeout-minutes: 115
+    steps:
+      - name: Verify public sources and 90 fixed inputs
+        shell: bash
+        run: |
+          python3 -IS - <<'PY'
+          from pathlib import Path
+          import urllib.request, json, hashlib, time, concurrent.futures as cf
+          def digest(b):
+              return hashlib.sha256(b).hexdigest()
+          def get(url,sha):
+              if not url.startswith('https://raw.githubusercontent.com/'):raise ValueError('host')
+              for n in range(4):
+                  try:
+                      with urllib.request.urlopen(url,timeout=35) as stream:
+                          data=stream.read()
+                      break
+                  except OSError:
+                      if n==3:raise
+                      time.sleep(3*(n+1))
+              if digest(data)!=sha:raise ValueError('source mismatch '+url)
+              return data.decode()
+          def build(base,hashes,block):
+              def read(name):return json.loads(get(base+name,hashes[name]))
+              with cf.ThreadPoolExecutor(5) as pool:
+                  mods={}
+                  for d in pool.map(read,['axis.json','vlog.json','wb.json','serv.json','cva6.json']):mods.update(d)
+                  raw=dict(zip(mods,pool.map(lambda d:get(d['src'],d['sha256']),mods.values())))
+              data=read('block%d.json'%block)
+              out=[]
+              for q in data['cases']:
+                  m=q['module']
+                  for fmt,n in q['formats']:
+                      body=raw[m] if fmt=='rtl' else mods[m]['view']
+                      if fmt=='vue_plus':body+='\n'+mods[m]['facts']
+                      msg=data['prefix']+body+'\n\nQUESTION\n'+q['question']
+                      out.append(['rtl120-v1-'+q['id']+'-'+fmt+'-1',msg,n])
+              return json.dumps(out,ensure_ascii=False,separators=(',',':')).encode()
+
+
+          data=build('https://raw.githubusercontent.com/Antoine310/scientist_parseur/a3f0dacaa431a5bffb746d005073cc5fc2fa617f/experiments/rtl120-medium/',{'axis.json': '6e0316e6ccea3306d409f87a59e94fd847321d89ab9004bb90799f8fba7fdb2d', 'block1.json': '4ed11180afad405e6ecb8b3f276155f0fbaecd723bc9c56ea6c81782f29f3801', 'block2.json': 'd3e6a738d302e4c6752dbff1aefbeedcff04bc9750c18ce663793d8404aa9b30', 'block3.json': '7e1ee395a767e45924d18c4693eaad52ec44633ba71bfaa32a5be0812002dc3e', 'block4.json': '8fcdacd31125040e41af0220a87d554e707723b0562fa19627a5e86e0c002897', 'cva6.json': '0bb420f501af3157af96f8c18b5166b7cc8e1a7b478c9f376ce29b00d0201c55', 'serv.json': '8f66b5fef1233e66fdd577655b07022fbab2dee64d2a929950e14dce367b4494', 'vlog.json': '967749952a45871a3190e6aa5251b5c325cce3621176a3744a0b06d2b7be4982', 'wb.json': 'e179379bc85b41e98842f39a9d7023b55cf1aa1664636bf5349da61b6a1979da'},4)
+          if digest(data)!='fc70dabbbaafc9834a77d90d5552018235cd93b067750fca9b0b4c4be3fbd424':raise ValueError("Frozen plan mismatch")
+          Path("requests.json").write_bytes(data)
+          PY
+      - name: Create the fixed runner without credentials
+        shell: bash
+        run: |
+          python3 -IS - <<'PY'
+          from pathlib import Path
+          Path("runner.py").write_text('import os, json, time, urllib.request, urllib.error, sys, re\nclass RejectRedirect(urllib.request.HTTPRedirectHandler):\n    def redirect_request(self,*args,**kwargs): return None\nclass Stop(Exception): pass\n# USD x 10^10. Flex standard context.\ndef cost(i,c,o): return (i-c)*3750+c*375+o*22500\nsettings=dict(model=\'gpt-5.4-mini-2026-03-17\',service_tier=\'flex\',reasoning={\'effort\':\'medium\'},store=False,max_output_tokens=8192)\ndef maximum(p):\n    return cost(p[2]+128,0,8192)\ndef query(p,key):\n    uid,msg,expected=p\n    req=urllib.request.Request(\'https://api.openai.com/v1/responses\',data=json.dumps(dict(settings,input=msg)).encode(),\n        headers={\'Content-Type\':\'application/json\',\'Authorization\':\'Bearer \'+key})\n    client=urllib.request.build_opener(RejectRedirect)\n    for n in range(5):\n        try:\n            with client.open(req,timeout=650) as r:\n                reply=json.load(r)\n            break\n        except urllib.error.HTTPError as ex:\n            try: info=json.loads(ex.read()).get(\'error\',{})\n            except Exception:info={}\n            kind=info.get(\'code\') or info.get(\'type\')\n            recognized=(\'credit_balance_exhausted\',\'organization_usage_limit_exceeded\',\'organization_spend_limit_exceeded\',\'project_spend_limit_exceeded\',\'api_key_spend_limit_exceeded\',\'insufficient_quota\',\'billing_hard_limit_reached\',\'usage_limit_reached\',\'rate_limit_exceeded\',\'flex_unavailable\',\'invalid_api_key\',\'model_not_found\',\'permission_denied\',\'access_terminated\',\'billing_not_active\')\n            tag=kind if kind in recognized else \'unspecified\'\n            if tag==\'unspecified\':\n                msg=str(info.get(\'message\',\'\')).lower()\n                if info.get(\'type\') in recognized:tag=info.get(\'type\')\n                elif \'credit\' in msg and (\'exhaust\' in msg or \'balance\' in msg):tag=\'balance\'\n                elif \'spend\' in msg or \'budget\' in msg:tag=\'spend\'\n                elif \'quota\' in msg or \'billing\' in msg:tag=\'quota\'\n                elif \'capacity\' in msg or \'resource unavailable\' in msg:tag=\'flex_unavailable\'\n                elif \'rate limit\' in msg or \'per min\' in msg:tag=\'rate_limit_exceeded\'\n            if ex.code==429 and tag in (\'rate_limit_exceeded\',\'flex_unavailable\') and n<4:\n                print(\'DELAY\',uid,tag,n,flush=True)\n                time.sleep(20*2**n)\n                continue\n            raise Stop(\'HTTP %s %s %s\'%(ex.code,tag,uid)) from None\n    if reply.get(\'model\')!=settings[\'model\'] or reply.get(\'service_tier\')!=\'flex\' or (reply.get(\'reasoning\') or {}).get(\'effort\')!=\'medium\':\n        raise Stop(\'SETTINGS_MISMATCH \'+uid)\n    v=reply[\'usage\']\n    i=v[\'input_tokens\']; o=v[\'output_tokens\']; c=v[\'input_tokens_details\'][\'cached_tokens\']; t=v[\'output_tokens_details\'][\'reasoning_tokens\']\n    if not (all(type(x)==int for x in (i,o,c,t)) and 0<=c<=i<=expected+128 and 0<=t<=o<=8192 and i+o==v[\'total_tokens\']):raise Stop(\'USAGE_MISMATCH \'+uid)\n    status=reply.get(\'status\')\n    answer=None\n    if status==\'completed\':\n        txt=\'\\n\'.join(p[\'text\'] for item in reply[\'output\'] if item[\'type\']==\'message\' for p in item[\'content\'] if p[\'type\']==\'output_text\').strip()\n        try:a=json.loads(txt)\n        except Exception:a=None\n        if type(a)==list and len(a)<=64 and all(type(x)==int and abs(x)<10**25 for x in a):answer=a\n        else:status=\'format\'\n    elif status==\'incomplete\' and (reply.get(\'incomplete_details\') or {}).get(\'reason\')==\'max_output_tokens\':\n        status=\'limit\'\n    else: raise Stop(\'UNEXPECTED_STATUS \'+uid)\n    return [uid,answer,i,c,o,t,status,cost(i,c,o)]\n\n\n"""Resume a verified plan with per-triplet reservations. Units of 1e-10 USD."""\nfrom collections import Counter\nimport concurrent.futures as cf\n\nimport json\nCAP=32000000000\ndef validated(rows,plan):\n    ledger={}\n    index={p[0]:p for p in plan}\n    for r in rows:\n        k,answer,i,c,o,t,status,paid=r\n        if k not in index or k in ledger:raise Stop(\'Ledger mismatch\')\n        if not (0<=c<=i<=index[k][2]+128 and 0<=t<=o<=8192 and paid==cost(i,c,o) and paid<=maximum(index[k])):raise Stop(\'Usage mismatch\')\n        if status not in (\'completed\',\'limit\',\'format\'):raise Stop(\'Bad ledger status\')\n        ledger[k]=paid\n    return ledger\ndef groups(plan):\n    if len(plan)%3:raise Stop(\'Incomplete triple\')\n    for s in range(0,len(plan),3):\n        triple=plan[s:s+3];fields=[p[0].split(\'-\') for p in triple]\n        if len(set(f[2] for f in fields))!=1 or set(f[3] for f in fields)!={\'rtl\',\'vue\',\'vue_plus\'}:raise Stop(\'Not paired\')\n        yield triple\ndef batch(plan,rows,log,key,request=query,cap=CAP,workers=6):\n    paid=validated(rows,plan)\n    total=sum(paid.values())\n    if not 0<=total<=cap<=CAP:raise Stop(\'Invalid cap\')\n    left=[[p for p in g if p[0] not in paid] for g in groups(plan)]\n    left=[g for g in left if g]\n    running={};hold=0;failure=None\n    with cf.ThreadPoolExecutor(max_workers=workers) as pool:\n        while left or running:\n            while left and not failure and len(running)+len(left[0])<=workers:\n                required=sum(map(maximum,left[0]))\n                if total+hold+required>cap:break\n                hold+=required\n                for p in left.pop(0):running[pool.submit(request,p,key)]=p\n            if not running:break\n            done,_=cf.wait(running,return_when=cf.FIRST_COMPLETED)\n            for future in done:\n                p=running.pop(future)\n                try:\n                    r=future.result()\n                    if r[0]!=p[0]:raise Stop(\'Order error\')\n                    validated([r],[p])\n                except Stop as exc:\n                    failure=str(exc)\n                    continue\n                except Exception:\n                    failure=\'Transport or validation error\'\n                    continue\n                hold-=maximum(p);total+=r[-1]\n                log(r)\n    if failure:raise Stop(failure)\n    return total,len(left)\n\n\nBLOCK=4\nEXPECTED=\'fc70dabbbaafc9834a77d90d5552018235cd93b067750fca9b0b4c4be3fbd424\'\nFIRST=[\'rtl120-v1-FQ5-vue-1\', None, 616, 0, 2438, 2415, \'completed\', 57165000]\nimport hashlib\nfrom pathlib import Path\ndef run():\n    data=Path(\'requests.json\').read_bytes()\n    if hashlib.sha256(data).hexdigest()!=EXPECTED:raise Stop(\'Prompt mismatch\')\n    plan=json.loads(data)\n    if len(plan)!=90:raise Stop(\'Wrong size\')\n    key=os.environ.pop(\'OPENAI_API_KEY\',\'\').strip()\n    if not key:raise Stop(\'Missing environment key\')\n    carry=int(os.environ[\'PREVIOUS\'])\n    if not (0<=carry<CAP):raise Stop(\'Invalid cumulative spend\')\n    if BLOCK>1 and not carry:raise Stop(\'No balance\')\n    ledger=Path(\'observations.jsonl\')\n    if ledger.exists():\n        rows=list(map(json.loads,ledger.read_text().splitlines()))\n    else:\n        rows=[FIRST] if BLOCK==1 else []\n        ledger.write_text(\'\'.join(json.dumps(r)+\'\\n\' for r in rows))\n    end=int(sys.argv[1])\n    if end not in (30,60,90):raise Stop(\'Bad checkpoint\')\n    with ledger.open(\'a\') as f:\n        def log(r):\n            print(json.dumps(r),file=f,flush=True)\n            print(\'OBS120\',json.dumps(r),flush=True)\n        amount,remaining=batch(plan[:end],rows,log,key,cap=CAP-carry,workers=12)\n    total=carry+amount\n    print(\'BUDGET\',BLOCK,end,total,\'unstarted groups\',remaining,flush=True)\n    if remaining:raise Stop(\'CAP_REACHED\')\n    if end==90:\n        with open(os.environ[\'GITHUB_OUTPUT\'],\'a\') as f:print(\'used=\'+str(total),file=f)\nif __name__==\'__main__\':\n    try: run()\n    except Stop as e:sys.exit(str(e))\n    except Exception:sys.exit(\'Transport or validation error. Check ledger before resuming.\')\n\n')
+          PY
+      - name: Block 4 through question 100 with budget reservations
+        shell: bash
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PREVIOUS: ${{ needs.batch3.outputs.used }}
+        run: |
+          echo "44c9e8ec5a23ddc2404980a43b6119b6d6ddb3d626839db26d6060cd5362b012  runner.py" | sha256sum --check -
+          python3 -IS runner.py 30
+      - name: Block 4 through question 110 with budget reservations
+        shell: bash
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PREVIOUS: ${{ needs.batch3.outputs.used }}
+        run: |
+          echo "44c9e8ec5a23ddc2404980a43b6119b6d6ddb3d626839db26d6060cd5362b012  runner.py" | sha256sum --check -
+          python3 -IS runner.py 60
+      - name: Block 4 through question 120 with budget reservations
+        id: complete
+        shell: bash
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PREVIOUS: ${{ needs.batch3.outputs.used }}
+        run: |
+          echo "44c9e8ec5a23ddc2404980a43b6119b6d6ddb3d626839db26d6060cd5362b012  runner.py" | sha256sum --check -
+          python3 -IS runner.py 90
