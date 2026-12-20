@@ -158,3 +158,44 @@ ligne, les groupes attendus et les non-appariements.
 
 - `90b262d9f7df256fb7f2178dfd474c9f13e27228235d67c1aaede2f58cbaed90`
 - `3716ad5c950043c04fe4cb84ce3f4760a6f58eab8227fcab561d99aec9a40705`
+
+### B · Résultats
+
+Le client a parcouru le répertoire puis sélectionné un fichier à la fois
+et, séparément, les lignes du témoin 57474fc. `group` désigne le fichier
+du répertoire et `key` la ligne à partir de 1. Chaque résultat mentionne
+une portée physique avec activité inconnue. Le producteur relit les vues
+de H24c en isolation et rattache les témoins de H23c. Les réponses sont
+comparées par fichier, ordre, décalage d’octet, texte, catégorie, ligne,
+colonne et provenance supplémentaire éventuelle.
+
+| Mesure | CV32E40P | CVA6 RV64 |
+|---|---:|---:|
+| Fichiers | 28 | 232 |
+| Tokens des premières pages par fichier | 2 110 | 17 749 |
+| Tokens après pagination des fichiers | 69 273 | 452 547 |
+| Messages du parcours des fichiers | 992 | 6 301 |
+| Octets des messages de ce parcours | 4 007 428 | 25 276 502 |
+| Lignes complètes en une réponse | 548/558 | 2 399/2 475 |
+| Messages pour les retours à la ligne | 568 | 2 551 |
+| Tokens reçus sur ces lignes, voisins compris | 4 436 | 37 116 |
+| Témoins du masque 00 présents sur ces lignes | 4 082 | 16 472 |
+| Octets de la vue préparée | 2 982 944 | 18 625 235 |
+
+Les 86 lignes incomplètes au premier message exigent une suite. Tous les
+champs contrôlés concordent après pagination. Les 5 256 positions écartées
+au moins une fois sont dans les réponses. L’étiquette de désactivation
+provient exclusivement du témoin externe, le service ne la produit pas.
+Ces mesures n’incluent ni un texte original octet par octet, ni le choix
+autonome de la bonne ligne par un modèle. Les populations se recouvrent.
+
+134 tests ciblés réussis. Rejeu avec les entrées H24c de la même
+configuration, y compris `lines.json`. Le script du témoin seul est
+`scripts.h25_text_reference`, avec les mêmes arguments.
+
+```sh
+python -m scripts.h25_text RAPPORTS RACINE DESIGN VUES SORTIE
+```
+
+- `c65dbb6ed1ed4836c87e1d2d16b56917305fea00496d068880d9764731b13c56`
+- `9b6f2b8bb56e2703919f0f3b3459b8c43afe58f82744e82eb1f698967f585c80`

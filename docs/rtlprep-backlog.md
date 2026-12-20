@@ -16,7 +16,7 @@
 - [ ] Tester sur une autre configuration les règles lexicales limitées de H24c. Maintenir les contre-exemples de frontières et le volume de stockage complet.
 - [x] [H24b](h24-autonomie.md). Contrôler les chemins, rattachements et refus avec un lecteur isolé.
 - [x] [H25a](h25-livraison.md). Vérifier la jonction aux reçus même pour les sites déjà liés au texte. En H24b, 41 614 statuts manquent aux seuls compléments #566, dont 435 résultats négatifs.
-- [ ] H25. Mesurer les messages livrés par rapport aux références autonomes H24. Tester le retour aux 4 082 et 16 472 positions H22 localisées en H23c, les variantes hors configuration et les vues non consultées. Garder les 2 refus sans syntaxe du traceur, les 298 ascendances et les 3 divergences H21.
+- [ ] [H25b](h25-livraison.md). Le retour aux positions et le témoin des variantes ont été testés. Restent les configurations alternatives et les vues non consultées. Mesurer les messages livrés par rapport aux références autonomes H24. Tester le retour aux 4 082 et 16 472 positions H22 localisées en H23c, les variantes hors configuration et les vues non consultées. Garder les 2 refus sans syntaxe du traceur, les 298 ascendances et les 3 divergences H21.
 - [ ] H26–H28. Reprendre les limites H20, factoriser à fidélité constante et mesurer l'utilité. Conserver les réserves, les résultats négatifs et la décision O9 différée.
 
 ## H20 · Périmètres fixes

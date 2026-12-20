@@ -13,10 +13,12 @@ from rtlprep.operator_lookup import encode
 
 SCHEMA = "rtlprep_context_v1"
 COLUMNS = {
+    "text": ["byte_offset", "word", "kind", "line", "column",
+             "h23c_or_null[interior,macro_origin,macro_call,directives]"],
     "directory": ["group", "rows"],
     "sites": ["slot", "family", "role", "census_location", "historical", "position_receipt"],
 }
-SCOPE = {"sites": "historical_status_only"}
+SCOPE = {"sites": "historical_status_only", "text": "physical_tokens_only_activity_unknown"}
 DEFAULT = 4096
 
 
@@ -83,6 +85,9 @@ class Context:
                 require(len(row) == len(COLUMNS[data["view"]]) and type(row[0]) is int
                         and row[0] > previous, "invalid row order")
                 previous = row[0]
+            if data["view"] == "text":
+                require(all(type(r[3]) is int and r[3] >= 1 for r in rows)
+                        and all(a[3] <= b[3] for a, b in zip(rows, rows[1:])), "line order")
             if data["view"] == "sites":
                 self.negatives[owner] = [r for r in rows if r[4].startswith(("refused/", "unresolved/"))]
 
@@ -101,8 +106,10 @@ class Context:
             mode = self.base["view"]
             if key is not None:
                 require(type(key) is int and 0 <= key < 2**63, "invalid key")
-                rows = rows[bisect_left(rows, key, key=lambda r: r[0]):
-                            bisect_right(rows, key, key=lambda r: r[0])]
+                field = 3 if mode == "text" else 0
+                require(field != 3 or key > 0, "lines start at one")
+                rows = rows[bisect_left(rows, key, key=lambda r: r[field]):
+                            bisect_right(rows, key, key=lambda r: r[field])]
         query = dict(self.base, group=group, key=key, negatives=negatives, max_bytes=max_bytes)
         start = 0
         if cursor is not None:
@@ -140,3 +147,24 @@ class Context:
         result = frame(end)
         require(len(tool_message(result)) <= max_bytes, "budget below envelope")
         return result
+
+
+def text_view(readback: dict, extra: dict) -> dict:
+    """Attach H23c provenance at byte offsets, never infer which variants executed."""
+    records = readback["files"]
+    require([entry["file"] for entry in records] == extra["files"]
+            and len(set(extra["files"])) == len(records), "file partition")
+    pending = {}
+    for i, offset, line, col, kind, word, interior, origin, call, directives in extra["rows"]:
+        require((i, offset) not in pending, "duplicate provenance")
+        pending[i, offset] = ([offset, word, kind, line, col], [interior, origin, call, directives])
+    groups = {}
+    for i, entry in enumerate(records):
+        rows = groups[entry["file"]] = []
+        for row in entry["rows"]:
+            found = pending.pop((i, row[0]), None)
+            require(found is None or encode(found[0]) == encode(row), "conflicting physical token")
+            rows.append([*row, None if found is None else found[1]])
+    require(not pending, "unattached provenance")
+    return dict(schema=SCHEMA, view="text", configuration_id=extra["configuration_id"],
+                population_sha256=extra["population_sha256"], groups=groups)
