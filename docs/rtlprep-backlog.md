@@ -29,6 +29,7 @@
 - [x] [H26b](h26-regles.md). Qualifier les 71 choix sous hypothèses binaires locales. Garder les dix diagnostics EX et les branches inactives, sans extrapolation à la seconde voie.
 - [x] [H26c](h26-regles.md). Qualifier 36 lectures SRAM à une étape et retrouver les 30 obstacles masqués par le premier refus d’indice.
 - [ ] Après H26, conserver 298 refus sur 428 always_comb. Reprendre en priorité les 12 temporaires partiels, cinq motifs structurés et quatre sélections de plage. Les autres latences, le multiport, le reset formel, les X/Z et les deux règles historiques sans oracle restent ouverts.
+- [x] [H27a](h27-factorisation.md). Rejouer les deux panels H20. Surcoût devant B sur les huit petits circuits et sur FLU. Mesurer aussi la qualité des réponses avant toute décision.
 - [ ] Mesurer la factorisation des conditions et citations. Surcoût local de R contre B dans les deux panels H20. Aucun résultat de modèle.
 
 - [x] Quinze multiplexeurs CV32E40P, deux niveaux de boucle et temporaire un bit sur exemple isolé.

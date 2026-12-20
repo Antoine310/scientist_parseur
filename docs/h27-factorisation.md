@@ -54,3 +54,64 @@ Une garde suivie de `=>` s’applique simultanément à la valeur et à la
 ligne après `@`. Le dernier choix est inconditionnel. Une condition
 interne à une valeur reste dans l’expression quand elle ne change pas
 la ligne gagnante. Les deux replis restent du texte brut explicite.
+
+### A · Résultats
+
+[Le producteur](../rtlprep/priority_pairs.py) partage le prédicat de
+la valeur et de la ligne tant qu’ils sont identiques. Il conserve les
+choix de donnée internes lorsque le numéro de ligne est fixe. Exemple
+de lecture, `y=b=>d[2]@7;a=>d[1]@6;d[0]@5`. Si b est vrai, la
+ligne 7 gagne même lorsque a est vrai. Le dernier choix est le défaut.
+Cette grammaire est limitée aux paires scalaires R du protocole.
+
+| Question incluse, cl100k_base | A | B | R | F |
+|---|---:|---:|---:|---:|
+| Sélection 0 | 203 | 174 | 206 | 188 |
+| Sélection 1 | 204 | 175 | 208 | 190 |
+| Ordre 0 et 1, chacun | 185 | 156 | 173 | 172 |
+| Temporaire 0 | 177 | 148 | 148 | 162 |
+| Temporaire 1 | 178 | 149 | 149 | 163 |
+| Joker 0, repli | 185 | 156 | 166 | 166 |
+| Joker 1, repli | 186 | 157 | 167 | 167 |
+| **Huit circuits publics** | **1 503** | **1 271** | **1 390** | **1 380** |
+| CV-X-IF | 28 127 | 192 | 203 | 171 |
+| FLU | 10 097 | 83 | 78 | 89 |
+| Multiplicateur | 2 131 | 224 | 290 | 209 |
+| **Trois processus CVA6** | **40 355** | **499** | **571** | **469** |
+
+Face à B, F demande 109 tokens supplémentaires sur les circuits
+(+8,58 %, huit défaites) et en économise 30 sur CVA6 (−6,01 %,
+deux gains et une défaite). Face à R, F économise 10 puis 102 tokens.
+Sur FLU la légende et la notation coûtent plus que la répétition
+évitée. Sur le pilote, R occupe 4 143 octets et F 4 217. Sur CVA6,
+R en occupe 1 889 et F 1 566. Ne pas déduire le signe d’une variation
+de tokens d’une variation d’octets. La comparaison A contre F mélange
+sélection et représentation.
+
+Le [rejeu](../scripts/h27_pairs.py) vérifie les reçus H20 par empreinte
+avant lecture des 33 messages. Onze messages reconstruits identiques
+aux onze R. Les six paires simulées sur les circuits couvrent 1 536
+entrées binaires. Sur les 512 autres entrées, la simulation porte
+seulement sur la valeur RTL des deux replis. Les trois propriétés SAT
+sur extraits CVA6 et les trois réfutations avec rejeu Icarus sont
+reproduites sur les R de référence. Le lien avec F est l’identité
+des octets après lecture, sans interprétation matérielle de la légende.
+
+Construction des références avec les contrôles historiques inclus,
+1,20 s et 16,94 s lors de cette exécution. Pour chaque message en
+mémoire, 31 mesures du passage R vers F puis de la restitution avec
+contrôle SHA-256. Médiane des médianes de construction puis d’accès
+en microsecondes, 13,19 et 7,44 sur le pilote, 25,15 et 13,58 sur
+CVA6. Replis inclus. Hors E/S, tokenisation et inférence pour ces
+micro-mesures. Les temps restent dans times.json. Leurs variations
+ne déterminent aucune admission.
+
+```sh
+python -m scripts.h27_pairs RAPPORTS CVA6 ARCHIVE_CL100K DOSSIER_NEUF
+python -m pytest -q tests/test_h20* tests/test_h26* tests/test_h27*
+```
+
+123 tests ciblés réussis. Empreinte de pairs.json
+`25e3d92e28789c99d07baa562e4908c00c9e58de1f10ce854641c2533873be30`.
+Les questions H20 sont publiques et connues. Aucune conclusion
+sur la réussite ou le coût complet d’un modèle.
