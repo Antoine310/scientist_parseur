@@ -1,0 +1,873 @@
+CVA6 742dc82a • core/decoder.sv • binaire • ariane_pkg::*
+Source © 2018 ETH Zurich et Université de Bologne. Solderpad Hardware License 0.51
+http://solderpad.org/licenses/SHL-0.51/ • Vue d’étude sans garantie.
+Trois processus combinatoires locaux, sans registre local explicite. Sorties après stabilisation.
+1 Décodeur, défauts puis opcode si pas d'exception entrante, puis CVXIF et accélérateur.
+2 Extension et sélection de l'immédiat, puis surcharge par l'accélérateur.
+3 Exceptions, interruptions, debug. Une écriture tardive peut remplacer une décision antérieure.
+
+INTERFACE @22-107
+C=CVA6Cfg (config_pkg::cva6_cfg_t, défaut config_pkg::cva6_cfg_empty).
+W=C.XLEN, X32=C.IS_XLEN32, X64=C.IS_XLEN64, largeurs en bits, 1 par défaut.
+Types paramétrés, défaut logic. B=branchpredict_sbe_t, E=exception_t,
+Q=irq_ctrl_t, T=scoreboard_entry_t, H=interrupts_t. Paramètre INTERRUPTS(H)='0.
+IN debug_req_i pc_i(C.VLEN) is_compressed_i compressed_instr_i(16) is_illegal_i
+   instruction_i(32) is_macro_instr_i is_last_macro_instr_i is_double_rd_macro_instr_i
+   is_zcmt_i jump_address_i(W) branch_predict_i(B) ex_i(E) irq_i(2) irq_ctrl_i(Q)
+   priv_lvl_i(riscv::priv_lvl_t) v_i debug_mode_i {fs_i,vfs_i,vs_i}(riscv::xs_t)
+   frm_i(3) tvm_i tw_i vtw_i tsr_i hu_i {mcbie_i,scbie_i,hcbie_i}(riscv::cbie_t)
+   mcbcfe_i scbcfe_i hcbcfe_i sdtrig_decoder_action_i(W)
+OUT instruction_o(T) orig_instr_o(32) is_control_flow_instr_o
+La disposition des types et les constantes externes restent celles des packages et de l'instance.
+
+ALIAS ET RÈGLES
+instr=riscv::instruction_t'(instruction_i) @120
+R I S U A F4 F V bits = champs rtype itype stype utype atype r4type rftype rvftype instr de instr, respectivement.
+O=instruction_o, op fu s1 s2 rd = O.op O.fu O.rs1 O.rs2 O.rd
+priv=priv_lvl_i, flow=is_control_flow_instr_o, rmCheck=check_fprm
+bad nb bm zic virt = illegal_instr illegal_instr_non_bm illegal_instr_bm illegal_instr_zic virtual_illegal_instr
+rep=allow_replication, tinst(32), ecall ebreak et drapeaux sur 1 bit.
+immSel=imm_select(4), codes 0..7 dans l'ordre NOIMM IIMM SIMM SBIMM UIMM JIMM RS3 MUX_RD_RS3 @126-135
+#X signifie riscv::OpcodeX. b suivi de bits donne un littéral binaire de largeur écrite.
+bxxxxxxx.yyy concatène 7 et 3 bits. ? dans un motif inside est un joker.
+Indentation = portée. Dans un bloc, lire les valeurs courantes en ordre, dernière écriture par bit gagnante.
+case choisit la première correspondance, default à défaut. unique et inside gardent leur sens SV. skip ne change rien.
+Dans le bloc 1, @L a, b, c indique des actions aux lignes L, L+1, L+2. Virgule suivie d'un espace sépare les actions.
++f et -f écrivent les bits 1 et 0. Un nom seul comme ADD écrit op=ariane_pkg::ADD.
+Une expression garde les largeurs et conversions SV de sa destination.
+
+GÉNÉRATION @146-173
+Avec C.EnableAccelerator, gen_accel_decoder.i_accel_decoder instancie cva6_accel_first_pass_decoder
+paramètres CVA6Cfg et scoreboard_entry_t, entrées instruction_i fs_i vs_i homonymes.
+is_accel_o -> is_accel, instruction_o -> acc_instruction(T), illegal_instr_o -> acc_illegal_instr,
+is_control_flow_instr_o -> acc_is_control_flow_instr. Comportement du sous-module externe.
+Sinon ces quatre signaux valent dans cet ordre 0@169 '0@170 1@171 0@172.
+
+1 • decoder @175-1770
+@177 immSel=NOIMM, -flow, -bad, -nb, -bm
+@182 -zic, -virt, O.pc=pc_i, O.trans_id='0, fu=NONE
+@187 ADD, s1='0, s2='0, rd='0, -O.use_pc
+@192 O.is_compressed=is_compressed_i, O.is_macro_instr=is_macro_instr_i, O.is_last_macro_instr=is_last_macro_instr_i, O.is_double_rd_macro_instr=is_double_rd_macro_instr_i, -O.use_zimm
+@197 O.bp=branch_predict_i, -O.vfp, O.is_zcmt=is_zcmt_i, -ecall, -ebreak
+@202 -rmCheck, tinst=32'h0
+if ~ex_i.valid
+  case R.opcode
+
+    #System
+      @208 fu=CSR, s1=I.rs1, s2=R.rs2, rd=I.rd
+      unique case I.funct3
+        b000
+          if I.rs1!='0||I.rd!='0
+            if C.RVH&&v_i -> @218 +virt
+            else -> @220 +bad
+          case I.imm
+            b000000000000 -> @226 +ecall
+            b000000000001 -> @228 +ebreak
+            b000100000010
+              if C.RVS
+                @232 SRET
+                if C.RVU&&priv==riscv::PRIV_LVL_U
+                  if C.RVH&&v_i -> @237 +virt
+                  else -> @239 +bad
+                  @242 ADD
+                if priv==riscv::PRIV_LVL_S&&tsr_i
+                  if C.RVH&&v_i -> @247 +virt
+                  else -> @249 +bad
+                  @252 ADD
+              else -> @255 +bad, ADD
+            b001100000010
+              @261 MRET
+              if (C.RVS&&priv==riscv::PRIV_LVL_S)||(C.RVU&&priv==riscv::PRIV_LVL_U) -> @265 +bad
+            b011110110010
+              @269 DRET
+              if C.DebugEn -> @272 bad=(!debug_mode_i)?b1:bad
+              else -> @274 +bad
+            b000100000101
+              @279 WFI
+              if C.RVS&&priv==riscv::PRIV_LVL_S&&tw_i -> @283 +bad, ADD
+              if C.RVH&&priv==riscv::PRIV_LVL_S&&v_i&&vtw_i&&!tw_i -> @287 +virt, ADD
+              if C.RVU&&priv==riscv::PRIV_LVL_U
+                if C.RVH&&v_i -> @292 +virt
+                else -> @293 +bad
+                @294 ADD
+            default
+              if bits[31:25]==b0001001
+                if C.RVH&&v_i -> @304 bad=(I.rd=='0)?bad:b1, virt=(priv==riscv::PRIV_LVL_S)?b0:b1
+                else -> @307 bad=(C.RVS&&(priv inside {riscv::PRIV_LVL_M,riscv::PRIV_LVL_S})&&I.rd=='0)?b0:b1
+                @309 SFENCE_VMA
+                if C.RVS&&priv==riscv::PRIV_LVL_S&&tvm_i
+                  if C.RVH&&v_i -> @312 +virt
+                  else -> @313 +bad
+              else if C.RVH
+                if bits[31:25]==b0010001
+                  if v_i -> @320 +virt
+                  else -> @322 bad=((priv inside {riscv::PRIV_LVL_M,riscv::PRIV_LVL_S})&&I.rd=='0)?b0:b1
+                  @324 HFENCE_VVMA
+                else if bits[31:25]==b0110001
+                  if v_i -> @329 +virt
+                  else -> @331 bad=((priv inside {riscv::PRIV_LVL_M,riscv::PRIV_LVL_S})&&I.rd=='0)?b0:b1
+                  @333 HFENCE_GVMA
+                  if priv==riscv::PRIV_LVL_S&&!v_i&&tvm_i -> @335 +bad
+                else -> @337 +bad
+              else -> @340 +bad
+        b100
+          if C.RVH
+            if bits[25]!=b0 -> @349 fu=STORE, immSel=NOIMM, s1=S.rs1, s2=S.rs2
+            else -> @354 fu=LOAD, immSel=NOIMM, s1=I.rs1, rd=I.rd
+            if v_i -> @361 +virt
+            else if !hu_i&&priv==riscv::PRIV_LVL_U -> @363 +bad
+            unique case R.funct7
+              b0110000
+                if R.rs2==b00000 -> @367 HLV_B
+                if R.rs2==b00001 -> @370 HLV_BU
+              b0110010
+                if R.rs2==b00000 -> @375 HLV_H
+                if R.rs2==b00001 -> @378 HLV_HU
+                if R.rs2==b00011 -> @381 HLVX_HU
+              b0110100
+                if R.rs2==b00000 -> @386 HLV_W
+                if R.rs2==b00001 -> @389 HLV_WU
+                if R.rs2==b00011 -> @392 HLVX_WU
+              b0110001 -> @395 HSV_B
+              b0110011 -> @396 HSV_H
+              b0110101 -> @397 HSV_W
+              b0110110 -> @398 HLV_D
+              b0110111 -> @399 HSV_D
+              default -> @400 +bad
+            @403 tinst={R.funct7,R.rs2,b00000,R.funct3,R.rd,R.opcode}
+          else -> @412 +bad
+        b001 -> @417 immSel=IIMM, CSR_WRITE
+        b010
+          @422 immSel=IIMM
+          if I.rs1=='0 -> @424 CSR_READ
+          else -> @425 CSR_SET
+        b011
+          @429 immSel=IIMM
+          if I.rs1=='0 -> @431 CSR_READ
+          else -> @432 CSR_CLEAR
+        b101 -> @436 s1=I.rs1, immSel=IIMM, +O.use_zimm, CSR_WRITE
+        b110
+          @442 s1=I.rs1, immSel=IIMM, +O.use_zimm
+          if I.rs1==b00000 -> @446 CSR_READ
+          else -> @447 CSR_SET
+        b111
+          @450 s1=I.rs1, immSel=IIMM, +O.use_zimm
+          if I.rs1=='0 -> @454 CSR_READ
+          else -> @455 CSR_CLEAR
+        default -> @457 +bad
+
+    #MiscMem
+      @462 fu=CSR, s1='0, s2='0, rd='0
+      case S.funct3
+        b000 -> @470 FENCE
+        b001 -> @472 FENCE_I
+        b010
+          if C.RVZiCbom
+            @476 fu=STORE, s1[4:0]=I.rs1
+            @479 s2[4:0]='0
+            unique case I.imm
+              b000000000000 -> @482 CBO_INVAL
+              b000000000001 -> @484 CBO_CLEAN
+              b000000000010 -> @486 CBO_FLUSH
+              default -> @487 +bad
+            if op==CBO_INVAL
+              if (priv!=riscv::PRIV_LVL_M&&mcbie_i==riscv::CBIE_ILLEGAL)||(!v_i&&C.RVU&&priv==riscv::PRIV_LVL_U&&scbie_i==riscv::CBIE_ILLEGAL) -> @497 +bad
+              else if C.RVH&&v_i&&((priv==riscv::PRIV_LVL_S&&hcbie_i==riscv::CBIE_ILLEGAL)||(priv==riscv::PRIV_LVL_U&&(hcbie_i==riscv::CBIE_ILLEGAL||scbie_i==riscv::CBIE_ILLEGAL))) -> @505 +virt
+              else if (priv!=riscv::PRIV_LVL_M&&mcbie_i==riscv::CBIE_FLUSH)||(!v_i&&C.RVU&&priv==riscv::PRIV_LVL_U&&scbie_i==riscv::CBIE_FLUSH)||(C.RVH&&v_i&&((priv==riscv::PRIV_LVL_S&&hcbie_i==riscv::CBIE_FLUSH)||(priv==riscv::PRIV_LVL_U&&(hcbie_i==riscv::CBIE_FLUSH||scbie_i==riscv::CBIE_FLUSH)))) -> @519 CBO_FLUSH
+            if (op inside {CBO_CLEAN,CBO_FLUSH})&&I.imm!=b000000000000
+              if (priv!=riscv::PRIV_LVL_M&&!mcbcfe_i)||(!v_i&&C.RVU&&priv==riscv::PRIV_LVL_U&&!scbcfe_i) -> @532 +bad
+              else if C.RVH&&v_i&&((priv==riscv::PRIV_LVL_S&&!hcbcfe_i)||(priv==riscv::PRIV_LVL_U&&!(hcbcfe_i&&scbcfe_i))) -> @538 +virt
+          else -> @542 +bad
+          if C.RVH -> @546 tinst={I.imm,b00000,S.funct3,b00000,S.opcode}
+        default -> @553 +bad
+
+    #Op
+      if !C.ZKN&&V.funct2==b10
+        if C.FpPresent&&C.XFVec&&fs_i!=riscv::Off&&((C.RVH&&(!v_i||vfs_i!=riscv::Off))||!C.RVH)
+          @567 automatic logic rep
+          @569 fu=FPU_VEC, s1=V.rs1, s2=V.rs2, rd=V.rd, +rmCheck
+          @574 +rep
+          unique case V.vecfltop
+            b00001 -> @578 FADD, s1='0, s2=V.rs1, immSel=IIMM
+            b00010 -> @584 FSUB, s1='0, s2=V.rs1, immSel=IIMM
+            b00011 -> @590 FMUL
+            b00100 -> @592 FDIV
+            b00101 -> @594 VFMIN, -rmCheck
+            b00110 -> @598 VFMAX, -rmCheck
+            b00111
+              @602 FSQRT, -rep
+              if V.rs2!=b00000 -> @604 +bad
+            b01000 -> @607 FMADD, immSel=SIMM
+            b01001 -> @611 FMSUB, immSel=SIMM
+            b01100
+              unique case V.rs2 inside
+                b00000
+                  @617 s2=V.rs1
+                  if V.repl -> @619 FMV_X2F
+                  else -> @620 FMV_F2X
+                  @621 -rmCheck
+                b00001 -> @624 FCLASS, -rmCheck, -rep
+                b00010 -> @629 FCVT_F2I
+                b00011 -> @631 FCVT_I2F
+                b001??
+                  @633 FCVT_F2F, s2=V.rd, immSel=IIMM
+                  unique case V.rs2[21:20]
+                    b00
+                      if ~C.RVFVec -> @640 +bad
+                    b01
+                      if ~C.XF16ALTVec -> @641 +bad
+                    b10
+                      if ~C.XF16Vec -> @642 +bad
+                    b11
+                      if ~C.XF8Vec -> @643 +bad
+                    default -> @644 +bad
+                default -> @647 +bad
+            b01101 -> @651 -rmCheck, VFSGNJ
+            b01110 -> @655 -rmCheck, VFSGNJN
+            b01111 -> @659 -rmCheck, VFSGNJX
+            b10000 -> @663 -rmCheck, VFEQ
+            b10001 -> @667 -rmCheck, VFNE
+            b10010 -> @671 -rmCheck, VFLT
+            b10011 -> @675 -rmCheck, VFGE
+            b10100 -> @679 -rmCheck, VFLE
+            b10101 -> @683 -rmCheck, VFGT
+            b11000
+              @687 VFCPKAB_S, immSel=SIMM
+              if ~C.RVF -> @690 +bad
+              unique case V.vfmt
+                b00
+                  if ~C.RVFVec -> @696 +bad
+                  if V.repl -> @698 +bad
+                b01
+                  if ~C.XF16ALTVec -> @702 +bad
+                b10
+                  if ~C.XF16Vec -> @706 +bad
+                b11
+                  if ~C.XF8Vec -> @710 +bad
+                default -> @712 +bad
+            b11001
+              @716 VFCPKCD_S, immSel=SIMM
+              if ~C.RVF -> @719 +bad
+              unique case V.vfmt
+                b00 -> @723 +bad
+                b01 -> @724 +bad
+                b10 -> @725 +bad
+                b11
+                  if ~C.XF8Vec -> @728 +bad
+                default -> @730 +bad
+            b11010
+              @734 VFCPKAB_D, immSel=SIMM
+              if ~C.RVD -> @737 +bad
+              unique case V.vfmt
+                b00
+                  if ~C.RVFVec -> @743 +bad
+                  if V.repl -> @745 +bad
+                b01
+                  if ~C.XF16ALTVec -> @749 +bad
+                b10
+                  if ~C.XF16Vec -> @753 +bad
+                b11
+                  if ~C.XF8Vec -> @757 +bad
+                default -> @759 +bad
+            b11011
+              @763 VFCPKCD_D, immSel=SIMM
+              if ~C.RVD -> @766 +bad
+              unique case V.vfmt
+                b00 -> @770 +bad
+                b01 -> @771 +bad
+                b10 -> @772 +bad
+                b11
+                  if ~C.XF8Vec -> @775 +bad
+                default -> @777 +bad
+            default -> @780 +bad
+          unique case V.vfmt
+            b00
+              if ~C.RVFVec -> @786 +bad
+            b01
+              if ~C.XF16ALTVec -> @787 +bad
+            b10
+              if ~C.XF16Vec -> @788 +bad
+            b11
+              if ~C.XF8Vec -> @789 +bad
+            default -> @790 +bad
+          if ~rep&V.repl -> @794 +bad
+          if rmCheck
+            unique case frm_i inside
+              [b000:b100] -> skip
+              default -> @800 +bad
+        else -> @805 +bad
+      else
+        if C.RVB -> @813 fu=(R.funct7==b0000001||((R.funct7==b0000101)&&!(R.funct3[14])))?MULT:ALU
+        else -> @815 fu=(R.funct7==b0000001)?MULT:ALU
+        @817 s1=R.rs1, s2=R.rs2, rd=R.rd
+        unique case {R.funct7,R.funct3}
+          b0000000.000 -> @824 ADD
+          b0100000.000 -> @825 SUB
+          b0000000.010 -> @826 SLTS
+          b0000000.011 -> @830 SLTU
+          b0000000.100 -> @831 XORL
+          b0000000.110 -> @832 ORL
+          b0000000.111 -> @833 ANDL
+          b0000000.001 -> @834 SLL
+          b0000000.101 -> @835 SRL
+          b0100000.101 -> @836 SRA
+          b0000001.000 -> @838 MUL
+          b0000001.001 -> @839 MULH
+          b0000001.010 -> @840 MULHSU
+          b0000001.011 -> @841 MULHU
+          b0000001.100 -> @842 DIV
+          b0000001.101 -> @843 DIVU
+          b0000001.110 -> @844 REM
+          b0000001.111 -> @845 REMU
+          default -> @847 +nb
+        if C.RVB
+          unique case {R.funct7,R.funct3}
+            b0100000.111 -> @855 ANDN
+            b0100000.110 -> @856 ORN
+            b0100000.100 -> @857 XNOR
+            b0010000.010 -> @859 SH1ADD
+            b0010000.100 -> @860 SH2ADD
+            b0010000.110 -> @861 SH3ADD
+            b0000101.110 -> @863 MAX
+            b0000101.111 -> @864 MAXU
+            b0000101.100 -> @865 MIN
+            b0000101.101 -> @866 MINU
+            b0100100.001 -> @868 BCLR
+            b0100100.101 -> @869 BEXT
+            b0110100.001 -> @870 BINV
+            b0010100.001 -> @871 BSET
+            b0000101.001 -> @873 CLMUL
+            b0000101.011 -> @874 CLMULH
+            b0000101.010 -> @875 CLMULR
+            b0110000.001 -> @877 ROL
+            b0110000.101 -> @878 ROR
+            b0000100.111
+              if C.ZKN -> @882 PACK_H
+              else -> @883 +bm
+            b0010100.100
+              if C.ZKN -> @888 XPERM8
+              else -> @889 +bm
+            b0010100.010
+              if C.ZKN -> @894 XPERM4
+              else -> @895 +bm
+            b0000100.100
+              if !X64&&bits[24:20]==b00000 -> @902 ZEXTH
+              else if C.ZKN -> @903 PACK
+              else -> @904 +bm
+            b0011001.000
+              if C.ZKN -> @910 AES64ES, fu=AES
+              else -> @912 +bm
+            b0011011.000
+              if C.ZKN -> @918 AES64ESM, fu=AES
+              else -> @920 +bm
+            b0111111.000
+              if C.ZKN -> @926 AES64KS2, fu=AES
+              else -> @928 +bm
+            b0010001.000,b0110001.000,b1010001.000,b1110001.000
+              if C.ZKN -> @940 AES32ESI, fu=AES
+              else -> @942 +bm
+            b0010011.000,b0110011.000,b1010011.000,b1110011.000
+              if C.ZKN -> @954 AES32ESMI, fu=AES
+              else -> @956 +bm
+            b0010101.000,b0110101.000,b1010101.000,b1110101.000
+              if C.ZKN -> @968 AES32DSI, fu=AES
+              else -> @970 +bm
+            b0010111.000,b0110111.000,b1010111.000,b1110111.000
+              if C.ZKN -> @982 AES32DSMI, fu=AES
+              else -> @984 +bm
+            b0011101.000
+              if C.ZKN -> @990 AES64DS, fu=AES
+              else -> @992 +bm
+            b0011111.000
+              if C.ZKN -> @998 AES64DSM, fu=AES
+              else -> @1000 +bm
+            b0101110.000
+              if C.ZKN -> @1006 SHA512SIG0H, fu=AES
+              else -> @1008 +bm
+            b0101010.000
+              if C.ZKN -> @1014 SHA512SIG0L, fu=AES
+              else -> @1016 +bm
+            b0101111.000
+              if C.ZKN -> @1022 SHA512SIG1H, fu=AES
+              else -> @1024 +bm
+            b0101011.000
+              if C.ZKN -> @1030 SHA512SIG1L, fu=AES
+              else -> @1032 +bm
+            b0101000.000
+              if C.ZKN -> @1038 SHA512SUM0R, fu=AES
+              else -> @1040 +bm
+            b0101001.000
+              if C.ZKN -> @1046 SHA512SUM1R, fu=AES
+              else -> @1048 +bm
+            default -> @1051 +bm
+        if C.RVZiCond
+          unique case {R.funct7,R.funct3}
+            b0000111.101 -> @1060 CZERO_EQZ
+            b0000111.111 -> @1061 CZERO_NEZ
+            default -> @1063 +zic
+        unique case {C.RVB,C.RVZiCond}
+          b00 -> @1071 bad=nb
+          b01 -> @1072 bad=nb&zic
+          b10 -> @1073 bad=nb&bm
+          b11 -> @1074 bad=nb&bm&zic
+          default -> skip
+
+    #Op32
+      @1084 fu=(R.funct7==b0000001)?MULT:ALU, s1=R.rs1, s2=R.rs2, rd=R.rd
+      if X64
+        unique case {R.funct7,R.funct3}
+          b0000000.000 -> @1092 ADDW
+          b0100000.000 -> @1093 SUBW
+          b0000000.001 -> @1094 SLLW
+          b0000000.101 -> @1095 SRLW
+          b0100000.101 -> @1096 SRAW
+          b0000001.000 -> @1098 MULW
+          b0000001.100 -> @1099 DIVW
+          b0000001.101 -> @1100 DIVUW
+          b0000001.110 -> @1101 REMW
+          b0000001.111 -> @1102 REMUW
+          default -> @1103 +nb
+        if C.RVB
+          unique case {R.funct7,R.funct3}
+            b0010000.010 -> @1110 SH1ADDUW
+            b0010000.100 -> @1111 SH2ADDUW
+            b0010000.110 -> @1112 SH3ADDUW
+            b0000100.000 -> @1114 ADDUW
+            b0110000.001 -> @1116 ROLW
+            b0110000.101 -> @1117 RORW
+            b0000100.100
+              if bits[24:20]==b00000 -> @1122 ZEXTH
+              else if C.ZKN -> @1123 PACK_W
+              else -> @1124 +bm
+            default -> @1126 +bm
+          @1128 bad=nb&bm
+        else -> @1130 bad=nb
+      else -> @1132 +bad
+
+    #OpImm
+      @1138 fu=ALU, immSel=IIMM, s1=I.rs1, rd=I.rd
+      unique case I.funct3
+        b000 -> @1143 ADD
+        b010 -> @1144 SLTS
+        b011 -> @1146 SLTU
+        b100 -> @1147 XORL
+        b110 -> @1148 ORL
+        b111 -> @1149 ANDL
+        b001
+          @1152 SLL
+          if bits[31:26]!=b000000 -> @1153 +nb
+          if bits[25]!=b0&&X32 -> @1154 +nb
+        b101
+          if bits[31:26]==b000000 -> @1159 SRL
+          else if bits[31:26]==b010000 -> @1161 SRA
+          else -> @1162 +nb
+          if bits[25]!=b0&&X32 -> @1163 +nb
+      if C.RVB
+        unique case I.funct3
+          b001
+            if bits[31:25]==b0110000
+              if bits[24:20]==b00100 -> @1170 SEXTB
+              else if bits[24:20]==b00101 -> @1171 SEXTH
+              else if bits[24:20]==b00010 -> @1172 CPOP
+              else if bits[24:20]==b00000 -> @1173 CLZ
+              else if bits[24:20]==b00001 -> @1174 CTZ
+              else -> @1175 +bm
+            else if X64&&bits[31:26]==b010010 -> @1177 BCLRI
+            else if X32&&bits[31:25]==b0100100 -> @1179 BCLRI
+            else if X64&&bits[31:26]==b011010 -> @1181 BINVI
+            else if X32&&bits[31:25]==b0110100 -> @1183 BINVI
+            else if X64&&bits[31:26]==b001010 -> @1185 BSETI
+            else if X32&&bits[31:25]==b0010100 -> @1187 BSETI
+            else if C.ZKN&&X32&&bits[31:20]==b000010001111 -> @1189 ZIP
+            else if C.ZKN&&bits[31:24]==b00110001 -> @1191 AES64KS1I, fu=AES
+            else if C.ZKN&&bits[31:20]==b001100000000 -> @1194 AES64IM, fu=AES
+            else if C.ZKN&&bits[31:20]==b000100000010 -> @1197 SHA256SIG0, fu=AES
+            else if C.ZKN&&bits[31:20]==b000100000011 -> @1200 SHA256SIG1, fu=AES
+            else if C.ZKN&&bits[31:20]==b000100000000 -> @1203 SHA256SUM0, fu=AES
+            else if C.ZKN&&bits[31:20]==b000100000001 -> @1206 SHA256SUM1, fu=AES
+            else if C.ZKN&&bits[31:20]==b000100000110 -> @1209 SHA512SIG0, fu=AES
+            else if C.ZKN&&bits[31:20]==b000100000111 -> @1212 SHA512SIG1, fu=AES
+            else if C.ZKN&&bits[31:20]==b000100000100 -> @1215 SHA512SUM0, fu=AES
+            else if C.ZKN&&bits[31:20]==b000100000101 -> @1218 SHA512SUM1, fu=AES
+            else -> @1220 +bm
+          b101
+            if bits[31:20]==b001010000111 -> @1223 ORCB
+            else if X64&&bits[31:20]==b011010111000 -> @1225 REV8
+            else if bits[31:20]==b011010011000 -> @1227 REV8
+            else if X64&&bits[31:26]==b010010 -> @1229 BEXTI
+            else if X32&&bits[31:25]==b0100100 -> @1231 BEXTI
+            else if X64&&bits[31:26]==b011000 -> @1233 RORI
+            else if X32&&bits[31:25]==b0110000 -> @1235 RORI
+            else if C.ZKN&&bits[31:20]==b011010000111 -> @1237 BREV8
+            else if C.ZKN&&X32&&bits[31:20]==b000010001111 -> @1239 UNZIP
+            else -> @1240 +bm
+          default -> @1242 +bm
+        @1244 bad=nb&bm
+      else -> @1246 bad=nb
+
+    #OpImm32
+      @1254 fu=ALU, immSel=IIMM, s1=I.rs1, rd=I.rd
+      if X64
+        unique case I.funct3
+          b000 -> @1260 ADDW
+          b001
+            @1262 SLLW
+            if bits[31:25]!=b0000000 -> @1263 +nb
+          b101
+            if bits[31:25]==b0000000 -> @1267 SRLW
+            else if bits[31:25]==b0100000 -> @1269 SRAW
+            else -> @1270 +nb
+          default -> @1272 +nb
+        if C.RVB
+          unique case I.funct3
+            b001
+              if bits[31:25]==b0110000
+                if bits[24:20]==b00010 -> @1278 CPOPW
+                else if bits[24:20]==b00000 -> @1279 CLZW
+                else if bits[24:20]==b00001 -> @1280 CTZW
+                else -> @1281 +bm
+              else if bits[31:26]==b000010 -> @1283 SLLIUW
+              else -> @1284 +bm
+            b101
+              if bits[31:25]==b0110000 -> @1287 RORIW
+              else -> @1288 +bm
+            default -> @1290 +bm
+          @1292 bad=nb&bm
+        else -> @1294 bad=nb
+      else -> @1297 +bad
+
+    #Store
+      @1303 fu=STORE, immSel=SIMM, s1=S.rs1, s2=S.rs2
+      unique case S.funct3
+        b000 -> @1309 SB
+        b001 -> @1310 SH
+        b010 -> @1311 SW
+        b011
+          if X64 -> @1313 SD
+          else -> @1314 +bad
+        default -> @1315 +bad
+      if C.RVH
+        @1318 tinst={b0000000,S.rs2,b00000,S.funct3,b00000,S.opcode}
+        @1319 tinst[1]=is_compressed_i?b0:'b1
+
+    #Load
+      @1324 fu=LOAD, immSel=IIMM, s1=I.rs1, rd=I.rd
+      unique case I.funct3
+        b000 -> @1330 LB
+        b001 -> @1331 LH
+        b010 -> @1332 LW
+        b100 -> @1333 LBU
+        b101 -> @1334 LHU
+        b110
+          if X64 -> @1336 LWU
+          else -> @1337 +bad
+        b011
+          if X64 -> @1339 LD
+          else -> @1340 +bad
+        default -> @1341 +bad
+      if C.RVH
+        @1344 tinst={b00000000000000000,I.funct3,I.rd,I.opcode}
+        @1345 tinst[1]=is_compressed_i?b0:'b1
+
+    #StoreFp
+      if C.FpPresent&&fs_i!=riscv::Off&&((C.RVH&&(!v_i||vfs_i!=riscv::Off))||!C.RVH)
+        @1354 fu=STORE, immSel=SIMM, s1=S.rs1, s2=S.rs2
+        unique case S.funct3
+          b000
+            if C.XF8 -> @1362 FSB
+            else -> @1363 +bad
+          b001
+            if C.XF16|C.XF16ALT -> @1365 FSH
+            else -> @1366 +bad
+          b010
+            if C.RVF -> @1368 FSW
+            else -> @1369 +bad
+          b011
+            if C.RVD -> @1371 FSD
+            else -> @1372 +bad
+          default -> @1373 +bad
+        if C.RVH
+          @1376 tinst={b0000000,S.rs2,b00000,S.funct3,b00000,S.opcode}
+          @1377 tinst[1]=is_compressed_i?b0:'b1
+      else -> @1379 +bad
+
+    #LoadFp
+      if C.FpPresent&&fs_i!=riscv::Off&&((C.RVH&&(!v_i||vfs_i!=riscv::Off))||!C.RVH)
+        @1384 fu=LOAD, immSel=IIMM, s1=I.rs1, rd=I.rd
+        unique case I.funct3
+          b000
+            if C.XF8 -> @1392 FLB
+            else -> @1393 +bad
+          b001
+            if C.XF16|C.XF16ALT -> @1395 FLH
+            else -> @1396 +bad
+          b010
+            if C.RVF -> @1398 FLW
+            else -> @1399 +bad
+          b011
+            if C.RVD -> @1401 FLD
+            else -> @1402 +bad
+          default -> @1403 +bad
+        if C.RVH
+          @1406 tinst={b00000000000000000,I.funct3,I.rd,I.opcode}
+          @1407 tinst[1]=is_compressed_i?b0:'b1
+      else -> @1409 +bad
+
+    #Madd,#Msub,#Nmsub,#Nmadd
+      if C.FpPresent&&fs_i!=riscv::Off&&((C.RVH&&(!v_i||vfs_i!=riscv::Off))||!C.RVH)
+        @1417 fu=FPU, s1=F4.rs1, s2=F4.rs2, rd=F4.rd, immSel=RS3
+        @1422 +rmCheck
+        unique case F4.opcode
+          default -> @1425 FMADD
+          #Msub -> @1427 FMSUB
+          #Nmsub -> @1429 FNMSUB
+          #Nmadd -> @1431 FNMADD
+        unique case F4.funct2
+          b00
+            if ~C.RVF -> @1437 +bad
+          b01
+            if ~C.RVD -> @1438 +bad
+          b10
+            if ~C.XF16&~C.XF16ALT -> @1439 +bad
+          b11
+            if ~C.XF8 -> @1440 +bad
+          default -> @1441 +bad
+        if rmCheck
+          unique case F.rm inside
+            [b000:b100] -> skip
+            b101
+              if ~C.XF16ALT||F.fmt!=b10 -> @1449 +bad
+              unique case frm_i inside
+                [b000:b100] -> skip
+                default -> @1452 +bad
+            b111
+              unique case frm_i inside
+                [b000:b100] -> skip
+                default -> @1459 +bad
+            default -> @1462 +bad
+      else -> @1466 +bad
+
+    #OpFp
+      if C.FpPresent&&fs_i!=riscv::Off&&((C.RVH&&(!v_i||vfs_i!=riscv::Off))||!C.RVH)
+        @1472 fu=FPU, s1=F.rs1, s2=F.rs2, rd=F.rd, +rmCheck
+        unique case F.funct5
+          b00000 -> @1480 FADD, s1='0, s2=F.rs1, immSel=IIMM
+          b00001 -> @1486 FSUB, s1='0, s2=F.rs1, immSel=IIMM
+          b00010 -> @1491 FMUL
+          b00011 -> @1492 FDIV
+          b01011
+            @1494 FSQRT
+            if F.rs2!=b00000 -> @1496 +bad
+          b00100
+            @1499 FSGNJ, -rmCheck
+            if C.XF16ALT
+              if !(F.rm inside {[b000:b010],[b100:b110]}) -> @1503 +bad
+            else if !(F.rm inside {[b000:b010]}) -> @1505 +bad
+          b00101
+            @1509 FMIN_MAX, -rmCheck
+            if C.XF16ALT
+              if !(F.rm inside {[b000:b001],[b100:b101]}) -> @1513 +bad
+            else if !(F.rm inside {[b000:b001]}) -> @1515 +bad
+          b01000
+            @1519 FCVT_F2F, s2=V.rs1, immSel=IIMM
+            if |F.rs2[24:23] -> @1523 +bad
+            unique case F.rs2[22:20]
+              b000
+                if ~C.RVF -> @1527 +bad
+              b001
+                if ~C.RVD -> @1528 +bad
+              b010
+                if ~C.XF16 -> @1529 +bad
+              b110
+                if ~C.XF16ALT -> @1530 +bad
+              b011
+                if ~C.XF8 -> @1531 +bad
+              default -> @1532 +bad
+          b10100
+            @1536 FCMP, -rmCheck
+            if C.XF16ALT
+              if !(F.rm inside {[b000:b010],[b100:b110]}) -> @1540 +bad
+            else if !(F.rm inside {[b000:b010]}) -> @1542 +bad
+          b11000
+            @1546 FCVT_F2I, immSel=IIMM
+            if |F.rs2[24:22] -> @1549 +bad
+            if X32&&F.rs2[21] -> @1550 +bad
+          b11010
+            @1553 FCVT_I2F, immSel=IIMM
+            if |F.rs2[24:22] -> @1556 +bad
+            if X32&&F.rs2[21] -> @1557 +bad
+          b11100
+            @1560 s2=F.rs1, -rmCheck
+            if F.rm==b000||(C.XF16ALT&&F.rm==b100) -> @1563 FMV_F2X
+            else if F.rm==b001||(C.XF16ALT&&F.rm==b101) -> @1565 FCLASS
+            else -> @1566 +bad
+            if F.rs2!=b00000 -> @1568 +bad
+          b11110
+            @1571 FMV_X2F, s2=F.rs1, -rmCheck
+            if !(F.rm==b000||(C.XF16ALT&&F.rm==b100)) -> @1575 +bad
+            if F.rs2!=b00000 -> @1577 +bad
+          default -> @1579 +bad
+        unique case F.fmt
+          b00
+            if ~C.RVF -> @1585 +bad
+          b01
+            if ~C.RVD -> @1586 +bad
+          b10
+            if ~C.XF16&~C.XF16ALT -> @1587 +bad
+          b11
+            if ~C.XF8 -> @1588 +bad
+          default -> @1589 +bad
+        if rmCheck
+          unique case F.rm inside
+            [b000:b100] -> skip
+            b101
+              if ~C.XF16ALT||F.fmt!=b10 -> @1597 +bad
+              unique case frm_i inside
+                [b000:b100] -> skip
+                default -> @1600 +bad
+            b111
+              unique case frm_i inside
+                [b000:b100] -> skip
+                default -> @1607 +bad
+            default -> @1610 +bad
+      else -> @1614 +bad
+
+    #Amo
+      @1623 fu=STORE, s1=A.rs1, s2=A.rs2, rd=A.rd
+      if C.RVA&&S.funct3==3'h2
+        unique case bits[31:27]
+          5'h0 -> @1631 AMO_ADDW
+          5'h1 -> @1632 AMO_SWAPW
+          5'h2
+            @1634 AMO_LRW
+            if A.rs2!=0 -> @1635 +bad
+          5'h3 -> @1637 AMO_SCW
+          5'h4 -> @1638 AMO_XORW
+          5'h8 -> @1639 AMO_ORW
+          5'hC -> @1640 AMO_ANDW
+          5'h10 -> @1641 AMO_MINW
+          5'h14 -> @1642 AMO_MAXW
+          5'h18 -> @1643 AMO_MINWU
+          5'h1C -> @1644 AMO_MAXWU
+          default -> @1645 +bad
+      else if X64&&C.RVA&&S.funct3==3'h3
+        unique case bits[31:27]
+          5'h0 -> @1650 AMO_ADDD
+          5'h1 -> @1651 AMO_SWAPD
+          5'h2
+            @1653 AMO_LRD
+            if A.rs2!=0 -> @1654 +bad
+          5'h3 -> @1656 AMO_SCD
+          5'h4 -> @1657 AMO_XORD
+          5'h8 -> @1658 AMO_ORD
+          5'hC -> @1659 AMO_ANDD
+          5'h10 -> @1660 AMO_MIND
+          5'h14 -> @1661 AMO_MAXD
+          5'h18 -> @1662 AMO_MINDU
+          5'h1C -> @1663 AMO_MAXDU
+          default -> @1664 +bad
+      else -> @1667 +bad
+      if C.RVH -> @1670 tinst={A.funct5,A.aq,A.rl,A.rs2,b00000,A.funct3,A.rd,A.opcode}
+
+    #Branch
+      @1687 immSel=SBIMM, fu=CTRL_FLOW, s1=S.rs1, s2=S.rs2
+      @1692 +flow
+      case S.funct3
+        b000 -> @1695 EQ
+        b001 -> @1696 NE
+        b100 -> @1697 LTS
+        b101 -> @1698 GES
+        b110 -> @1699 LTU
+        b111 -> @1700 GEU
+        default -> @1702 -flow, +bad
+
+    #Jalr
+      @1709 fu=CTRL_FLOW, JALR, s1=I.rs1, immSel=IIMM, rd=I.rd
+      @1714 +flow
+      if I.funct3!=b000 -> @1716 +bad
+
+    #Jal -> @1720 fu=CTRL_FLOW, immSel=JIMM, rd=U.rd, +flow
+
+    #Auipc -> @1727 fu=ALU, immSel=UIMM, +O.use_pc, rd=U.rd
+
+    #Lui -> @1734 immSel=UIMM, fu=ALU, rd=U.rd
+
+    default -> @1739 +bad
+if C.CvxifEn
+  if ~ex_i.valid&&(is_illegal_i||bad)
+    @1744 fu=CVXIF, s1=F4.rs1, s2=F4.rs2, rd=F4.rd, OFFLOAD
+    @1749 immSel=R.opcode==#Madd||R.opcode==#Msub||R.opcode==#Nmadd||R.opcode==#Nmsub?RS3:MUX_RD_RS3
+if C.EnableAccelerator
+  if is_accel
+    @1760 fu=acc_instruction.fu, O.vfp=acc_instruction.vfp, s1=acc_instruction.rs1, s2=acc_instruction.rs2, rd=acc_instruction.rd
+    @1765 op=acc_instruction.op, bad=acc_illegal_instr, flow=acc_is_control_flow_instr
+
+2 • sign_extend @1775-1849
+J=instruction_i. sx et zx étendent à W par signe et par zéro.
+Tous les imm_*_type ont W bits.
+imm_i_type=sx(J[31:20]) @1776
+imm_s_type=sx({J[31:25],J[11:7]}) @1777
+imm_sb_type=sx({J[31],J[7],J[30:25],J[11:8],b0}) @1780
+imm_u_type=sx({J[31:12],12'b0}) @1788
+imm_uj_type si C.RVZCMT && is_zcmt_i -> sx(jump_address_i[31:0]) @1793
+ sinon {{W-20{J[31]}},J[19:12],J[20],J[30:21],b0} @1795
+Sélection @1806
+immSel     O.result             O.use_imm
+IIMM       imm_i_type@1808      1@1809
+SIMM       imm_s_type@1812      1@1813
+SBIMM      imm_sb_type@1816     1@1817
+UIMM       imm_u_type@1820      1@1821
+JIMM       imm_uj_type@1824     1@1825
+RS3        zx(F4.rs3)@1829      0@1830
+MUX_RD_RS3 zx(R.rd)@1834        0@1835
+default    0@1838               0@1839
+Ensuite C.EnableAccelerator && is_accel -> O.(result,use_imm)=acc_instruction.(result,use_imm) @1845-1846
+
+3 • exception_handling @1859-2015
+X=O.ex, K=interrupt_cause(W), t=C.TvalEn, q=irq_ctrl_i
+u,s,m désignent priv égal à riscv::PRIV_LVL_U, _S, _M respectivement.
+K=0@1860 X=ex_i@1861 orig_instr_o=0@1862
+Si (C.SdtrigMcontrol6ExecAddr || C.SdtrigMcontrol6ExecData) && sdtrig_decoder_action_i!='0
+  X.valid=1@1866 X.cause=sdtrig_decoder_action_i@1868 X.tval=t?O.pc:0 @1870
+  X.gva=C.RVH?v_i@1872:0@1873
+Sinon si ~ex_i.valid
+  raw=is_compressed_i?zx(compressed_instr_i):zx(J)
+  C.CvxifEn || C.RVF || C.ZKN -> orig_instr_o=raw[31:0]@1880
+  X.tval=t?raw@1882:0@1883 X.tinst=C.RVH?tinst@1884:0@1885
+  Première garde vraie, causes nommées dans riscv::
+    bad || is_illegal_i -> si !C.CvxifEn écrire X.valid=1@1891, dans les deux cas X.cause=ILLEGAL_INSTR@1893
+    C.RVH && virt -> X.valid=1@1895 X.cause=VIRTUAL_INSTRUCTION@1897
+    ecall -> X.valid=1@1901, X.cause par première garde vraie
+      s && C.RVS -> (C.RVH && v_i)?ENV_CALL_VSMODE:ENV_CALL_SMODE @1904
+      u && C.RVU -> ENV_CALL_UMODE@1906
+      m -> ENV_CALL_MMODE@1908
+      si aucune, cause inchangée. Pour tout ecall sélectionné, t -> X.tval=0@1910
+    ebreak -> X.valid=1@1913 X.cause=BREAKPOINT@1915
+      X.gva=C.RVH?v_i@1917:0@1918, t -> X.tval=pc_i@1919
+
+INTERRUPTIONS après ces branches, y compris si ex_i.valid
+De haut en bas, si garde et q.mie[j] et q.mip[j], écrire K=INTERRUPTS.valeur.
+j=riscv::IRQ_suffixe. Pour S_EXT remplacer q.mip[j] par q.mip[j] | irq_i[ariane_pkg::SupervisorIrq].
+garde       suffixe    valeur
+C.RVH       VS_TIMER   VS_TIMER@1932
+C.RVH       VS_SOFT    VS_SW@1936
+C.RVH       VS_EXT     VS_EXT@1940
+C.RVH       HS_EXT     HS_EXT@1944
+C.RVS       S_TIMER    S_TIMER@1950
+C.RVS       S_SOFT     S_SW@1954
+C.RVS       S_EXT      S_EXT@1960
+1           M_TIMER    M_TIMER@1965
+C.SoftwareInterruptEn M_SOFT M_SW@1970
+1           M_EXT      M_EXT@1975
+
+Si K[W-1] && q.global_enable, k=K[$clog2(W)-1:0], h=q.hideleg[k], a=(q.sie && s)||u.
+La ligne retenue écrit X.valid=1 puis X.cause=K aux deux sites indiqués.
+q.mideleg[k] && C.RVH (bloc hyp_int_gen)
+  v_i && h && a             @1986-1987
+  v_i && !h                 @1990-1991
+  !v_i && a && !h           @1995-1996
+q.mideleg[k] && !C.RVH
+  (C.RVS && q.sie && s) || (C.RVU && u) @2000-2001
+!q.mideleg[k]               @2005-2006
+Enfin C.DebugEn && debug_req_i && !debug_mode_i -> X.valid=1@2012 X.cause=riscv::DEBUG_REQUEST@2013
+Les champs non écrits restent ceux de l'étape précédente. En continu O.valid=X.valid @1857.

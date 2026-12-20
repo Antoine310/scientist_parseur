@@ -1,0 +1,106 @@
+CVA6 742dc82a • core/commit_stage.sv • binaire • ariane_pkg::*
+Source © 2018 ETH Zurich et Université de Bologne. Solderpad Hardware License 0.51
+http://solderpad.org/licenses/SHL-0.51/ • Vue d’étude sans garantie.
+@ligne de l'écriture. Lire chaque bloc combinatoire de haut en bas.
+Toute règle vraie s'applique, la dernière écriture par bit l'emporte.
+Les expressions lisent les valeurs courantes. Sorties après stabilisation.
+Pour i dans [0,N), Ii signifie I[i], A0 signifie A[0], etc. 0 remplit le champ.
+Les ports traités individuellement sont 0 et, si N>1, 1. Les boucles couvrent N ports.
+
+INTERFACE @16-98
+C=CVA6Cfg (config_pkg::cva6_cfg_t, défaut config_pkg::cva6_cfg_empty).
+N=C.NrCommitPorts, W=C.XLEN, V=C.VLEN, T=C.TRANS_ID_BITS.
+Largeurs entre parenthèses, logique 1 bit sinon. E=exception_t et S=scoreboard_entry_t
+sont des paramètres de type, défaut logic. Fonctions du package conservées.
+IN clk_i rst_ni H=halt_i flush_dcache_i single_step_i
+   I=commit_instr_i(N×S) D=commit_drop_i(N) R=amo_resp_i(amo_resp_t)
+   csr_exception_i(E) csr_rdata_i(W) commit_lsu_ready_i P=no_st_pending_i
+   shared_tlb_flush_busy_i sdtrig_commit_icount_valid_i
+   n=sdtrig_commit_icount_nr_instr_i($clog2(N)) sdtrig_commit_action_i(W)
+   sdtrig_commit_std_exception_valid_i
+OUT X=exception_o(E) dirty_fp_state_o A=commit_ack_o(N) commit_macro_ack_o(N)
+    waddr_o(N×5) Y=wdata_o(N×W) G=we_gpr_o(N) F=we_fpr_o(N)
+    pc_o(V) csr_op_o(fu_op) B=csr_wdata_o(W) L=csr_write_fflags_o
+    commit_lsu_o commit_tran_id_o(T) amo_valid_commit_o commit_csr_o
+    fence_i_o fence_o flush_commit_o sfence_vma_o hfence_vvma_o hfence_gvma_o
+Internes M=commit_macro_ack(N), Q=ex_next_instr_q(E), U=ex_next_instr_d(E).
+
+RELATIONS CONTINUES ET GARDES PARTAGÉES
+waddr_o[i]=Ii.rd@115, pc_o=I0.pc@118, commit_tran_id_o=I0.trans_id@132
+instr_0_is_amo=is_amo(I0.op)@138, AM=C.RVA && instr_0_is_amo
+Tlb=tlb_flush_can_commit=P && !shared_tlb_flush_busy_i@143
+FP=C.FpPresent, f(i)=FP && is_rd_fpr(Ii.op)
+p(i)=Ii.fu dans {FPU,FPU_VEC}, z(i)=Ii.ex.cause[4:0] étendu par zéros à W
+last(i)=C.RVZCMP && Ii.is_macro_instr && Ii.is_last_macro_instr
+IC=C.SdtrigIcount && sdtrig_commit_icount_valid_i && n==0
+ST=(C.SdtrigEtrigger || C.SdtrigItrigger) && sdtrig_commit_std_exception_valid_i
+LD=C.SdtrigMcontrol6LoadData
+
+COMB commit @145-373
+Défauts
+ A0=0@147 M0=0@148 amo_valid_commit_o=0@150 G0=0@152 F=tous 0@153
+ commit_lsu_o=0@154 commit_csr_o=0@155
+ Y0=(C.RVA && R.ack) ? R.result[W-1:0] : I0.result @157
+ csr_op_o=ADD@158 B=0@159 fence_i_o=0@160 fence_o=0@161
+ sfence_vma_o=0@162 hfence_vvma_o=0@163 hfence_gvma_o=0@164 L=0@165 flush_commit_o=0@166
+
+Port 0 sous I0.valid && !H
+ si I0.ex.valid || ST || IC
+   D0 -> A0=1@175
+ sinon
+   A0=1@178 M0=last(0)?1@181:0@182
+   !D0 -> si f(0) F0=1@188 sinon G0=1@190
+   I0.fu==STORE && !AM -> si commit_lsu_ready_i commit_lsu_o=1@198 sinon A0=0@201
+   FP && p(0) && !D0 -> B=z(0)@211 L=1@212
+   I0.fu==CSR ->
+     csr_op_o=I0.op@223 B=I0.result@224
+     !D0 && !csr_exception_i.valid -> commit_csr_o=1@227 Y0=csr_rdata_i@228
+     !D0 &&  csr_exception_i.valid -> A0=0@230 G0=0@231
+   !D0 -> appliquer les cinq règles dans cet ordre
+     C.RVS && I0.op==SFENCE_VMA -> sfence_vma_o=Tlb@244 A0=Tlb@246
+     C.RVH && I0.op==HFENCE_VVMA -> hfence_vvma_o=Tlb@258 A0=Tlb@260
+     C.RVH && I0.op==HFENCE_GVMA -> hfence_gvma_o=Tlb@272 A0=Tlb@274
+     I0.op==FENCE_I || (flush_dcache_i && C.DCacheType==config_pkg::WB && I0.fu!=STORE)
+       -> A0=P@286 fence_i_o=P@288
+     I0.op==FENCE -> A0=P@298 fence_o=P@300
+   AM -> A0=R.ack@308 flush_commit_o=R.ack@310 amo_valid_commit_o=1@311 G0=R.ack@312
+
+Port 1 sous N>1
+ M1=0@318 A1=0@319 G1=0@320 Y1=I1.result@321
+ si A0 && I1.valid && !H && I0.fu!=CSR && !flush_dcache_i && !AM && !single_step_i
+    && !(C.Sdtrig && sdtrig_commit_icount_valid_i && n<N) && !(LD && I0.ex.timing)
+    && !I1.ex.valid && I1.fu dans {ALU,LOAD,CTRL_FLOW,MULT,FPU,FPU_VEC}
+   M1=last(1)?1@341:0@342 A1=1@344
+   !D1 ->
+     si f(1) F1=1@348 sinon G1=1@349
+     FP && p(1) -> B=L?(z(0)|z(1))@356:z(1)@360 puis L=1@361
+
+Si C.RVZCMP, commit_macro_ack_o[i]=Ii.is_macro_instr?Mi:Ai @370
+sinon commit_macro_ack_o=A@372. Pas de règle individuelle de commit pour i>1.
+
+COMB dirty_fp_state @120-130
+dirty_fp_state_o=0@121 puis pour chaque i croissant
+ |= (Ai & ((p(i) & FP & fd_changes_rd_state(Ii.op)) || f(i))) | (Ii.fu==ACCEL && Ii.vfp) @123
+Le terme ACCEL est indépendant de Ai.
+
+COMB exception_handling @379-451
+X.(valid,cause,tval,tval2,tinst,gva,timing)=0 @383-389 dans cet ordre
+si LD
+  si A0 -> U=I0.ex.timing?I0.ex@394:(N>1 && I1.ex.timing && A1)?I1.ex@396:Q@398
+  si !A0 -> aucune écriture de U ici
+sinon U=0@402
+I0.valid && !D0 ->
+ si csr_exception_i.valid
+   X=csr_exception_i@411 X.tval=C.TvalEn?I0.ex.tval:0 @415
+   C.RVH -> X.(tinst,tval2,gva)=I0.ex.(tinst,tval2,gva) @417-419
+ si I0.ex.valid -> X=I0.ex@428
+H -> X.valid=0@434
+IC || (ST && I0.valid) -> X.valid=1@439 X.cause=sdtrig_commit_action_i@440 X.tval=C.TvalEn?I0.pc:0 @441
+LD && Q.timing && !I0.ex.timing -> X=Q@446 X.timing=0@447 X.valid=1@448 U=0@449
+Si aucune écriture de U, sa valeur n'est pas définie par ces règles pour ce passage.
+
+ÉTAT @453-469
+LD -> reset asynchrone actif bas rst_ni prioritaire
+  Q.(valid,cause,tval,tval2,tinst,gva,timing)<=0 @456-462 dans cet ordre
+  sinon au front montant de clk_i, Q<=U@464
+!LD -> Q=0 permanent@468
