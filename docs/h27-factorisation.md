@@ -148,3 +148,21 @@ demande contient le même en-tête d’identité et de limites.
 - Préserver les résultats des deux configurations séparément et traiter
   explicitement les contre-performances constatées. Ni nouvelle
   sémantique matérielle ni nouvelle mesure de transport MCP dans B.
+
+### B · Référence et protocole de restitution
+
+Après 9ac0760, [la référence](../scripts/h27_reference.py) vérifie le
+recensement et remonte les chemins sur l’AST du frontal commun. La vue
+H25 est décodée avant le partage. Le contrôle porte sur les opérandes,
+le site de l’opérateur, le chemin ordonné de chaque écriture et les
+actions rattachées. La liste triée des blocs normalisés donne les
+empreintes suivantes avant facteur de partage.
+
+- CV32E40P `b16cd6587d8241ba0c6de22b8b17bf9fea4717de8c5a08da5ce0db8abc88044a`
+- CVA6 RV64 `c5f211e0655291ac3f412cc618c7afd902789a0173b5682e2cd73ccc80c9e188`
+
+[Le lecteur](../scripts/h27_reader.py) reconstruit les colonnes D, répète
+les actions et vérifie le SHA-256 du résultat. La table est locale à la
+sélection. Chaque entrée regroupe position, en-tête et étiquettes. Le
+rôle reste au point d’emploi. Les références commencent à zéro dans
+l’ordre de première apparition, sans trou ni entrée inutilisée.

@@ -62,6 +62,10 @@ nécessaires pour la reconstruction intégrale des octets dans ce protocole.
 
 [Mesures et protocole](h27-factorisation.md). Base #577 491b7d1. Comparer 428 blocs et 8 020 sélections isolées, avec les limites H21 et H26, les deux témoins RTL, les actions de processus et les gardes.
 
+## H27 · Témoin des contextes
+
+[Mesures et protocole](h27-factorisation.md). Contrat 9ac0760. Le parcours ascendant et la vue H25 concordent sur 2 328 et 5 692 écritures. Témoin par bloc et lecteur autonome figés avant partage. Les trois divergences de découpage restent signalées.
+
 ## H26 · Contrat des règles locales
 
 [Mesures et protocole](h26-regles.md). Départ #573 certifiée 720f0fe. Reprendre les 137 premiers refus H20 en distinguant le site, le nouveau candidat, la qualification binaire et le lien au front. Conserver les références H20 et les 405 refus historiques H21.
