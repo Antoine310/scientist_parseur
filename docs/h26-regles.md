@@ -60,3 +60,38 @@ Empreinte des 137 attentes
 `40ca4c4f93db29f2da00610906e7a4b89cedc4f866f6ac21dfdc4216c1ac8d57`.
 Si elles sont confirmées, aucun de ces 66 premiers échecs n’exige un
 indice d’exécution libre. Cela ne préjuge pas des indices suivants.
+
+### A · Résultats
+
+L’instrumentation de l’ancien compilateur atteint les 137 positions et
+catégories du témoin 5abbff1, sur 20 débuts physiques distincts. Les 66
+indices sont dans leur domaine et connus à l’élaboration. Parmi eux,
+36 correspondent au zéro de `rdata_q[i][0]` dans 36 instances de mémoire
+avec dimension [0:0]. Le motif « dynamic index domain » ne suffit donc
+pas à décrire la difficulté. Les 63 gardes paramétriques proviennent
+d’un seul bloc, avec 56 valeurs nulles et sept valeurs à un.
+
+Les trois empreintes de résultats du compilateur historique, recalculées
+sur les mêmes partitions, concordent avec H21. Aucun gain de compilation
+n’est attribué à cette instrumentation. Les 66 et 14 processus de
+développement restent à 18 et 2 compilations. Les 348 du transfert
+restent à trois. Les 861 autres processus restent hors cible. Les
+valeurs de paramètres et largeurs sont celles du frontal partagé.
+Le témoin manuel contrôle les positions et catégories, sans valider
+lui-même toutes ces valeurs.
+
+Utiliser les sources, outils et archives de [H20](h20-processus.md)
+et le reçu H21 `562.json` de la même configuration dans VUES. DESIGN
+vaut `cv32e40p` ou `cva6-rv64`. Écrire dans un fichier neuf.
+
+```sh
+python -m scripts.h26_reference RAPPORTS RACINE DESIGN VUES
+python -m scripts.h26_obstacles RAPPORTS RACINE DESIGN VUES SORTIE
+python -m pytest -q tests/test_h19*.py tests/test_h20*.py tests/test_h21*.py tests/test_h26*.py
+```
+
+89 tests ciblés réussis. Empreintes des rapports A dans l’ordre CV32E40P,
+CVA6 RV64.
+
+- `430fb28a55f5108aa0662575cd19144d000fe9749bfc2d0bd64b900ecaede88d`
+- `473ffea517813756eea93d503bb87bdc277a8bb498fed43e1b46ce7abe379714`

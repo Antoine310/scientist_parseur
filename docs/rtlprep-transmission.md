@@ -36,6 +36,10 @@ nécessaires pour la reconstruction intégrale des octets dans ce protocole.
 
 [Mesures et protocole](h26-regles.md). Contrat cbde0e2. Témoin manuel H21 et sources par position sur 20 sites de processus. Attentes pour les 66 indices, 42 littéraux et 24 paramètres. Vérifier ensuite les événements du compilateur avant toute extension.
 
+## H26 · Résultat du diagnostic
+
+[Mesures et protocole](h26-regles.md). Témoin 5abbff1 vérifié aux 137 positions. Les 66 indices sont dans les bornes, 42 littéraux et 24 paramètres. Les 71 conditionnelles comprennent 63 gardes paramétriques et huit gardes sur données. 89 tests ciblés réussis. Consulter CI et certificat de #574.
+
 ## H25 · Contrat de livraison MCP
 
 [Mesures et protocole](h25-livraison.md). Base #570 certifiée f45d28c. Comparer les messages après sélection explicite, à la première page et après pagination complète, aux témoins H21 et H24. O9 reste conditionnel.
