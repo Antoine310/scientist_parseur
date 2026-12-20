@@ -2,9 +2,12 @@
 
 ## H29–H31 · Comparabilité
 
+- [x] [Révision des comparaisons](roadmap-objectifs-8-9.md). Distinguer fichiers, blocs, architecture et exploration. Recompter [H28a face aux deux témoins](h28a-terra.md#comparaison-par-groupe). Conserver le coût de localisation inconnu et les cas où le résultat se dégrade.
 - [x] [H29 · Préparation](h29-fichiers.md). 51 messages vérifiés, 68 positions A et I, témoin N hors grille, fidélité des octets et chemins contrôlés. Le coût augmente face aux textes sans numéros. Pas de résultat de modèle.
-- [ ] [H29 · Mesure](h29-fichiers.md). Sur budget distinct, mesurer valeurs, lignes, qualité des explications et coût complet. Étudier les réponses sur monitor et les chemins sans instance correspondante. Conserver l’effet plafond H28a.
-- [ ] H30 et H31. Qualifier la découverte et les consultations successives sans oracle de sélection. Conserver les dettes O8, O9, de la réserve et des axes A–K.
+- [ ] **Priorité avant H30 · RTLPrep-Fichiers autonome.** Vérifier les vues par signal et par graphe sur les paires publiques, puis le multiplicateur et la chaîne LSU–OBI. Le lecteur isolé reçoit le message complet sans RTL. Publier couverture, refus, erreurs, priorités et provenance. Chiffrer séparément tout repli hybride.
+- [ ] **Comparaison principale.** Préenregistrer RTL-Fichiers contre RTLPrep-Fichiers sans sélection interne par question. Préparer des tâches inédites, le barème indépendant, les marges de qualité, les coûts complets et les critères d’arrêt. Conserver RTL-Blocs comme contrôle secondaire.
+- [ ] [H29 · Mesure différée](h29-fichiers.md). Grille A/I en attente. Si l’effet de l’index justifie un essai distinct, comparer N/I à numérotation identique. Garder les questions sur `monitor`, les chemins sans instance correspondante et l’effet plafond H28a.
+- [ ] H30 et H31. Comparer RTL-Dynamique et RTLPrep-Dynamique sur un corpus commun, en une étape puis par consultations successives. Mesurer les omissions et le coût de localisation des deux côtés. Conserver les dettes O8, O9, de la réserve et des axes A–K.
 
 ## H21–H28 · Conservation
 

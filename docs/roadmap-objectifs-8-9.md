@@ -2,19 +2,115 @@
 
 ## H29 à H31 · Fichiers et recherche
 
-Le choix des fichiers par l’utilisateur définit la comparaison principale.
-Le suffixe décrit le périmètre de départ des deux méthodes.
+**Comparaison principale · RTL-Fichiers contre RTLPrep-Fichiers.** Un ingénieur
+fournit un ou plusieurs fichiers SystemVerilog et pose une question. Dans les
+deux cas, le modèle doit localiser la logique utile et reconstruire ses liens.
+Le choix initial des fichiers est donné. Trouver ces fichiers dans un dépôt
+entier constitue une autre tâche.
 
-| Entrée | RTL | RTLPrep |
+### Deux questions à mesurer séparément
+
+1. **Représentation** — À sources constantes, transformer le fichier entier
+   améliore-t-il l’exactitude des réponses ou réduit-il le coût à qualité
+   comparable ? Le générateur ignore la question et le corrigé.
+   Sa sortie est identique pour toutes les questions portant sur
+   le même ensemble de fichiers et la même configuration.
+2. **Exploration** — Avec la question et le même corpus de départ, RTLPrep
+   retrouve-t-il mieux les informations utiles qu’une recherche dans le RTL ?
+   Inclure le coût de localisation des deux côtés. Mesurer séparément
+   la découverte des bons sites et la réponse finale.
+
+| Expérience | SystemVerilog original | Vue RTLPrep | Ce que reçoit le système |
+|---|---|---|---|
+| Fichiers, référence principale | RTL-Fichiers | RTLPrep-Fichiers | Mêmes fichiers entiers fournis par l’ingénieur, sans lignes présélectionnées |
+| Blocs, diagnostic secondaire | RTL-Blocs | RTLPrep-Blocs | Mêmes extraits délimités à l’avance, aide à la localisation déclarée |
+| Architecture, échelle distincte | RTL-Architecture | RTLPrep-Architecture | Même conception complète et configuration figée |
+| Recherche automatique | RTL-Dynamique | RTLPrep-Dynamique | Même corpus déclaré, fichiers ou architecture, et même budget de recherche |
+
+« Dynamique » précise le mode d’accès. Toujours indiquer aussi le corpus.
+Une sélection automatique en fonction de la question relève de cette expérience,
+même si elle commence par les fichiers entiers. Des extraits choisis à la
+main peuvent omettre un pilote et ne garantissent pas un plafond de qualité.
+
+Pour `core/multiplier.sv`, comparer le fichier entier à la transformation de
+tout le fichier. Partir seulement des lignes 95 à 111 des deux côtés teste
+les blocs. Si un outil choisit ce processus après avoir lu la question,
+classer l’essai en recherche dynamique.
+
+Préciser la variante après le périmètre, par exemple `RTLPrep-Fichiers-F`
+si F est étendue au fichier entier. La vue F de H28a reste
+`RTLPrep-Blocs-F`. Les lettres sont propres à chaque protocole.
+
+### Ce que les mesures existantes permettent de conclure
+
+| Travaux | Résultat conservé | Limite pour la thèse |
 |---|---|---|
-| Architecture figée | RTL-Architecture | RTLPrep-Architecture |
-| Fichier(s) complet(s) | RTL-Fichiers | RTLPrep-Fichiers |
-| Extraits présélectionnés | RTL-Blocs | RTLPrep-Blocs |
-| Recherche dans un périmètre commun | RTL-Dynamique | RTLPrep-Dynamique |
+| [H11 à H17](h17-cva6.md) et [H18](h18-cva6.md) | Comparaisons de chaînes, effets du périmètre, coûts et erreurs sur CVA6. En [H16](h16-cva6.md), les tables donnent 2/12 succès complets contre 12/12 pour les fichiers de H13. | Les conditions varient selon le lot. Des fichiers communs ont déjà été étudiés. Ni le volume ni la réversibilité d’un rapport ne suffisent à établir le bénéfice. |
+| [H20](h20-processus.md), [H23](h23-systemverilog.md) à [H27](h27-factorisation.md) | Vérifications locales, couverture, lecture et transmission. [H26](h26-regles.md) compile 130 des 428 occurrences de `always_comb` étudiées. | Les 298 refus restent visibles. Ces contrôles ne mesurent pas la résolution autonome d’une tâche par un agent. |
+| [H28a · coûts et qualité](h28a-terra.md#comparaison-par-groupe) | 136 réponses réelles sur 17 questions publiques. A et B obtiennent chacun 34/34 pour valeurs et lignes. | A = RTL-Fichiers, B = RTL-Blocs, R/F et P/Q = RTLPrep-Blocs. A contre F ou Q mélange sélection et représentation. La localisation humaine manque au coût. |
+| [H29 · index](h29-fichiers.md) | Sources entières sans présélection. A et N sont deux présentations de RTL-Fichiers. I conserve N et ajoute un index syntaxique. | I est un témoin hybride. Le plan A/I change aussi la numérotation. N/I isole l’ajout de l’index et de sa légende. Aucune réponse de modèle dans ce plan. |
 
-- [H29](h29-fichiers.md) compare à fichiers entiers constants et sans sélection interne par question. H28a donnait A pour les fichiers, B pour les blocs et R/F ou P/Q pour les vues de blocs. Préserver ces résultats et leur sélection manuelle. Séparer coût de numérotation et apport des relations.
-- H30 étudiera la sélection automatique sur le même ensemble initial, contre une recherche dans le RTL, en comptant les candidats manqués, la localisation et le contexte transmis.
-- H31 étudiera l’exploration itérative, notamment via MCP, à budgets comparables. Mesurer aussi la construction, les outils, l’arrêt, le coût des tours et les erreurs. Aucun aiguillage O9 présumé efficace. Architecture entière et généralisation restent ouvertes.
+### Prochaine vérification avant H30
+
+La grille de 68 générations de H29 reste **en attente**. Conserver son
+manifeste. Le prochain travail porte sur la représentation autonome du
+fichier entier, hors ligne, avec les cas publics de développement.
+
+1. Réutiliser les règles H20/H26 et la factorisation H27. Comparer à faits
+   constants une vue par signal et un graphe avec opérations, conditions,
+   priorités et transitions. Déclarer types, tranches, conversions, instances,
+   provenance, hypothèses binaires ou à quatre états et limites temporelles.
+2. Tester le **message effectivement livré** avec un [lecteur indépendant](h24-autonomie.md)
+   privé du RTL et des données internes du générateur. L’oracle externe
+   garde le RTL. Compter sites, instances, champs manquants, refus et erreurs.
+   Une vue partielle reste partielle. Identifier séparément tout hybride et
+   mesurer le RTL recopié ou consulté. Le fichier intégral suivi d’un index
+   reste le témoin H29.
+3. Vérifier les quatre paires publiques sur leurs 256 entrées binaires par
+   circuit, valeur et dernière écriture. Pour `order0` et `order1`, à
+   `0x0B`, la ligne 7 donne respectivement 0 et 1 malgré le même index.
+   Vérifier ensuite sur le multiplicateur la provenance de `sign_b` (97 sur
+   MULHSU, 109 hors MULH et MULHSU) et le passage au registre, puis la
+   distinction requête/acceptation dans la chaîne LSU–OBI. Signaler toute
+   règle indisponible. Publier les contre-exemples avant de choisir une vue.
+
+Pour revendiquer une transformation intégrale sur un périmètre, vérifier
+tous les faits attendus et leur provenance contre un inventaire indépendant,
+sans lacune ni retour au RTL.
+Si les deux vues échouent, corriger la première divergence reproductible
+avant de multiplier les formats. Une validation binaire locale ne s’étend
+ni aux états X/Z ni au processeur complet.
+
+**H30** compare la sélection automatique en une étape à une recherche
+lexicale et syntaxique solide sur le RTL. **H31** compare les consultations
+itératives, notamment via MCP, avec les mêmes possibilités de recherche,
+de lecture et d’arrêt côté RTL. Consigner les sites utiles manqués, le bruit,
+les tours, les échecs et les reprises. Ces mesures alimentent [O9](objectif-9-aiguillage.md).
+Le choix adaptatif entre méthodes reste conditionné aux résultats O8-J face
+à la meilleure stratégie fixe.
+
+### Fiche à remplir pour chaque futur benchmark
+
+- **Départ et livraison** — Noms symétriques et variante, auteur de la sélection,
+  fichiers et empreintes, configuration, paramètres, macros, inclusions et
+  dépendances. Rendre les prémisses externes accessibles aux deux méthodes
+  ou classer la comparaison à part. Conserver les messages exacts et les
+  fragments bruts. Distinguer encodage, enrichissement et sélection.
+- **Équité** — Même question naturelle sans indication des lignes utiles,
+  modèle, réglages, barème, accès aux citations et budgets. Isoler les sessions,
+  alterner l’ordre et figer les références avant envoi. Réserver les tâches
+  inédites et discriminantes à une évaluation indépendante. Regrouper les
+  variantes et répétitions par question et famille.
+- **Décision** — Fixer la marge de qualité avant mesure. Comparer par paire
+  exactitude, justification, citations, abstentions et échecs, dépassements
+  compris. Rapporter séparément entrées, sorties, coût API, préparation,
+  recherche, outils, temps humain, latence et amortissement. Ne conclure
+  à une économie à qualité comparable que si la marge est tenue et le coût
+  complet baisse. Publier les pertes et les résultats non concluants.
+
+La [campagne comparative](#prochaine-campagne-de-comparaison) conserve ses
+exigences de validation indépendante. H28a est close. La réserve reste
+scellée et aucune dépense supplémentaire n’est autorisée par ce plan.
 
 ## H21 à H28 · Conservation avant enrichissement
 
@@ -308,6 +404,14 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | O9-C · conditionnel | Geler les règles avant le test réservé. Comparer à la meilleure stratégie fixe applicable, reprises et erreurs incluses. Décider d'adopter, différer ou abandonner et publier le résultat, même négatif. |
 
 ## Journal de décision et reprise
+
+**20 décembre 2026 · Périmètres après [#583](https://github.com/Antoine310/scientist_parseur/pull/583#issuecomment-7886774754).**
+Base `c6b6de9`, certifiée et non fusionnée à la revue. Les écarts de coût
+H28a changent de signe selon le témoin sur les trois groupes CPU.
+La comparaison principale exige désormais une transformation autonome à
+fichiers entiers. Garder les anciens identifiants, mesures et diagnostics.
+Contrôler la fidélité avant H30. Les entrées historiques ci-dessous décrivent
+leur état à la date du lot et ne valent pas autorisation de lancement.
 
 **[H27 · Contrat et références](h27-factorisation.md).** Départ #576 e08eab4 certifiée. Figer les deux panels H20, leurs replis et le contenu avant factorisation. Étendre ensuite la comparaison aux contrôles H25 sans effacer les refus H26.
 

@@ -1,5 +1,29 @@
 # RTLPrep — Point de reprise
 
+## Reprise après #583 · 20 décembre 2026
+
+**Commencer par le [contrôle hors ligne à fichiers entiers](roadmap-objectifs-8-9.md#prochaine-vérification-avant-h30).**
+Comparer RTL-Fichiers à une transformation autonome des mêmes fichiers.
+L’ingénieur choisit les fichiers. Le générateur ignore les questions et
+les corrigés. Les blocs choisis à la main restent un diagnostic secondaire.
+H30 conserve la sélection automatique et H31 les consultations itératives.
+
+- [#583 certifiée](https://github.com/Antoine310/scientist_parseur/pull/583#issuecomment-7886774754)
+  à `c6b6de9`, sans fusion lors de la revue. I est un témoin hybride avec
+  index ajouté au RTL intégral. Les 68 positions A/I restent en attente.
+  H28a est close. Réserve scellée, aucun nouvel appel autorisé.
+- Relecture hors ligne des [136 réponses H28a](h28a-terra.md#comparaison-par-groupe)
+  avec `python -m scripts.h28a_results` et recomptage des entrées du
+  [plan H29](../benchmarks/h29/plan.json). Sur CVA6 local, LSU–OBI et SRAM,
+  F ou Q coûte moins que les fichiers entiers et davantage que les extraits
+  fournis. L’efficacité de la localisation automatique reste inconnue.
+- Prochaine preuve à produire avec H20, H24–H27 et un lecteur indépendant.
+  Distinguer `order0` et `order1` sans rouvrir le RTL, puis vérifier les
+  autres paires, le multiplicateur et LSU–OBI. Publier le message livré,
+  les divergences et les refus avant toute mesure sur modèle. Voir les
+  [critères de reprise](rtlprep-backlog.md). Les entrées antérieures
+  ci-dessous décrivent les états successifs du projet.
+
 ## H29 · Validation locale
 
 [Comparaison à fichiers entiers](h29-fichiers.md). Branche rtlprep/h29-fichiers sur #582, contrat 83a6813, référence 71bfd22, messages 2327d40. Coût avec numéros de A −3,45 % en entrée, sans numéros +19,12 % selon la sonde hors grille. Simulations sur les textes restitués, 536 tests ciblés et 5 451 locaux réussis après correction du test monitor. [#583](https://github.com/Antoine310/scientist_parseur/pull/583) en attente du certificat opérationnel. Vérifier autorisation propre, tarif et provision avant tout appel. La grille de H28a est close.
