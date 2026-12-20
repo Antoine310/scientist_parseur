@@ -40,6 +40,10 @@ nécessaires pour la reconstruction intégrale des octets dans ce protocole.
 
 [Mesures et protocole](h26-regles.md). Témoin 5abbff1 vérifié aux 137 positions. Les 66 indices sont dans les bornes, 42 littéraux et 24 paramètres. Les 71 conditionnelles comprennent 63 gardes paramétriques et huit gardes sur données. 89 tests ciblés réussis. Consulter CI et certificat de #574.
 
+## H26 · Contrat des conditionnelles
+
+[Mesures et protocole](h26-regles.md). Base #574 0e52733. Sélection des 71 premiers refus de conditionnelle. Quatre familles de témoins prévues, incluant la priorité du PC et les états de classification contradictoires. Aucune admission anticipée.
+
 ## H25 · Contrat de livraison MCP
 
 [Mesures et protocole](h25-livraison.md). Base #570 certifiée f45d28c. Comparer les messages après sélection explicite, à la première page et après pagination complète, aux témoins H21 et H24. O9 reste conditionnel.

@@ -95,3 +95,35 @@ CVA6 RV64.
 
 - `430fb28a55f5108aa0662575cd19144d000fe9749bfc2d0bd64b900ecaede88d`
 - `473ffea517813756eea93d503bb87bdc277a8bb498fed43e1b46ce7abe379714`
+
+## B · Contrat des conditionnelles et des priorités
+
+Sur 0e52733, choisir uniquement les processus du transfert dont le premier
+refus était `unsupported expression ConditionalOp`. Appliquer une
+extension générique à ces 71 clés. Toute autre ligne, tout ancien succès
+et tout hors-périmètre doivent conserver leur contenu. Distinguer une
+branche calculée à partir d’un paramètre d’une garde sur donnée libre.
+Conserver les écritures des branches inactives avec leur justification.
+Refuser une adresse hors bornes dans une branche active, une expression
+signée non traitée ou un repli non établi.
+
+Les témoins manuels attendus sur les sources des 20 sites de A concernent
+quatre comportements des huit sites de conditionnelle.
+
+- LZC L65. Identité ou inversion de l’ordre des bits selon MODE.
+- EX L313, 426, 460, 530 et 652. Sélection sur validité, sinon zéro.
+  Dans la configuration à une voie, conserver les copies des opérandes
+  et de tinst ainsi que le défaut de spéculation.
+- Classification flottante L299. Priorité normal, sous-normal, zéro,
+  infini puis NaN, avec repli QNAN. Signes et indicateur de NaN
+  signalant libres, y compris les combinaisons de classes incohérentes.
+- File d’instructions L450. La reprise à l’adresse d’entrée domine
+  le changement de PC sur consommation. Elle efface aussi la demande
+  de remise à zéro, même en présence simultanée d’un flush.
+
+Comparer les équations et les lignes de dernière écriture à des tables
+indépendantes. Comparer les valeurs aux extraits physiques. Dédupliquer
+les preuves seulement à contexte, texte et équations identiques.
+Conserver les mutants, les cas inadmissibles et les premières difficultés
+qui apparaissent après l’extension. Toute valeur de champ ou de paramètre
+issue du frontal est une hypothèse de la preuve locale.
