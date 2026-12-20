@@ -125,3 +125,19 @@ revendique pas le confinement système du lecteur autonome H24.
 
 - `e87aef56fa1b985735deb9eaaca9892240f5bb7c25993d59613890fc2f0deba5`
 - `a5543ca8dcf64f21399d15dd26b72bd374c78cfe4125f15f15256f8d50201f1b`
+
+## B · Contrat de retour au texte
+
+Après le head 5bbd34c. Une requête au fichier doit paginer les cinq champs
+H24c de chacun des 521 820 tokens dans l’ordre physique. Une requête à
+la ligne doit livrer tous les débuts de tokens de cette ligne, voisins
+compris. Tester toutes les lignes touchées par les 20 554 positions H22
+de masque 00. Joindre leurs témoins H23c de directive, macro et intérieur
+de token. Une case vide indique seulement l’absence de ce complément.
+
+Regrouper séparément les adresses physiques figurant dans
+`disabledTokens` du frontal sur au moins une rencontre en configuration
+figée. Vérifier la restitution des positions et lignes concernées sans
+déduire l’activité de la seule présence du texte. Conserver les cas
+sans correspondance et les répétitions d’inclusion. Ce témoin reste hors
+du serveur. Aucune élaboration alternative ni qualification temporelle.

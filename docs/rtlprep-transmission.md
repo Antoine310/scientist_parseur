@@ -23,6 +23,10 @@ nécessaires pour la reconstruction intégrale des octets dans ce protocole.
 
 [Mesures et protocole](h25-livraison.md). Témoin 1ed9272. Après correction du calcul de taille, 121 872 sites vérifiés et 874 négatifs accessibles par clé, dont les 435 absents des compléments H23 seuls. 126 tests ciblés réussis. Consulter la CI et le certificat de #571. Suite sur les positions physiques.
 
+## H25 · Contrat de navigation physique
+
+[Mesures et protocole](h25-livraison.md). Après #571 5bbd34c, en attente de CI. Demander les fichiers et lignes des positions H22 de masque 00. Vérifier aussi les tokens écartés lors du prétraitement, sans déduire leur activité globale.
+
 ## H24 · Contrat de lecture autonome
 
 [Mesures et protocole](h24-autonomie.md). Départ #567 a0ea87b certifiée. Séparer lecture sans RTL et relecture explicite. Figer les réponses par clé avant le lecteur. Aucun lancement LLM.
