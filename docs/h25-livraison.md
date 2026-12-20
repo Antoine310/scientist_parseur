@@ -141,3 +141,20 @@ figée. Vérifier la restitution des positions et lignes concernées sans
 déduire l’activité de la seule présence du texte. Conserver les cas
 sans correspondance et les répétitions d’inclusion. Ce témoin reste hors
 du serveur. Aucune élaboration alternative ni qualification temporelle.
+
+### Témoin B avant livraison
+
+Sur les deux corpus, `scripts.h25_text_reference` combine la relecture du
+lexeur et le témoin physique H23c avec un parcours des directives via
+pyslang 12.1.0. Ce dernier mesure des rencontres de tokens physiques
+explicitement désactivés dans une directive. Il trouve 3 980 et 1 300
+rencontres directes non vides, soit 3 980 et 1 276 clés distinctes
+(fichier, décalage, texte). Toutes sont appariées au masque 00. Les 14 et
+20 éléments vides sont comptés à part. Les 24 répétitions CVA6 ne sont
+pas des clés nouvelles. Vérifier les 558 et 2 475 lignes du masque,
+dont 472 et 208 touchées par ces directives. Témoin et lecteur partagent
+le frontal historique. Les empreintes incluent les clés du retour à la
+ligne, les groupes attendus et les non-appariements.
+
+- `90b262d9f7df256fb7f2178dfd474c9f13e27228235d67c1aaede2f58cbaed90`
+- `3716ad5c950043c04fe4cb84ce3f4760a6f58eab8227fcab561d99aec9a40705`

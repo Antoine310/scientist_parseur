@@ -27,6 +27,10 @@ nécessaires pour la reconstruction intégrale des octets dans ce protocole.
 
 [Mesures et protocole](h25-livraison.md). Après #571 5bbd34c, en attente de CI. Demander les fichiers et lignes des positions H22 de masque 00. Vérifier aussi les tokens écartés lors du prétraitement, sans déduire leur activité globale.
 
+## H25 · Témoin des variantes
+
+[Mesures et protocole](h25-livraison.md). Après 6d62236. Le frontal a désactivé 5 256 clés physiques distinctes au moins une fois. Toutes appartiennent aux 20 554 positions H22 visées. Les 3 033 lignes de retour sont fixées avant consultation MCP.
+
 ## H24 · Contrat de lecture autonome
 
 [Mesures et protocole](h24-autonomie.md). Départ #567 a0ea87b certifiée. Séparer lecture sans RTL et relecture explicite. Figer les réponses par clé avant le lecteur. Aucun lancement LLM.
