@@ -1,0 +1,212 @@
+# Only fixed hashes, public module texts and question inputs. No answer key.
+name: CVA6 GPT-5.4 mini medium transfer cva6-factors-validation-20261220
+on:
+  push:
+    branches: ['rtlprep/cva6-mini-validation-20261220']
+    paths: ['.github/workflows/cva6-factors-validation-20261220.yml']
+permissions: {}
+jobs:
+  compare:
+    if: >-
+      github.repository == 'Antoine310/scientist_parseur' &&
+      github.actor == 'Antoine310' &&
+      github.ref == 'refs/heads/rtlprep/cva6-mini-validation-20261220' &&
+      github.event.before == 'c9f5fc28545432083652aee351925d95d5b2d15a' &&
+      github.run_attempt == 1
+    environment: rtlprep-rq3
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - name: Fetch and verify the two public modules and frozen benchmark inputs
+        shell: bash
+        run: |
+          python3 -IS - <<'PY'
+          from pathlib import Path
+          import urllib.request,hashlib
+          def get(url,name,digest):
+              with urllib.request.urlopen(url+name,timeout=60) as r:
+                  data=r.read()
+              if hashlib.sha256(data).hexdigest()!=digest:raise ValueError(name)
+              Path(name).write_bytes(data)
+          get('https://raw.githubusercontent.com/openhwfoundation/cva6/742dc82a0c706e0a3bfb98b709fd3ee06d50d12a/core/', 'branch_unit.sv', '75bc1a0d86380835e3b6a8ceed3bdd95dd8d17458ea503839fe3e67364c38569')
+          get('https://raw.githubusercontent.com/openhwfoundation/cva6/742dc82a0c706e0a3bfb98b709fd3ee06d50d12a/core/', 'controller.sv', 'ab22c8b7dae0c31e9c55cd524b5a804929d63a2c3b496b14d38aef4fa51373e3')
+          get('https://raw.githubusercontent.com/openhwfoundation/cva6/742dc82a0c706e0a3bfb98b709fd3ee06d50d12a/core/', 'raw_checker.sv', '758273502e408f962340ca7a8ec1c35f1a9285ae88946f38300166b2756fa59c')
+          get('https://raw.githubusercontent.com/openhwfoundation/cva6/742dc82a0c706e0a3bfb98b709fd3ee06d50d12a/core/', 'lsu_bypass.sv', 'e5405f82d34ff052e6d17846f88600258a2c13a6668196d8f6c6230a18ec8316')
+          get('https://raw.githubusercontent.com/openhwfoundation/cva6/742dc82a0c706e0a3bfb98b709fd3ee06d50d12a/core/', 'multiplier.sv', 'eb546d486c0515fc2057d694e924c3575a649cc0beb9362a31498a22134eccf9')
+          get('https://raw.githubusercontent.com/lowRISC/ibex/b7dbf47a631d6b6485e3a06a8183d33dfc26c5d7/rtl/', 'ibex_counter.sv', '0e953e2e05b5070833029d0f6fed6d3a48fbd3c02dc05785962fb0d451425d8e')
+          get('https://raw.githubusercontent.com/Antoine310/scientist_parseur/c9f5fc28545432083652aee351925d95d5b2d15a/experiments/cva6-mini-medium/', 'cases.py', '4727cf77136ddab71f3c5730288f35d1c6ede045eb614246a23be54b9ac34bde')
+          get('https://raw.githubusercontent.com/Antoine310/scientist_parseur/c9f5fc28545432083652aee351925d95d5b2d15a/experiments/cva6-mini-medium/', 'capped.py', '013d25d26506084591bd3ab8fd369b7e403177861b81b3f0c0c2772a49490126')
+          get('https://raw.githubusercontent.com/Antoine310/scientist_parseur/c9f5fc28545432083652aee351925d95d5b2d15a/experiments/cva6-mini-medium/transfer/', 'panels.py', 'df477f0a4e44311f6f561b4293ac16906448183a5a87f42f647d6949b77c36a3')
+          get('https://raw.githubusercontent.com/Antoine310/scientist_parseur/c9f5fc28545432083652aee351925d95d5b2d15a/experiments/cva6-mini-medium/transfer/', 'scenarios.py', '228bdb80d9cbe2ff979eb9e07c8be9d35585f471b569227b276d0e2cc9e09f55')
+          get('https://raw.githubusercontent.com/Antoine310/scientist_parseur/c9f5fc28545432083652aee351925d95d5b2d15a/experiments/cva6-mini-medium/transfer/', 'branch_unit.txt', 'c6f7285aa01742dd1328e799ec0361315365864a8b5c36dbeb76ba0af8817a9e')
+          get('https://raw.githubusercontent.com/Antoine310/scientist_parseur/c9f5fc28545432083652aee351925d95d5b2d15a/experiments/cva6-mini-medium/transfer/', 'controller.txt', 'b2043780ee337b53f1025ca981dde208b5b3e3232bcff7a14a4fb9f27236eb89')
+          get('https://raw.githubusercontent.com/Antoine310/scientist_parseur/c9f5fc28545432083652aee351925d95d5b2d15a/experiments/cva6-mini-medium/transfer/', 'raw_checker.txt', 'e7998b9574b40fd1a739b3f69f7e4af3eb2ff2d6088f2d5aafb2b5b49176b83e')
+          get('https://raw.githubusercontent.com/Antoine310/scientist_parseur/c9f5fc28545432083652aee351925d95d5b2d15a/experiments/cva6-mini-medium/transfer/', 'lsu_bypass.txt', 'e002b13187bb50f7845cfe67e32e1d4af450287c929320b509db7d3b61294941')
+          get('https://raw.githubusercontent.com/Antoine310/scientist_parseur/c9f5fc28545432083652aee351925d95d5b2d15a/experiments/cva6-mini-medium/transfer/', 'multiplier.txt', '582d04c26aa3e197648c8c5fd7a576ab900c9eb8322d967da84e66d80ad11ad8')
+          get('https://raw.githubusercontent.com/Antoine310/scientist_parseur/c9f5fc28545432083652aee351925d95d5b2d15a/experiments/cva6-mini-medium/transfer/', 'ibex_counter.txt', 'e753305d6d3c989b21b0438460b4ea02ae2513c35ff6c331500f0a0bc6f424f0')
+          get('https://raw.githubusercontent.com/openhwfoundation/cva6/742dc82a0c706e0a3bfb98b709fd3ee06d50d12a/core/', 'decoder.sv', 'cd419137a624bb73cfc800e14d1852f65b603b7a8a64bd5c0e9617a5c7db422a')
+          get('https://raw.githubusercontent.com/Antoine310/scientist_parseur/c9f5fc28545432083652aee351925d95d5b2d15a/experiments/cva6-mini-medium/', 'decoder.txt', 'e2da06b42f050700827b8d0da09dc6b08a6b53be5017669678b98fe3de57d138')
+          get('https://raw.githubusercontent.com/Antoine310/scientist_parseur/c9f5fc28545432083652aee351925d95d5b2d15a/experiments/cva6-mini-medium/', 'bitcases.py', '9138b877ea1066aed5bb9a9b13fb0362ca81f06384790a3c9249fb53e0030e3f')
+          PY
+      - name: Restore static input 1
+        shell: bash
+        run: |
+          python3 -IS - <<'PY'
+          from pathlib import Path
+          Path('part0').write_text('{\n  "branch_unit": {\n    "const": "Annexe statique calculée sur la configuration instanciée, noms RTL originaux. Aucune entrée dynamique fixée.\\nChamps de paramètres résolus à l’élaboration, groupés par valeur.\\nCVA6Cfg = 0 pour RVH, RVZCMT\\nCVA6Cfg = 1 pour RVC, TvalEn\\nCVA6Cfg = 41 pour GPLEN\\nCVA6Cfg = 64 pour VLEN, XLEN\\n",\n    "branch": "Annexe statique calculée sur la configuration instanciée, noms RTL originaux. Aucune entrée dynamique fixée.\\nConditions statiques éliminées par valeur du test (hors branches déjà retirées)\\n0 aux lignes 87,132\\n1 aux lignes 122\\n",\n    "guard": "Annexe statique calculée sur la configuration instanciée, noms RTL originaux. Aucune entrée dynamique fixée.\\nConditions dynamiques après simplification. Lignes des tests if, noms du RTL.\\n75  (fu_data_i.operation==ariane_pkg::JALR)\\n83  branch_valid_i\\n95  ariane_pkg::op_is_branch(fu_data_i.operation)\\n101  ((fu_data_i.operation==ariane_pkg::JALR)&&(!(branch_predict_i.valid)||(target_address!=branch_predict_i.predict_address)))\\n106  (branch_predict_i.cf!=ariane_pkg::Return)\\n",\n    "writes": "Annexe statique calculée sur la configuration instanciée, noms RTL originaux. Aucune entrée dynamique fixée.\\nÉcritures par cible, en ordre source dans chaque processus. Dernière écriture active par bit prioritaire. @ligne→source. Les gardes restent dans le module. * regroupe les grands case. Les écritures de structures et de champs peuvent se recouvrir.\\nProcessus @57\\nresolve_branch_o  @63→1\'b0  @110→1\'b1\\nresolved_branch_o.target_address  @64→{CVA6Cfg.VLEN{1\'b0}}  @85→(branch_comp_res_i)?target_address:next_pc\\nresolved_branch_o.is_taken  @65→1\'b0  @86→branch_comp_res_i\\nresolved_branch_o.is_mispredict  @67→1\'b0  @90→1\'b1  @99→branch_comp_res_i!=(branch_predict_i.cf==ariane_pkg::Branch)  @104→1\'b1\\nresolved_branch_o.cf_type  @68→branch_predict_i.cf  @91→ariane_pkg::JumpR  @97→ariane_pkg::Branch  @107→ariane_pkg::JumpR\\nProcessus @117\\nbranch_exception_o.valid  @121→1\'b0  @136→1\'b1\\nbranch_exception_o.tval  @123→{{CVA6Cfg.XLEN-CVA6Cfg.VLEN{target_address[CVA6Cfg.VLEN-1]}},target_address}  @126→\'0\\n",\n    "all": "Annexe statique calculée sur la configuration instanciée, noms RTL originaux. Aucune entrée dynamique fixée.\\nConditions statiques éliminées par valeur du test (hors branches déjà retirées)\\n0 aux lignes 87,132\\n1 aux lignes 122\\nConditions simplifiées évaluées au site (g = garde, !g = branche contraire)\\ng1=(fu_data_i.operation==ariane_pkg::JALR)\\ng2=branch_valid_i\\ng3=ariane_pkg::op_is_branch(fu_data_i.operation)\\ng4=((fu_data_i.operation==ariane_pkg::JALR)&&(!(branch_predict_i.valid)||(target_address!=branch_predict_i.predict_address)))\\ng5=(branch_predict_i.cf!=ariane_pkg::Return)\\nÉcritures candidates par cible textuelle. Ligne(gardes conjointes)→valeur. - sans garde, * grand case regroupé, détails dans le module. Dans un même processus, dernière écriture active par bit prioritaire. Les affectations globales et de champs se recouvrent. Boucles non déroulées. Liste partielle, sans preuve de faisabilité.\\njump_base  61(-)→((fu_data_i.operation==ariane_pkg::JALR)?fu_data_i.operand_a[CVA6Cfg.VLEN-1:0]:pc_i)\\nresolve_branch_o  63(-)→0  110(g2)→1\\nresolved_branch_o.target_address  64(-)→{CVA6Cfg.VLEN{1\'b0}}  85(g2)→(branch_comp_res_i?target_address:next_pc)\\nresolved_branch_o.is_taken  65(-)→0  86(g2)→branch_comp_res_i\\nresolved_branch_o.valid  66(-)→branch_valid_i\\nresolved_branch_o.is_mispredict  67(-)→0  99(g2&g3)→(branch_comp_res_i!=(branch_predict_i.cf==ariane_pkg::Branch))  104(g2&g4)→1\\nresolved_branch_o.cf_type  68(-)→branch_predict_i.cf  97(g2&g3)→ariane_pkg::Branch  107(g2&g4&g5)→ariane_pkg::JumpR\\nnext_pc  71(-)→(pc_i+((is_compressed_instr_i)?{{CVA6Cfg.VLEN-2{1\'b0}},2\'h2}:{{CVA6Cfg.VLEN-3{1\'b0}},3\'h4}))\\ntarget_address  73(-)→$unsigned($signed(jump_base)+$signed(fu_data_i.imm[CVA6Cfg.VLEN-1:0]))\\ntarget_address[0]  75(g1)→0\\nbranch_result_o  77(-)→next_pc\\nresolved_branch_o.pc  78(-)→pc_i\\nbranch_exception_o.cause  120(-)→riscv::INSTR_ADDR_MISALIGNED\\nbranch_exception_o.valid  121(-)→0\\nbranch_exception_o.tval  123(-)→{{CVA6Cfg.XLEN-CVA6Cfg.VLEN{target_address[CVA6Cfg.VLEN-1]}},target_address}\\nbranch_exception_o.tval2  127(-)→{CVA6Cfg.GPLEN{1\'b0}}\\nbranch_exception_o.tinst  128(-)→\'0\\nbranch_exception_o.gva  129(-)→0\\n"\n  },\n  "controller": {\n    "const": "Annexe statique calculée sur la configuration instanciée, noms RTL originaux. Aucune entrée dynamique fixée.\\nChamps de paramètres résolus à l’élaboration, groupés par valeur.\\nCVA6Cfg = 0 pour DcacheFlushOnFence, RVH\\nCVA6Cfg = 1 pour DcacheFlushOnFenceI, DebugEn, RVA, RVS\\n",\n    "branch": "Annexe statique calculée sur la configuration instanciée, noms RTL originaux. Aucune entrée dynamique fixée.\\nConditions statiques éliminées par valeur du test (hors branches déjà retirées)\\n0 aux lignes 133,184,191,204\\n1 aux lignes 152,161\\n",\n    "guard": "Annexe statique calculée sur la configuration instanciée, noms RTL originaux. Aucune entrée dynamique fixée.\\nConditions dynamiques après simplification. Lignes des tests if, noms du RTL.\\n113  resolved_branch_i.is_mispredict\\n123  fence_i\\n142  fence_i_i\\n164  (flush_dcache_ack_i&&fence_i_active_q)\\n167  (flush_dcache_ack_i&&fence_active_q)\\n170  fence_active_q\\n177  sfence_vma_i\\n218  (flush_csr_i||flush_acc_i)\\n224  flush_commit_i\\n236  ((ex_valid_i||eret_i)||set_debug_pc_i)\\n266  ~rst_ni\\n",\n    "writes": "Annexe statique calculée sur la configuration instanciée, noms RTL originaux. Aucune entrée dynamique fixée.\\nÉcritures par cible, en ordre source dans chaque processus. Dernière écriture active par bit prioritaire. @ligne→source. Les gardes restent dans le module. * regroupe les grands case. Les écritures de structures et de champs peuvent se recouvrir.\\nProcessus @95\\nfence_active_d  @96→fence_active_q  @135→1\'b1  @154→1\'b1  @168→1\'b0\\nfence_i_active_d  @97→fence_i_active_q  @155→1\'b1  @165→1\'b0\\nset_pc_commit_o  @98→1\'b0  @125→1\'b1  @143→1\'b1  @178→1\'b1  @192→1\'b1  @205→1\'b1  @219→1\'b1  @225→1\'b1  @239→1\'b0\\nflush_if_o  @99→1\'b0  @117→1\'b1  @126→1\'b1  @144→1\'b1  @179→1\'b1  @193→1\'b1  @206→1\'b1  @220→1\'b1  @226→1\'b1  @240→1\'b1\\nflush_unissued_instr_o  @100→1\'b0  @115→1\'b1  @127→1\'b1  @145→1\'b1  @180→1\'b1  @194→1\'b1  @207→1\'b1  @221→1\'b1  @227→1\'b1  @241→1\'b1\\nflush_id_o  @101→1\'b0  @128→1\'b1  @146→1\'b1  @181→1\'b1  @195→1\'b1  @208→1\'b1  @222→1\'b1  @228→1\'b1  @242→1\'b1\\nflush_ex_o  @102→1\'b0  @129→1\'b1  @147→1\'b1  @182→1\'b1  @196→1\'b1  @209→1\'b1  @223→1\'b1  @229→1\'b1  @243→1\'b1\\nflush_dcache  @103→1\'b0  @134→1\'b1  @153→1\'b1  @171→1\'b1\\nflush_icache_o  @104→1\'b0  @148→1\'b1\\nflush_tlb_o  @105→1\'b0  @185→1\'b1\\nflush_tlb_vvma_o  @106→1\'b0  @184→1\'b1  @198→1\'b1\\nflush_tlb_gvma_o  @107→1\'b0  @211→1\'b1\\nflush_bp_o  @108→1\'b0  @248→1\'b1\\nProcessus @265\\nfence_active_q  @267→1\'b0  @271→fence_active_d\\nfence_i_active_q  @268→1\'b0  @272→fence_i_active_d\\nflush_dcache_o  @269→1\'b0  @274→flush_dcache\\n",\n    "all": "Annexe statique calculée sur la configuration instanciée, noms RTL originaux. Aucune entrée dynamique fixée.\\nConditions statiques éliminées par valeur du test (hors branches déjà retirées)\\n0 aux lignes 133,184,191,204\\n1 aux lignes 152,161\\nConditions simplifiées évaluées au site (g = garde, !g = branche contraire)\\ng1=resolved_branch_i.is_mispredict\\ng2=fence_i\\ng3=fence_i_i\\ng4=(flush_dcache_ack_i&&fence_i_active_q)\\ng5=(flush_dcache_ack_i&&fence_active_q)\\ng6=fence_active_q\\ng7=sfence_vma_i\\ng8=(flush_csr_i||flush_acc_i)\\ng9=flush_commit_i\\ng10=((ex_valid_i||eret_i)||set_debug_pc_i)\\ng11=~rst_ni\\nÉcritures candidates par cible textuelle. Ligne(gardes conjointes)→valeur. - sans garde, * grand case regroupé, détails dans le module. Dans un même processus, dernière écriture active par bit prioritaire. Les affectations globales et de champs se recouvrent. Boucles non déroulées. Liste partielle, sans preuve de faisabilité.\\nfence_active_d  96(-)→fence_active_q  154(g3)→1  168(g5)→0\\nfence_i_active_d  97(-)→fence_i_active_q  155(g3)→1  165(g4)→0\\nset_pc_commit_o  98(-)→0  125(g2)→1  143(g3)→1  178(g7)→1  219(g8)→1  225(!g8&g9)→1  239(g10)→0\\nflush_if_o  99(-)→0  117(g1)→1  126(g2)→1  144(g3)→1  179(g7)→1  220(g8)→1  226(!g8&g9)→1  240(g10)→1\\nflush_unissued_instr_o  100(-)→0  115(g1)→1  127(g2)→1  145(g3)→1  180(g7)→1  221(g8)→1  227(!g8&g9)→1  241(g10)→1\\nflush_id_o  101(-)→0  128(g2)→1  146(g3)→1  181(g7)→1  222(g8)→1  228(!g8&g9)→1  242(g10)→1\\nflush_ex_o  102(-)→0  129(g2)→1  147(g3)→1  182(g7)→1  223(g8)→1  229(!g8&g9)→1  243(g10)→1\\nflush_dcache  103(-)→0  153(g3)→1  171(!g5&g6)→1\\nflush_icache_o  104(-)→0  148(g3)→1\\nflush_tlb_o  105(-)→0  185(g7)→1\\nflush_tlb_vvma_o  106(-)→0\\nflush_tlb_gvma_o  107(-)→0\\nflush_bp_o  108(-)→0  248(g10)→1\\nhalt_o  257(-)→((halt_csr_i||halt_acc_i)||fence_active_q)\\nhalt_frontend_o  259(-)→fence_i_active_q\\nfence_active_q  267(g11)→0  271(!g11)→fence_active_d\\nfence_i_active_q  268(g11)→0  272(!g11)→fence_i_active_d\\nflush_dcache_o  269(g11)→0  274(!g11)→flush_dcache\\n"\n  },\n  "raw_checker": {\n    "const": "Annexe statique calculée sur la configuration instanciée, noms RTL originaux. Aucune entrée dynamique fixée.\\nChamps de paramètres résolus à l’élaboration, groupés par valeur.\\nCVA6Cfg = 8 pour NR_SB_ENTRIES\\n",\n    "guard": "Annexe statique calculée sur la configuration instanciée, noms RTL originaux. Aucune entrée dynamique fixée.\\nConditions dynamiques après simplification. Lignes des tests if, noms du RTL.\\n59  same_rd_as_rs_before[i]\\n62  same_rd_as_rs_after[i]\\n",\n    "writes": "Annexe statique calculée sur la configuration instanciée, noms RTL originaux. Aucune entrée dynamique fixée.\\nÉcritures par cible, en ordre source dans chaque processus. Dernière écriture active par bit prioritaire. @ligne→source. Les gardes restent dans le module. * regroupe les grands case. Les écritures de structures et de champs peuvent se recouvrir.\\nProcessus @54\\nlast_before_idx  @55→\'0  @60→i\\nlast_after_idx  @56→\'0  @63→i\\n",\n    "all": "Annexe statique calculée sur la configuration instanciée, noms RTL originaux. Aucune entrée dynamique fixée.\\nConditions statiques éliminées par valeur du test (hors branches déjà retirées)\\n0 aux lignes \\n1 aux lignes \\nConditions simplifiées évaluées au site (g = garde, !g = branche contraire)\\ng1=same_rd_as_rs_before[i]\\ng2=same_rd_as_rs_after[i]\\nÉcritures candidates par cible textuelle. Ligne(gardes conjointes)→valeur. - sans garde, * grand case regroupé, détails dans le module. Dans un même processus, dernière écriture active par bit prioritaire. Les affectations globales et de champs se recouvrent. Boucles non déroulées. Liste partielle, sans preuve de faisabilité.\\nsame_rd_as_rs[i]  49(-)→(((rs_fpr_i==rd_fpr_i[i])&&(rs_i==rd_i[i]))&&still_issued_i[i])\\nsame_rd_as_rs_before[i]  50(-)→((i<issue_pointer_i)&&same_rd_as_rs[i])\\nsame_rd_as_rs_after[i]  51(-)→((i>=issue_pointer_i)&&same_rd_as_rs[i])\\nlast_before_idx  55(-)→\'0  60(g1)→i\\nlast_after_idx  56(-)→\'0  63(g2)→i\\nidx_o  68(-)→(|same_rd_as_rs_before?last_before_idx:last_after_idx)\\nrs_is_gpr0  70(-)→((rs_i==\'0)&&!(rs_fpr_i))\\nvalid_o  71(-)→(|same_rd_as_rs&&!(rs_is_gpr0))\\n"\n  },\n  "lsu_bypass": {\n    "guard": "Annexe statique calculée sur la configuration instanciée, noms RTL originaux. Aucune entrée dynamique fixée.\\nConditions dynamiques après simplification. Lignes des tests if, noms du RTL.\\n78  lsu_req_valid_i\\n80  (lsu_req_i.is_speculative_load&&resolved_branch_i.valid)\\n81  resolved_branch_i.is_mispredict\\n93  pop_ld_i\\n100  pop_st_i\\n107  (pop_st_i&&pop_ld_i)\\n109  flush_i\\n123  empty\\n132  ~rst_ni\\n",\n    "writes": "Annexe statique calculée sur la configuration instanciée, noms RTL originaux. Aucune entrée dynamique fixée.\\nÉcritures par cible, en ordre source dans chaque processus. Dernière écriture active par bit prioritaire. @ligne→source. Les gardes restent dans le module. * regroupe les grands case. Les écritures de structures et de champs peuvent se recouvrir.\\nProcessus @67\\nstatus_cnt  @72→status_cnt_q  @110→\'0\\nwrite_pointer  @73→write_poi')
+          PY
+      - name: Restore static input 2
+        shell: bash
+        run: |
+          python3 -IS - <<'PY'
+          from pathlib import Path
+          Path('part1').write_text('nter_q  @111→\'0\\nread_pointer  @74→read_pointer_q  @112→\'0\\nmem_n  @76→mem_q  @107→\'0  @113→\'0\\nmem_n[read_pointer_q].valid  @95→1\'b0  @102→1\'b0\\nProcessus @123\\nlsu_ctrl_o  @124→lsu_req_i  @126→mem_q[read_pointer_q]\\nProcessus @131\\nmem_q  @133→\'0  @138→mem_n\\nstatus_cnt_q  @134→\'0  @139→status_cnt_n\\nwrite_pointer_q  @135→\'0  @140→write_pointer_n\\nread_pointer_q  @136→\'0  @141→read_pointer_n\\n",\n    "all": "Annexe statique calculée sur la configuration instanciée, noms RTL originaux. Aucune entrée dynamique fixée.\\nConditions statiques éliminées par valeur du test (hors branches déjà retirées)\\n0 aux lignes \\n1 aux lignes \\nConditions simplifiées évaluées au site (g = garde, !g = branche contraire)\\ng1=lsu_req_valid_i\\ng2=(lsu_req_i.is_speculative_load&&resolved_branch_i.valid)\\ng3=resolved_branch_i.is_mispredict\\ng4=pop_ld_i\\ng5=pop_st_i\\ng6=(pop_st_i&&pop_ld_i)\\ng7=flush_i\\ng8=empty\\ng9=~rst_ni\\nÉcritures candidates par cible textuelle. Ligne(gardes conjointes)→valeur. - sans garde, * grand case regroupé, détails dans le module. Dans un même processus, dernière écriture active par bit prioritaire. Les affectations globales et de champs se recouvrent. Boucles non déroulées. Liste partielle, sans preuve de faisabilité.\\nempty  64(-)→(status_cnt_q==0)\\nready_o  65(-)→empty\\nstatus_cnt  72(-)→status_cnt_q  110(g7)→\'0\\nwrite_pointer  73(-)→write_pointer_q  111(g7)→\'0\\nread_pointer  74(-)→read_pointer_q  112(g7)→\'0\\nmem_n  76(-)→mem_q  107(g6)→\'0  113(g7)→\'0\\nmem_n[write_pointer_q]  79(g1)→lsu_req_i\\nmem_n[write_pointer_q].is_speculative_load_miss  83(g1&g2&g3)→1\\nmem_n[write_pointer_q].is_speculative_load  86(g1&g2&!g3)→0\\nmem_n[read_pointer_q].valid  95(g4)→0  102(g5)→0\\nread_pointer_n  116(-)→read_pointer\\nwrite_pointer_n  117(-)→write_pointer\\nstatus_cnt_n  118(-)→status_cnt\\nlsu_ctrl_o  124(g8)→lsu_req_i  126(!g8)→mem_q[read_pointer_q]\\nmem_q  133(g9)→\'0  138(!g9)→mem_n\\nstatus_cnt_q  134(g9)→\'0  139(!g9)→status_cnt_n\\nwrite_pointer_q  135(g9)→\'0  140(!g9)→write_pointer_n\\nread_pointer_q  136(g9)→\'0  141(!g9)→read_pointer_n\\n"\n  },\n  "multiplier": {\n    "const": "Annexe statique calculée sur la configuration instanciée, noms RTL originaux. Aucune entrée dynamique fixée.\\nChamps de paramètres résolus à l’élaboration, groupés par valeur.\\nCVA6Cfg = 1 pour IS_XLEN64\\nCVA6Cfg = 64 pour XLEN\\n",\n    "guard": "Annexe statique calculée sur la configuration instanciée, noms RTL originaux. Aucune entrée dynamique fixée.\\nConditions dynamiques après simplification. Lignes des tests if, noms du RTL.\\n100  (operation_i==MULH)\\n104  (operation_i==MULHSU)\\n132  ((operator_q==MULW)&&CVA6Cfg.IS_XLEN64)\\n139,155  ~rst_ni\\n",\n    "writes": "Annexe statique calculée sur la configuration instanciée, noms RTL originaux. Aucune entrée dynamique fixée.\\nÉcritures par cible, en ordre source dans chaque processus. Dernière écriture active par bit prioritaire. @ligne→source. Les gardes restent dans le module. * regroupe les grands case. Les écritures de structures et de champs peuvent se recouvrir.\\nProcessus @65\\nclmul_d  @66→\'0  @68→(|((operand_b>>i)&1))?clmul_d^(operand_a<<i):clmul_d\\nProcessus @95\\nsign_a  @96→1\'b0  @101→1\'b1  @105→1\'b1  @108→1\'b0\\nsign_b  @97→1\'b0  @102→1\'b1  @109→1\'b0\\nProcessus @125\\nresult_o  @126→mult_result_q[CVA6Cfg.XLEN*2-1:CVA6Cfg.XLEN]  @127→clmul_q  @128→clmulr_q>>1  @129→clmulr_q  @132→sext32to64(mult_result_q[31:0])  @133→mult_result_q[CVA6Cfg.XLEN-1:0]\\nProcessus @138\\nclmul_q  @140→\'0  @143→clmul_d\\nclmulr_q  @141→\'0  @144→clmulr_d\\nProcessus @154\\nmult_valid_q  @156→\'0  @164→mult_valid\\ntrans_id_q  @157→\'0  @162→trans_id_i\\noperator_q  @158→MUL  @165→operator_d\\nmult_result_q  @159→\'0  @166→mult_result_d\\n",\n    "all": "Annexe statique calculée sur la configuration instanciée, noms RTL originaux. Aucune entrée dynamique fixée.\\nConditions statiques éliminées par valeur du test (hors branches déjà retirées)\\n0 aux lignes \\n1 aux lignes \\nConditions simplifiées évaluées au site (g = garde, !g = branche contraire)\\ng1=(operation_i==MULH)\\ng2=(operation_i==MULHSU)\\ng3=((operator_q==MULW)&&CVA6Cfg.IS_XLEN64)\\ng4=~rst_ni\\nÉcritures candidates par cible textuelle. Ligne(gardes conjointes)→valeur. - sans garde, * grand case regroupé, détails dans le module. Dans un même processus, dernière écriture active par bit prioritaire. Les affectations globales et de champs se recouvrent. Boucles non déroulées. Liste partielle, sans preuve de faisabilité.\\nclmul_rmode  51(-)→(operation_i==CLMULR)\\nclmul_hmode  52(-)→(operation_i==CLMULH)\\noperand_a_rev[i]  56(-)→operand_a_i[(CVA6Cfg.XLEN-1)-i]\\noperand_b_rev[i]  57(-)→operand_b_i[(CVA6Cfg.XLEN-1)-i]\\noperand_a  61(-)→((clmul_rmode|clmul_hmode)?operand_a_rev:operand_a_i)\\noperand_b  62(-)→((clmul_rmode|clmul_hmode)?operand_b_rev:operand_b_i)\\nclmul_d  66(-)→\'0  68(-)→(|((operand_b>>i)&1)?(clmul_d^(operand_a<<i)):clmul_d)\\nclmulr_d[i]  74(-)→clmul_d[(CVA6Cfg.XLEN-1)-i]\\nmult_valid_o  89(-)→mult_valid_q\\nmult_trans_id_o  90(-)→trans_id_q\\nmult_valid  92(-)→(mult_valid_i&&operation_i inside {MUL,MULH,MULHU,MULHSU,MULW,CLMUL,CLMULH,CLMULR})\\nsign_a  96(-)→0  101(g1)→1  105(!g1&g2)→1  108(!g1&!g2)→0\\nsign_b  97(-)→0  102(g1)→1  109(!g1&!g2)→0\\nmult_result_d  115(-)→$signed({operand_a_i[CVA6Cfg.XLEN-1]&sign_a,operand_a_i})*$signed({operand_b_i[CVA6Cfg.XLEN-1]&sign_b,operand_b_i})\\noperator_d  122(-)→operation_i\\nresult_o  126(operator_q=MULH,MULHU,MULHSU)→mult_result_q[CVA6Cfg.XLEN*2-1:CVA6Cfg.XLEN]  127(operator_q=CLMUL)→clmul_q  128(operator_q=CLMULH)→(clmulr_q>>1)  129(operator_q=CLMULR)→clmulr_q  132(operator_q=default&g3)→sext32to64(mult_result_q[31:0])  133(operator_q=default&!g3)→mult_result_q[CVA6Cfg.XLEN-1:0]\\nclmul_q  140(g4)→\'0  143(!g4)→clmul_d\\nclmulr_q  141(g4)→\'0  144(!g4)→clmulr_d\\nmult_valid_q  156(g4)→\'0  164(!g4)→mult_valid\\ntrans_id_q  157(g4)→\'0  162(!g4)→trans_id_i\\noperator_q  158(g4)→MUL  165(!g4)→operator_d\\nmult_result_q  159(g4)→\'0  166(!g4)→mult_result_d\\n"\n  },\n  "ibex_counter": {\n    "guard": "Annexe statique calculée sur la configuration instanciée, noms RTL originaux. Aucune entrée dynamique fixée.\\nConditions dynamiques après simplification. Lignes des tests if, noms du RTL.\\n38  counterh_we_i\\n44  we\\n46  counter_inc_i\\n68,77  !(rst_ni)\\n",\n    "writes": "Annexe statique calculée sur la configuration instanciée, noms RTL originaux. Aucune entrée dynamique fixée.\\nÉcritures par cible, en ordre source dans chaque processus. Dernière écriture active par bit prioritaire. @ligne→source. Les gardes restent dans le module. * regroupe les grands case. Les écritures de structures et de champs peuvent se recouvrir.\\nProcessus @33\\ncounter_load[63:32]  @36→counter[63:32]  @39→counter_val_i\\ncounter_load[31:0]  @37→counter_val_i  @40→counter[31:0]\\ncounter_d  @45→counter_load[CounterWidth-1:0]  @47→counter_upd[CounterWidth-1:0]  @49→counter[CounterWidth-1:0]\\nProcessus @76\\ncounter_q  @78→\'0  @80→counter_d\\n",\n    "all": "Annexe statique calculée sur la configuration instanciée, noms RTL originaux. Aucune entrée dynamique fixée.\\nConditions statiques éliminées par valeur du test (hors branches déjà retirées)\\n0 aux lignes \\n1 aux lignes \\nConditions simplifiées évaluées au site (g = garde, !g = branche contraire)\\ng1=counterh_we_i\\ng2=we\\ng3=counter_inc_i\\ng4=!(rst_ni)\\nÉcritures candidates par cible textuelle. Ligne(gardes conjointes)→valeur. - sans garde, * grand case regroupé, détails dans le module. Dans un même processus, dernière écriture active par bit prioritaire. Les affectations globales et de champs se recouvrent. Boucles non déroulées. Liste partielle, sans preuve de faisabilité.\\ncounter_upd  30(-)→(counter[CounterWidth-1:0]+{{CounterWidth-1{1\'b0}},1\'b1})\\nwe  35(-)→(counter_we_i|counterh_we_i)\\ncounter_load[63:32]  36(-)→counter[63:32]  39(g1)→counter_val_i\\ncounter_load[31:0]  37(-)→counter_val_i  40(g1)→counter[31:0]\\ncounter_d  45(g2)→counter_load[CounterWidth-1:0]  47(!g2&g3)→counter_upd[CounterWidth-1:0]  49(!g2&!g3)→counter[CounterWidth-1:0]\\ncounter_q  78(g4)→\'0  80(!g4)→counter_d\\ncounter[CounterWidth-1:0]  89(-)→counter_q\\ncounter[63:CounterWidth]  90(-)→\'0\\ncounter_val_upd_o[CounterWidth-1:0]  93(-)→counter_upd\\ncounter_val_upd_o[63:CounterWidth]  97(-)→\'0\\nunused_counter_load  98(-)→counter_load[63:CounterWidth]\\ncounter_val_o  109(-)→counter\\n"\n  }\n}')
+          PY
+      - name: Verify public fixtures
+        shell: bash
+        run: |
+          python3 -IS - <<'PY'
+          from pathlib import Path
+          import json
+          Path('additional.json').write_text(Path('part0').read_text()+Path('part1').read_text())
+          Path('annexes.json').write_text('{"decoder": {"bits": "Annexe statique calcul\\u00e9e sur la configuration instanci\\u00e9e, noms RTL originaux. Aucune entr\\u00e9e dynamique fix\\u00e9e.\\nChamps superpos\\u00e9s de m\\u00eame position, bits inclusifs\\ninstr[6:0]=atype.opcode,itype.opcode,r4type.opcode,rtype.opcode,stype.opcode\\ninstr[11:7]=atype.rd,itype.rd,r4type.rd,rftype.rd,rtype.rd,rvftype.rd,utype.rd\\ninstr[13:12]=rvftype.vfmt\\ninstr[14:12]=atype.funct3,itype.funct3,rftype.rm,rtype.funct3,stype.funct3\\ninstr[14:14]=rvftype.repl\\ninstr[19:15]=atype.rs1,itype.rs1,r4type.rs1,rftype.rs1,rtype.rs1,rvftype.rs1,stype.rs1\\ninstr[24:20]=atype.rs2,r4type.rs2,rftype.rs2,rtype.rs2,rvftype.rs2,stype.rs2\\ninstr[25:25]=atype.rl\\ninstr[26:25]=r4type.funct2,rftype.fmt\\ninstr[26:26]=atype.aq\\ninstr[29:25]=rvftype.vecfltop\\ninstr[31:20]=itype.imm\\ninstr[31:25]=rtype.funct7\\ninstr[31:27]=atype.funct5,r4type.rs3,rftype.funct5\\ninstr[31:30]=rvftype.funct2\\n"}}')
+          PY
+          python3 -S panels.py
+          python3 -S bitcases.py
+      - name: Select the preregistered cases
+        shell: bash
+        run: |
+          python3 -IS - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('factors.json')
+          p.write_text(json.dumps(json.loads(p.read_text())[96:240]+json.loads(Path('bitcases.json').read_text()),ensure_ascii=False,separators=(',',':')))
+          PY
+      - name: Flex up to 1 within one cumulative cap
+        shell: bash
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          echo '013d25d26506084591bd3ab8fd369b7e403177861b81b3f0c0c2772a49490126  capped.py' | sha256sum --check -
+          python3 -IS - <<'PY'
+          from pathlib import Path
+          import runpy
+          code=runpy.run_path('capped.py',run_name='budget')
+          run=code['run']
+          run.__globals__.update(EXPECTED='29cc14a2ddf71fd70686cb19edb16ef66ecb1102dd21ffcef20dfed0425fc922',N=168,LIMIT=12659953000)
+          try:run(1)
+          except code['Stop'] as err:raise SystemExit(str(err))
+          except Exception:raise SystemExit('Processing failed. No retry.')
+          PY
+      - name: Flex up to 24 within one cumulative cap
+        shell: bash
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          echo '013d25d26506084591bd3ab8fd369b7e403177861b81b3f0c0c2772a49490126  capped.py' | sha256sum --check -
+          python3 -IS - <<'PY'
+          from pathlib import Path
+          import runpy
+          code=runpy.run_path('capped.py',run_name='budget')
+          run=code['run']
+          run.__globals__.update(EXPECTED='29cc14a2ddf71fd70686cb19edb16ef66ecb1102dd21ffcef20dfed0425fc922',N=168,LIMIT=12659953000)
+          try:run(24)
+          except code['Stop'] as err:raise SystemExit(str(err))
+          except Exception:raise SystemExit('Processing failed. No retry.')
+          PY
+      - name: Flex up to 48 within one cumulative cap
+        shell: bash
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          echo '013d25d26506084591bd3ab8fd369b7e403177861b81b3f0c0c2772a49490126  capped.py' | sha256sum --check -
+          python3 -IS - <<'PY'
+          from pathlib import Path
+          import runpy
+          code=runpy.run_path('capped.py',run_name='budget')
+          run=code['run']
+          run.__globals__.update(EXPECTED='29cc14a2ddf71fd70686cb19edb16ef66ecb1102dd21ffcef20dfed0425fc922',N=168,LIMIT=12659953000)
+          try:run(48)
+          except code['Stop'] as err:raise SystemExit(str(err))
+          except Exception:raise SystemExit('Processing failed. No retry.')
+          PY
+      - name: Flex up to 72 within one cumulative cap
+        shell: bash
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          echo '013d25d26506084591bd3ab8fd369b7e403177861b81b3f0c0c2772a49490126  capped.py' | sha256sum --check -
+          python3 -IS - <<'PY'
+          from pathlib import Path
+          import runpy
+          code=runpy.run_path('capped.py',run_name='budget')
+          run=code['run']
+          run.__globals__.update(EXPECTED='29cc14a2ddf71fd70686cb19edb16ef66ecb1102dd21ffcef20dfed0425fc922',N=168,LIMIT=12659953000)
+          try:run(72)
+          except code['Stop'] as err:raise SystemExit(str(err))
+          except Exception:raise SystemExit('Processing failed. No retry.')
+          PY
+      - name: Flex up to 96 within one cumulative cap
+        shell: bash
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          echo '013d25d26506084591bd3ab8fd369b7e403177861b81b3f0c0c2772a49490126  capped.py' | sha256sum --check -
+          python3 -IS - <<'PY'
+          from pathlib import Path
+          import runpy
+          code=runpy.run_path('capped.py',run_name='budget')
+          run=code['run']
+          run.__globals__.update(EXPECTED='29cc14a2ddf71fd70686cb19edb16ef66ecb1102dd21ffcef20dfed0425fc922',N=168,LIMIT=12659953000)
+          try:run(96)
+          except code['Stop'] as err:raise SystemExit(str(err))
+          except Exception:raise SystemExit('Processing failed. No retry.')
+          PY
+      - name: Flex up to 120 within one cumulative cap
+        shell: bash
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          echo '013d25d26506084591bd3ab8fd369b7e403177861b81b3f0c0c2772a49490126  capped.py' | sha256sum --check -
+          python3 -IS - <<'PY'
+          from pathlib import Path
+          import runpy
+          code=runpy.run_path('capped.py',run_name='budget')
+          run=code['run']
+          run.__globals__.update(EXPECTED='29cc14a2ddf71fd70686cb19edb16ef66ecb1102dd21ffcef20dfed0425fc922',N=168,LIMIT=12659953000)
+          try:run(120)
+          except code['Stop'] as err:raise SystemExit(str(err))
+          except Exception:raise SystemExit('Processing failed. No retry.')
+          PY
+      - name: Flex up to 144 within one cumulative cap
+        shell: bash
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          echo '013d25d26506084591bd3ab8fd369b7e403177861b81b3f0c0c2772a49490126  capped.py' | sha256sum --check -
+          python3 -IS - <<'PY'
+          from pathlib import Path
+          import runpy
+          code=runpy.run_path('capped.py',run_name='budget')
+          run=code['run']
+          run.__globals__.update(EXPECTED='29cc14a2ddf71fd70686cb19edb16ef66ecb1102dd21ffcef20dfed0425fc922',N=168,LIMIT=12659953000)
+          try:run(144)
+          except code['Stop'] as err:raise SystemExit(str(err))
+          except Exception:raise SystemExit('Processing failed. No retry.')
+          PY
+      - name: Flex up to 168 within one cumulative cap
+        shell: bash
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          echo '013d25d26506084591bd3ab8fd369b7e403177861b81b3f0c0c2772a49490126  capped.py' | sha256sum --check -
+          python3 -IS - <<'PY'
+          from pathlib import Path
+          import runpy
+          code=runpy.run_path('capped.py',run_name='budget')
+          run=code['run']
+          run.__globals__.update(EXPECTED='29cc14a2ddf71fd70686cb19edb16ef66ecb1102dd21ffcef20dfed0425fc922',N=168,LIMIT=12659953000)
+          try:run(168)
+          except code['Stop'] as err:raise SystemExit(str(err))
+          except Exception:raise SystemExit('Processing failed. No retry.')
+          PY
