@@ -35,6 +35,10 @@ nécessaires pour la reconstruction intégrale des octets dans ce protocole.
 
 [Mesures et protocole](h25-livraison.md). Témoin 57474fc. Les 521 820 tokens et les 20 554 positions particulières sont retrouvés par le client. Parmi 3 033 lignes sélectionnées, 86 demandent une suite. 134 tests ciblés réussis. Suivre la CI et le certificat de #572. Contrôles et actions ensuite.
 
+## H25 · Contrat du contexte de contrôle
+
+[Mesures et protocole](h25-livraison.md). Après #572 b20ade4, sous réserve de CI. Tester la recherche par instance, la lecture complète par écriture et le retour aux lignes effectivement citées. Rendre les refus antérieurs indissociables de la consultation.
+
 ## H24 · Contrat de lecture autonome
 
 [Mesures et protocole](h24-autonomie.md). Départ #567 a0ea87b certifiée. Séparer lecture sans RTL et relecture explicite. Figer les réponses par clé avant le lecteur. Aucun lancement LLM.

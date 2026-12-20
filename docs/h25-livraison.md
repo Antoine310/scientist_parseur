@@ -199,3 +199,29 @@ python -m scripts.h25_text RAPPORTS RACINE DESIGN VUES SORTIE
 
 - `c65dbb6ed1ed4836c87e1d2d16b56917305fea00496d068880d9764731b13c56`
 - `9b6f2b8bb56e2703919f0f3b3459b8c43afe58f82744e82eb1f698967f585c80`
+
+## C · Contrat de sélection des écritures
+
+Après b20ade4. Distinguer trois demandes successives.
+
+1. Trouver les écritures dans une instance. L’index doit indiquer le
+   processus, le fichier, les positions, l’opérateur, le statut du
+   compilateur historique avec le premier motif de refus et le nombre
+   de contrôles et d’actions. Signaler que le détail manque encore.
+2. Sélectionner une écriture. Livrer les opérandes, en-têtes, branches
+   et alternatives dans l’ordre, et les actions du processus avec leur
+   chemin. Conserver l’ancre et les limites pendant toute la pagination.
+   Mesurer les réponses partielles. Exiger les 8 020 demandes distinctes
+   et les 428 processus avant de conclure sur ce périmètre. Comparer les
+   actions pour chaque demande, puis les compter une fois par processus.
+3. Depuis les coordonnées reçues, relire par MCP la ligne physique de
+   chaque opérateur, en mutualisant les lignes identiques. Mesurer les
+   correspondances au même début et avec le même texte brut. Documenter
+   séparément les écarts éventuels de découpage ou de prétraitement.
+
+Le témoin lit le statut historique H21, remonte les parents via le
+parcours natif H23/H24 et vérifie les lignes du lexeur H24. Mesurer les
+adresses autonomes et le retour au texte séparément. La cible de ce test
+est la transmission d’un contexte syntaxique. Une condition n’établit
+ni sa satisfaction ni un ordre de priorité effectif. Conserver les refus
+historiques même lorsque la syntaxe est entièrement disponible.
