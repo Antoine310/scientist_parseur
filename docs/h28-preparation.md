@@ -134,7 +134,7 @@ La vue Q économise respectivement 468 et 504 tokens face à P. Face
 question, il faudrait récupérer 718 et 1 052 tokens de sortie pour
 équilibrer le nombre total de tokens si les entrées facturées avaient
 cette taille. Le point d’équilibre financier dépend des tarifs, du
-cache et du coût de construction. Aucun gain de qualité observé.
+cache et du coût de construction. La qualité des réponses reste à mesurer.
 Sur les cas locaux CVA6, F économise 21 et 15 tokens mais coûte six
 tokens de plus sur FLU. Conserver les résultats par cas.
 
@@ -181,3 +181,35 @@ tokens de plus sur FLU. Conserver les résultats par cas.
   été vérifiés. Les trois classes de modèles et les seuils du lot 6
   restent applicables à cette future comparaison indépendante. Aucune
   validation du gain ni décision de routage O9 sur le pilote public.
+
+### Reproduire et reprendre
+
+Suivre la [reproduction de H27](h27-factorisation.md). Conserver le
+répertoire de A dans PAIRES, les résultats de B dans PARTAGE avec
+`C.json`, `R.json`, `C.catalogue` et `R.catalogue`, puis les deux
+relevés de C dans LEXICAL avec `C.json` et `R.json`. C désigne le
+CV32E40P et R le CVA6 RV64. Les répertoires des sources officielles et
+les 27 entrées de référence restent ceux du même rejeu. Outillage natif
+identique à H27, tiktoken 0.12.0, rangs vérifiés et Verilator 5.040.
+
+```sh
+python -m scripts.h28_prepare RAPPORTS CV32 CVA6 ARCHIVE_CL100K PAIRES PARTAGE LEXICAL SORTIE_NEUVE
+python -m scripts.h28_audit SORTIE_NEUVE ARCHIVE_CL100K
+python -m pytest -q tests/test_h{20,25,26,27,28}* tests/test_lot7*
+```
+
+Deux constructions ont retrouvé les mêmes octets du manifeste. SHA-256
+`d6fb29962e62269a5424e82fa47a1886f470d0a06e648080d2c28fa31643e118`.
+Le contrôle final relit les 66 fichiers et teste les 17 clés et leurs
+mutations. Les contrôles ciblés totalisent 234 tests réussis, dont
+17 propres à H28. Suite locale avec les sources épinglées, 5 379 réussites.
+Le fichier `times.json` reste distinct du manifeste. Sur le second passage,
+la liaison aux deux configurations a pris 5,55 s au total, les deux bancs
+15,69 s avec compilation, la préparation des vues des chaînes avec leurs
+contrôles 1,97 s et la relecture finale 0,11 s. Ce sont des mesures locales
+ponctuelles. Ajouter les coûts amont de H27 en cas de reconstruction.
+
+Les validations GitHub et le SHA final de la PR se consultent sur
+[#580](https://github.com/Antoine310/scientist_parseur/pull/580).
+Le certificat doit confirmer la CI, les archives et le rejeu hors ligne
+sur cette révision. Aucune fusion ou campagne d’inférence engagée ici.

@@ -1,5 +1,27 @@
 # RTLPrep — Point de reprise
 
+## Reprise après préparation de H28
+
+[Protocole, mesures et reproduction](h28-preparation.md). Les brouillons
+restent empilés depuis #576. Certifications opérationnelles de
+[#577](https://github.com/Antoine310/scientist_parseur/pull/577#issuecomment-7878718898)
+491b7d1 et [#578](https://github.com/Antoine310/scientist_parseur/pull/578#issuecomment-7878735039)
+6f7d7e1, 50/50 chacune, archives vérifiées et reçus identiques au rejeu.
+Puis [#579](https://github.com/Antoine310/scientist_parseur/pull/579)
+9a66ba5 et [#580](https://github.com/Antoine310/scientist_parseur/pull/580)
+sur `rtlprep/h28-preparation`. Contrat 572b698, références 44b8262,
+modules simulés 45f29c6, grille 9e26f75. Les commentaires de certification
+donnent le SHA final, la fusion de test, la CI et les empreintes des
+archives une fois les contrôles terminés. Aucune fusion effective.
+
+Les deux chaînes publiques coûtent davantage en Q qu’en RTL ciblé.
+Les 298 refus locaux H26, les 12 blocs longs et les limites de fidélité
+restent ouverts. Les deux entrées inconnues exigent les deux complétions.
+Prochaine étape expérimentale conditionnelle, valider la collecte des
+répétitions, le modèle et les coûts avant toute inférence expressément
+autorisée. Les 72 questions de la réserve restent scellées. Maintenir
+O9 différé, le développement du moteur, O8-J et les axes A–K.
+
 ## Reprise après H27
 
 [Contrat, mesures par périmètre et coûts négatifs](h27-factorisation.md).
@@ -114,6 +136,10 @@ nécessaires pour la reconstruction intégrale des octets dans ce protocole.
 ## H28 · Messages et grille hors ligne
 
 [Mesures et protocole](h28-preparation.md). 17 questions, 68 cellules, 66 messages distincts. Deux constructions identiques. Q plus coûteux que le RTL ciblé sur les deux chaînes. 234 tests ciblés réussis. CI et certification à suivre. Réserve scellée, aucune inférence.
+
+## H28 · Préparation complète
+
+[Mesures et protocole](h28-preparation.md). Après 9e26f75, 234 tests ciblés et 5 379 sur la suite locale. Manifeste reproduit, barème et comptage hors ligne vérifiés. Les 136 emplacements par modèle restent théoriques. Conditions de collecte et de lancement en attente. Aucun gain d’utilité mesuré.
 
 ## H26 · Contrat des règles locales
 
