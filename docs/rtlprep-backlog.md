@@ -26,7 +26,8 @@
 
 - [x] Transfert sur 401 autres instances CVA6. Trois projections locales contrôlées a posteriori et 345 refus conservés.
 - [x] [H26a](h26-regles.md). Distinguer les indices dans les 66 premiers refus H20 et les conditions dans les 71 autres. Les 137 clés sont conservées.
-- [ ] Qualifier les règles des conditionnelles et des sélections à partir de ces populations, sans modifier la référence #559. Conserver les obstacles masqués.
+- [x] [H26b](h26-regles.md). Qualifier les 71 choix sous hypothèses binaires locales. Garder les dix diagnostics EX et les branches inactives, sans extrapolation à la seconde voie.
+- [ ] Qualifier les sélections et conserver les obstacles masqués par le refus initial d’indice.
 - [ ] Mesurer la factorisation des conditions et citations. Surcoût local de R contre B dans les deux panels H20. Aucun résultat de modèle.
 
 - [x] Quinze multiplexeurs CV32E40P, deux niveaux de boucle et temporaire un bit sur exemple isolé.

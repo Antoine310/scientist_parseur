@@ -178,3 +178,39 @@ comme résultats attendus, exactement deux par bloc sur les deux lignes
 enregistrées de la voie inactive. Tout autre avertissement Verilator
 ou absence de diagnostic enregistré invalide le contrôle. Aucun
 avertissement n’est filtré dans les workflows historiques.
+
+### Résultats B
+
+Le code 2ff8ffd compile les **71/71** clés de la sélection, avec
+99 écritures syntaxiques dont dix gardées inactives par la configuration.
+Les portées de développement restent identiques. Le transfert passe de
+3 à 74 compilations sur 348 dans ce parcours optatif, avec 274 refus.
+Pour chaque clé, l’ensemble des sorties, les largeurs, les ancres de
+cible et les branches inactives concordent avec le témoin. La preuve
+est mutualisée uniquement à spécification, texte et équations rendues
+identiques. Elle porte sur seize projections pour ces 71 occurrences.
+
+- Yosys 0.71+50 et slang, 16 preuves SAT binaires réussies confrontant
+  valeurs du RTL, équations et oracles. Les lignes de dernière écriture
+  calculées par la règle sont comparées aux lignes de l’oracle manuel.
+  Elles ne proviennent pas d’une observation dynamique des writers.
+- 16 mutants réfutés et contre-exemples VCD rejoués. 4 134 vecteurs
+  binaires supplémentaires, exhaustifs pour les entrées de huit bits
+  ou moins, sinon motifs à un seul bit actif ou inactif, zéro et uns.
+  Dix simulations Icarus 14.0 et six Verilator 5.040. Les dix diagnostics
+  de la voie inactive ont été retrouvés aux lignes attendues.
+- Ces preuves ne portent ni sur le calcul de MODE ou de la configuration
+  amont, ni sur les dépendances du reste du CPU. Les entrées de chaque
+  projection sont libres et les champs inutilisés peuvent être omis.
+  Le protocole n’a pas activé la deuxième voie.
+
+```sh
+python -m scripts.h26_choice_reference RAPPORTS CVA6 VUES_CVA6
+timeout 540 python -m scripts.h26_choices RAPPORTS RACINE DESIGN VUES SORTIE
+```
+
+107 tests ciblés réussis. Empreintes B, y compris les témoins de
+réfutation du solveur qui peuvent varier avec la chaîne d’outils.
+
+- `f33cf606c0ae218df61206dcfe7cb066dc813d4ed2e85332b36ec94e4482baad`
+- `97f1bbe8e100cb82bffa025e123d3dc5846a72c3c75d2a861434a7e76c2fd4da`
