@@ -1,0 +1,47 @@
+© 2018 ETH Zurich et Université de Bologne. Solderpad Hardware License 0.51. Vue d’étude sans garantie.
+CVA6 core/multiplier.sv 742dc82a | binaire | @ligne
+CVA6Cfg W=XLEN T=TRANS_ID_BITS E=RVB X64=IS_XLEN64
+cv64a6_imafdc_sv39 W=64 T=3 E=1 X64=1 | op=ariane_pkg::fu_op (8 bits)
+Largeurs en bits entre parenthèses, 1 par défaut.
+IN clk_i rst_ni mult_valid_i trans_id_i(T) operation_i=op operand_a_i(W)=A operand_b_i(W)=B @24-36
+OUT mult_valid_o mult_trans_id_o(T) result_o(W) @38-42
+
+Reset asynchrone rst_ni=0 prioritaire -> sorties 0.
+Sinon chaque front montant clk_i échantillonne les entrées. Après stabilisation,
+  mult_valid_o = mult_valid_i & ok
+  mult_trans_id_o = trans_id_i
+  result_o = Y
+Même si invalide. Entre fronts hors reset, maintien.
+
+op code ok@92 sign_a sign_b Y
+MUL 87 1 0@108 0@109 LO@133
+MULH 88 1 1@101 1@102 HI@126
+MULHU 89 1 0@108 0@109 HI@126
+MULHSU 90 1 1@105 0@97 HI@126
+MULW 91 1 0@108 0@109 X64?W32@132:LO@133
+CLMUL 159 1 0@108 0@109 K[W-1:0]@127
+CLMULH 160 1 0@108 0@109 K[2W-1:W]@128
+CLMULR 161 1 0@108 0@109 K[2W-2:W-1]@129
+autre * 0 0@108 0@109 LO@133
+Signe 1=signé (complément à deux), 0=non signé. @ indique la dernière écriture.
+P=A*B selon ces signes, modulo 2^(2W). HI et LO = W bits hauts et bas de P.
+W32=sext32to64(P[31:0]). K=XOR des A<<i pour chaque bit i actif de B, sur 2W bits.
+Si E=0, K=0 sans changer ok.
+
+RÉALISATION
+sign_a,sign_b par défaut à 0 @96,97 puis écrasements @100-110.
+mult_result_d=P via extension de signe si signé, sinon zéro, à W+1 puis produit signé @115-119.
+Si E=1, clmul_rmode=(op==CLMULR), clmul_hmode=(op==CLMULH) @51-52.
+rev=inversion de l'ordre des W bits. operand_a_rev,operand_b_rev=rev(A),rev(B) @55-58.
+operand_a,operand_b prennent ces mots si un mode est actif, sinon A,B @61-62.
+clmul_d=XOR sur W bits des operand_a<<i si operand_b[i]=1, départ 0 @65-70.
+i=0..W inclus, dernière itération sans effet. clmulr_d=rev(clmul_d) @73-75.
+
+État (mult_valid_q,trans_id_q,operator_q,mult_result_q,clmul_q,clmulr_q)
+reset (0,0,MUL,0,0,0) @138-141,154-159
+front (mult_valid,trans_id_i,operator_d,P,clmul_d,clmulr_d) @143-144,162-166
+mult_valid=mult_valid_i & ok @92, operator_d=op @122. Si E=0 les deux derniers
+registres sont remplacés par 0 fixe @148-149.
+Sorties continues @89-90,124-136. Validité et ID enregistrés,
+sélection par operator_q sur mult_result_q, CLMUL sur clmul_q,
+CLMULH sur clmulr_q>>1 logique, CLMULR sur clmulr_q.

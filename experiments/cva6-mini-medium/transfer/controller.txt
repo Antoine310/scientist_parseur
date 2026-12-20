@@ -1,0 +1,21 @@
+CVA6 742dc82a • controller.sv • © 2018 ETH Zurich et Université de Bologne. Solderpad Hardware License 0.51. Vue binaire de travail, @ligne.
+C=CVA6Cfg, D=C.DcacheFlushOnFence, I=C.DcacheFlushOnFenceI. IN clk_i rst_ni et entrées des gardes ci-dessous, toutes sur 1 bit sauf resolved_branch_i (bp_resolve_t).
+État Q=fence_active_q, J=fence_i_active_q, flush_dcache_o. Reset asynchrone actif bas prioritaire → les trois nuls. Sinon au front montant charger respectivement q, j et d @265.
+Bloc combinatoire @95. Règles cumulatives en ordre, dernière écriture gagnante.
+q=Q, j=J, d=0. Sorties suivantes à 0
+ P=set_pc_commit_o, F=flush_if_o, U=flush_unissued_instr_o, A=flush_id_o, E=flush_ex_o, flush_bp_o, flush_icache_o, flush_tlb_o, flush_tlb_vvma_o, flush_tlb_gvma_o.
++nom écrit 1. K signifie +P +F +U +A +E.
+resolved_branch_i.is_mispredict → +U +F @113
+fence_i → K, si D alors +d +q @123
+fence_i_i → K +flush_icache_o, si I alors +d +q +j @142
+D || I → @161
+ si flush_dcache_ack_i && J alors j=0
+ si flush_dcache_ack_i && Q alors q=0, sinon si Q alors +d
+C.RVS && sfence_vma_i → K, si C.RVH && v_i alors +flush_tlb_vvma_o sinon +flush_tlb_o @177
+C.RVH && hfence_vvma_i → K +flush_tlb_vvma_o @191
+C.RVH && hfence_gvma_i → K +flush_tlb_gvma_o @204
+flush_csr_i || flush_acc_i → K, sinon si C.RVA && flush_commit_i alors K @218
+ex_valid_i || eret_i || (C.DebugEn && set_debug_pc_i) → P=0 +F +U +A +E +flush_bp_o @236
+Autre bloc combinatoire @255
+halt_o=halt_csr_i || halt_acc_i || ((D || I) && Q)
+halt_frontend_o=J

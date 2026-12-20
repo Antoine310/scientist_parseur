@@ -1,0 +1,14 @@
+CVA6 742dc82a • branch_unit.sv • © 2018 ETH Zurich et Université de Bologne. Solderpad Hardware License 0.51. Vue binaire de travail, @ligne.
+C=CVA6Cfg, W=C.VLEN, X=C.XLEN. Deux blocs combinatoires. Ordre source, dernière écriture active par bit.
+IN clk_i rst_ni v_i debug_mode_i F=fu_data_i P=pc_i(W) is_zcmt_i z=is_compressed_instr_i b=branch_valid_i c=branch_comp_res_i D=branch_predict_i.
+OUT branch_result_o(W) R=resolved_branch_o resolve_branch_o E=branch_exception_o.
+@57-81 j=(F.operation==JALR), base=j?F.operand_a[W-1:0]:P, N=P+(z?2:4), A=(base+F.imm[W-1:0]) mod 2^W. Si j, forcer A[0]=0.
+resolve_branch_o=0, R.(target_address,is_taken,valid,is_mispredict,cf_type,pc)=(0,0,b,0,D.cf,P). branch_result_o=N.
+Si b @83
+ R.target_address=c?A:N, R.is_taken=c
+ C.RVZCMT && is_zcmt_i → R.is_mispredict=1, R.cf_type=JumpR
+ op_is_branch(F.operation) → R.cf_type=Branch, R.is_mispredict=(c!=(D.cf==Branch)) @95
+ j && (!D.valid || A!=D.predict_address) → R.is_mispredict=1, si D.cf!=Return alors R.cf_type=JumpR @101
+ resolve_branch_o=1
+@117-139 E.cause=INSTR_ADDR_MISALIGNED, E.valid=0, E.tval=C.TvalEn?extension signée de A à X:0, E.tval2=0, E.tinst=0, E.gva=C.RVH?v_i:0.
+Si !C.RVC et b et (A[0] ou A[1]) et (!op_is_branch(F.operation) ou c), E.valid=1.

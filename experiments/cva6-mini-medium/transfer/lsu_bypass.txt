@@ -1,0 +1,14 @@
+CVA6 742dc82a • lsu_bypass.sv • © 2018 ETH Zurich et Université de Bologne. Solderpad Hardware License 0.51. Vue binaire, @ligne.
+IN clk_i rst_ni flush_i I=lsu_req_i(lsu_ctrl_t) lsu_req_valid_i pop_ld_i pop_st_i B=resolved_branch_i(bp_resolve_t)
+OUT lsu_ctrl_o(lsu_ctrl_t) ready_o.
+État M=mem_q[0..1] de type lsu_ctrl_t, R=read_pointer_q(1 bit), W=write_pointer_q(1 bit), S=status_cnt_q(2 bits).
+Combinatoire @64,122 ready_o=(S==0). lsu_ctrl_o=(S==0)?I:M[R].
+Prochain état @67. Ordre source, toutes les règles vraies s'appliquent, dernière écriture par bit. Arithmétique modulo largeur.
+m=M, r=R, w=W, s=S.
+lsu_req_valid_i → m[W]=I, incrémenter w et s @78.
+ Dans ce cas, si I.is_speculative_load && B.valid, alors si B.is_mispredict écrire m[W].is_speculative_load_miss=1 sinon m[W].is_speculative_load=0.
+pop_ld_i → m[R].valid=0, incrémenter r et décrémenter s @93
+pop_st_i → m[R].valid=0, incrémenter r et décrémenter s @100
+pop_ld_i && pop_st_i → m=0 @107
+flush_i → s=w=r=0 et m=0 @109
+Reset asynchrone actif bas prioritaire → M=R=W=S=0. Sinon au front montant (M,R,W,S)←(m,r,w,s) @131.

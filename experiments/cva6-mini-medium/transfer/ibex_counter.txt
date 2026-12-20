@@ -1,0 +1,9 @@
+Ibex b7dbf47a • ibex_counter.sv • Copyright lowRISC contributors. Apache-2.0. Vue binaire de travail, @ligne.
+W=CounterWidth, U=ProvideValUpd. État Q=counter_q(W). IN clk_i rst_ni counter_inc_i H=counterh_we_i L=counter_we_i V=counter_val_i(32).
+C=extension nulle de Q à 64. P=(Q+1) mod 2^W @30.
+Prochain état @33-51. T={C[63:32],V}. Si H, T={V,C[31:0]}.
+D=(L||H)?T[W-1:0]:(counter_inc_i?P:Q).
+UseDsp="yes" si FPGA_XILINX défini et W<49, sinon "no".
+Si UseDsp="yes", reset synchrone. Sinon reset asynchrone actif bas @65-83. rst_ni=0 prioritaire → Q=0. Sinon au front montant de clk_i Q←D.
+OUT counter_val_o=C. counter_val_upd_o=U?extension nulle de P à 64:0 @86-109.
+Pour W<64, unused_counter_load=T[63:W].

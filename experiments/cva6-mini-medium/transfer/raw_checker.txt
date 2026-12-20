@@ -1,0 +1,10 @@
+CVA6 742dc82a • raw_checker.sv • © 2024 Thales DIS France SAS. SPDX Apache-2.0 WITH SHL-2.1. Vue binaire de travail, @ligne.
+N=CVA6Cfg.NR_SB_ENTRIES, T=CVA6Cfg.TRANS_ID_BITS, W=REG_ADDR_SIZE.
+IN clk_i rst_ni rs_i(W) rs_fpr_i rd_i(N×W) rd_fpr_i(N) still_issued_i(N) issue_pointer_i(T).
+OUT idx_o(T), valid_o. Logique combinatoire.
+Pour chaque i de 0 à N−1 @49-51
+ m[i]=(rs_fpr_i==rd_fpr_i[i]) && (rs_i==rd_i[i]) && still_issued_i[i]
+ b[i]=(i<issue_pointer_i) && m[i], a[i]=(i>=issue_pointer_i) && m[i]
+u=v=0. Par i croissant @54-66, si b[i] alors u=i. Si a[i] alors v=i. Dernière écriture gagnante.
+idx_o=(OU des bits de b)?u:v @68
+valid_o=(OU des bits de m) && !(rs_i==0 && !rs_fpr_i) @71
