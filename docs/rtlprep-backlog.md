@@ -33,7 +33,8 @@
 - [x] [H27b](h27-factorisation.md). Partage des gardes et citations sur les deux configurations.
 - [x] [H27c](h27-factorisation.md). Résoudre les 174 dépassements du CSR sans perdre de token lexical. Deux des quatorze gros blocs passent aussi sous 4 096 tokens.
 - [x] [H28 · Préparation publique](h28-preparation.md). Onze questions locales, six en chaîne et deux contrôles d’incertitude parmi ces six. Accord des huit observations sur les modules originaux. Les deux chaînes restent moins coûteuses en RTL ciblé qu’en Q.
-- [ ] H28 expérimental. Sceller le modèle, le budget et les conditions. Qualifier le collecteur pour les répétitions intentionnelles et la liaison requête–réponse avant toute autorisation de lancement. Mesurer aussi la qualité, les tokens de sortie, les erreurs, le cache et le coût complet. Réserve du lot 7 à conserver séparée.
+- [x] [H28a](h28a-terra.md). Fixer le modèle, le budget et le plafond individuel. Tester le collecteur avec les répétitions intentionnelles et la liaison requête–réponse avant toute génération.
+- [ ] H28a expérimental. Auditer les réponses réelles, les explications, les tokens de sortie, les erreurs, le cache et le coût complet. Maintenir les limites du ciblage et la réserve indépendante séparée.
 - [ ] Douze blocs exigent encore une fenêtre plus grande après réassemblage. Le coût des réponses, la découverte de la clé et la lecture effective des formats par les modèles restent à mesurer.
 - [x] Mesurer la factorisation des conditions et citations. Surcoût local de R contre B dans les deux panels H20. Aucun résultat de modèle.
 

@@ -323,6 +323,8 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 
 **[H28a · Contrat antérieur aux générations](h28a-terra.md).** Depuis #580 certifiée bdb2d47, autorisation limitée à la grille publique Terra Medium, 136 générations et 2 USD maximum. Réservation selon les comptes individuels du fournisseur. Collecteur à qualifier, aucune génération à ce stade.
 
+**[H28a · Comptage et collecteur](h28a-terra.md).** Protocole antérieur 29865c2. Réservation de 1,780100 USD pour 136 essais. 232 tests réussis, arrêt et reprise à 71 sur transport fictif. La campagne réelle aura son propre relevé. Aucun score de modèle à ce jalon.
+
 **[H26 · Contrat des règles locales](h26-regles.md).** Départ #573 certifiée 720f0fe. Reprendre les 137 premiers refus H20 en distinguant le site, le nouveau candidat, la qualification binaire et le lien au front. Conserver les références H20 et les 405 refus historiques H21.
 
 **[H26 · Attentes des premiers obstacles](h26-regles.md).** Contrat cbde0e2. Témoin manuel H21 et sources par position sur 20 sites de processus. Attentes pour les 66 indices, 42 littéraux et 24 paramètres. Vérifier ensuite les événements du compilateur avant toute extension.

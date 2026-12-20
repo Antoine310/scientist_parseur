@@ -4,6 +4,10 @@
 
 [Protocole Terra](h28a-terra.md). Depuis #580 certifiée bdb2d47, autorisation limitée à la grille publique Terra Medium, 136 générations et 2 USD maximum. Réservation selon les comptes individuels du fournisseur. Collecteur à qualifier, aucune génération à ce stade.
 
+## H28a · Comptage et collecteur
+
+[Protocole Terra](h28a-terra.md). Protocole antérieur 29865c2. Réservation de 1,780100 USD pour 136 essais. 232 tests réussis, arrêt et reprise à 71 sur transport fictif. La campagne réelle aura son propre relevé. Aucun score de modèle à ce jalon.
+
 ## Reprise après préparation de H28
 
 [Protocole, mesures et reproduction](h28-preparation.md). Les brouillons
