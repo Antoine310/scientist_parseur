@@ -140,3 +140,41 @@ de configuration de la garde de voie supplémentaire sont contrôlées
 sur le frontal, qui confirme aussi les dix codes de classe.
 Référence complète par clé, extraits et témoins compris
 `bd40b345c508991b7065ae1d55e39fc2bd2f2436143703407df446ea4639d3c6`.
+
+### Mise en œuvre et contrôles négatifs de B
+
+Le nouveau compilateur [Guarded](../rtlprep/guarded_priority.py)
+réutilise le parcours H20. Il garde les branches de l’opérateur ternaire
+et leurs largeurs, énumère les indices affines non débordants et conserve
+la trace des spécialisations de garde. Les feuilles d’une chaîne
+if/else complète doivent affecter la même cible entière. Son premier
+événement peut servir de repli algébrique parce que les chemins
+sont disjoints et couvrent le domaine binaire. Les tests de ce premier
+chemin restent enregistrés. La visite du corps ne confond pas les
+écritures d’une branche rendue inactive par paramètre avec des mises à jour.
+
+Première exploration sur les 66 indices, en dehors du score de B.
+Après résolution de l’adresse, d’autres limites apparaissent, notamment
+une borne de boucle pour les 36 SRAM et un temporaire pour les douze
+classifieurs. L’extension de B ne suffit à compiler aucun de ces 66 blocs.
+
+Le premier essai local a rencontré un attribut de type absent de
+pyslang. Le contrôle utilise désormais le type canonique. Le premier
+test de rétroaction rendait un diagnostic de défaut manquant. Le moteur
+diagnostique maintenant la lecture d’une destination sans événement
+antérieur avant toute substitution. L’archive OSS CAD Suite épinglée
+a fourni le répertoire share/yosys manquant dans le cache partiel.
+
+Le banc de preuve initial liait à zéro un fil de configuration. Le
+frontal signalait des sélections hors bornes dans la voie inactive.
+Rétablir un paramètre statique à zéro permet de conserver l’extrait
+original et la configuration à une voie. Icarus échoue sur le membre
+de ce paramètre structuré et, avec un fil, sur pc_j[2]. Utiliser
+Verilator avec la même valeur statique que la preuve. La compilation
+locale utilise le lieur système, sans ccache ni mold. Un avertissement
+de largeur du générateur de vecteurs a été corrigé par un prédicat
+explicite. Les diagnostics SELRANGE des cinq montages EX sont contrôlés
+comme résultats attendus, exactement deux par bloc sur les deux lignes
+enregistrées de la voie inactive. Tout autre avertissement Verilator
+ou absence de diagnostic enregistré invalide le contrôle. Aucun
+avertissement n’est filtré dans les workflows historiques.

@@ -48,6 +48,10 @@ nécessaires pour la reconstruction intégrale des octets dans ce protocole.
 
 [Mesures et protocole](h26-regles.md). Après c2c1550, 71 clés et 16 projections de source. Entrées binaires locales, lignes gagnantes et mutants figés. Les résultats du moteur et les preuves restent à établir.
 
+## H26 · Extension des gardes
+
+[Mesures et protocole](h26-regles.md). Témoin db3f2a7. Les 71 processus ont compilé lors de l’exploration. 107 tests ciblés réussis. Les essais du banc statique et les diagnostics d’indices de la voie inactive sont documentés. Vérification finale des preuves en cours.
+
 ## H25 · Contrat de livraison MCP
 
 [Mesures et protocole](h25-livraison.md). Base #570 certifiée f45d28c. Comparer les messages après sélection explicite, à la première page et après pagination complète, aux témoins H21 et H24. O9 reste conditionnel.

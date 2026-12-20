@@ -301,6 +301,8 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 
 **[H26 · Tables des choix et priorités](h26-regles.md).** Après c2c1550, 71 clés et 16 projections de source. Entrées binaires locales, lignes gagnantes et mutants figés. Les résultats du moteur et les preuves restent à établir.
 
+**[H26 · Extension des gardes](h26-regles.md).** Témoin db3f2a7. Les 71 processus ont compilé lors de l’exploration. 107 tests ciblés réussis. Les essais du banc statique et les diagnostics d’indices de la voie inactive sont documentés. Vérification finale des preuves en cours.
+
 **[H25 · Contrat de livraison MCP](h25-livraison.md).** Base #570 certifiée f45d28c. Comparer les messages après sélection explicite, à la première page et après pagination complète, aux témoins H21 et H24. O9 reste conditionnel.
 
 **[H25 · Témoin des sites](h25-livraison.md).** Contrat 93966cf. Les positions couvrent aussi les deux types de sélection. Figer les 121 872 réponses, les 874 résultats négatifs et la différence de 435 avant livraison. Service encore à tester.
