@@ -1,5 +1,22 @@
 # RTLPrep — Point de reprise
 
+## Reprise après H25
+
+[Protocole, mesures et limites de livraison](h25-livraison.md). Trois
+brouillons empilés depuis #570 certifiée. Vérifier les commentaires
+permanents de [#571](https://github.com/Antoine310/scientist_parseur/pull/571)
+5bbd34c, [#572](https://github.com/Antoine310/scientist_parseur/pull/572)
+b20ade4 et [#573](https://github.com/Antoine310/scientist_parseur/pull/573)
+après fcd160f pour la CI et les empreintes des archives. Aucune fusion.
+
+Le service optionnel livre un contexte choisi explicitement. Les 874
+résultats négatifs, les 20 554 positions particulières et le détail des
+8 020 écritures sont vérifiés dans leurs périmètres respectifs. Le
+client doit poursuivre les pages et connaître la clé. Aucun modèle n’a
+été évalué. Reprendre en H26 les 71 premiers refus de conditionnelle et
+les 66 de domaine d’indice H20 avec des témoins indépendants. Distinguer
+des 405 processus refusés par le compilateur historique H21.
+
 ## Reprise après H24
 
 [Contrat, mesures et rejeu](h24-autonomie.md). PR empilées
@@ -46,6 +63,10 @@ nécessaires pour la reconstruction intégrale des octets dans ce protocole.
 ## H25 · Lecteur progressif et préparation locale
 
 [Mesures et protocole](h25-livraison.md). Témoin ee9c961. 144 tests ciblés réussis. Le parcours des 2 328 écritures CV32E40P a retrouvé les opérateurs. Mesure CVA6, rejeux transversaux et suite complète en cours. Les chiffres définitifs et le certificat restent à vérifier.
+
+## H25 · Bilan de livraison
+
+[Mesures et protocole](h25-livraison.md). Code fcd160f. Les 8 020 écritures sont vérifiées après pagination et 1 152 exigent une suite. Les 405 refus de processus H21 restent visibles. Six préparations contrôlées et quatre rejeux A et B identiques. 144 tests ciblés et 5 232 tests complets réussis. CI et certifications sur les PR.
 
 ## H24 · Contrat de lecture autonome
 

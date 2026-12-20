@@ -285,3 +285,84 @@ contrôles. Pour retrouver le texte dans la vue physique, reprendre
 Comparer les deux identités de configuration et population. Les empreintes
 des vues, elles, diffèrent. Aucune sélection automatique par thème,
 aucune inférence de comportement matériel à partir de la seule navigation.
+
+### C · Résultats
+
+| Mesure | CV32E40P | CVA6 RV64 |
+|---|---:|---:|
+| Instances de la vue des écritures | 16 | 232 |
+| Processus always_comb | 66 | 362 |
+| Dont refusés par le compilateur historique H21 | 48 | 357 |
+| Écritures de l’index | 2 328 | 5 692 |
+| Dont avec un chemin de contrôle | 2 098 | 4 550 |
+| Détails complets dès le premier message par clé | 2 114 | 4 754 |
+| Détails exigeant une suite | 214 | 938 |
+| Messages du parcours de l’index | 81 | 348 |
+| Messages de détail | 2 564 | 8 373 |
+| Octets de ces messages de détail | 5 932 996 | 19 879 324 |
+| Écritures exactes après pagination | 2 328 | 5 692 |
+| Lignes physiques distinctes relues | 2 328 | 4 128 |
+| Opérateurs au même début avec le même texte | 2 328 | 5 692 |
+| Octets de la vue préparée | 3 268 201 | 10 694 817 |
+
+Le premier message de détail est complet pour **6 868/8 020 écritures
+(85,64 %)**, une fois la clé connue. Les 1 152 autres ont toutes un chemin
+de contrôle et 408 incluent aussi des actions. Pour ces 1 152 demandes,
+s’arrêter à la première page aurait livré un contexte partiel.
+La consultation intégrale retrouve les opérandes, chemins et actions
+comparés au témoin ee9c961. Le client a comparé les actions répétées
+dans chaque processus avant de compter une seule fois les 240 assertions
+immédiates et 5 interruptions de boucle. Leur présence ne dit rien
+de leur déclenchement. La ligne des opérateurs a été consultée à partir
+des réponses effectives. Toutes les lignes de ce parcours particulier
+tiennent dans un message chacune.
+
+Les résultats portent sur le code fcd160f. Rejouer le témoin seul avec
+`scripts.h25_control_reference` et les mêmes arguments. Les vues de H24c
+et les sorties antérieures 562, 564 et 565 sont nécessaires.
+
+```sh
+python -m scripts.h25_controls RAPPORTS RACINE DESIGN VUES SORTIE
+python -m pytest -q tests/test_h2[1-5]*.py
+python -m pytest -q
+```
+
+- `15e115b7e525986f52935ff9ee4f82c5ec1723176385cde940b19773e086a12d`
+- `8829efc360769b35c8926be1cd5f1389715e4cdc238c51c221251405641d9cd3`
+
+## Bilan de la livraison
+
+Au total, 19 753 sélections et 38 908 messages outil pour **un parcours
+de contrôle** de A, B et C sur les deux cœurs. Il s’agit d’un parcours
+exhaustif des sélections annoncées et de retours ciblés qui se recouvrent.
+Ces 105 603 400 octets n’estiment pas le budget pour répondre à une
+question. Le protocole ne mesure ni les requêtes entrantes, ni la
+fenêtre de contexte d’un modèle, ni son aptitude à choisir les bonnes
+clés ou à suivre les curseurs. Les mesures de la première page sont
+conditionnelles à la sélection. Elles ne s’additionnent pas entre vues.
+
+L’activation explicite dissocie découverte, détail et citation. L’idée
+d’un choix automatique à partir de la question reste à tester à qualité
+égale avec les mêmes sources. Le coût de construction et des parcours,
+les cas où il faut le RTL original et les éventuels surcoûts devront
+rester visibles. Les processus refusés ne deviennent pas des règles par
+la seule livraison du texte. La suite H26 est une qualification distincte.
+
+### Empreintes des vues préparées
+
+| Vue | Configuration | SHA-256 |
+|---|---|---|
+| sites | cv32e40p | `726807aa2c40d30ec6a6ae08fd110c8a81583f5486e1a001d265d021025ddfd0` |
+| text | cv32e40p | `b6907960e2ea4dfd6cc1574532df91692e6adf4387f82d602ef718e03f058f31` |
+| writes | cv32e40p | `adf1933798ae421df53a23b84143844f9621bbd3cb47d2dd74f75fd83d4a2c68` |
+| sites | cva6-rv64 | `a2071675073e821cdb8fb35ab3d815cc2048aa19b10e4366287a4f3b3ae8a23e` |
+| text | cva6-rv64 | `493636b03941dc48fe55c90c100cade6aba55f966b0b6a1da4bf702cbbc13fc9` |
+| writes | cva6-rv64 | `3e25d3e7f9cba189cbd60d0fdef0607eb2c08851be619ac0758a5cf305a7753e` |
+
+Les six préparations en ligne de commande et l’exemple de sélection du
+slot 313 ont été exécutés localement. Les empreintes concordent. Les
+quatre rapports A et B ont été reproduits octet pour octet avec le code
+de C, en complément des 144 tests ciblés et des 5 232 tests de la suite
+complète réussis. Aucun nouveau banc de simulation ou de preuve requis
+pour ces contrats de transport. Les CI des PR et les contrôles de leurs
+archives font l’objet de certifications séparées.
