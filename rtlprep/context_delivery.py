@@ -15,10 +15,14 @@ SCHEMA = "rtlprep_context_v1"
 COLUMNS = {
     "text": ["byte_offset", "word", "kind", "line", "column",
              "h23c_or_null[interior,macro_origin,macro_call,directives]"],
+    "writes": ["slot", "process", "file", "process_at", "operator_at", "operator",
+               "historical_compiler", "first_refusal", "controls", "actions"],
+    "detail": ["section", "content"],
     "directory": ["group", "rows"],
     "sites": ["slot", "family", "role", "census_location", "historical", "position_receipt"],
 }
-SCOPE = {"sites": "historical_status_only", "text": "physical_tokens_only_activity_unknown"}
+SCOPE = {"writes": "syntax_index_only_request_slot", "detail": "syntax_only_requires_all_pages",
+         "sites": "historical_status_only", "text": "physical_tokens_only_activity_unknown"}
 DEFAULT = 4096
 
 
@@ -72,11 +76,14 @@ class Context:
         raw = path.read_bytes()
         require(sha256(raw).hexdigest() == fingerprint, "snapshot mismatch")
         data = json.loads(raw)
-        require(data["schema"] == SCHEMA and data["view"] in SCOPE, "unknown view")
+        require(data["schema"] == SCHEMA and data["view"] in ("text", "sites", "writes"), "unknown view")
         self.base = dict(snapshot=fingerprint, configuration_id=data["configuration_id"],
                          population_sha256=data["population_sha256"], view=data["view"])
         self.groups = data["groups"]
         self.directory = [[o, len(rows)] for o, rows in sorted(self.groups.items())]
+        self.details = data.get("details", {})
+        if data["view"] == "writes":
+            require(self.details.keys() == self.groups.keys(), "missing instance details")
         self.negatives = {}
         for owner, rows in self.groups.items():
             require(isinstance(owner, str) and owner, "empty key")
@@ -85,6 +92,10 @@ class Context:
                 require(len(row) == len(COLUMNS[data["view"]]) and type(row[0]) is int
                         and row[0] > previous, "invalid row order")
                 previous = row[0]
+            if data["view"] == "writes":
+                require(self.details[owner].keys() == {str(r[0]) for r in rows}
+                        and all(parts and all(len(part) == 2 for part in parts)
+                                for parts in self.details[owner].values()), "invalid detail partition")
             if data["view"] == "text":
                 require(all(type(r[3]) is int and r[3] >= 1 for r in rows)
                         and all(a[3] <= b[3] for a, b in zip(rows, rows[1:])), "line order")
@@ -111,13 +122,18 @@ class Context:
                 rows = rows[bisect_left(rows, key, key=lambda r: r[field]):
                             bisect_right(rows, key, key=lambda r: r[field])]
         query = dict(self.base, group=group, key=key, negatives=negatives, max_bytes=max_bytes)
+        scope = SCOPE[self.base["view"]]
+        if mode == "writes" and key is not None:
+            query["anchor"] = dict(zip(COLUMNS[mode], rows[0], strict=True)) if rows else None
+            rows = self.details[group].get(str(key), [])
+            mode, scope = "detail", SCOPE["detail"]
         start = 0
         if cursor is not None:
             require(isinstance(cursor, str) and re.fullmatch(r"[1-9][0-9]{0,11}\.[a-f0-9]{64}", cursor),
                     "invalid cursor")
             start = int(cursor.split(".")[0])
             require(start < len(rows) and cursor == cursor_for(query, start), "foreign cursor")
-        meta = dict(query, columns=COLUMNS[mode], scope=SCOPE[self.base["view"]],
+        meta = dict(query, columns=COLUMNS[mode], scope=scope,
                     start=start, total=len(rows))
 
         def frame(end):

@@ -43,6 +43,10 @@ nécessaires pour la reconstruction intégrale des octets dans ce protocole.
 
 [Mesures et protocole](h25-livraison.md). Contrat ecf64bb. Les 8 020 écritures renvoient à 6 456 lignes distinctes. Conserver les premiers motifs de refus H21 de 405 processus. Le parcours du client reste à vérifier.
 
+## H25 · Lecteur progressif et préparation locale
+
+[Mesures et protocole](h25-livraison.md). Témoin ee9c961. 144 tests ciblés réussis. Le parcours des 2 328 écritures CV32E40P a retrouvé les opérateurs. Mesure CVA6, rejeux transversaux et suite complète en cours. Les chiffres définitifs et le certificat restent à vérifier.
+
 ## H24 · Contrat de lecture autonome
 
 [Mesures et protocole](h24-autonomie.md). Départ #567 a0ea87b certifiée. Séparer lecture sans RTL et relecture explicite. Figer les réponses par clé avant le lecteur. Aucun lancement LLM.

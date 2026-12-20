@@ -239,3 +239,49 @@ résultats du retour au texte attendus, indépendamment du lecteur H23.
 
 - `dcd08dbefc0f86cbf02b3a8762b50cea7c26319ffd77ad10573283cc6fcb776a`
 - `381f455e813ffc8235f200340beb29c9813dd155a7a5809a4837ed6a57c25bdc`
+
+### Utilisation locale à la demande
+
+Les trois vues sont préparées séparément. Le service reste optionnel et
+ne remplace pas le serveur historique. Depuis un environnement de
+reproduction H24, avec les vues numérotées et les archives de la même
+configuration, préparer uniquement la vue nécessaire. Exemple pour
+CV32E40P, chemins de sortie neufs.
+
+```sh
+python -m scripts.h25_prepare sites cv32e40p VUES sites.json --reports RAPPORTS
+python -m scripts.h25_prepare writes cv32e40p VUES writes.json
+python -m scripts.h25_prepare text cv32e40p VUES text.json
+python -m rtlprep.context_mcp writes.json SHA256_DE_WRITES
+```
+
+Chaque préparation imprime le SHA-256 du fichier correspondant. Le
+vérifier avec les mesures avant de le donner au processus stdio lancé
+par le client. Une vue par processus. Dans chaque réponse, contrôler
+`configuration_id`, `population_sha256`, `snapshot`, le groupe et la clé.
+Vérifier la continuité des pages avant d’utiliser leur contenu. Un appel
+sans argument à `rtl_context` renvoie le répertoire de la vue. Exemple
+d’une navigation sur la vue des écritures de cette configuration.
+
+```json
+{"group":"cv32e40p_core.cs_registers_i"}
+```
+
+L’index suffit pour repérer les écritures. Il indique notamment un
+premier refus historique pour le processus 312. Choisir ensuite une
+écriture et demander son détail par son ordinal dans cette instance.
+
+```json
+{"group":"cv32e40p_core.cs_registers_i","key":313}
+```
+
+Chaque page porte la même ancre avec le fichier, le processus, le statut,
+le nombre de gardes et d’actions. Les alternatives d’un case sont groupées
+sans couper un libellé. Une unité trop grosse pour le budget laisse
+un résultat incomplet. Les sections se lisent dans l’ordre, affectation,
+contrôles et alternatives, puis actions de processus avec leurs propres
+contrôles. Pour retrouver le texte dans la vue physique, reprendre
+`anchor.file` comme groupe et la ligne de `anchor.operator_at` comme clé.
+Comparer les deux identités de configuration et population. Les empreintes
+des vues, elles, diffèrent. Aucune sélection automatique par thème,
+aucune inférence de comportement matériel à partir de la seule navigation.

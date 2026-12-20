@@ -37,10 +37,14 @@ class Receiver:
         self.stats = defaultdict(Counter)
         self.transcript = sha256()
 
-    async def get(self, label: str, group=None, key=None, negatives=False, max_bytes=4096):
+    async def get(self, label: str, group=None, key=None, negatives=False, max_bytes=4096, *, anchor=None):
         args = dict(group=group, key=key, negatives=negatives, max_bytes=max_bytes)
         query = dict(self.identity, **args)
         columns = ["group", "rows"] if group is None else self.columns
+        scope = self.scope
+        if query["view"] == "writes" and key is not None:
+            query["anchor"] = anchor
+            columns, scope = ["section", "content"], "syntax_only_requires_all_pages"
         counts = self.stats[label]
         counts["requests"] += 1
         collected = []
@@ -51,7 +55,7 @@ class Receiver:
                     and result.content[0].type == "text" and result.structured_content is None,
                     "SDK result shape")
             message = encode(dict(role="tool", tool_call_id="h25", content=result.content[0].text))
-            rows, cursor, total = unpack(message, query, columns, self.scope, len(collected), total)
+            rows, cursor, total = unpack(message, query, columns, scope, len(collected), total)
             self.transcript.update(message + b"\n")
             counts["messages"] += 1
             counts["mcp_result_bytes"] += len(encode(result.model_dump(
