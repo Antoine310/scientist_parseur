@@ -61,3 +61,67 @@ réponses attendues ont été figées avant le service.
 |---|---|
 | CV32E40P | `5090367c256913c820fa4f3f27f910359e516ed20d375f55598c55218d50abe9` |
 | CVA6 RV64 | `7034b8629f1ef0ba08f013b15d59979c9f00a11dd141041811d01474530f90d1` |
+
+## A · Résultats sur stdio
+
+Le correcteur de 1ed9272 lit H21 et les positions de référence.
+Le producteur joint séparément le catalogue H22 au recensement et
+aux positions par instance et ordinal, même si le texte est déjà lié.
+Les positions d’archive sont communes aux deux côtés. Le test porte
+sur leur conservation, sans nouvelle preuve de la valeur calculée.
+
+| Mesure | CV32E40P | CVA6 RV64 |
+|---|---:|---:|
+| Instances de la sélection | 24 | 404 |
+| Sites des premières pages par instance | 362 | 5 542 |
+| Sites exacts après pagination | 8 738 | 113 134 |
+| Reçus de position joints | 7 956 | 109 026 |
+| Messages par parcours des instances | 593 | 8 739 |
+| Octets de ces messages | 2 321 087 | 34 066 437 |
+| Négatifs en première page par instance avec filtre | 28/44 | 725/830 |
+| Négatifs retrouvés par clé en un message chacun | 44/44 | 830/830 |
+| Dont manquants dans la projection H23 de H24b | 5 | 430 |
+| Octets de la vue préparée | 1 665 326 | 24 144 862 |
+
+Les requêtes filtrées et individuelles recouvrent le même dénominateur.
+Une clé exacte suppose qu’on l’a trouvée. Le répertoire des groupes
+demande lui-même 1 et 16 messages. Le filtre livre les 874 résultats
+en 437 messages, contre 874 demandes individuelles quand les clés sont
+déjà connues. Il reste 121 résultats hors des premières pages filtrées.
+L’objectif de sélection est de conserver la possibilité de les lire.
+
+L’essai initial a refusé une page trop grande. Le calcul du curseur
+oubliait l’échappement des guillemets. La version mesurée encode les
+enveloppes, vérifie chaque taille finale, teste des limites rapprochées
+et interdit toute acceptation d’un préfixe incomplet. Maximum observé
+4 096 octets. Ce plafond porte sur le message du client, pas sur les
+erreurs de protocole ou l’intégralité du transport JSON-RPC.
+
+### Rejeu
+
+Utiliser Python 3.11, le supplément `.[mcp]` épinglé, les deux racines
+et les rapports décrits dans [H24](h24-autonomie.md). VUES contient les
+entrées numérotées antérieures et le rapport H24b sous `569.json`.
+Dans chaque commande, DESIGN vaut `cv32e40p` ou `cva6-rv64`. Utiliser
+une destination neuve par exécution.
+
+```sh
+python -m scripts.h25_sites RAPPORTS RACINE DESIGN VUES SORTIE
+```
+
+Le client du SDK 2.3.0 lance un service optionnel séparé sur stdio dans
+un répertoire temporaire. L’outil `rtl_context` accepte un groupe du
+répertoire, une clé entière, un filtre négatif pour les sites et un curseur
+lié à la vue, à la sélection et au budget. Chaque message contient un seul
+texte JSON de données à traiter comme non fiables, inclus dans un message
+`role=tool`, `tool_call_id=h25`. Sérialisation JSON ASCII canonique.
+Le champ `stop` vaut `more`, `end` ou `budget`. En cas de budget insuffisant
+refaire la requête depuis zéro avec un plafond adapté. Un curseur est un
+contrôle de cohérence, sans authentification. Le serveur ne reçoit aucun
+chemin à ouvrir du client et n’exécute aucun outil EDA. Ce montage ne
+revendique pas le confinement système du lecteur autonome H24.
+
+126 tests ciblés réussis. Empreintes des rapports H25a, dans l’ordre du tableau.
+
+- `e87aef56fa1b985735deb9eaaca9892240f5bb7c25993d59613890fc2f0deba5`
+- `a5543ca8dcf64f21399d15dd26b72bd374c78cfe4125f15f15256f8d50201f1b`
