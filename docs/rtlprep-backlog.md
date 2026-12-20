@@ -1,5 +1,10 @@
 # RTLPrep — Registre vivant des limites, optimisations et validations
 
+## H29–H31 · Comparabilité
+
+- [ ] [H29](h29-fichiers.md). Distinguer fidélité du fichier livré, index de relations, numérotation et qualité des réponses. Tester le pilote monitor hors de l’ancien extrait et les chemins sans instance correspondante. Conserver l’effet plafond H28a.
+- [ ] H30 et H31. Qualifier la découverte et les consultations successives sans oracle de sélection. Conserver les dettes O8, O9, de la réserve et des axes A–K.
+
 ## H21–H28 · Conservation
 
 - [x] H21. Rapprocher les deux inventaires natifs et les positions physiques puis contrôler la vue #401 et les 428 blocs combinatoires.

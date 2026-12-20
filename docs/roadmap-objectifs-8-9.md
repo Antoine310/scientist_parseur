@@ -1,5 +1,21 @@
 # RTLPrep — Objectifs 8 et 9
 
+## H29 à H31 · Fichiers et recherche
+
+Le choix des fichiers par l’utilisateur définit la comparaison principale.
+Le suffixe décrit le périmètre de départ des deux méthodes.
+
+| Entrée | RTL | RTLPrep |
+|---|---|---|
+| Architecture figée | RTL-Architecture | RTLPrep-Architecture |
+| Fichier(s) complet(s) | RTL-Fichiers | RTLPrep-Fichiers |
+| Extraits présélectionnés | RTL-Blocs | RTLPrep-Blocs |
+| Recherche dans un périmètre commun | RTL-Dynamique | RTLPrep-Dynamique |
+
+- [H29](h29-fichiers.md) compare à fichiers entiers constants et sans sélection interne par question. H28a donnait A pour les fichiers, B pour les blocs et R/F ou P/Q pour les vues de blocs. Préserver ces résultats et leur sélection manuelle. Séparer coût de numérotation et apport des relations.
+- H30 étudiera la sélection automatique sur le même ensemble initial, contre une recherche dans le RTL, en comptant les candidats manqués, la localisation et le contexte transmis.
+- H31 étudiera l’exploration itérative, notamment via MCP, à budgets comparables. Mesurer aussi la construction, les outils, l’arrêt, le coût des tours et les erreurs. Aucun aiguillage O9 présumé efficace. Architecture entière et généralisation restent ouvertes.
+
 ## H21 à H28 · Conservation avant enrichissement
 
 **Objectif de recherche.** Conserver 100 % de l'information matérielle
@@ -695,3 +711,5 @@ hypothèse. Prévoir une double notation indépendante, de nouvelles familles
 et la comparaison intermodèles avant une conclusion doctorale.
 
 H13 #537–540. [Résultats et limites](h13-cva6.md). Q4 et Q8, cinq succès communs A, B, D. Gain de coût D/B limité. Prochaine expérience, découverte du périmètre et notation indépendante des explications.
+
+**[H29 · Contrat](h29-fichiers.md).** Depuis #582 certifiée 211f071, CI 50616388567 à 50/50 et 38 archives contrôlées. Branche rtlprep/h29-fichiers. Reprendre les 17 questions publiques à fichiers entiers avec témoin de numérotation. Vérifications et devis à faire, aucun nouvel appel.

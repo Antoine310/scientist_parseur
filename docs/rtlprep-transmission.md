@@ -1,5 +1,9 @@
 # RTLPrep — Point de reprise
 
+## H29 · Contrat
+
+[Comparaison à fichiers entiers](h29-fichiers.md). Depuis #582 certifiée 211f071, CI 50616388567 à 50/50 et 38 archives contrôlées. Branche rtlprep/h29-fichiers. Reprendre les 17 questions publiques à fichiers entiers avec témoin de numérotation. Vérifications et devis à faire, aucun nouvel appel.
+
 ## Reprise après H28a · 136 générations consommées
 
 [Protocole, réponses et résultats](h28a-terra.md). Ne jamais relancer la
