@@ -81,3 +81,103 @@ Huit observations Verilator 5.040 concordantes, dont trois témoins
 supplémentaires. Les deux questions à entrée inconnue utilisent des
 trajectoires déjà comptées. Dix tests de références et de traces réussis.
 Une observation de ces points ne fournit aucune preuve universelle.
+
+## Grille publique gelée
+
+Le [préparateur](../scripts/h28_prepare.py) lit les messages et reçus
+H27 vérifiés par empreinte. Les questions H20 et les corps des vues
+sont conservés avec une nouvelle consigne commune de réponse et d’ordre.
+Le coût inclut cette consigne. Les deux questions `wild` conservent le
+même repli textuel dans R et F. Les faux doublons ne doivent pas devenir
+des cas indépendants.
+
+Pour les chaînes, le [sélecteur explicite](../scripts/h28_contexts.py)
+conserve les raccordements et les lignes séquentielles. Les intervalles
+sont inclusifs et constants entre variantes. La découverte des lignes
+par un agent n’est pas évaluée. B est donc un témoin ciblé exigeant.
+
+| Vue | Contenu remis au modèle | Comparaison |
+|---|---|---|
+| A | Fichier local entier ou deux ou trois fichiers de la chaîne, numérotés | Effet du volume et de la sélection |
+| B | Bloc RTL local ou extraits numérotés avec leurs raccordements | Référence ciblée manuellement |
+| R | Équations locales et lignes gagnantes, ou repli explicite | Synthèse déjà calculée |
+| F | Même contenu que R, garde commune à la valeur et à la ligne | Effet de la factorisation R vers F |
+| P | Extraits de B avec blocs remplacés par leurs écritures et gardes partagées | Effet du changement de format, avec métadonnées |
+| Q | Même contenu que P avec listes de jetons compactées | Effet du codage P vers Q |
+
+Dans L les blocs 119–166 et 172–180 sont remplacés. Dans S le bloc
+53–63 et dans M le bloc 115–123 le sont aussi. M est présent deux
+fois dans P et Q car il existe deux instances. B en présente la source
+commune une fois. Le refus de bras imbriqué dans L et celui de cible
+dans S restent explicites. Le [contrôle](../scripts/h28_audit.py)
+rapproche les lignes de A et B des fichiers, vérifie les raccordements
+inchangés, la présence des citations, les substitutions et les coûts.
+Le lecteur indépendant retrouve P et le message direct de H27b.
+R et F peuvent contenir une réponse déjà calculée. L’interprétation du
+contraste B contre P ou Q doit également tenir compte des métadonnées.
+
+### Entrée par passage
+
+Comptage hors ligne cl100k_base, sans enrobage fournisseur, cache ni
+sortie. Une ligne regroupe uniquement ses propres questions. Le signe
+est celui du coût du dernier format par rapport à B.
+
+| Groupe public | Questions | A | B | R ou P | F ou Q | Écart |
+|---|---:|---:|---:|---:|---:|---:|
+| Circuits locaux, R et F | 8 | 2 463 | 2 231 | 2 350 | 2 340 | +4,89 % |
+| Extraits CVA6, R et F | 3 | 40 738 | 882 | 954 | 852 | −3,40 % |
+| LSU et OBI, P et Q | 3 | 32 165 | 12 854 | 15 476 | 15 008 | +16,76 % |
+| SRAM CVA6, P et Q | 3 | 21 183 | 12 936 | 16 596 | 16 092 | +24,40 % |
+
+La vue Q économise respectivement 468 et 504 tokens face à P. Face
+à B, elle en demande 2 154 et 3 156 supplémentaires. En moyenne par
+question, il faudrait récupérer 718 et 1 052 tokens de sortie pour
+équilibrer le nombre total de tokens si les entrées facturées avaient
+cette taille. Le point d’équilibre financier dépend des tarifs, du
+cache et du coût de construction. Aucun gain de qualité observé.
+Sur les cas locaux CVA6, F économise 21 et 15 tokens mais coûte six
+tokens de plus sur FLU. Conserver les résultats par cas.
+
+### Plan opératoire, sans lancement
+
+- 17 questions, quatre formats par question. 68 cellules, 66 messages
+  distincts. Deux passages, rotation des bras et ordre inverse à
+  l’intérieur de chaque question au deuxième passage. Les trois
+  questions d’une chaîne partagent des prémisses. Ne pas analyser les
+  136 emplacements par modèle comme autant de problèmes indépendants.
+- Prévision de **390 240 tokens d’entrée** pour deux passages complets
+  par modèle, dont 105 620 pour le local et 284 620 pour les chaînes.
+  Aucun chiffre de sortie ou de coût réel d’inférence. Par passage,
+  cinq entrées A dépassent 8 192 tokens. Le maximum de 28 255 est
+  inférieur à 32 768 avant enveloppe et sortie. Vérifier la capacité
+  avec le tokenizer du modèle, sans tronquer ni éliminer un bras.
+- L’[outil hors ligne](../scripts/h28_accounting.py) sépare identifiant
+  d’essai et empreinte de message. Le plan antérieur `rq3_api.plan`
+  refuse les corps identiques. Il reste inchangé. Ne pas le réutiliser
+  directement, ni modifier les messages pour contourner ce refus.
+  Pour une future exécution, figer le modèle, le tarif daté, les plafonds,
+  l’isolation, les sélections et l’autorisation. Réserver pour chaque
+  essai le plafond d’entrée au prix plein plus le plafond de sortie.
+  Le calcul de capacité ne vaut jamais autorisation.
+- Le lecteur de reçus Responses vérifie l’ordre, les identifiants de
+  réponse, le modèle et les totaux déclarés. Le collecteur futur devra
+  authentifier le lien entre requête et réponse avec un journal durable
+  et refuser les relances ambiguës. Aucune connexion dans ce lot.
+  Journaliser séparément entrées, cache, sorties, raisonnement, total,
+  coût et latence. Les sous-totaux cache et raisonnement sont déjà
+  inclus. Les totaux observés sur un préfixe excluent les essais manquants.
+  Un refus du service ou un dépassement de budget reste distinct d’une
+  abstention scientifique justifiée.
+- Présenter à un candidat isolé uniquement le contenu du message
+  sélectionné. Les noms de fichiers sont des SHA-256. Le manifeste,
+  le code, la grille, les corrigés et les reçus restent côté opérateur.
+  Aucun mélange entre sessions. Les [attentes](../scripts/h28_oracle.py)
+  utilisent des listes ordonnées. Les lignes intermodules sont un
+  ensemble minimal. Toute citation supplémentaire, justification,
+  abstention ou assertion causale doit être relue. Conserver aussi
+  les erreurs de forme et les preuves insuffisantes.
+- La réserve du lot 7 garde ses 72 questions, dont 24 à abstention,
+  12 familles et 24 configurations. Seuls ses engagements publics ont
+  été vérifiés. Les trois classes de modèles et les seuils du lot 6
+  restent applicables à cette future comparaison indépendante. Aucune
+  validation du gain ni décision de routage O9 sur le pilote public.

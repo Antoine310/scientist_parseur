@@ -317,6 +317,8 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 
 **[H28 · Chaînes vérifiées sur les sources](h28-preparation.md).** Sept instances réélaborées, huit observations conformes à l’oracle 44b8262. Avertissement CASEINCOMPLETE du LSU qualifié et conservé avec les trois avertissements SRAM. Dix tests réussis. Comparaison des messages et CI encore à faire.
 
+**[H28 · Messages et grille hors ligne](h28-preparation.md).** 17 questions, 68 cellules, 66 messages distincts. Deux constructions identiques. Q plus coûteux que le RTL ciblé sur les deux chaînes. 234 tests ciblés réussis. CI et certification à suivre. Réserve scellée, aucune inférence.
+
 **[H26 · Contrat des règles locales](h26-regles.md).** Départ #573 certifiée 720f0fe. Reprendre les 137 premiers refus H20 en distinguant le site, le nouveau candidat, la qualification binaire et le lien au front. Conserver les références H20 et les 405 refus historiques H21.
 
 **[H26 · Attentes des premiers obstacles](h26-regles.md).** Contrat cbde0e2. Témoin manuel H21 et sources par position sur 20 sites de processus. Attentes pour les 66 indices, 42 littéraux et 24 paramètres. Vérifier ensuite les événements du compilateur avant toute extension.
