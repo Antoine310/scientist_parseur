@@ -39,3 +39,18 @@ du contexte de contrôle et des citations. Vérifier les clés, la provenance,
 les actions, les limites et la reconstruction sans accès implicite.
 Séparer le coût de sélection de celui de la représentation. Décrire les
 besoins révélés par les essais avant de figer les benchmarks H28.
+
+### Témoin et lecteur avant compactage
+
+Le rejeu du contrat f34ac88 retrouve les empreintes des reçus H20
+`547244f29a72d50622739ac79d6e04c548e443a426b5b362c86477e20ef0082f`
+et `bd089298cabd30293ab9eeea5cced3123f94baa3831a967f8f4bf579dedcc7cd`.
+Le [lecteur autonome](../scripts/h27_expand.py) reçoit seulement le
+message et l’empreinte publique du témoin R pour contrôler la restitution.
+Il n’accède ni aux corrections, ni aux équations de référence, ni au RTL.
+
+Dans F, une ligne par sortie, les choix sont séparés par un point-virgule.
+Une garde suivie de `=>` s’applique simultanément à la valeur et à la
+ligne après `@`. Le dernier choix est inconditionnel. Une condition
+interne à une valeur reste dans l’expression quand elle ne change pas
+la ligne gagnante. Les deux replis restent du texte brut explicite.
