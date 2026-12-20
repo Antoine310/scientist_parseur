@@ -1,0 +1,91 @@
+name: RTL120 three formats | rtl120-trio-launch-20261220
+on:
+  push:
+    branches: ['rtlprep/rtl120-trio-medium-20261220']
+    paths: ['.github/workflows/rtl120-trio-launch-20261220.yml']
+permissions: {}
+jobs:
+  compare:
+    if: >-
+      github.repository == 'Antoine310/scientist_parseur' &&
+      github.actor == 'Antoine310' &&
+      github.ref == 'refs/heads/rtlprep/rtl120-trio-medium-20261220' &&
+      github.event.before == 'c08267bf8667019b2d99b8ef0dc88c4a71447b51' &&
+      github.run_attempt == 1
+    environment: rtlprep-rq3
+    runs-on: ubuntu-24.04
+    timeout-minutes: 115
+    steps:
+      - name: First registered item out of 360 on Flex
+        shell: bash
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          python3 -IS - <<'PY'
+          import os, json, time, urllib.request, urllib.error, sys, re
+          class RejectRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          class Stop(Exception): pass
+          # USD x 10^10. Flex standard context.
+          def cost(i,c,o): return (i-c)*3750+c*375+o*22500
+          settings=dict(model='gpt-5.4-mini-2026-03-17',service_tier='flex',reasoning={'effort':'medium'},store=False,max_output_tokens=8192)
+          def maximum(p):
+              return cost(p[2]+128,0,8192)
+          def query(p,key):
+              uid,msg,expected=p
+              req=urllib.request.Request('https://api.openai.com/v1/responses',data=json.dumps(dict(settings,input=msg)).encode(),
+                  headers={'Content-Type':'application/json','Authorization':'Bearer '+key})
+              client=urllib.request.build_opener(RejectRedirect)
+              for n in range(5):
+                  try:
+                      with client.open(req,timeout=650) as r:
+                          reply=json.load(r)
+                      break
+                  except urllib.error.HTTPError as ex:
+                      try: info=json.loads(ex.read()).get('error',{})
+                      except Exception:info={}
+                      kind=info.get('code') or info.get('type')
+                      recognized=('credit_balance_exhausted','organization_usage_limit_exceeded','organization_spend_limit_exceeded','project_spend_limit_exceeded','api_key_spend_limit_exceeded','insufficient_quota','billing_hard_limit_reached','usage_limit_reached','rate_limit_exceeded','flex_unavailable','invalid_api_key','model_not_found','permission_denied','access_terminated','billing_not_active')
+                      tag=kind if kind in recognized else 'unspecified'
+                      if tag=='unspecified':
+                          msg=str(info.get('message','')).lower()
+                          if info.get('type') in recognized:tag=info.get('type')
+                          elif 'credit' in msg and ('exhaust' in msg or 'balance' in msg):tag='balance'
+                          elif 'spend' in msg or 'budget' in msg:tag='spend'
+                          elif 'quota' in msg or 'billing' in msg:tag='quota'
+                          elif 'capacity' in msg or 'resource unavailable' in msg:tag='flex_unavailable'
+                          elif 'rate limit' in msg or 'per min' in msg:tag='rate_limit_exceeded'
+                      if ex.code==429 and tag in ('rate_limit_exceeded','flex_unavailable') and n<4:
+                          print('DELAY',uid,tag,n,flush=True)
+                          time.sleep(20*2**n)
+                          continue
+                      raise Stop('HTTP %s %s %s'%(ex.code,tag,uid)) from None
+              if reply.get('model')!=settings['model'] or reply.get('service_tier')!='flex' or (reply.get('reasoning') or {}).get('effort')!='medium':
+                  raise Stop('SETTINGS_MISMATCH '+uid)
+              v=reply['usage']
+              i=v['input_tokens']; o=v['output_tokens']; c=v['input_tokens_details']['cached_tokens']; t=v['output_tokens_details']['reasoning_tokens']
+              if not (all(type(x)==int for x in (i,o,c,t)) and 0<=c<=i<=expected+128 and 0<=t<=o<=8192 and i+o==v['total_tokens']):raise Stop('USAGE_MISMATCH '+uid)
+              status=reply.get('status')
+              answer=None
+              if status=='completed':
+                  txt='\n'.join(p['text'] for item in reply['output'] if item['type']=='message' for p in item['content'] if p['type']=='output_text').strip()
+                  try:a=json.loads(txt)
+                  except Exception:a=None
+                  if type(a)==list and len(a)<=64 and all(type(x)==int and abs(x)<10**25 for x in a):answer=a
+                  else:status='format'
+              elif status=='incomplete' and (reply.get('incomplete_details') or {}).get('reason')=='max_output_tokens':
+                  status='limit'
+              else: raise Stop('UNEXPECTED_STATUS '+uid)
+              return [uid,answer,i,c,o,t,status,cost(i,c,o)]
+
+
+          first=['rtl120-v1-FQ5-vue-1', 'Raisonne sur le comportement exact du module en logique binaire, sans outil. Les stimuli sont imposés, même hors protocole et pendant les blocages. Les masques ont le bit 0 à droite. Lis les expressions non signées sauf $signed, qui demande la valeur signée en complément à deux. Booléens 0 ou 1. Donne uniquement un tableau JSON plat d’entiers décimaux sans explication.\n\nDOCUMENT DU MODULE\nVue des effets pour la configuration indiquée. Valeurs binaires.\nFile de 4 octets. État de départ n=0 et pointeurs de lecture et écriture à zéro. Les pointeurs avancent modulo 4.\no_fill=n. o_full=(n=4 et !i_rd). o_empty=(n=0 et !i_wr). o_data vaut la tête si n>0, sinon i_data.\nW=i_wr && !o_full et R=i_rd && !o_empty.\nAu front montant de i_clk, si W écrire i_data à l’ancien pointeur d’écriture. Incrémenter le pointeur d’écriture si W, celui de lecture si R. n←n+W-R. i_reset prioritaire annule le compte et remet les pointeurs à zéro, sans inhiber l’écriture mémoire.\n\n\nQUESTION\nReconstituer l’ordre de lecture après bouclage des deux pointeurs\nsfifo. Paramètres par défaut sauf LGFLEN=2, OPT_WRITE_ON_FULL=1, OPT_READ_ON_EMPTY=1. FORMAL non défini. Entrées non listées à zéro à chaque ligne, sauf reset inactif. Départ de simulation distinct pour chaque question. Horloge i_clk. Avant la ligne 1, un front montant avec i_reset=1 et les autres entrées à zéro, puis désactivation du reset. Chaque ligne dure un cycle, entrées stables. Observer juste AVANT le front montant, après stabilisation. La ligne suivante vient après le front descendant.\nColonnes d’entrée en décimal, littéraux SystemVerilog ou symboles du module. Le préfixe N* donne N exemplaires de la ligne au total. Chaque répétition compte pour une ligne.\ni_wr  i_data  i_rd\n1  2  0\n1  4  0\n1  6  0\n1  8  0\n1  9  0\n1  10  1\n1  12  1\n0  0  1\n1  14  0\n5* 0  0  1\nTotal de 14 ligne(s). Expressions à observer même hors validité\n(i_rd&&!o_empty)  o_data\nLa première expression est un filtre. Donne le nombre de lignes où elle vaut 1, puis les valeurs des autres expressions uniquement sur ces lignes, dans l’ordre chronologique puis celui des expressions.', 616]
+          trio=[616, 1148, 3816]
+          if sum(cost(i+128,0,8192) for i in trio)>32000000000:sys.exit('Insufficient budget')
+          key=os.environ.pop('OPENAI_API_KEY','').strip()
+          if not key:sys.exit('Missing environment key')
+          try:r=query(first,key)
+          except Stop as e:sys.exit(str(e))
+          except Exception:sys.exit('Transport or validation error. Do not retry.')
+          print("OBS120",json.dumps(r))
+          PY
