@@ -27,7 +27,8 @@
 - [x] Transfert sur 401 autres instances CVA6. Trois projections locales contrôlées a posteriori et 345 refus conservés.
 - [x] [H26a](h26-regles.md). Distinguer les indices dans les 66 premiers refus H20 et les conditions dans les 71 autres. Les 137 clés sont conservées.
 - [x] [H26b](h26-regles.md). Qualifier les 71 choix sous hypothèses binaires locales. Garder les dix diagnostics EX et les branches inactives, sans extrapolation à la seconde voie.
-- [ ] Qualifier les sélections et conserver les obstacles masqués par le refus initial d’indice.
+- [x] [H26c](h26-regles.md). Qualifier 36 lectures SRAM à une étape et retrouver les 30 obstacles masqués par le premier refus d’indice.
+- [ ] Après H26, conserver 298 refus sur 428 always_comb. Reprendre en priorité les 12 temporaires partiels, cinq motifs structurés et quatre sélections de plage. Les autres latences, le multiport, le reset formel, les X/Z et les deux règles historiques sans oracle restent ouverts.
 - [ ] Mesurer la factorisation des conditions et citations. Surcoût local de R contre B dans les deux panels H20. Aucun résultat de modèle.
 
 - [x] Quinze multiplexeurs CV32E40P, deux niveaux de boucle et temporaire un bit sur exemple isolé.

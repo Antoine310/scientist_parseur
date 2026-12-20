@@ -310,3 +310,98 @@ via un itérateur. Les tests incluent des matrices à une, deux et quatre
 étapes, les noms masqués, les écritures concurrentes dans le même bloc,
 les domaines incomplets, les pertes de lignes de simulation et la
 dérive de la référence B. 141 tests ciblés réussis.
+
+### C · Validation du code 396df67
+
+[Le montage de preuve](../scripts/h26_memory_proof.py) reprend sans
+édition les lignes 115–123 et 130–161 dans une enveloppe spécialisée.
+Il compare les deux équations du compilateur et les valeurs de référence.
+Une adresse libre désigne le mot dont chaque octet est comparé après
+écriture. La donnée échantillonnée doit provenir du contenu antérieur.
+
+Le premier essai SAT après mise à plat de la mémoire a nécessité
+1 304 092 variables et 3 492 003 clauses. Après correction d’un
+séparateur de commandes Yosys, la projection exploratoire et son mutant
+de délai ont donné les résultats attendus. Pour le protocole final,
+conserver la mémoire symbolique en SMT. Yosys 0.71+50 avec slang et
+Bitwuzla 0.9.1. État de départ binaire libre, une transition synchrone,
+reset inactif aux deux instants. Le diagnostic de chargement asynchrone
+absent pour rdata_q est obligatoire et conservé. Le reset asynchrone
+n’est pas couvert par cette preuve.
+
+| Propriété testée sur les extraits | Résultat pour la négation |
+|---|---|
+| Sortie courante et choix du mot, RTL et équations | insatisfaisable |
+| Donnée au front, adresse retenue, octets du mot arbitraire | insatisfaisable |
+| Variante sans délai | satisfaisable |
+| Variante lisant toujours l’adresse d’entrée | satisfaisable |
+| Variante lisant le mot après écriture | satisfaisable |
+| Variante ignorant le masque | satisfaisable |
+
+Un seul montage pour les 36 paires contrôlées à spécialisation,
+équations, chemins et liens identiques. Les quatre contre-exemples
+existent dans le modèle formel. La simulation du module complet
+utilise les stimuli séparés de l’oracle par octet. Ce n’est pas un
+rejeu des quatre modèles SMT. Empreinte du montage
+`66d7fa17c1985ff81623e72d5b95f2cc36f11dfff5fc2c97220fd933b7798dba`.
+
+### Réconciliation finale
+
+| Périmètre | always_comb | Compilés H20 | Après B | Après C | Refus après C | Autres processus |
+|---|---:|---:|---:|---:|---:|---:|
+| CV32E40P | 66 | 18 | 18 | 18 | 48 | 61 |
+| CVA6 développement | 14 | 2 | 2 | 2 | 12 | 35 |
+| CVA6 transfert | 348 | 3 | 74 | 110 | 238 | 765 |
+| Total | 428 | 23 | 94 | 130 | 298 | 861 |
+
+Les 107 nouvelles compilations couvrent **9 des 20 positions physiques**
+retenues. Les 63 occurrences de lzc et 36 de tc_sram pèsent fortement
+dans les résultats par instance. Les 71 résultats de B restent identiques.
+Les 66 refus d’indice se répartissent en 36 compilations et 30 nouveaux
+premiers obstacles sur onze positions. Il reste 208 autres refus dans
+le transfert et 60 en développement. Les 405 refus H21 et les deux
+anciennes compilations CV32E40P ALU et IF sans oracle dédié restent
+consultables. Ce parcours optatif ne change pas la livraison MCP.
+
+| Prochaine limite pour les indices | Occurrences |
+|---|---:|
+| Temporaire partiellement écrit ou sélectionné | 12 |
+| Motif d’affectation structuré | 5 |
+| Sélection de plage | 4 |
+| Domaine empaqueté fixe | 2 |
+| Conversion | 2 |
+| Cible non admise | 2 |
+| Exigence d’expression non signée | 2 |
+| Littéral | 1 |
+
+La part compilée passe de 0,86 % à 31,61 % sur le transfert et de
+5,37 % à 30,37 % sur les trois périmètres. Ces ratios mesurent le
+sous-ensemble de processus dont le compilateur produit une règle.
+Ils ne mesurent ni le pourcentage du RTL conservé, ni la validité
+globale du CPU, ni un gain pour les modèles.
+
+### Reproduire C
+
+Utiliser les entrées de A. Dans chaque dossier VUES, conserver
+`562.json` et ajouter la sortie de B nommée `575.json`. Les empreintes
+sont vérifiées avant d’exécuter les contrôles du nouveau périmètre.
+
+```sh
+timeout 540 python -m scripts.h26_pipeline RAPPORTS RACINE DESIGN VUES SORTIE
+python -m pytest -q tests/test_h19* tests/test_h20* tests/test_h21* tests/test_h26*
+python -m pytest -q
+```
+
+Localement, 141 tests ciblés et 5 297 tests dans la suite complète
+avec les deux corpus épinglés accessibles. Sorties de C dans l’ordre
+CV32E40P, CVA6 RV64.
+
+- `2ad37b4e580451a280afe50dd9229e28477c66cffa73ddfa82a6de4dd3426dee`
+- `1bdc295b38739b3f0a4f31e3af19d801b40bd0a19319618831436c5d9e0295ad`
+
+Consulter les commentaires de [#574](https://github.com/Antoine310/scientist_parseur/pull/574#issuecomment-7877867730),
+[#575](https://github.com/Antoine310/scientist_parseur/pull/575) et
+[#576](https://github.com/Antoine310/scientist_parseur/pull/576)
+pour les CI, relectures des archives et certifications sur les heads
+exacts. H27 doit conserver les refus et les provenances lors de la
+factorisation. Aucune nouvelle expérience de modèle dans H26.

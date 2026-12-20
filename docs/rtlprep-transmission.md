@@ -1,5 +1,23 @@
 # RTLPrep — Point de reprise
 
+## Reprise après H26
+
+[Contrat, rejeu, résultats et limites](h26-regles.md). Brouillons empilés
+sur #573, sans fusion. [#574](https://github.com/Antoine310/scientist_parseur/pull/574#issuecomment-7877867730)
+0e52733, [#575](https://github.com/Antoine310/scientist_parseur/pull/575)
+653a22e et [#576](https://github.com/Antoine310/scientist_parseur/pull/576)
+après 396df67. Vérifier les certificats de chaque head pour la CI et le
+rejeu des deux rapports depuis les archives. Aucun appel de modèle.
+
+H26 réconcilie 137 premiers refus du transfert, dont 107 compilations
+locales supplémentaires et 30 refus à l’obstacle suivant. Conserver
+les 298 refus du parcours optatif, les 861 processus hors compilateur,
+les témoins historiques et la distinction entre preuve binaire sur
+extraits, simulation du composant et validité CPU. H27 porte sur la
+factorisation réversible des conditions et citations à contenu constant.
+Inclure les refus, le coût de reconstruction et le concurrent RTL ciblé.
+H28 et O9 restent différés.
+
 ## Reprise après H25
 
 [Protocole, mesures et limites de livraison](h25-livraison.md). Trois
@@ -67,6 +85,10 @@ nécessaires pour la reconstruction intégrale des octets dans ce protocole.
 ## H26 · Adresses et lien au front
 
 [Mesures et protocole](h26-regles.md). Témoin 9ddfdc9, 141 tests ciblés réussis. Les 36 paires de processus concordent avec leurs positions, symboles, types et chemins. La sélection des 66 clés conserve 30 refus. Rejeu consolidé et suite complète en cours.
+
+## H26 · Résultats et reprise
+
+[Mesures et protocole](h26-regles.md). Code 396df67. Après 107 nouvelles compilations sur neuf positions, 130 sur 428 compilés et 298 refus. Deux propriétés SMT locales, quatre mutants réfutés, 1 031 cycles simulés. 5 297 tests locaux réussis. Consulter les certificats des trois PR avant reprise.
 
 ## H25 · Contrat de livraison MCP
 

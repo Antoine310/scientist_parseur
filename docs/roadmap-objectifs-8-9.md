@@ -311,6 +311,8 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 
 **[H26 · Adresses et lien au front](h26-regles.md).** Témoin 9ddfdc9, 141 tests ciblés réussis. Les 36 paires de processus concordent avec leurs positions, symboles, types et chemins. La sélection des 66 clés conserve 30 refus. Rejeu consolidé et suite complète en cours.
 
+**[H26 · Résultats et reprise](h26-regles.md).** Code 396df67. Après 107 nouvelles compilations sur neuf positions, 130 sur 428 compilés et 298 refus. Deux propriétés SMT locales, quatre mutants réfutés, 1 031 cycles simulés. 5 297 tests locaux réussis. Consulter les certificats des trois PR avant reprise.
+
 **[H25 · Contrat de livraison MCP](h25-livraison.md).** Base #570 certifiée f45d28c. Comparer les messages après sélection explicite, à la première page et après pagination complète, aux témoins H21 et H24. O9 reste conditionnel.
 
 **[H25 · Témoin des sites](h25-livraison.md).** Contrat 93966cf. Les positions couvrent aussi les deux types de sélection. Figer les 121 872 réponses, les 874 résultats négatifs et la différence de 435 avant livraison. Service encore à tester.
