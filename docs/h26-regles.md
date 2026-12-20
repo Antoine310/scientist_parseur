@@ -39,3 +39,24 @@ sémantique complète X/Z, ni l’atteignabilité, ni la correction globale
 du processeur. Prévoir des mutants et des contrôles négatifs. Aucun
 changement du RTL, des 50 jobs, du MCP historique ou des dénominateurs.
 Aucune inférence LLM. Conserver H27, H28 et O9 pour la suite.
+
+## A · Témoin préalable des obstacles
+
+Contrat cbde0e2. À partir des clés H21 et des fichiers RTL épinglés,
+[scripts.h26_reference](../scripts/h26_reference.py) fixe 20 sites de
+processus et la position exacte du point d’interrogation ou du sélecteur
+attendu. Choix manuel effectué après connaissance du classement H20 et
+avant instrumentation. La source est commune. Les colonnes sont calculées
+sur les octets et les attentes distinguent le fichier, l’instance et le slot.
+
+| Premier refus | Attente | Visites |
+|---|---|---:|
+| Conditionnelle | Paramètre de configuration | 63 |
+| Conditionnelle | Signal | 8 |
+| Domaine d’indice | Littéral | 42 |
+| Domaine d’indice | Paramètre issu de generate | 24 |
+
+Empreinte des 137 attentes
+`40ca4c4f93db29f2da00610906e7a4b89cedc4f866f6ac21dfdc4216c1ac8d57`.
+Si elles sont confirmées, aucun de ces 66 premiers échecs n’exige un
+indice d’exécution libre. Cela ne préjuge pas des indices suivants.
