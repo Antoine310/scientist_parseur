@@ -110,3 +110,36 @@ La commande de test n’accède à aucun fournisseur. Pour reconstruire les
 corps en local après H28, donner le répertoire du manifeste et des
 messages à `scripts.h28a_ledger.prepare`. Garder le registre privé et
 ne jamais créer une seconde campagne à partir de la présente autorisation.
+
+## Exécution et grille de relecture
+
+Suite de [#581](https://github.com/Antoine310/scientist_parseur/pull/581)
+sur le même contrat. Le premier essai réel a été comptabilisé dans les
+136 avant reprise au deuxième. Les tests de transport fictif sont dans
+un autre registre. Aucun démasquage des réponses par format avant la
+revue des justifications. Les coûts cumulés servent exclusivement au
+suivi du plafond. Aucun arrêt ni sélection sur l’exactitude observée.
+
+Grille d’examen des réponses, complémentaire au barème mécanique.
+Évaluer la justification indépendamment de la correspondance des listes.
+Conserver tous les écarts bruts. Une reformulation valide dans une
+liste peut échouer au contrôle exact. Ne pas modifier ce score.
+
+| Famille | Élément de raisonnement à vérifier |
+|---|---|
+| Mux, casez | Correspondance des branches et de la valeur, inversion éventuelle |
+| Écritures successives | Priorité de la dernière écriture applicable, défaut |
+| Temporaire | Dépendance à la condition et à la valeur temporaire, inversion éventuelle |
+| CV-X-IF | Liaison directe entre champs sans supposer la présence réelle de l’extension |
+| FLU | Conjonction des deux signaux de disponibilité |
+| Multiplication | Distinction des trois cas et conservation de l’initialisation pour MULHSU |
+| LSU et OBI | Masque et décalage, effet du désalignement sur l’adresse, requête et acquittement séparés |
+| SRAM | Tranches, autorisation par octet et chronologie de la donnée lue avant puis après écriture |
+
+Séparer les assertions fausses, les explications trop partielles et
+les justifications suffisantes. Une fausse affirmation annexe sur le
+fonctionnement suffit à invalider la justification. Pour les deux
+questions incomplètes, une explication qui impose une valeur à l’entrée
+manquante est invalide. Examiner les références supplémentaires contre
+les lignes livrées. Rendre ces décisions auditables. Aucune inférence
+d’un comportement architectural complet ou d’un effet causal général.
