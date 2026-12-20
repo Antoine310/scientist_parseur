@@ -1,5 +1,9 @@
 # RTLPrep — Point de reprise
 
+## H28a · Contrat antérieur aux générations
+
+[Protocole Terra](h28a-terra.md). Depuis #580 certifiée bdb2d47, autorisation limitée à la grille publique Terra Medium, 136 générations et 2 USD maximum. Réservation selon les comptes individuels du fournisseur. Collecteur à qualifier, aucune génération à ce stade.
+
 ## Reprise après préparation de H28
 
 [Protocole, mesures et reproduction](h28-preparation.md). Les brouillons
