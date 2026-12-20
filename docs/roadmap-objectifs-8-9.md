@@ -23,7 +23,7 @@ historiques. Les intensités proposées concernent le travail Codex.
 | [H24](h24-autonomie.md) | Reconstruire les informations revendiquées avec un lecteur indépendant. Interdire l'accès au RTL pour le test autonome, puis mesurer le retour au RTL séparément. Tester corruptions et ambiguïtés. | Maximum |
 | [H25](h25-livraison.md) | Vérifier les informations effectivement remises à l'agent, y compris via MCP. Contrôler pagination, troncature, recherche, contexte requis et fidélité jusqu'au message. | Élevé |
 | [H26](h26-regles.md) | Poursuivre les règles H, les priorités et les dépendances temporelles. Reprendre les 71 premiers refus de conditionnelle et les 66 de domaine d'indice de H20. Maintenir les preuves locales séparées. | Maximum |
-| H27 | Factoriser conditions et citations à contenu constant. Mesurer réversibilité, temps, construction, accès, tokens et contre-performances face au RTL ciblé. | Élevé |
+| [H27](h27-factorisation.md) | Factoriser conditions et citations à contenu constant. Mesurer réversibilité, temps, construction, accès, tokens et contre-performances face au RTL ciblé. | Élevé |
 | H28 | Reprendre les benchmarks LLM avec mêmes prémisses, contrôles brut et ciblé, réserve indépendante et budget autorisé. Conserver les gains nuls ou négatifs. Réexaminer O9 selon les résultats. | Élevé |
 
 **Seuil de publication.** Déclarer avant mesure les configurations,
@@ -290,6 +290,8 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 | O9-C · conditionnel | Geler les règles avant le test réservé. Comparer à la meilleure stratégie fixe applicable, reprises et erreurs incluses. Décider d'adopter, différer ou abandonner et publier le résultat, même négatif. |
 
 ## Journal de décision et reprise
+
+**[H27 · Contrat et références](h27-factorisation.md).** Départ #576 e08eab4 certifiée. Figer les deux panels H20, leurs replis et le contenu avant factorisation. Étendre ensuite la comparaison aux contrôles H25 sans effacer les refus H26.
 
 **[H26 · Contrat des règles locales](h26-regles.md).** Départ #573 certifiée 720f0fe. Reprendre les 137 premiers refus H20 en distinguant le site, le nouveau candidat, la qualification binaire et le lien au front. Conserver les références H20 et les 405 refus historiques H21.
 

@@ -46,6 +46,10 @@ PR restent sans fusion à la publication. Prochain périmètre H25, contenu
 réel des messages, sans campagne payante. Les fichiers sources restent
 nécessaires pour la reconstruction intégrale des octets dans ce protocole.
 
+## H27 · Contrat et références
+
+[Mesures et protocole](h27-factorisation.md). Départ #576 e08eab4 certifiée. Figer les deux panels H20, leurs replis et le contenu avant factorisation. Étendre ensuite la comparaison aux contrôles H25 sans effacer les refus H26.
+
 ## H26 · Contrat des règles locales
 
 [Mesures et protocole](h26-regles.md). Départ #573 certifiée 720f0fe. Reprendre les 137 premiers refus H20 en distinguant le site, le nouveau candidat, la qualification binaire et le lien au front. Conserver les références H20 et les 405 refus historiques H21.
