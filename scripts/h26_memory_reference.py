@@ -164,3 +164,34 @@ def simulate(folder: Path, source: bytes):
     execute(folder, "simulation", ["obj_dir/Vbench"], "DONE")
     trace = [s for s in (folder/"simulation.log").read_text().splitlines() if s.startswith("ROW ")]
     return dict(compare(trace), warnings=warnings, stimulus_sha256=sha256(content.encode()).hexdigest())
+
+
+def verify_link(link, source):
+    def loop(name, stop=1):
+        return dict(variable=name, start=0, stop_exclusive=stop, step=1)
+
+    run = [["!rst_ni", False], loop("i")]
+    access = run + [["req_i[i]", True]]
+    paths = {133: [["!rst_ni", True], loop("i")],
+             140: run + [["Latency != 0", True], loop("j")],
+             151: access + [["we_i[i]", True], loop("j", 8), ["be_i[i][j]", True]],
+             156: access + [["we_i[i]", False]]}
+    lines = source.decode().splitlines()
+    updates = []
+    for line, path in paths.items():
+        text = lines[line-1]
+        updates.append(dict(at=[231, line, len(text)-len(text.lstrip())+1], path=path,
+                            assignment=text.strip().removesuffix(";")))
+    def packed(*widths):
+        return [["packed", n-1, 0] for n in widths]
+
+    shapes = dict(clk_i=[], rst_ni=[], req_i=packed(1), we_i=packed(1), addr_i=packed(1, 8),
+                  r_addr_q=packed(1, 8), be_i=packed(1, 8), wdata_i=packed(1, 64),
+                  rdata_o=packed(1, 64), rdata_q=packed(1, 1, 64), rdata_d=packed(1, 1, 64),
+                  sram=[["unpacked", 255, 0], *packed(64)])
+    expected = dict(parameters=PARAMETERS, process=131, at=[231, 130, 5], shapes=shapes,
+                    edges=[["PosEdge", "clk_i"], ["NegEdge", "rst_ni"]], updates=updates,
+                    links=[dict(at=[231, 140, 15], d="rdata_d", q="rdata_q", width=64,
+                                producers=[[231, 119, 11], [231, 121, 9]],
+                                consumers=[[231, 117, 9], [231, 119, 11]])])
+    require(link == expected, "register link, paths or specialization")

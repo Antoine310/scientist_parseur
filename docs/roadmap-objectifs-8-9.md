@@ -309,6 +309,8 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 
 **[H26 · Oracle SRAM](h26-regles.md).** Après 6e647d3, 36 instances attendues, 1 031 cycles de simulation locale, six tests de l’oracle. Trois diagnostics strictement contrôlés. Extension du compilateur et vérifications formelles encore à faire.
 
+**[H26 · Adresses et lien au front](h26-regles.md).** Témoin 9ddfdc9, 141 tests ciblés réussis. Les 36 paires de processus concordent avec leurs positions, symboles, types et chemins. La sélection des 66 clés conserve 30 refus. Rejeu consolidé et suite complète en cours.
+
 **[H25 · Contrat de livraison MCP](h25-livraison.md).** Base #570 certifiée f45d28c. Comparer les messages après sélection explicite, à la première page et après pagination complète, aux témoins H21 et H24. O9 reste conditionnel.
 
 **[H25 · Témoin des sites](h25-livraison.md).** Contrat 93966cf. Les positions couvrent aussi les deux types de sélection. Figer les 121 872 réponses, les 874 résultats négatifs et la différence de 435 avant livraison. Service encore à tester.

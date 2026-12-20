@@ -35,3 +35,15 @@ def test_full_sets_of_addresses_and_collision_masks():
 def test_unexpected_or_missing_diagnostic(warnings):
     with pytest.raises(ValueError, match="diagnostics"):
         check_diagnostics("\n".join(warnings))
+
+
+def test_dropped_or_corrupted_simulation_sample_is_not_a_pass():
+    from scripts.h26_memory_reference import compare
+    with pytest.raises(ValueError, match="missing sample"):
+        compare([])
+    rows = [f"ROW {n} {phase} 00 00 00" for n, _ in enumerate(vectors()) for phase in (0, 1)]
+    with pytest.raises(ValueError, match="sample 2 phase 1 signal 2"):
+        compare(rows)
+    rows.reverse()
+    with pytest.raises(ValueError, match="sample order"):
+        compare(rows)

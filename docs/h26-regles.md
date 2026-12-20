@@ -278,3 +278,35 @@ initiales exclues car inconnues. Les 256 adresses et 256 masques ont
 masque non nul distinguent lecture ancienne et écriture immédiate.
 Le reset observé entre fronts remet l’adresse à zéro sans effacer la
 donnée connue. Il s’agit d’une simulation de composant.
+
+### C · Compilateur et lien au front
+
+Après 9ddfdc9, [Indexed](../rtlprep/indexed_priority.py) admet deux axes
+empaquetés descendants à origine zéro, sous contrôle de la largeur,
+des coordonnées et de la couverture de chaque cellule. Le dernier axe
+varie le plus vite. Le parcours des boucles conserve l’origine physique
+des affectations. Seules les adresses binaires non signées couvrant
+exactement un tableau fixe descendant sont admises pour la nouvelle
+lecture mémoire. Le chemin historique reste exécutable séparément.
+
+[Le relevé des registres](../rtlprep/register_links.py) compare les
+symboles liés des deux processus, les deux événements, les affectations
+non bloquantes, leurs chemins et les domaines nominaux des boucles.
+Un lien est un témoin structurel. Dans les 36 instances, la liste des
+producteurs et lecteurs syntaxiques conserve la ligne 119. La règle
+l’identifie séparément comme inactive pour Latency égal à un, car le
+domaine de la boucle est vide. En dehors de cette boucle, la ligne 117
+lit le registre courant, la ligne 121 calcule l’entrée du registre et
+la ligne 140 échantillonne cette entrée. Le contrôle par instance impose
+aussi les dimensions et types effectifs des douze signaux, les dix
+paramètres et les quatre sites d’écriture du bloc séquentiel. Aucune
+hypothèse d’unicité globale des sources ne découle du seul lien.
+
+Premiers essais. Un contrôle de symbole avec une expression sans base
+nommée a échoué dans pyslang. Cette expression ne peut plus fournir le
+lien. Le test négatif d’indice constant hors limites est déjà rejeté par
+le frontal strict. Il vérifie ce rejet et un test séparé dépasse la borne
+via un itérateur. Les tests incluent des matrices à une, deux et quatre
+étapes, les noms masqués, les écritures concurrentes dans le même bloc,
+les domaines incomplets, les pertes de lignes de simulation et la
+dérive de la référence B. 141 tests ciblés réussis.
