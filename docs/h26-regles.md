@@ -214,3 +214,45 @@ réfutation du solveur qui peuvent varier avec la chaîne d’outils.
 
 - `f33cf606c0ae218df61206dcfe7cb066dc813d4ed2e85332b36ec94e4482baad`
 - `97f1bbe8e100cb82bffa025e123d3dc5846a72c3c75d2a861434a7e76c2fd4da`
+
+## C · Contrat des 66 indices et du lien temporel
+
+Après 653a22e. Mesurer la prochaine limite sur chacune des 66 clés
+sans effacer le constat initial. Reprendre les 71 compilations de B
+à l’identique. Un indice reconnu n’autorise pas à admettre le reste
+d’un processus. Conserver les temporaires partiels, motifs d’affectation
+et autres limites constatés lors de l’exploration.
+
+Les 36 instances SRAM ont la même interface observée par le frontal.
+Une voie, une étape, 256 mots de 64 bits, huit octets de huit bits,
+adresse sur huit bits, initialisation de simulation désactivée.
+Contrôler la totalité de ces hypothèses par instance. Généraliser la
+lecture de tableaux et les écritures à indices imbriqués sous contrôle
+de domaine. Pour la boucle interne vide, conserver le site syntaxique
+avec la justification de l’absence d’itération.
+
+### Attentes temporelles avant implémentation
+
+Lier la sortie combinatoire à l’écriture non bloquante du registre
+effectivement élaborée dans la même instance. Vérifier noms liés,
+positions, front, polarité et conditions plutôt que la seule similitude
+des textes. Sur le sous-ensemble déclaré du véritable tc_sram, attendre
+les relations suivantes à partir d’un état binaire libre.
+
+- La sortie courante est la donnée enregistrée. Hors reset, au front
+  montant, une lecture échantillonne l’ancien mot à l’adresse demandée
+  et mémorise cette adresse. Sinon le mot est pris à la dernière adresse
+  lue. Une écriture n’avance pas cette adresse.
+- Une écriture ne modifie que les octets activés du mot adressé. En
+  collision avec la dernière adresse lue, la donnée échantillonnée
+  au même front est celle d’avant l’écriture. Une lecture ultérieure
+  peut voir le mot mis à jour.
+- Le reset actif bas réinitialise l’adresse mémorisée. Dans la branche
+  sans initialisation, il ne force pas à zéro le registre de sortie
+  ni le contenu mémoire. Ne pas supposer la valeur initiale connue.
+
+Viser une comparaison formelle binaire de la lecture et des projections
+d’état avec les extraits épinglés, plus une simulation sur le module
+original incluant collisions, masques, maintien et reset. Tester des
+mutations distinguant valeur antérieure, choix d’adresse et délai.
+Ne pas extrapoler à d’autres latences, aux accès multiports ou au CPU.

@@ -56,6 +56,10 @@ nécessaires pour la reconstruction intégrale des octets dans ce protocole.
 
 [Mesures et protocole](h26-regles.md). Code 2ff8ffd. 71 clés sur 71 vérifiées, 16 projections SAT distinctes, 16 mutants réfutés et rejoués, 4 134 vecteurs supplémentaires. 74 compilations sur 348 dans le transfert. Les dix diagnostics de la voie inactive restent enregistrés. Voir la CI et le certificat de #575.
 
+## H26 · Contrat des lectures et des fronts
+
+[Mesures et protocole](h26-regles.md). Base #575 653a22e. Réconcilier les 66 premiers refus d’indice. Pour les 36 SRAM, distinguer ancien mot, masque, adresse retenue, donnée visible et reset. Conserver chaque site hors itération.
+
 ## H25 · Contrat de livraison MCP
 
 [Mesures et protocole](h25-livraison.md). Base #570 certifiée f45d28c. Comparer les messages après sélection explicite, à la première page et après pagination complète, aux témoins H21 et H24. O9 reste conditionnel.
