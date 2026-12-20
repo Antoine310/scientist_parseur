@@ -34,7 +34,9 @@
 - [x] [H27c](h27-factorisation.md). Résoudre les 174 dépassements du CSR sans perdre de token lexical. Deux des quatorze gros blocs passent aussi sous 4 096 tokens.
 - [x] [H28 · Préparation publique](h28-preparation.md). Onze questions locales, six en chaîne et deux contrôles d’incertitude parmi ces six. Accord des huit observations sur les modules originaux. Les deux chaînes restent moins coûteuses en RTL ciblé qu’en Q.
 - [x] [H28a](h28a-terra.md). Fixer le modèle, le budget et le plafond individuel. Tester le collecteur avec les répétitions intentionnelles et la liaison requête–réponse avant toute génération.
-- [ ] H28a expérimental. Auditer les réponses réelles, les explications, les tokens de sortie, les erreurs, le cache et le coût complet. Maintenir les limites du ciblage et la réserve indépendante séparée.
+- [x] [H28a expérimental](h28a-terra.md). 136 appels Terra, 0,624015 USD. Les deux témoins atteignent 34/34 sur les valeurs et lignes. Mesures par passage, explications relues et reçus privés vérifiés. Coûts de localisation et de calcul local non intégrés au tarif API.
+- [ ] Qualifier la portée des extraits et la disponibilité des autres pilotes. Une sortie peut être pilotée dans un autre processus même si elle est sans effet sur la cible. Mesurer les omissions sans induire de conclusion d’absence.
+- [ ] Construire des cas intermodules plus discriminants, avec dimensions des stimuli explicites et coûts de localisation. Conserver les résultats négatifs H28a, maintenir la réserve du lot 7 séparée et différer O9. Aucune autre inférence autorisée.
 - [ ] Douze blocs exigent encore une fenêtre plus grande après réassemblage. Le coût des réponses, la découverte de la clé et la lecture effective des formats par les modèles restent à mesurer.
 - [x] Mesurer la factorisation des conditions et citations. Surcoût local de R contre B dans les deux panels H20. Aucun résultat de modèle.
 

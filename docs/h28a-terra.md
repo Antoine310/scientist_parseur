@@ -143,3 +143,153 @@ questions incomplètes, une explication qui impose une valeur à l’entrée
 manquante est invalide. Examiner les références supplémentaires contre
 les lignes livrées. Rendre ces décisions auditables. Aucune inférence
 d’un comportement architectural complet ou d’un effet causal général.
+
+## Résultats réels du 20 décembre 2026
+
+**136 réponses, 387 460 tokens en entrée, 47 311 en sortie dont 30 126 de
+raisonnement, soit 434 771 au total et 0,624015 USD** au tarif standard.
+Coût des entrées 0,387460 USD et coût des sorties 0,236555 USD. Cache
+retourné nul. Premier passage 0,308020 USD, second 0,315995 USD. Aucun
+refus de service, dépassement de longueur ou envoi incertain. Aucun
+autre appel justifié par les 1,375985 USD non utilisés sur l’autorisation.
+La médiane des durées client est 5,812 s. Elle inclut une pause programmée
+de 650 ms par requête et le transport. Le calcul des vues H27, leur
+sélection et le précomptage hors génération sont distincts.
+
+Les 136 avis ont été figés avec les textes dans `01927fc` avant la
+publication de l’ordre des réponses. Relecture sans affichage des bras
+ni des prix, par groupes au fil des arrivées. L’ordre prévu était public,
+une vue ou un passage pouvait donc être reconnaissable. Un seul opérateur.
+Les requêtes et reçus privés ont été rapprochés par deux chemins de
+lecture, dont [une seconde vérification](../scripts/h28a_receipts.py)
+des paramètres, du corps, des métadonnées et des totaux. Les deux
+lectures partagent le décodeur des réponses. Un autre calcul sans
+import du moteur retrouve les valeurs attendues en redécoupant les
+stimuli, les lignes, les coûts et les 16 groupes. Pour le score conjoint
+il réutilise les avis de l’opérateur.
+
+### Comparaisons par famille
+
+V désigne toutes les valeurs requises, seconde complétion comprise.
+L mesure les citations et VL leur accord avec les valeurs. J ajoute la
+justification suffisante. La colonne 2× compte les questions avec J
+aux deux passages. Toutes les mesures de tokens portent sur les usages
+retournés. Les coûts sont en USD et les médianes en secondes.
+
+| Groupe | Vue | N | V | L | VL | J | 2× | Entrée | Sortie | Dont raisonnement | Total | USD | Médiane |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Circuits | A | 16 | 16 | 16 | 16 | 15 | 7 | 4 654 | 4 408 | 3 172 | 9 062 | 0,026694 | 4,984 |
+| Circuits | B | 16 | 16 | 16 | 16 | 9 | 3 | 4 190 | 5 119 | 3 882 | 9 309 | 0,029785 | 5,717 |
+| Circuits | R | 16 | 14 | 14 | 14 | 13 | 5 | 4 412 | 4 491 | 3 282 | 8 903 | 0,026867 | 4,972 |
+| Circuits | F | 16 | 14 | 14 | 14 | 14 | 6 | 4 374 | 4 718 | 3 527 | 9 092 | 0,027964 | 5,072 |
+| CVA6 local | A | 6 | 6 | 6 | 6 | 5 | 2 | 81 368 | 1 020 | 247 | 82 388 | 0,086468 | 4,477 |
+| CVA6 local | B | 6 | 6 | 6 | 6 | 5 | 2 | 1 652 | 1 116 | 426 | 2 768 | 0,007232 | 3,990 |
+| CVA6 local | R | 6 | 6 | 6 | 6 | 6 | 3 | 1 780 | 1 742 | 1 045 | 3 522 | 0,010490 | 6,065 |
+| CVA6 local | F | 6 | 6 | 6 | 6 | 6 | 3 | 1 570 | 1 512 | 852 | 3 082 | 0,009130 | 5,831 |
+| LSU et OBI | A | 6 | 6 | 6 | 6 | 6 | 3 | 63 922 | 1 844 | 815 | 65 766 | 0,073142 | 6,559 |
+| LSU et OBI | B | 6 | 6 | 6 | 6 | 5 | 2 | 25 480 | 2 361 | 1 275 | 27 841 | 0,037285 | 7,265 |
+| LSU et OBI | P | 6 | 6 | 6 | 6 | 6 | 3 | 30 814 | 1 801 | 760 | 32 615 | 0,039819 | 5,899 |
+| LSU et OBI | Q | 6 | 6 | 6 | 6 | 6 | 3 | 29 752 | 1 655 | 707 | 31 407 | 0,038027 | 5,171 |
+| SRAM CVA6 | A | 6 | 6 | 6 | 6 | 6 | 3 | 42 256 | 3 640 | 2 313 | 45 896 | 0,060456 | 8,592 |
+| SRAM CVA6 | B | 6 | 6 | 6 | 6 | 5 | 2 | 25 840 | 3 496 | 2 182 | 29 336 | 0,043320 | 8,544 |
+| SRAM CVA6 | P | 6 | 6 | 6 | 6 | 6 | 3 | 33 232 | 4 110 | 2 760 | 37 342 | 0,053782 | 8,549 |
+| SRAM CVA6 | Q | 6 | 5 | 6 | 5 | 5 | 2 | 32 164 | 4 278 | 2 881 | 36 442 | 0,053554 | 10,058 |
+
+A livre les fichiers numérotés et B les extraits choisis à l’avance.
+Les cas locaux comparent R, équations avec provenance, et F, gardes de
+valeur et de ligne mutualisées. Les chaînes comparent P, écritures et
+contrôles partagés, et Q, leur forme lexicalement compactée. Les fils et
+les parties séquentielles sont conservés dans les extraits des chaînes.
+Les contrastes R/F et P/Q isolent mieux la forme de représentation.
+Les écarts face à A incluent une sélection de contexte.
+
+### Ce que montrent les paires
+
+- **A et B atteignent chacun 34/34 pour VL.** Aucune solution nouvelle
+  apportée par RTLPrep sur cette mesure. Plafond sur les témoins.
+  L’ensemble des réponses contient 131 accords VL, 132 listes de
+  citations conformes et 118 succès conjoints. Deux questions à bit
+  inconnu, 15/16 accords VL et 14/16 conjoints. Les 24 réponses SRAM
+  contiennent des citations supplémentaires recevables. Les lignes S56,
+  S59, S61, T52 et M150 documentent l’initialisation et la propagation
+  du masque, le retour et la sélection des octets.
+- **Circuits.** Au premier passage R et F donnent une seule valeur sur
+  `state0` et `wild0` en interprétant les quatre stimuli comme quatre
+  champs simultanés tronqués. Les quatre réponses deviennent correctes
+  au deuxième passage. Les deux replis R et F de `wild0` et de `wild1`
+  sont identiques par question. Sur `wild1` au premier passage R et F
+  ont pourtant des justifications différentes. Ces variations limitent
+  toute attribution au format. Face à B, F obtient six gains et une
+  perte pour J, mais deux pertes et aucun gain pour VL.
+- **Portée du fragment.** Sept réponses B et une R sur les petits
+  circuits déclarent ou laissent entendre que `monitor` n’est pas
+  piloté. Le second processus de la source complète le pilote sans
+  effet sur `y`. La lecture stricte de ces assertions sans borne
+  explicite inclut un cas ambigu sur `mux0`. La gravité dépend du
+  périmètre accordé à la réponse. Publier VL séparément de J évite
+  d’assimiler ces écarts à une erreur de calcul de `y`. Les cinq
+  explications classées partielles sont aussi conservées. Pour J,
+  chaque explication partielle ou erronée suffit à exclure une réponse.
+- **CVA6 local.** F économise 82 entrées face à B mais consomme 396
+  sorties de plus, dont 426 tokens de raisonnement supplémentaires.
+  La facture estimée augmente de 26,24 %. Les six VL sont corrects
+  dans chaque vue. Un gain de J face à B provient d’une explication
+  du multiplicateur qui ne décrit pas explicitement MULH.
+- **LSU et OBI.** Q demande 4 272 entrées de plus que B mais économise
+  706 sorties, soit 29,90 % des sorties. Surcoût résiduel de
+  0,000742 USD (+1,99 %). Les six VL sont corrects dans chaque vue.
+  Le gain de J sur B provient d’une justification incomplète du masque.
+  Q revient moins cher sur trois des six paires, avec inversion de la
+  direction du gain entre passages pour chacune des trois questions.
+- **SRAM.** Q cite les bonnes lignes mais place `99` à l’octet huit
+  au lieu de `88` pour `sram2` au premier passage, y compris dans
+  l’alternative. Le deuxième passage réussit. Les réponses Q coûtent
+  23,62 % de plus que B. Pour J, une perte et un gain face à B.
+  Ce gain tient à une ambiguïté entre bits de masque et octets de
+  données, classée partielle dans B.
+- **Recherche exploratoire de cas favorables.** Sur `mux1`, tous les
+  J de B, R et F sont corrects aux deux passages et R et F coûtent
+  moins à chaque passage. Total B 0,003486 USD, R 0,002915 USD et F
+  0,003167 USD. Le même critère pour `wild1` avec F porte sur un
+  repli textuel. Aucun avantage de coût constant aux deux passages
+  avec ce critère sur les deux chaînes par rapport à B. À l’inverse,
+  Q réduit le coût face à A de 48,01 % sur le LSU et 11,42 % sur la
+  SRAM. L’économie face au fichier entier ne suffit pas à démontrer
+  un avantage propre à la structure.
+
+### Reproduire sans nouvel envoi
+
+Lancer `python -m scripts.h28a_results` hors ligne pour reconstruire
+les totaux, les paires gagnantes et perdantes, les deux passages et
+les sous-groupes. [Usage](../benchmarks/h28a/usage.json) associe
+les essais aux [réponses](../benchmarks/h28a/answers.json) et aux
+[avis](../benchmarks/h28a/review.json) par empreinte. Pour une
+nouvelle lecture masquée, utiliser les réponses seules, sans ordre
+ni coût. Conserver les notes d’origine. Les vérifications privées
+supplémentaires nécessitent le journal original et les messages
+régénérés par H28. Aucun besoin de renvoyer les questions.
+
+| Fichier | SHA-256 |
+|---|---|
+| answers.json | `7cfabf85ccb9405d662eb9f498c394f5cf7e04af65a5806f8ffa81eb12e9a3be` |
+| usage.json | `3bd7bda6024c472cf7a4f231b5f8c25b16b3d84a9193ca1b1c98eb310f3cd59d` |
+| review.json | `2cbc44ed0b87faa8681f1fe194f84863611f67b720ab52c34d7199b510587595` |
+
+Les questions, les deux passages et les occurrences des mêmes circuits
+sont liés. Aucun test de supériorité sur ces observations. La provenance
+d’un fragment et les limites des signaux hors sélection, le coût de
+localisation et les tâches intermodules discriminantes restent à étudier.
+Pour les futurs essais, rendre explicites les dimensions des stimuli et
+la portée des omissions sans modifier la campagne présente. Réserve
+maintenue fermée. Aucune règle O9 dérivée de ces réponses.
+
+### Statut des vérifications
+
+461 tests H20, H25 à H28, RQ3 et lot 7 réussis puis 5 405 tests sur la
+suite locale avec les deux corpus épinglés. Tous les coûts, statuts et
+liaisons aux réponses ont été recomptés sans génération. Le certificat
+de [#581](https://github.com/Antoine310/scientist_parseur/pull/581#issuecomment-7885416896)
+documente la qualification opérationnelle préalable et le rejeu CI du
+collecteur hors ligne. Les appels réels ont débuté après les tests
+locaux de #581 pendant sa CI. Consulter [#582](https://github.com/Antoine310/scientist_parseur/pull/582)
+pour le contrôle CI des résultats et les empreintes des archives.

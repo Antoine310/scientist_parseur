@@ -1,5 +1,28 @@
 # RTLPrep — Point de reprise
 
+## Reprise après H28a · 136 générations consommées
+
+[Protocole, réponses et résultats](h28a-terra.md). Ne jamais relancer la
+campagne ni utiliser son plafond restant. La réserve est fermée. Depuis
+#580 certifiée, [#581](https://github.com/Antoine310/scientist_parseur/pull/581#issuecomment-7885416896)
+9576ae9, CI 50614689763 à 50/50 et 38 archives contrôlées. Puis
+[#582](https://github.com/Antoine310/scientist_parseur/pull/582)
+sur `rtlprep/h28a-terra`, grille 9bc571d, relecture figée 01927fc.
+Le commentaire de certification de #582 donnera SHA final, arbre, CI et
+liens d’archives après validation. PR empilées sans fusion.
+
+Terra Medium. 387 460 entrées et 47 311 sorties. 0,624015 USD sur les
+reçus, aucune troncature ou relance. Valeurs et lignes conformes sur
+131/136, accord avec justification suffisante sur 118/136. Les deux
+témoins sont au plafond pour les champs attendus. Les explications ont
+été relues sans affichage des formats, par un seul opérateur. Les
+résultats sont exploratoires. 461 tests ciblés et 5 405 réussites locales.
+Recompter avec `python -m scripts.h28a_results`. Ne pas déduire une
+absence d’écriture d’un extrait sans pilote. Poursuivre la qualification
+des frontières de contexte, des écritures hors fragment et des coûts
+de localisation. Les 298 refus locaux H26, les douze blocs longs de H27,
+les axes A–K, les contrôles d’indépendance et le réexamen O9 restent ouverts.
+
 ## H28a · Contrat antérieur aux générations
 
 [Protocole Terra](h28a-terra.md). Depuis #580 certifiée bdb2d47, autorisation limitée à la grille publique Terra Medium, 136 générations et 2 USD maximum. Réservation selon les comptes individuels du fournisseur. Collecteur à qualifier, aucune génération à ce stade.

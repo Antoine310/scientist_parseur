@@ -26,6 +26,8 @@ historiques. Les intensités proposées concernent le travail Codex.
 | [H27](h27-factorisation.md) | Factoriser conditions et citations à contenu constant. Mesurer réversibilité, temps, construction, accès, tokens et contre-performances face au RTL ciblé. | Élevé |
 | [H28](h28-preparation.md) | Reprendre les benchmarks LLM avec mêmes prémisses, contrôles brut et ciblé, réserve indépendante et budget autorisé. Conserver les gains nuls ou négatifs. Réexaminer O9 selon les résultats. | Élevé |
 
+**[H28a · Résultats sur Terra](h28a-terra.md).** 136 réponses, 0,624015 USD. Sur ces questions connues, fichiers entiers et extraits ciblés donnent chacun 34/34 pour les valeurs et citations. Q économise des sorties sur le LSU et reste plus cher face au ciblage. Conserver les désaccords d’explication, les deux replis textuels et les cinq écarts aux valeurs attendues. Étudier la portée des fragments et des pilotes externes et des tâches intermodules discriminantes avant tout choix O9. Le coût d’accès et l’évaluation indépendante restent ouverts.
+
 **Seuil de publication.** Déclarer avant mesure les configurations,
 champs attendus, exclusions et modes d'accès. Exiger une vérification
 par clé et champ dans les deux sens. Aucun inconnu, refus, champ
