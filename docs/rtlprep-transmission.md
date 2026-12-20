@@ -16,6 +16,10 @@
 
 [Protocole Terra](h28a-terra.md). 32 réponses relues sur 136. Registre privé conservé. Réponses et avis provisoires sauvegardés par empreinte, sans ordre des bras. Mesures par format et contrôle final en attente.
 
+## H28a · Premier passage
+
+[Protocole Terra](h28a-terra.md). 68 réponses et justifications sauvegardées par empreinte. Des interprétations concurrentes des quatre stimuli et des affirmations annexes sur monitor ont été relevées. Aucun changement de consigne. Reprise des mêmes questions en ordre de bras inversé. Aucune conclusion comparative avant les 136 avis.
+
 ## Reprise après préparation de H28
 
 [Protocole, mesures et reproduction](h28-preparation.md). Les brouillons
