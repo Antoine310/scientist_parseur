@@ -75,3 +75,64 @@ Les 30 refus H26 de cet échantillon sont conservés. Comparer les cibles,
 opérateurs, expressions, coordonnées, ancêtres, clauses et étiquettes.
 Le frontal est partagé, les parcours sont distincts. Empreinte de la
 référence `b6c10c68498cc614b06b2481f05aa0cc13fa8991bdffd8ba9ec6da5edf719057`.
+
+## Mesure de livraison
+
+Le [constructeur](../rtlprep/file_context.py) ignore la question et les
+solutions. Le lexer localise les blocs physiques `always_comb begin … end`.
+La descente H23 traite chaque bloc dans une enveloppe syntaxique isolée.
+Le [lecteur](../scripts/h29_reader.py) reconstitue les fichiers depuis le
+message sans accès au dépôt. L’index regroupe les écritures par bloc et
+cible. Un renvoi indique l’opérateur et sa position puis les contrôles
+englobants dans leur ordre lexical. Par exemple dans multiplier.sv,
+
+```text
+@95 sign_b | =97.12 =102.14/100.5T =109.14/100.5F/104.14F
+```
+
+Le bloc commence ligne 95. L’écriture de la ligne 97 est inconditionnelle
+dans ce bloc. Celle de la ligne 102 se situe dans la branche positive
+de la ligne 100 et celle de la ligne 109 dans les deux branches négatives
+imbriquées. Le contenu exact des expressions reste dans les lignes
+remises. Le code comporte aussi les processus séquentiels, les ports et
+les raccordements. L’index ne calcule pas leurs relations temporelles.
+C’est une projection des chemins physiques à partir du même moteur que
+H27, sans injection de données d’autres fichiers ni d’états calculés.
+
+Les 4 220 lignes et 168 353 octets des 16 sources sont restitués à
+l’identique. Les 179 écritures et chemins concordent avec la référence
+71bfd22. Les cas wild0 et wild1 ont fait échouer la première comparaison
+stricte des jetons. Pour `2'b1?`, le lexer sépare le caractère `?`
+du chiffre alors que le parseur les joint. Maintenir les deux divergences
+de frontière à l’octet 165, avec contrôle des intervalles d’octets H21.
+Toute divergence supplémentaire bloque la campagne. L’index de ce
+sous-ensemble ignore la faisabilité et les variantes de configuration.
+Aucune validation d’un lecteur général de SystemVerilog.
+
+### Tokens locaux sur deux passages
+
+| Famille | A | N, hors génération | I | I face à A |
+|---|---:|---:|---:|---:|
+| Petits circuits | 4 926 | 4 898 | 6 618 | +34,35 % |
+| CVA6 local | 81 476 | 75 666 | 77 820 | −4,49 % |
+| LSU et OBI | 64 330 | 55 342 | 63 100 | −1,91 % |
+| SRAM CVA6 | 42 366 | 37 332 | 38 892 | −8,20 % |
+| Ensemble | 193 098 | 173 238 | 186 430 | −3,45 % |
+
+Mesures cl100k_base sur les textes intégraux. I est plus court que A
+pour 8 questions sur 17. Le coût d’entrée diminue de 19 860 tokens
+avec le changement de numérotation puis augmente de 13 192 tokens
+avec l’index. Sur le multiplicateur, A, N et I demandent respectivement
+2 256, 2 098 et 2 344 tokens par passage. Les 2 216 entrées A reçues
+du fournisseur sur ce cas H28a illustrent la différence des compteurs.
+Aucune inférence de gain de raisonnement ou d’économie sur la facture.
+
+[Plan figé](../benchmarks/h29/plan.json), empreinte
+`d7a799fd66037e9f19d699bc78cff75f14a78939e294886ca61a8ee2dd820d5f`.
+13 contextes par format, 51 messages uniques en incluant N, 68 positions
+A/I. Au tarif H28a de 1 et 5 USD par million de tokens, 379 528 entrées
+locales et deux fois les 10 912 sorties A historiques donnent 0,488648 USD
+pour Terra Medium. Avec toutes les sorties à 2 048 tokens, 1,075848 USD
+sur les mêmes entrées estimées. Hors taxes, change, construction et
+vérification locale. Le plafond éventuel doit être vérifié sur les entrées
+du fournisseur avant la première génération.

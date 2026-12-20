@@ -1,5 +1,9 @@
 # RTLPrep — Point de reprise
 
+## H29 · Fichiers et devis
+
+[Comparaison à fichiers entiers](h29-fichiers.md). Référence 71bfd22. 16 fichiers restitués, 42 blocs et 179 écritures rapprochés. Deux divergences de découpage casez maintenues. 534 tests ciblés réussis. Plan d7a799fd pour 68 positions, 0,488648 USD en projection. Aucune inférence. Contrôler les simulations des textes restitués, les coûts et la CI.
+
 ## H29 · Référence
 
 [Comparaison à fichiers entiers](h29-fichiers.md). Contrat 83a6813. 17 témoins A reproduits. La remontée inclut désormais les deux affectations composées détectées par H27. Référence physique de 42 blocs et 179 écritures, 9 tests locaux réussis. Construction des messages I puis vérification autonome à faire.
