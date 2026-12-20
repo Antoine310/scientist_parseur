@@ -70,6 +70,10 @@ nécessaires pour la reconstruction intégrale des octets dans ce protocole.
 
 [Mesures et protocole](h27-factorisation.md). Lecteur e787881. 16 896 restitutions exactes. Le partage réduit le coût des blocs face à D mais reste plus cher que B dans 421 cas sur 428. Traiter les 174 dépassements isolés du CSR, sans cacher les autres alternatives.
 
+## H27 · Contrat de lecture des listes
+
+[Mesures et protocole](h27-factorisation.md). Base #578 6f7d7e1. Conserver les 90 et 77 alternatives des grandes listes CSR. Protocole Q à frontières réversibles et accès borné sans suppression.
+
 ## H26 · Contrat des règles locales
 
 [Mesures et protocole](h26-regles.md). Départ #573 certifiée 720f0fe. Reprendre les 137 premiers refus H20 en distinguant le site, le nouveau candidat, la qualification binaire et le lien au front. Conserver les références H20 et les 405 refus historiques H21.

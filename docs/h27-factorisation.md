@@ -238,3 +238,26 @@ CV32E40P puis CVA6.
 
 - `10e554b63ae1ce98dcafbf5c5dc67835fdca4fb9cfad29270ddff6cdfee5357c`
 - `d021787c93d27a0ad79b41a0199724afffad6248943c14baca30e8514b44f011`
+
+## C · Besoin révélé par les listes case
+
+Base #578 6f7d7e1. Les 174 dépassements isolés sont concentrés dans
+deux blocs CSR contenant respectivement 90 et 77 alternatives pour
+les gardes observées. Conserver intégralement ces choix, même lorsque
+le rôle du chemin est déjà connu. Les 428 et 8 020 demandes de B sont
+gelées par empreinte. Aucun entraînement sur la réserve.
+
+Essayer une seule notation Q, appliquée sans choix adaptatif. Dans les
+colonnes de tokens de P, joindre les mots par un espace lorsqu’il n’y a
+aucune ambiguïté. Sinon conserver le tableau original. Garder les
+positions et les rôles explicites. Exiger une expansion exacte Q vers
+P puis D sur chaque clé, avec validation distincte des deux empreintes.
+Compter la légende de lecture et les contre-performances, y compris
+devant B pour les blocs. Ne pas remplacer un token vide ou inconnu.
+
+Prévoir un accès borné pour les contextes trop longs. Pour une demande
+qui dépasse encore 4 096 tokens, vérifier aussi un transport paginé
+sans perte. Compter les messages, les tokens des enveloppes et le coût
+total. Refuser toute conclusion sur une page incomplète. Aucun tronquage,
+aucun classement selon le contenu d’une réponse attendue. Le coût des
+messages ne constitue pas un résultat de modèle.
