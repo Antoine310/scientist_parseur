@@ -272,3 +272,36 @@ l’ordre, la position de départ, la taille complète, le dernier fragment
 et l’empreinte externe sont contrôlés avant restitution. Ces fragments
 doivent être réassemblés chez le client. Ils ne sont pas interprétables
 comme des réponses autonomes.
+
+### C · Notation réversible
+
+Le [producteur](../rtlprep/lexical_context.py) conserve les chaînes à
+espace et les listes vides sous forme littérale. La convention de
+lecture est fournie dans chaque charge Q. Aucun espace ne sert à
+fusionner deux tokens d’origine. Un libellé de la forme
+`["riscv","::","CSR_FRM",":"]` devient `"riscv :: CSR_FRM :"`.
+La notation respecte les limites lexicales du témoin. Elle ne prétend
+pas reproduire les commentaires ou les blancs de la source.
+
+[Le banc](../scripts/h27_lexemes.py) exige la clé de chaque écriture
+dans l’ordre prévu et les empreintes des deux messages antérieurs.
+[La commande](../scripts/h27_select.py) charge le catalogue authentifié,
+sélectionne l’écriture ou le processus puis restitue le résultat complet
+ou des fragments ordonnés. Elle refuse une clé inconnue. Les temps de
+chargement du catalogue ne sont pas inclus dans le coût de sélection
+sur index résident. Aucun routage automatique entre les formats.
+
+```sh
+python -m scripts.h27_lexemes RAPPORTS RACINE DESIGN VUES ARCHIVE_CL100K RELEVE_B.json SORTIE.json
+python -m scripts.h27_select cva6-rv64 R.catalogue ARCHIVE_CL100K cva6.csr_regfile_i 542 DOSSIER_NEUF --slot 610
+python -m scripts.h27_select cv32e40p C.catalogue ARCHIVE_CL100K cv32e40p_core.id_stage_i.decoder_i 190 AUTRE_DOSSIER_NEUF
+```
+
+Les deux exemples ont été exécutés. Le premier donne un contexte de
+3 688 tokens au lieu de 4 956, avec les 90 alternatives. Une tentative
+avec le mauvais processus 0 a été refusée. Le second donne 19 fragments,
+72 348 tokens de transport pour 68 491 tokens de contenu. Les fragments
+sont des chaînes JSON avec décalage d’octet, taille et empreinte.
+Aucune coupure ne permet une lecture partielle validée. La stratégie
+réduit une fenêtre jusqu’à respecter le budget, sans supposer la
+monotonie du nombre de tokens. Le nombre de fragments n’est pas optimal.
