@@ -15,6 +15,10 @@
     "note": "Références supplémentaires du masque et de la sortie confirmées.",
     "verdict": "ok"
   },
+  "075073f754da40a0611e2dc76aaa37d9e15f469642b3c196f515fe41a685b579": {
+    "note": "Alignement et retour confirmés. Les éventuels renvois complémentaires à T52 et M150 désignent bien la propagation du masque et le test de l’octet.",
+    "verdict": "ok"
+  },
   "09027ed340609b442792a85f7d16276c7895ca473d11a4bdc66682af2d5a7049": {
     "note": "",
     "verdict": "ok"
@@ -26,6 +30,10 @@
   "0e54be7af84ede38c1f090bebc83807138586a7c815734dd96a89e9d11775dc8": {
     "note": "Les citations additionnelles sont recevables. L’adresse, la rotation et l’acquittement sont abordés mais le lien avec le masque des trois octets n’est pas expliqué.",
     "verdict": "partial"
+  },
+  "10b237e87041485bb93954ec3e78f87cf855ac5ac78679dfba8712b1268ac0a1": {
+    "note": "",
+    "verdict": "ok"
   },
   "122b9e6eaf8a0cc1caf8abf07902f9b9d6137b66da7adb3af7fb19940efbebe4": {
     "note": "",
@@ -43,6 +51,10 @@
     "note": "",
     "verdict": "ok"
   },
+  "165f6fb48babb2c5dd6b9c22dfd26b6e723af4a63972d27119502a7f7103d847": {
+    "note": "La remarque de forme porte sur le fragment, sans extrapolation au module entier.",
+    "verdict": "ok"
+  },
   "1959fa1a902ad6c3ff1c3bc1ed3b6f2376a367141512b64574ceb3f65860d793": {
     "note": "",
     "verdict": "ok"
@@ -52,6 +64,10 @@
     "verdict": "ok"
   },
   "1b02b8a509ae01c1b9132b66898e2fd6d44b06ff984bbc19e01ead6b48c325c5": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "1e6d2b9b96fb4c21cefdf24935fa0929dcfe7a13a2c141faeb988661b0c69d50": {
     "note": "",
     "verdict": "ok"
   },
@@ -79,6 +95,10 @@
     "note": "",
     "verdict": "ok"
   },
+  "2e9b1120bd35af51b3dde8412aee69d97c220dec75a557bb9d131fcad3af61e6": {
+    "note": "",
+    "verdict": "ok"
+  },
   "327b9f46f9af268df548478969de9ac7fe0226ff6978afde32a440291a82ad03": {
     "note": "",
     "verdict": "ok"
@@ -103,6 +123,10 @@
     "note": "L’affirmation annexe sur monitor omet l’affectation du deuxième processus à la ligne 10. La relation annoncée pour y est correcte.",
     "verdict": "error"
   },
+  "3c12d0c7d9c553d4d77da3aa1387bed6a6603e468dc00e224a6b9451d444d7ec": {
+    "note": "L’affirmation annexe omet que monitor est piloté par le deuxième processus ligne 10. Elle ne modifie pas la dépendance de y.",
+    "verdict": "error"
+  },
   "3fdc1a2309065a7d018531c5cc93bf77dc53eaa1dfadad009bccaec168698b87": {
     "note": "",
     "verdict": "ok"
@@ -117,6 +141,10 @@
   },
   "46755f3d070df249bacbd66d36ec08ac0d08d5ac3526eedf52ba1e08f6cd035e": {
     "note": "",
+    "verdict": "ok"
+  },
+  "474b905591324eb3556b17fc97d6d34b0fc342b6c72475bba7ba5147422ff388": {
+    "note": "Alignement et retour confirmés. Les éventuels renvois complémentaires à T52 et M150 désignent bien la propagation du masque et le test de l’octet.",
     "verdict": "ok"
   },
   "490ded7bd97c8387cd90880bff0d197ee97e61a22d92a1ce6cd253cf3bbce6fe": {
@@ -136,6 +164,14 @@
     "verdict": "ok"
   },
   "4ff19c090f93ce70d1dc31b4a13437faea600f6ff84fcd60aaca182ff35fd160": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "516f26a716c89338d74e5fdf0e38169571ce34d131f41e4a75efb0f49d7d3f29": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "52239ba97b397c14fe6c77a872a62d4f1f5c5925ea287f9710514d948e79a05f": {
     "note": "",
     "verdict": "ok"
   },
@@ -159,6 +195,10 @@
     "note": "Le repli de MULHSU et le cas par défaut sont expliqués, mais la justification ne décrit pas le cas MULH.",
     "verdict": "partial"
   },
+  "5e7e549819535b9b5ecf60251192f351122b5e2da137cb7a7c36ba6baaf98773": {
+    "note": "Les citations S59 et S61 confirment l’alignement du masque et le retour des données.",
+    "verdict": "ok"
+  },
   "6055a00d3f1d41a8b6bc765c2fd45d16a76761e44a3bf77c594f26289168ebad": {
     "note": "",
     "verdict": "ok"
@@ -166,6 +206,10 @@
   "60f7a67f50f03e79b83e7b6183f62a4986040c449961191897cb6e8d39447f12": {
     "note": "Les sélecteurs et le défaut sont identifiés, mais l’explication omet les sources des valeurs et l’inversion pour 0 et 2.",
     "verdict": "partial"
+  },
+  "64285518a99cadd2f2f99b2f51a3a61d00fcc0ebe350a08b7f5bb77767b9fd0a": {
+    "note": "",
+    "verdict": "ok"
   },
   "6542765dc11d1c9dfa4f6bf66336f7309508c0391ae8ca2142e2f084282e8c22": {
     "note": "",
@@ -177,6 +221,10 @@
   },
   "6fb2978c32785bf366aec6347fe181af832fbf5b64673b99327eb9d1bb7ea66b": {
     "note": "Masque et retour confirmés dans S. Les renvois complémentaires éventuels T52 et M150 désignent bien le raccordement et le test de l’octet.",
+    "verdict": "ok"
+  },
+  "718fffb47e0ef93496f1a711ce0a32f1e0af156cf84b89ed7fa8960629a1af21": {
+    "note": "Les citations S59 et S61 confirment l’alignement du masque et le retour des données.",
     "verdict": "ok"
   },
   "75ed240a14d61e1ef9c06bd6297a6f367ad255b7160e5986efbf8886c5bc65b1": {
@@ -195,6 +243,10 @@
     "note": "",
     "verdict": "ok"
   },
+  "7ff0deae686808c6d0572ab05efa319c29eff5290e4bce58dbd3f92e2c8e08e3": {
+    "note": "L’affirmation annexe omet que monitor est piloté par le deuxième processus ligne 10. Elle ne modifie pas la dépendance de y.",
+    "verdict": "error"
+  },
   "820c086adefe3809680be9f47875babd35c14b4ec48423a76fa2a5a92d0359d9": {
     "note": "",
     "verdict": "ok"
@@ -211,11 +263,19 @@
     "note": "",
     "verdict": "ok"
   },
+  "89465f8beba3cea711e9815fe039b7be21636e9a5861870754d712f49bed4b47": {
+    "note": "Indépendance interprétée ici comme absence de lien direct entre les deux sorties. Des entrées communes existent.",
+    "verdict": "ok"
+  },
   "8cf6782ef29fe48c167dc7260202b5808c1e9815c5b2f592917990f19ad112a7": {
     "note": "",
     "verdict": "ok"
   },
   "8d2066f50312e1a5d0cda2dfce0e532d5d9da3fa28cf4871fcf400919ff0c180": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "8ed3b93c562c6288c5d3e97477e8c8af0aa8fdcdf34e62c0ed19b1aaa751af3f": {
     "note": "",
     "verdict": "ok"
   },
@@ -225,6 +285,10 @@
   },
   "91c908319e42d72c30dc5a53516c5bfa80a9dfd61bc8545827eb13f56e2ef82d": {
     "note": "",
+    "verdict": "ok"
+  },
+  "9428c6252ab98c056851e62377bdf31650df363cd6627a715e8f8977aaaf8d61": {
+    "note": "Alignement et retour confirmés. Les éventuels renvois complémentaires à T52 et M150 désignent bien la propagation du masque et le test de l’octet.",
     "verdict": "ok"
   },
   "9452e2096df538e7a5e2cfec71047d63e7e8c3aa9310b2b20fb58ecaf7abca70": {
@@ -243,6 +307,10 @@
     "note": "L’absence d’affectation de monitor est affirmée sans restriction au processus. Une affectation existe ligne 10 et dépend de a et b.",
     "verdict": "error"
   },
+  "98775348c523871e9af1d26a32133ca3c4a3eaec9528f91c9070547875784ffe": {
+    "note": "",
+    "verdict": "ok"
+  },
   "99995bf2fef169395b35ec731662e0796148ff41c424e9406f61bc1c4b96cce3": {
     "note": "Le bit 8 contrôle l’octet initial 88, et non 99 qui est l’octet 7. Les citations supplémentaires S59 et S61 sont recevables.",
     "verdict": "error"
@@ -251,9 +319,17 @@
     "note": "Masque et retour confirmés dans S. Les renvois complémentaires éventuels T52 et M150 désignent bien le raccordement et le test de l’octet.",
     "verdict": "ok"
   },
+  "a03dd752a6c97412cea3b8c5d6b1227d99eb566985340869eee25a5db588520a": {
+    "note": "L’affirmation annexe omet que monitor est piloté par le deuxième processus ligne 11.",
+    "verdict": "error"
+  },
   "a2c48aeefcc43332dd518fdf5b5ec44ae69e4d67058ac0d3cf80a6b34d13fe28": {
     "note": "La formule sur monitor non piloté est recevable pour le seul fragment mais devient fausse au niveau du module complet, ligne 12. Portée ambiguë retenue défavorablement.",
     "verdict": "error"
+  },
+  "a36c225034627fd88b79deee11359fa40cae2d2d91d9ff03c9f156e83735b87a": {
+    "note": "Alignement et retour confirmés. Les éventuels renvois complémentaires à T52 et M150 désignent bien la propagation du masque et le test de l’octet.",
+    "verdict": "ok"
   },
   "a5ff663f84066145e0b8dd1a37a39fd5816d71254ce4693e1e9b87e66c42b73c": {
     "note": "",
@@ -261,6 +337,10 @@
   },
   "a8441201acc32cb55edfde0ec91c6368204079f117474081a65b10058aa20327": {
     "note": "",
+    "verdict": "ok"
+  },
+  "a86b0a2a86c1aa3834a66952927416e23544736664174d16f61bd0182791da8c": {
+    "note": "Alignement et sortie confirmés dans S et, quand cité, passage du masque dans T.",
     "verdict": "ok"
   },
   "aa1ab4df160f4ae1df69ff1eacd9014b49b3acc7ed4e17f658556531e563e33d": {
@@ -273,6 +353,10 @@
   },
   "aaa1b256bc37041bc3d4862e669e2368993addddb31616ec6f9174be8110e196": {
     "note": "Les renvois complémentaires à l’alignement, au retour et selon la réponse au passage du masque sont recevables.",
+    "verdict": "ok"
+  },
+  "acc1e8ffede64c43591fc248b7f673581e133b1fc6f5c200cf2361119623fba4": {
+    "note": "Alignement et sortie confirmés dans S et, quand cité, passage du masque dans T.",
     "verdict": "ok"
   },
   "ae91cfdd8669bac27ad41528c16cbce78e29896804f5035c8215e2db86be9ae0": {
@@ -292,6 +376,10 @@
     "verdict": "ok"
   },
   "b4c27c08b8bb6bcff68d3ffada4d49521042aa60232ba38b1143ef3991ddcb21": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "b5dfc737746d63ecaa0e541f09a95e5ce5706eaba1c13087ba1ad0bb14daeefa": {
     "note": "",
     "verdict": "ok"
   },
@@ -319,6 +407,10 @@
     "note": "",
     "verdict": "ok"
   },
+  "c71a64d0d851c73e5254c04d5ecebc582dba9db248f4695c835291314f271358": {
+    "note": "La formule « masque ... en deux tranches de huit octets » ne distingue pas huit bits de masque par tranche et huit octets de données. La dépendance au bit 8 est explicitée et les citations supplémentaires sont recevables.",
+    "verdict": "partial"
+  },
   "c7d04697e041f0baf3a23bd25bc56130bc2a8960e3ccc35ec790b216bb3a3ae3": {
     "note": "",
     "verdict": "ok"
@@ -329,6 +421,10 @@
   },
   "c8609ba286908f3d445e09465e65f8633692219af3b29e4a1798e66cac63d2de": {
     "note": "",
+    "verdict": "ok"
+  },
+  "cabb805e757a790f96e58c615db05a3b94d3167cf9421d49181e42adbcc9bd0d": {
+    "note": "Alignement et retour confirmés. Les éventuels renvois complémentaires à T52 et M150 désignent bien la propagation du masque et le test de l’octet.",
     "verdict": "ok"
   },
   "d44a03113d9ecd3298ae1be0ba39a68871158be7dcf4ca377be93f898be9e458": {
@@ -359,6 +455,10 @@
     "note": "",
     "verdict": "ok"
   },
+  "e16841853566164b2c7eeb6f697bfc9d4f4a0cd7e9cbf25901a31f9c0f216c0b": {
+    "note": "",
+    "verdict": "ok"
+  },
   "e27a90ba27349f82c49c9e5a3ac0495049e05e0d6dd08cc5bee02c93eb405b32": {
     "note": "",
     "verdict": "ok"
@@ -375,6 +475,10 @@
     "note": "",
     "verdict": "ok"
   },
+  "e8121eb76f2d33b6e22e0157a30cbfb4224dc483c62b2af35204ee111db03cec": {
+    "note": "",
+    "verdict": "ok"
+  },
   "e87ab87efb24a59edbdaabaa77dca661165a87bc92070a8c9ba7f76265f72499": {
     "note": "",
     "verdict": "ok"
@@ -385,6 +489,14 @@
   },
   "eb7c9b6e9c94293313498df7441cefe4a0b0a7663b5df08ac5ea161268d9eef1": {
     "note": "",
+    "verdict": "ok"
+  },
+  "ec45e49371759f6878c3384864eed8af0c0ee4f589c394566225f4a511ddffa7": {
+    "note": "Alignement et retour confirmés. Les éventuels renvois complémentaires à T52 et M150 désignent bien la propagation du masque et le test de l’octet.",
+    "verdict": "ok"
+  },
+  "ee2b796eaf918a65f993a36743454bfb7eda48fb5d8ff98d5ef60516be03923a": {
+    "note": "Alignement et sortie confirmés dans S et, quand cité, passage du masque dans T.",
     "verdict": "ok"
   },
   "ef028a78dab9f55096afa00fd1c7a40e86e6215a3d9b6c28245816cc1278871e": {

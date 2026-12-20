@@ -24,6 +24,10 @@
 
 [Protocole Terra](h28a-terra.md). 108 avis sauvegardés par empreinte. Les répétitions non concordantes et les assertions sur des signaux hors sélection doivent rester visibles. Résultats appariés et attribution des coûts différés jusqu’au relevé intégral.
 
+## H28a · Relecture terminée
+
+[Protocole Terra](h28a-terra.md). 136 réponses reçues et relues, aucun essai restant. Avis enregistrés avant rapprochement des positions. Coût standard de 0,624015 USD d’après le registre, à réconcilier hors ligne. Aucune autre génération autorisée.
+
 ## Reprise après préparation de H28
 
 [Protocole, mesures et reproduction](h28-preparation.md). Les brouillons
