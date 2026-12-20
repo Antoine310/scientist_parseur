@@ -1,4 +1,8 @@
 {
+  "020c2b9524daddde22b497974ddf91db45e599b1641a7fcd7161de85ae5fda62": {
+    "note": "",
+    "verdict": "ok"
+  },
   "03deb35e82432274465bba7ba1acd5cb4bb3a5f919da2cdfa6691160b59fce46": {
     "note": "",
     "verdict": "ok"
@@ -19,7 +23,19 @@
     "note": "",
     "verdict": "ok"
   },
+  "0e54be7af84ede38c1f090bebc83807138586a7c815734dd96a89e9d11775dc8": {
+    "note": "Les citations additionnelles sont recevables. L’adresse, la rotation et l’acquittement sont abordés mais le lien avec le masque des trois octets n’est pas expliqué.",
+    "verdict": "partial"
+  },
   "122b9e6eaf8a0cc1caf8abf07902f9b9d6137b66da7adb3af7fb19940efbebe4": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "12523560400195b594a5904e5acf0d1596cf90b90a21280043242f9f6ac17c42": {
+    "note": "Le repli de MULHSU et le cas par défaut sont expliqués, mais la justification ne décrit pas le cas MULH.",
+    "verdict": "partial"
+  },
+  "153a50abe46797aac3ade1e5afb7fa73c90ff11c63f00ca5a83d0f4f46f7e662": {
     "note": "",
     "verdict": "ok"
   },
@@ -43,6 +59,14 @@
     "note": "",
     "verdict": "ok"
   },
+  "203d74a0a771528d70e576bafa8e2d5d4d7bcd77b106ebdccf9bf0af7aceb159": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "2265fba4219a18e135b6057cbb53a79577be2fa72d5c5983289e99b85d3d58a6": {
+    "note": "",
+    "verdict": "ok"
+  },
   "22d035b2e5295f8d9b9e54172655ad3c227cadbd433e51b6a487be905997e1f6": {
     "note": "",
     "verdict": "ok"
@@ -56,6 +80,10 @@
     "verdict": "ok"
   },
   "327b9f46f9af268df548478969de9ac7fe0226ff6978afde32a440291a82ad03": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "352ad8e91610f37e6a703aaef675d10b42f6d7044bd4f85ff6e03b5838752e20": {
     "note": "",
     "verdict": "ok"
   },
@@ -75,12 +103,20 @@
     "note": "L’affirmation annexe sur monitor omet l’affectation du deuxième processus à la ligne 10. La relation annoncée pour y est correcte.",
     "verdict": "error"
   },
+  "3fdc1a2309065a7d018531c5cc93bf77dc53eaa1dfadad009bccaec168698b87": {
+    "note": "",
+    "verdict": "ok"
+  },
   "4386b889a234e98ff54bb0b3926025d098181d648ca0aa3e2f3bfd2043b1d9ab": {
     "note": "",
     "verdict": "ok"
   },
   "460e17e0fd2f9232468f3ebad3bcaaa7c9a2a2d49ea00cb3b60150e0eb493ec2": {
     "note": "Références supplémentaires du masque et de la sortie confirmées.",
+    "verdict": "ok"
+  },
+  "46755f3d070df249bacbd66d36ec08ac0d08d5ac3526eedf52ba1e08f6cd035e": {
+    "note": "",
     "verdict": "ok"
   },
   "490ded7bd97c8387cd90880bff0d197ee97e61a22d92a1ce6cd253cf3bbce6fe": {
@@ -99,11 +135,19 @@
     "note": "",
     "verdict": "ok"
   },
+  "4ff19c090f93ce70d1dc31b4a13437faea600f6ff84fcd60aaca182ff35fd160": {
+    "note": "",
+    "verdict": "ok"
+  },
   "5654e08698d624a9c1f53b671a8904c5b1eff75dc2275e31eec9685ae8eebc3a": {
     "note": "Masque et retour confirmés dans S. Les renvois complémentaires éventuels T52 et M150 désignent bien le raccordement et le test de l’octet.",
     "verdict": "ok"
   },
   "5723af342fed0ee2a0fe0d0af1a691e27f284c4597c98c1bf8944fd6752e517b": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "5aea7f9572a3704c38f82b954494dea0f7ef47574fb27f5c940a13dedfecc965": {
     "note": "",
     "verdict": "ok"
   },
@@ -115,6 +159,18 @@
     "note": "Le repli de MULHSU et le cas par défaut sont expliqués, mais la justification ne décrit pas le cas MULH.",
     "verdict": "partial"
   },
+  "6055a00d3f1d41a8b6bc765c2fd45d16a76761e44a3bf77c594f26289168ebad": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "60f7a67f50f03e79b83e7b6183f62a4986040c449961191897cb6e8d39447f12": {
+    "note": "Les sélecteurs et le défaut sont identifiés, mais l’explication omet les sources des valeurs et l’inversion pour 0 et 2.",
+    "verdict": "partial"
+  },
+  "6542765dc11d1c9dfa4f6bf66336f7309508c0391ae8ca2142e2f084282e8c22": {
+    "note": "",
+    "verdict": "ok"
+  },
   "6cb8f7519d1cea4ad172ab45ae6fd147890fe4607c3cb4b9d771d5ee5d879a80": {
     "note": "",
     "verdict": "ok"
@@ -123,11 +179,39 @@
     "note": "Masque et retour confirmés dans S. Les renvois complémentaires éventuels T52 et M150 désignent bien le raccordement et le test de l’octet.",
     "verdict": "ok"
   },
+  "75ed240a14d61e1ef9c06bd6297a6f367ad255b7160e5986efbf8886c5bc65b1": {
+    "note": "",
+    "verdict": "ok"
+  },
   "7a7fa25ab26140f57b25f24865064597a88ca65b11ca7ef7f0a7611a0249612e": {
     "note": "",
     "verdict": "ok"
   },
+  "7c03444928a5af1c07faa9d7053d8db45e04d3e0a4e591db0b1f519e9feddbf8": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "7fb5310600f2a311a656ac195a88c5f7a0cf72e73e32e007e137275fc9f2f3ba": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "820c086adefe3809680be9f47875babd35c14b4ec48423a76fa2a5a92d0359d9": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "856fb66e1091379c37521c2cabf220ec0cdf27747246f51ac3510d1a683742ca": {
+    "note": "",
+    "verdict": "ok"
+  },
   "8723277edfc9d75cbf83c849141dc99c8de843f08462ab83ee39fac64637c4a0": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "885310efec9f537a6bc7a23c5ea1a231f5fe01e30aad59a5ff9ee773355d0c3d": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "8cf6782ef29fe48c167dc7260202b5808c1e9815c5b2f592917990f19ad112a7": {
     "note": "",
     "verdict": "ok"
   },
@@ -140,6 +224,10 @@
     "verdict": "error"
   },
   "91c908319e42d72c30dc5a53516c5bfa80a9dfd61bc8545827eb13f56e2ef82d": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "9452e2096df538e7a5e2cfec71047d63e7e8c3aa9310b2b20fb58ecaf7abca70": {
     "note": "",
     "verdict": "ok"
   },
@@ -163,7 +251,19 @@
     "note": "Masque et retour confirmés dans S. Les renvois complémentaires éventuels T52 et M150 désignent bien le raccordement et le test de l’octet.",
     "verdict": "ok"
   },
+  "a2c48aeefcc43332dd518fdf5b5ec44ae69e4d67058ac0d3cf80a6b34d13fe28": {
+    "note": "La formule sur monitor non piloté est recevable pour le seul fragment mais devient fausse au niveau du module complet, ligne 12. Portée ambiguë retenue défavorablement.",
+    "verdict": "error"
+  },
   "a5ff663f84066145e0b8dd1a37a39fd5816d71254ce4693e1e9b87e66c42b73c": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "a8441201acc32cb55edfde0ec91c6368204079f117474081a65b10058aa20327": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "aa1ab4df160f4ae1df69ff1eacd9014b49b3acc7ed4e17f658556531e563e33d": {
     "note": "",
     "verdict": "ok"
   },
@@ -187,6 +287,14 @@
     "note": "",
     "verdict": "ok"
   },
+  "b077818931413d89c3e521a65425491e634ed00851d032f14a5e2558a47a03ff": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "b4c27c08b8bb6bcff68d3ffada4d49521042aa60232ba38b1143ef3991ddcb21": {
+    "note": "",
+    "verdict": "ok"
+  },
   "b6ca86da98440be66f478b5c3e39d8e11577cd5327661aa69c3d97ace27aa488": {
     "note": "L’absence de pilote de monitor est affirmée à tort. La source complète contient son affectation à la ligne 12, sans effet sur y.",
     "verdict": "error"
@@ -199,15 +307,35 @@
     "note": "Les renvois complémentaires à l’alignement, au retour et selon la réponse au passage du masque sont recevables.",
     "verdict": "ok"
   },
+  "c2f929e7dd0b8225bb4e92f2879d5b143cfb3faee82b2843e030976d23a0b322": {
+    "note": "",
+    "verdict": "ok"
+  },
   "c3408f228c4bf85311760026d04656e8df888046566a969c5b29d11180e3d8b2": {
     "note": "Les quatre stimuli successifs sont traités comme des valeurs tronquées de champs simultanés. Le bit b varie entre les quatre stimuli.",
     "verdict": "error"
+  },
+  "c5b447af7fcb26c6219e1a1b27b4967dfe14a4a4fa07130035ee4ddaef8a3f94": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "c7d04697e041f0baf3a23bd25bc56130bc2a8960e3ccc35ec790b216bb3a3ae3": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "c7fefa189448e06ea8a602940b2f8414f6fbc6148f031c738dca21b54d43e7af": {
+    "note": "",
+    "verdict": "ok"
   },
   "c8609ba286908f3d445e09465e65f8633692219af3b29e4a1798e66cac63d2de": {
     "note": "",
     "verdict": "ok"
   },
   "d44a03113d9ecd3298ae1be0ba39a68871158be7dcf4ca377be93f898be9e458": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "d4bc135f38400d6d4d41a31f0f49fbb394cfe7c05746cbe8cde079603fb7d766": {
     "note": "",
     "verdict": "ok"
   },
@@ -219,6 +347,14 @@
     "note": "",
     "verdict": "ok"
   },
+  "ddae4aee9507a126f41e99327a155e0746ab38feaba55f82c14b0c0ecc4af7b0": {
+    "note": "Le décalage d’un octet est mentionné sans préciser le bouclage. L’explication ne spécifie pas de remplissage par zéro.",
+    "verdict": "ok"
+  },
+  "df3f3e3ce4999cad4e984e0ca8148d2afe795bc5ada5fa54af1d620bb52b25c4": {
+    "note": "Le décalage d’un octet est mentionné sans préciser le bouclage. L’explication ne spécifie pas de remplissage par zéro.",
+    "verdict": "ok"
+  },
   "e01fc524f8f018f27d85587267946681a2bac777784b03168b9a4bfea0f6d4e4": {
     "note": "",
     "verdict": "ok"
@@ -227,11 +363,31 @@
     "note": "",
     "verdict": "ok"
   },
+  "e2c7c39c1ea0c243c0d7fca1c8947d408301609c464985532e56ef0cfb2e9514": {
+    "note": "",
+    "verdict": "ok"
+  },
   "e5e87aa3201acf882e8ff318c2dbb38ae32df87d23320b236e5bc3ff25a52c11": {
     "note": "",
     "verdict": "ok"
   },
   "e6477bbb5ae4be26f7f2528707602e9aeabb9fc7dab1fe19767ccdc900113f51": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "e87ab87efb24a59edbdaabaa77dca661165a87bc92070a8c9ba7f76265f72499": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "ea9f3aff0d449b7a868422e1159c3f97495f93b1ce03ee76c8d091615a56e314": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "eb7c9b6e9c94293313498df7441cefe4a0b0a7663b5df08ac5ea161268d9eef1": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "ef028a78dab9f55096afa00fd1c7a40e86e6215a3d9b6c28245816cc1278871e": {
     "note": "",
     "verdict": "ok"
   },
@@ -260,6 +416,10 @@
     "verdict": "ok"
   },
   "f8451df8a2453ebdab793ff5cfa1d2ee1bd90b68a2cd39a24202b6c035ce2277": {
+    "note": "",
+    "verdict": "ok"
+  },
+  "f909bbfcaa6acc38ebcc6769d1e4f626a5c5703fda520358aa63dc10392f0c2a": {
     "note": "",
     "verdict": "ok"
   },

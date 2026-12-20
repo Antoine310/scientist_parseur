@@ -331,6 +331,8 @@ corrigé ni à une indication imposée du meilleur outil. Appliquer le
 
 **[H28a · Premier passage](h28a-terra.md).** 68 réponses et justifications sauvegardées par empreinte. Des interprétations concurrentes des quatre stimuli et des affirmations annexes sur monitor ont été relevées. Aucun changement de consigne. Reprise des mêmes questions en ordre de bras inversé. Aucune conclusion comparative avant les 136 avis.
 
+**[H28a · Revue intermédiaire](h28a-terra.md).** 108 avis sauvegardés par empreinte. Les répétitions non concordantes et les assertions sur des signaux hors sélection doivent rester visibles. Résultats appariés et attribution des coûts différés jusqu’au relevé intégral.
+
 **[H26 · Contrat des règles locales](h26-regles.md).** Départ #573 certifiée 720f0fe. Reprendre les 137 premiers refus H20 en distinguant le site, le nouveau candidat, la qualification binaire et le lien au front. Conserver les références H20 et les 405 refus historiques H21.
 
 **[H26 · Attentes des premiers obstacles](h26-regles.md).** Contrat cbde0e2. Témoin manuel H21 et sources par position sur 20 sites de processus. Attentes pour les 66 indices, 42 littéraux et 24 paramètres. Vérifier ensuite les événements du compilateur avant toute extension.

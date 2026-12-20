@@ -20,6 +20,10 @@
 
 [Protocole Terra](h28a-terra.md). 68 réponses et justifications sauvegardées par empreinte. Des interprétations concurrentes des quatre stimuli et des affirmations annexes sur monitor ont été relevées. Aucun changement de consigne. Reprise des mêmes questions en ordre de bras inversé. Aucune conclusion comparative avant les 136 avis.
 
+## H28a · Revue intermédiaire
+
+[Protocole Terra](h28a-terra.md). 108 avis sauvegardés par empreinte. Les répétitions non concordantes et les assertions sur des signaux hors sélection doivent rester visibles. Résultats appariés et attribution des coûts différés jusqu’au relevé intégral.
+
 ## Reprise après préparation de H28
 
 [Protocole, mesures et reproduction](h28-preparation.md). Les brouillons
