@@ -66,6 +66,8 @@ def simplify(w: Write) -> tuple[str, str] | None:
     if not flat(w.target):
         return None
     e, width = w.rhs, w.target.bitWidth
+    if w.mode == "initializer" and join(tokens(w.syntax)) == "0" and integer(e) == 0:
+        return "'0", "context-sized zero initializer"
     if isinstance(e, ast.ConversionExpression):
         if not e.isImplicit or not flat(e.operand.type) or e.operand.type.bitWidth < width:
             return None
@@ -91,6 +93,9 @@ def simplify(w: Write) -> tuple[str, str] | None:
             e = e.left if choice else e.right
             if isinstance(e, ast.ReplicationExpression) and flat(e.type) and e.type.bitWidth == width:
                 if e.syntax and e.syntax.kind.name == "MultipleConcatenationExpression" and integer(e) is None:
+                    count = integer(e.count)
+                    if count is not None and 0 < count < 2**31 and e.concat.syntax:
+                        return "{" + str(count) + join(tokens(e.concat.syntax)) + "}", "constant mux replication"
                     return join(tokens(e.syntax)), "constant mux replication"
             if unsigned_input(e) and e.type.bitWidth == width:
                 return join(tokens(e.syntax)), "constant mux"
@@ -126,7 +131,7 @@ def simplify(w: Write) -> tuple[str, str] | None:
 
 
 def collect(inst, buf):
-    writes, dimensions = [], []
+    writes, dimensions, indices = [], [], []
     count = 0
 
     def visit(n):
@@ -137,6 +142,15 @@ def collect(inst, buf):
                 isinstance(n, (ast.GenerateBlockSymbol, ast.GenerateBlockArraySymbol))
                 and n.isUninstantiated):
             return ast.VisitAction.Skip
+        if isinstance(n, (ast.RangeSelectExpression, ast.ReplicationExpression)):
+            operands = [n.count] if isinstance(n, ast.ReplicationExpression) else [n.left, n.right]
+            for e in operands:
+                if e.syntax and e.syntax.sourceRange.start.buffer == buf and e.type.isIntegral:
+                    value = integer(e)
+                    replacement = None
+                    if value is not None and 0 <= value < 2**31 and e.type.bitWidth == 32 and e.type.isSigned:
+                        replacement = str(value), "constant index"
+                    indices.append((bounds(e.syntax), replacement))
         if isinstance(n, ast.AssignmentExpression):
             s = n.syntax
             if (isinstance(s, syn.BinaryExpressionSyntax) and s.sourceRange.start.buffer == buf
@@ -167,11 +181,11 @@ def collect(inst, buf):
                 dimensions.append((dims[0], f"[{r.left}:{r.right}]"))
 
     inst.body.visit(visit)
-    return writes, dimensions
+    return writes, dimensions, indices
 
 
 def apply(inst, buf, cut: list[Word], manager, log, enabled: bool):
-    writes, dims = collect(inst, buf)
+    writes, dims, indices = collect(inst, buf)
     audit = [w.audit() for w in writes]
     if not enabled:
         return cut, audit
@@ -180,10 +194,13 @@ def apply(inst, buf, cut: list[Word], manager, log, enabled: bool):
         candidates[bounds(w.syntax)].add(simplify(w))
     for node, dim in dims:
         candidates[bounds(node)].add((dim, "elaborated range"))
+    for span, result in indices:
+        candidates[span].add(result)
     edits = {}
     for (lo, hi), results in candidates.items():
         if len(results) == 1 and None not in results:
-            edits[lo] = (hi, *next(iter(results)))
+            if lo not in edits or edits[lo][0] < hi:
+                edits[lo] = (hi, *next(iter(results)))
 
     out, i = [], 0
     while i < len(cut):

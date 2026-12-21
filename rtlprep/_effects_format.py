@@ -4,30 +4,20 @@ from __future__ import annotations
 from collections import Counter
 import re
 
-from ._effects_sv import IDENT, Word, require
+from ._effects_sv import Word, require
+from ._effects_state import labels
 
 
 def port_keys(lines, words, ports):
     """Define abbreviations once alongside port directions and shapes."""
     taken = {w.text for w in words} | {p["name"] for p in ports} | {"IN", "OUT", "LET", "CFG"}
     counts = Counter(w.text for w in words)
-    by_name = {}
-    for port in ports:
-        name = port["name"]
-        if port["direction"] not in ("In", "Out") or not counts[name]:
-            continue
-        if counts[name] < 2 or name.count("_") * counts[name] < 3 or len(name) < 5:
-            continue
-        parts = re.findall(r"[a-zA-Z0-9]+", name)
-        if not parts:
-            continue
-        initials = "".join(p[0] for p in parts)
-        root = max(parts, key=len)
-        options = [root[0], root[:2], initials, parts[0][0]+parts[-1][:2], root[:3]]
-        key = next((x.upper() for x in options if IDENT.fullmatch(x) and x.upper() not in taken), None)
-        if key:
-            taken.add(key)
-            by_name[name] = key
+    # Aliases are decoded as identifiers, never as SystemVerilog keywords.
+    taken.update(("if", "do", "or", "in"))
+    selected = [p["name"] for p in ports if p["direction"] in ("In", "Out")
+                and counts[p["name"]] >= 2 and len(p["name"]) >= 5
+                and counts[p["name"]] * p["name"].count("_") >= 3]
+    by_name = labels(selected, taken, lower=True)
     for i, line in enumerate(lines):
         if line.startswith(("IN ", "OUT ")):
             lines[i] = re.sub(r"(?<= )([a-zA-Z_][\w$]*)", lambda m: (
@@ -38,7 +28,7 @@ def port_keys(lines, words, ports):
 
 def read_keys(line, aliases):
     if line.startswith(("IN ", "OUT ")):
-        for key, name in re.findall(r" ([A-Z][A-Z0-9]*)=([A-Za-z_][\w$]*)", line):
+        for key, name in re.findall(r" ([a-zA-Z][a-zA-Z0-9]*)=([A-Za-z_][\w$]*)", line):
             require(key not in aliases, "port alias conflict")
             aliases[key] = name
 
@@ -226,9 +216,15 @@ def output_groups(text):
         prefix = os.path.commonprefix([m[2] for m in current])
         prefix = prefix[:prefix.rfind("_")+1]
         if len(current) >= 3 and len(prefix) >= 2 and all(len(m[2]) > len(prefix) for m in current):
-            result.append(current[0][1] + "out " + prefix + "{")
-            result.extend(m[1] + "  " + m[2][len(prefix):] + m[3] for m in current)
-            result.append(current[0][1] + "}")
+            fields = [m[2][len(prefix):] + m[3] for m in current]
+            head = current[0][1] + "out " + prefix + "{"
+            if (sum(map(len, fields)) <= 100 and
+                    all(f.count(";") == 1 and '"' not in f for f in fields)):
+                result.append(head + "".join(fields) + "}")
+            else:
+                result.append(head)
+                result.extend(current[0][1] + "  " + f for f in fields)
+                result.append(current[0][1] + "}")
         else:
             result.extend(m[0] for m in current)
         current.clear()
@@ -249,6 +245,10 @@ def output_groups(text):
 def ungroup(text):
     prefix, result = "", []
     for line in text.splitlines():
+        single = re.fullmatch(r"( *)out (\w+_)\{(.+;)\}", line)
+        if single:
+            result.extend(single[1] + "out " + single[2] + x + ";" for x in single[3][:-1].split(";"))
+            continue
         m = re.fullmatch(r"( *)out (\w+_)\{", line)
         if m:
             indent, prefix = m.groups()
@@ -260,3 +260,85 @@ def ungroup(text):
             result.append(line)
     require(not prefix, "unterminated port group")
     return "\n".join(result)
+
+
+def interfaces(header: list[str]) -> list[str]:
+    """Expose the common prefix of consecutive ports once. Fields keep their shapes."""
+    import os
+    result = []
+    for line in header:
+        if not line.startswith(("IN ", "OUT ")):
+            result.append(line)
+            continue
+        items = line.split()
+        out, i = [items[0]], 1
+        while i < len(items):
+            group = []
+            for item in items[i:]:
+                m = re.fullmatch(r"(\w+=)?(\w+)(\[\d+\])?", item)
+                if not m or "_" not in m[2] or (group and not m[2].startswith(group[0][2].split("_")[0]+"_")):
+                    break
+                group.append(m)
+            prefix = os.path.commonprefix([m[2] for m in group])
+            prefix = prefix[:prefix.rfind("_")+1]
+            if (len(group) >= 3 and len(prefix) >= 2 and
+                    all(len(m[2]) > len(prefix) for m in group)):
+                fields = [(m[1] or "") + m[2][len(prefix):] + (m[3] or "") for m in group]
+                out.append(prefix + "{" + " ".join(fields) + "}")
+                i += len(group)
+            else:
+                out.append(items[i])
+                i += 1
+        result.append(" ".join(out))
+    return result
+
+
+def expand_interfaces(header: str) -> str:
+    def unprefix(m):
+        names = []
+        for field in m[2].split():
+            key, eq, tail = field.partition("=")
+            names.append((key + eq if eq else "") + m[1] + (tail if eq else key))
+        return " ".join(names)
+    pattern = r"(?<= )(\w+_)\{([\w=\[\]]+(?: [\w=\[\]]+){2,})\}"
+    return "\n".join(re.sub(pattern, unprefix, line) if line.startswith(("IN ", "OUT "))
+                     else line for line in header.splitlines())
+
+
+def parallel_zeros(text: str) -> str:
+    """Ordered scalar writes, keeping their operator and fill literal distinct."""
+    def group(m):
+        names = [i.split(m[2])[0] for i in m[0].split(";")[:-1]]
+        return ",".join(names) + m[2] + m[3] + ";"
+    return re.sub(r"(?<!\S)([a-zA-Z_]\w*)(<=|=)('0|0);(?:[a-zA-Z_]\w*\2\3;){1,}", group, text)
+
+
+def restore_zeros(text: str) -> str:
+    def unpack(m):
+        return "".join(key + m[2] + m[3] + ";" for key in m[1].split(","))
+    return re.sub(r"(?<!\S)((?:[a-zA-Z_]\w*,)+[a-zA-Z_]\w*)(<=|=)('0|0);", unpack, text)
+
+
+def initial_state(text: str) -> str:
+    """Collect runs of static zero-initialized registers. X marks no initializer."""
+    def form(m):
+        fields = m[2].split(" ")
+        if len(fields) < 3 or not all(re.fullmatch(
+                r"(?:\[\d+\])?[A-Za-z_]\w*=0(?:,[A-Za-z_]\w*)*", f) for f in fields):
+            return m[0]
+        values = [f.replace("=0", "") for f in fields]
+        values = [v.split(",")[0] + "".join("," + x + "=X" for x in v.split(",")[1:])
+                  for v in values]
+        result = m[1] + "reg(0) " + " ".join(values)
+        return result if len(result) < len(m[0]) else m[0]
+    return re.sub(r"^( *)reg (.+)$", form, text, flags=re.M)
+
+
+def restore_initial_state(text: str) -> str:
+    def restore(m):
+        fields = []
+        for field in m[2].split():
+            first, comma, rest = field.partition(",")
+            fields.append(first + "=0" + comma + rest.replace("=X", ""))
+        return m[1] + "reg " + " ".join(fields)
+    return re.sub(r"^( *)reg\(0\) (.+)$", restore, text, flags=re.M)

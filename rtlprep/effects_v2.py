@@ -14,7 +14,7 @@ from typing import Any
 import pyslang
 from pyslang import ast, syntax as syn
 
-from . import _effects_fold, _effects_state, _effects_words, _effects_format, _effects_guards
+from . import _effects_moves, _effects_fold, _effects_state, _effects_words, _effects_format, _effects_guards
 from ._effects_sv import (
     FRAME, IDENT, MAX_BYTES, VERSION, abbreviate, decode, facts, join, layout,
     packed_field, process_tree, reparse, require, specialize, tokens, value_string,
@@ -153,10 +153,10 @@ class Projection:
 
 
 def project(c, inst, *, specialize_if=True, aliases=True, shapes=True, propagate=True,
-            state=True, transfers=True, guards=True, dependencies=True) -> Projection:
+            state=True, transfers=True, guards=True, dependencies=True, transitions=True) -> Projection:
     """Each call owns its traversal budget. The decoder receives only the resulting string."""
     options = dict(specialize_if=specialize_if, aliases=aliases, shapes=shapes, propagate=propagate,
-                   state=state, transfers=transfers, guards=guards)
+                   state=state, transfers=transfers, guards=guards, transitions=transitions)
     remaining = 128
 
     def descend(symbol, depth):
@@ -190,7 +190,7 @@ def project(c, inst, *, specialize_if=True, aliases=True, shapes=True, propagate
     return descend(inst, 0)
 
 
-def _local(c, inst, *, specialize_if, aliases, shapes, propagate, state, transfers, guards) -> Projection:
+def _local(c, inst, *, specialize_if, aliases, shapes, propagate, state, transfers, guards, transitions) -> Projection:
     manager = c.sourceManager
     n = inst.definition.syntax
     require(isinstance(n, syn.ModuleDeclarationSyntax) and inst.isModule, "not a module")
@@ -242,6 +242,7 @@ def _local(c, inst, *, specialize_if, aliases, shapes, propagate, state, transfe
     pretty = transfers and not any(w.text in ("comb", "ff", "out", "in", "ports") for w in words)
     keys = {}
     display = words
+    plain = lines.copy()
     if pretty and aliases:
         keys, display = _effects_format.port_keys(lines, words, ports)
     names, short = abbreviate(display, reserved | set(keys), 64 if aliases else 0)
@@ -266,12 +267,33 @@ def _local(c, inst, *, specialize_if, aliases, shapes, propagate, state, transfe
         if "→" not in rendered:
             lines[0] = lines[0].removesuffix(" →assign")
         rendered = _effects_format.output_groups(_effects_format.squeeze(rendered))
+    if pretty and transitions:
+        rendered = _effects_moves.moves(rendered, set(mapping.values()), decisions)
+        lines = _effects_format.interfaces(lines)
+        if '"' not in rendered:
+            rendered = _effects_format.parallel_zeros(rendered)
+            rendered = _effects_format.initial_state(rendered)
+        if "⇒" in rendered:
+            lines[0] += " ⇒request"
+        if "→" in rendered:
+            lines[0] = lines[0].replace(" →assign", "")
+            rendered = re.sub(r"^( *)→", r"\1assign ", rendered, flags=re.M)
     if guards:
         rendered = _effects_guards.factor(rendered, lines, decisions)
     view = "\n".join(lines) + FRAME + (rendered + "\n" if rendered else "")
-    body = decode(view)
-    require([(w.kind, w.text) for w in reparse(body)[2]] == [(w.kind, w.text) for w in words],
-            "reconstruction changed tokens")
+    def check(text: str) -> None:
+        restored = reparse(decode(text))[2]
+        require([(w.kind, w.text) for w in restored] == [(w.kind, w.text) for w in words],
+                "reconstruction changed tokens")
+
+    try:
+        check(view)
+    except (ValueError, KeyError) as err:
+        # A legal SV spelling may also look like notation. Keep all tokens.
+        decisions.append(dict(reason="plain SV fallback", detail=str(err)))
+        keys, names = {}, {}
+        view = "\n".join(plain) + FRAME + join(words) + "\n"
+        check(view)
     report = {
         "schema": VERSION, "frontend": pyslang.__version__, "instance": inst.hierarchicalPath,
         "module": inst.definition.name, "scope": "local instance body, active preprocessing",

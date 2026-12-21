@@ -252,3 +252,60 @@ def test_child_policy_and_separate_clocks(tmp_path):
     assert "q=d;" in b and "q<=d;" in a
     assert effects.decode(local) == effects.decode(p.view)
     assert len(p.report["dependencies"]) == 2
+
+
+def test_requests_are_paired_with_their_clocked_copies(tmp_path):
+    source = """module top(input c,s,t,a,b,output u,v);
+    reg word_a = 0;
+    reg word_b = 0;
+    reg condition_x;
+    reg condition_y;
+    reg transfer_left;
+    reg transfer_right;
+    always @* begin
+      condition_x=s; condition_y=t; transfer_left=0; transfer_right=0;
+      if(condition_x) begin transfer_left=1; end
+      if(condition_y) begin transfer_right=1; end
+    end
+    always @(posedge c) begin
+      if(transfer_left) begin word_a<=a; word_b<=b; end
+      else if(transfer_right) begin word_a<=b; word_b<=a; end
+    end
+    assign u=word_a; assign v=word_b;
+    endmodule"""
+    p = render(tmp_path, source)
+    assert "⇒request" in p.view and "take " in p.view
+    assert " else " in p.view and p.view.count("⇒{") == 2
+    assert effects.decode(p.view) == effects.decode(render(tmp_path, source, transitions=False).view)
+    # An additional consumer prevents hiding a request signal.
+    alternate = source.replace("u=word_a;", "u=word_a & transfer_left;")
+    assert "⇒" not in render(tmp_path, alternate).view
+
+
+def test_port_prefixes_and_distinct_initial_state(tmp_path):
+    src = """module top(input bus_clk,bus_a,bus_b,bus_c,output q);
+    reg first_bit=0;
+    reg other_bit=0;
+    reg last_bit=0, spare_bit;
+    always @(posedge bus_clk) begin
+      first_bit<=bus_a; other_bit<=bus_b; last_bit<=bus_c;
+      if(bus_a) begin first_bit<=0; other_bit<=0; end
+      spare_bit<=bus_b;
+    end
+    assign q=(first_bit & other_bit) | (last_bit & spare_bit);
+    endmodule"""
+    p = render(tmp_path, src)
+    assert "bus_{" in p.view and "reg(0)" in p.view and "=X" in p.view
+    assert effects.decode(p.view) == effects.decode(render(tmp_path, src, transitions=False).view)
+    assert "reg(0)" not in render(tmp_path, src.replace("last_bit=0", "last_bit=1")).view
+
+
+def test_constant_slice_requires_one_elaborated_value(tmp_path):
+    source = """module top #(parameter int W=4)(input [7:0] a, output [3:0] y);
+      assign y=~a[W-1:0];
+    endmodule"""
+    assert "a[3:0]" in effects.decode(render(tmp_path, source).view)
+    varying = """module top(input [7:0] a, output [3:0] y);
+      for(genvar t=0;t<4;t++) assign y[t]=~a[t+1+:1];
+    endmodule"""
+    assert "t+1" in effects.decode(render(tmp_path, varying).view)

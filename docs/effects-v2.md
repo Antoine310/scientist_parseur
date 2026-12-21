@@ -116,3 +116,27 @@ enfant externe fourni par le design. Il garde l’instanciation explicite.
 `dependencies=False` conserve uniquement la frontière externe. Les
 cas non projetables sont signalés, l’exploration est bornée à 128 instances
 et 16 niveaux sous la cible. Une connexion non résolue est marquée `?`.
+
+## Demandes et copies au front
+
+La notation `A⇒{H,L}<={h,l};` joint une demande combinatoire à son
+transfert. Une demande vaut zéro par défaut. La ligne `take A else B,C`
+dans un processus d’horloge consomme A ou, à défaut, B, puis examine C
+indépendamment. Les données sont lues au front. Une remise à zéro plus
+tardive conserve sa position. Le décodeur reconstruit deux processus,
+les indicateurs privés et chaque garde. Cette notation exige quatre sites
+par indicateur scalaire privé (déclaration, défaut, activation, lecture),
+des copies de mots et un ordre de déclaration vérifiable. Une lecture
+supplémentaire maintient les processus séparés.
+
+Les préfixes des familles de ports peuvent aussi être communs dans IN et
+OUT. Ainsi `bus_{d=data[8] ready}` indique les ports bus_data et bus_ready
+avec l’alias d pour le premier. Un groupe `reg(0)` initialise les registres
+à zéro sauf mention `=X`, qui garde une déclaration sans initialiseur.
+`A,B<=0` exprime deux écritures successives dans cet ordre. Les déclarations
+et écritures sont vérifiées par redécodage. Une collision de notation
+déclenche un retour au corps explicite, consigné dans les décisions.
+L’option `transitions=False` permet de mesurer ces regroupements.
+Les bornes et répétitions entières constantes demandent une valeur
+commune aux occurrences du site et un entier signé de 32 bits pour
+remplacer directement un indice.

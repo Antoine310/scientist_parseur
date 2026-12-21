@@ -425,6 +425,12 @@ def decode(view: str) -> str:
     from ._effects_format import read_keys, expand, unsqueeze, restore_ports, ungroup
     pretty = header.startswith("SV2 ")
     require(sep and (pretty or header.startswith(VERSION + " ")), "missing effects header")
+    if pretty:
+        from ._effects_format import expand_interfaces, restore_initial_state, restore_zeros
+        from ._effects_moves import restore
+        header = expand_interfaces(header)
+        if '"' not in body:
+            body = restore(restore_initial_state(restore_zeros(body)))
     aliases = {}
     for line in header.splitlines():
         if pretty:

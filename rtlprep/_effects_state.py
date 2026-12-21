@@ -9,6 +9,31 @@ from pyslang import ast, syntax as syn
 from ._effects_sv import IDENT, MAX_VISITS, Word, require
 
 
+def labels(names, used, *, lower=False):
+    """Prefer a distinctive letter among siblings, then a short initialism."""
+    pieces = {n: re.findall("[a-zA-Z0-9]+", n) for n in names}
+    freq = Counter(w for words in pieces.values() for w in words)
+    stems = Counter(w[:1] for w in freq)
+    mapping = {}
+    for name, parts in pieces.items():
+        if not parts:
+            continue
+        rare = min(parts, key=lambda x: freq[x])
+        # Do not let a common leading character mask the varying part.
+        lead = rare[1:] if len(rare) > 2 and stems[rare[0]] >= 4 else rare
+        initial = lead[:1]
+        options = [initial, rare[:1], lead[:2], parts[0][0]+initial,
+                   initial+parts[-1][0], rare[:2], parts[0][0]+parts[-1][0]]
+        options.extend(initial + c for c in lead[1:] + ''.join(p[0] for p in parts))
+        for x in options:
+            key = x.lower() if lower else x.upper()
+            if key not in used and key.isalpha() and key.isascii() and len(key) < len(name):
+                used.add(key)
+                mapping[name] = key
+                break
+    return mapping
+
+
 def locals_map(c, inst, buf, raw, active):
     """Rename only if all spellings, including declarations, resolve locally."""
     reserved = {p.name for p in inst.body.portList} | {p.name for p in inst.body.parameters}
@@ -41,27 +66,11 @@ def locals_map(c, inst, buf, raw, active):
     candidates = []
     for name in dict.fromkeys(w.text for w in active):
         if (name not in reserved and len(decls.get(name, ())) == 1
-                and sites[name] == decls[name] | refs[name]
+                and decls[name] <= sites[name] <= (decls[name] | refs[name])
                 and ("_" in name or len(name) > 6) and len(name) > 3):
             candidates.append(name)
-    # Prefer letters that distinguish siblings sharing the same prefix/suffix.
-    pieces = {n: re.findall("[a-zA-Z0-9]+", n) for n in candidates}
-    freq = Counter(w for words in pieces.values() for w in words)
     used = set(sites) | reserved | {"IN", "OUT", "CFG", "LET", "EFFECTS"}
-    mapping = {}
-    for name, parts in pieces.items():
-        if not parts:
-            continue
-        rare = min(parts, key=lambda x: freq[x])
-        initials = "".join(p[0] for p in parts)
-        options = [rare[:1], rare[:2], initials, parts[0][0]+rare[:2], initials[:2]+rare[-1]]
-        options.extend(rare[:1]+str(j) for j in range(1, 100))
-        short = next((x.upper() for x in options if x.upper() not in used
-                      and IDENT.fullmatch(x) and len(x) < len(name)), None)
-        if short:
-            used.add(short)
-            mapping[name] = short
-    return mapping
+    return labels(candidates, used)
 
 
 def rename(words, mapping):
