@@ -140,3 +140,30 @@ L’option `transitions=False` permet de mesurer ces regroupements.
 Les bornes et répétitions entières constantes demandent une valeur
 commune aux occurrences du site et un entier signé de 32 bits pour
 remplacer directement un indice.
+
+## Tables de transition et recherches
+
+Une ligne telle que `@+c Q(init=0)<=if(r) 0 else if(en) D;` réunit
+l’initialisation et la mise à jour différée au front montant. Le cas
+sans écriture conserve le comportement de la branche SV vide.
+`case{A,B}` compare exactement la concaténation, y compris si un bit
+est inconnu. `default:hold` conserve le bloc vide. Le regroupement
+demande une initialisation suivie du processus correspondant, des
+destinations identiques, un reset synchrone et des bras simples.
+Les cas à masque, écritures partielles et événements multiples restent explicites.
+
+`each i=0..<N` développe des copies parallèles pour les indices de zéro
+à N exclu. Dans `out[64] y[8*i+:8]`, 64 est la largeur totale du port.
+`last uint i=0..<N Q if M[i]` garde dans Q le dernier indice accepté
+par le test SV de M[i]. Sans correspondance, la valeur précédente subsiste.
+Les destinations d’une telle recherche sont distinctes et ne pilotent
+aucun des masques lus dans la boucle. `scope` conserve le bloc generate
+actif avec son nom. `rules=False` permet de désactiver ces notations.
+
+Les dimensions constantes des mémoires rectangulaires conservent leur
+sens et leurs bornes. Une copie de tranche vers une sonde privée sans
+lecteur peut disparaître. Le rapport en garde la trace. La mention
+`IN from parent pins` reprend les entrées effectivement raccordées, avec
+noms, types et alias identiques, pour une feuille directement sous la cible.
+Le rapport distingue alors l’empreinte de la vue autonome de l’enfant
+et celle de la section incluse.

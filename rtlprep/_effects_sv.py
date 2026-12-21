@@ -427,10 +427,11 @@ def decode(view: str) -> str:
     require(sep and (pretty or header.startswith(VERSION + " ")), "missing effects header")
     if pretty:
         from ._effects_format import expand_interfaces, restore_initial_state, restore_zeros
+        from ._effects_rules import expand as expand_rules
         from ._effects_moves import restore
         header = expand_interfaces(header)
         if '"' not in body:
-            body = restore(restore_initial_state(restore_zeros(body)))
+            body = restore(restore_initial_state(restore_zeros(expand_rules(body))))
     aliases = {}
     for line in header.splitlines():
         if pretty:

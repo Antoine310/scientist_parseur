@@ -309,3 +309,65 @@ def test_constant_slice_requires_one_elaborated_value(tmp_path):
       for(genvar t=0;t<4;t++) assign y[t]=~a[t+1+:1];
     endmodule"""
     assert "t+1" in effects.decode(render(tmp_path, varying).view)
+
+
+def test_table_keeps_reset_priority_and_unknown_selector_default(tmp_path):
+    source = """module top(input c,r,a,b,output reg [2:0] q);
+      initial q=0;
+      always @(posedge c) if(r) q<=0;
+      else case({a,b})
+        2'b01: q<=q+1;
+        2'b10: q<=q-1;
+        default: begin end
+      endcase
+    endmodule"""
+    p = render(tmp_path, source)
+    assert "(init=0)<=if(r) 0 else case" in p.view and "default:hold;" in p.view
+    assert effects.decode(p.view) == effects.decode(render(tmp_path, source, rules=False).view)
+    for variant in (source.replace("case(", "casez("), source.replace("q<=q-1;", "q[0]<=b;"),
+                    source.replace("posedge c", "posedge c or posedge r")):
+        assert "(init=" not in render(tmp_path, variant).view
+
+
+def test_last_wins_requires_single_assignment_per_mask(tmp_path):
+    src = """module top(input [7:0] mask, input [7:0] alt, output logic [2:0] a,b);
+    always_comb begin
+      a=0; b=0;
+      for(int unsigned j=0;j<8;j++) begin
+        if(mask[j]) begin a=j; end
+        if(alt[j]) begin b=j; end
+      end
+    end endmodule"""
+    p = render(tmp_path, src)
+    assert "last uint j=0..<8" in p.view
+    assert effects.decode(p.view) == effects.decode(render(tmp_path, src, rules=False).view)
+    assert "last uint" not in render(tmp_path, src.replace("b=j;", "a=j;")).view
+
+
+def test_memory_direction_and_unread_tap(tmp_path):
+    src = """module top #(parameter integer W=5, DEPTH=3)
+    (input a, input [W-1:0] d, output [W-1:0] y);
+    logic [W-1:0] memory [1:DEPTH];
+    logic [2:0] inspect_value;
+    assign inspect_value=d[4:2];
+    always @(posedge a) memory[1]<=d;
+    assign y=memory[1];
+    endmodule"""
+    p = render(tmp_path, src)
+    sv = effects.decode(p.view)
+    assert "[4:0] memory[1:3]" in sv and "d[4:2]" not in sv
+    assert "d[4:2]" in effects.decode(render(tmp_path, src.replace(
+        "assign y=memory[1];", "assign y={memory[1][1:0],inspect_value};")).view)
+
+
+def test_child_only_inherits_identical_input_layout(tmp_path):
+    source = """module unit(input a,b,input [2:0] d,output y);
+      assign y=a | b | d[0];
+    endmodule
+    module top(input a,b,input [2:0] d,output y);
+      unit u(a,b,d,y);
+    endmodule"""
+    p = render(tmp_path, source)
+    assert "IN from parent pins" in p.view
+    different = source.replace("unit u(a,b,d,y);", "unit u(b,a,d,y);")
+    assert "IN from parent pins" not in render(tmp_path, different).view

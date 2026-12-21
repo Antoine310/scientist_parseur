@@ -34,6 +34,12 @@ def closed_values(root, words, private, log):
             match = re.fullmatch(r"(?:logic|reg)(?:\[\d+:\d+\])?\s*(\w+)(?:='[01])?;", text)
             if match and match[1] in safe:
                 definitions[match[1]] = n
+        if isinstance(n, syn.ContinuousAssignSyntax):
+            # A private probe of a simple packed slice cannot affect its source.
+            m = re.fullmatch(r"assign (\w+)=(\w+)\[\d+:\d+\];", join(tokens(n)))
+            if m and m[1] in safe and m[1] != m[2]:
+                writes[m[1]].append(n)
+                reads[m[1]].append(m[2])
         if not (isinstance(n, syn.ExpressionStatementSyntax)
                 and isinstance(n.parent, syn.BlockStatementSyntax)
                 and isinstance(n.expr, syn.BinaryExpressionSyntax)
@@ -177,6 +183,12 @@ def unused_constants(node, words, protected, log):
     def visit(n):
         if n.kind.name == "ParameterDeclarationStatement":
             seq = tokens(n)
+            if (len(seq) == 6 and seq[0].text == "localparam" and seq[1].text == "int"
+                    and seq[2].kind == "Identifier" and seq[3].text == "="
+                    and seq[4].kind in ("IntegerLiteral", "StringLiteral")
+                    and seq[2].text not in protected and counts[seq[2].text] == 1):
+                edits[bounds(n)[0]] = (bounds(n)[1], [])
+                log.append(dict(reason="unused int localparam", name=seq[2].text))
             if (len(seq) >= 5 and seq[0].text in ("localparam", "parameter") and seq[1].kind == "Identifier"
                     and seq[2].text == "=" and seq[1].text not in protected
                     and all(x.kind in ("Identifier", "IntegerLiteral") or x.text in

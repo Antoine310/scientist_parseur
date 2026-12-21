@@ -176,6 +176,13 @@ def collect(inst, buf):
             if s.initializer and n.initializer:
                 writes.append(Write(n.type, n.initializer, s.initializer.expr, "initializer"))
             dims = getattr(s.parent.type, "dimensions", ())
+            t = n.type.canonicalType
+            if (len(dims) == 1 and len(s.dimensions) == 1 and isinstance(t, ast.FixedSizeUnpackedArrayType)
+                    and isinstance(t.elementType.canonicalType, ast.PackedArrayType)
+                    and t.elementType.canonicalType.elementType.isScalar):
+                outer, inner = t.fixedRange, t.elementType.canonicalType.fixedRange
+                dimensions.append((s.dimensions[0], f"[{outer.left}:{outer.right}]"))
+                dimensions.append((dims[0], f"[{inner.left}:{inner.right}]"))
             if len(dims) == 1 and isinstance(n.type.canonicalType, ast.PackedArrayType):
                 r = n.type.canonicalType.fixedRange
                 dimensions.append((dims[0], f"[{r.left}:{r.right}]"))

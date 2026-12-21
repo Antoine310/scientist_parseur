@@ -14,7 +14,7 @@ from typing import Any
 import pyslang
 from pyslang import ast, syntax as syn
 
-from . import _effects_moves, _effects_fold, _effects_state, _effects_words, _effects_format, _effects_guards
+from . import _effects_rules, _effects_moves, _effects_fold, _effects_state, _effects_words, _effects_format, _effects_guards
 from ._effects_sv import (
     FRAME, IDENT, MAX_BYTES, VERSION, abbreviate, decode, facts, join, layout,
     packed_field, process_tree, reparse, require, specialize, tokens, value_string,
@@ -153,10 +153,10 @@ class Projection:
 
 
 def project(c, inst, *, specialize_if=True, aliases=True, shapes=True, propagate=True,
-            state=True, transfers=True, guards=True, dependencies=True, transitions=True) -> Projection:
+            state=True, transfers=True, guards=True, dependencies=True, transitions=True, rules=True) -> Projection:
     """Each call owns its traversal budget. The decoder receives only the resulting string."""
     options = dict(specialize_if=specialize_if, aliases=aliases, shapes=shapes, propagate=propagate,
-                   state=state, transfers=transfers, guards=guards, transitions=transitions)
+                   state=state, transfers=transfers, guards=guards, transitions=transitions, rules=rules)
     remaining = 128
 
     def descend(symbol, depth):
@@ -181,7 +181,14 @@ def project(c, inst, *, specialize_if=True, aliases=True, shapes=True, propagate
                 result.view += _effects_guards.CONTEXT + path + " external SV required\n"
                 continue
             evidence[path] = dict(status="projected", bindings=bindings, report=sub.report)
-            result.view += _effects_guards.CONTEXT + path.removeprefix(symbol.hierarchicalPath + ".") + " " + wiring + "\n" + sub.view
+            section = sub.view
+            if matched and rules and shapes and not depth and result.view.startswith("SV2 "):
+                section = _effects_rules.shared_inputs(result.report, sub.report, section)
+                if section != sub.view:
+                    evidence[path]["inherited_inputs"] = True
+                    evidence[path]["section_sha256"] = sha256(section.encode()).hexdigest()
+            result.view += (_effects_guards.CONTEXT + path.removeprefix(symbol.hierarchicalPath + ".")
+                            + " " + wiring + "\n" + section)
             require(len(result.view.encode()) <= MAX_BYTES, "dependency text too large")
         result.report["dependencies"] = evidence
         result.report["view_sha256"] = sha256(result.view.encode()).hexdigest()
@@ -190,7 +197,7 @@ def project(c, inst, *, specialize_if=True, aliases=True, shapes=True, propagate
     return descend(inst, 0)
 
 
-def _local(c, inst, *, specialize_if, aliases, shapes, propagate, state, transfers, guards, transitions) -> Projection:
+def _local(c, inst, *, specialize_if, aliases, shapes, propagate, state, transfers, guards, transitions, rules) -> Projection:
     manager = c.sourceManager
     n = inst.definition.syntax
     require(isinstance(n, syn.ModuleDeclarationSyntax) and inst.isModule, "not a module")
@@ -245,6 +252,11 @@ def _local(c, inst, *, specialize_if, aliases, shapes, propagate, state, transfe
     plain = lines.copy()
     if pretty and aliases:
         keys, display = _effects_format.port_keys(lines, words, ports)
+        if lanes and lanes[1] and rules:
+            inverse = {v:k for k,v in keys.items()}
+            for i, line in enumerate(lines):
+                if line.startswith("unused "):
+                    lines[i] = re.sub(r"[a-zA-Z_][\w$]*(?=\[)", lambda m: inverse.get(m[0], m[0]), line)
     names, short = abbreviate(display, reserved | set(keys), 64 if aliases else 0)
     if keys:
         names = {name: re.sub(r"[a-zA-Z_][\w$]*", lambda m: keys.get(m[0], m[0]), path)
@@ -261,6 +273,8 @@ def _local(c, inst, *, specialize_if, aliases, shapes, propagate, state, transfe
     if pretty:
         rendered = _effects_format.compact(rendered)
         rendered = _effects_format.outputs(lines, rendered, ports, keys)
+        if rules and lanes:
+            rendered = _effects_rules.driven_lanes(lines, rendered, ports)
         rendered = _effects_format.inline_inputs(lines, rendered, ports, display)
         rendered = _effects_format.port_declarations(lines, rendered, ports, keys)
         lines = [line for line in lines if line not in ("IN", "OUT")]
@@ -277,10 +291,13 @@ def _local(c, inst, *, specialize_if, aliases, shapes, propagate, state, transfe
             lines[0] += " ⇒request"
         if "→" in rendered:
             lines[0] = lines[0].replace(" →assign", "")
-            rendered = re.sub(r"^( *)→", r"\1assign ", rendered, flags=re.M)
+            rendered = re.sub(r"(^ *|: )→", r"\1assign ", rendered, flags=re.M)
+    if pretty and rules:
+        rendered = _effects_rules.compact(rendered, decisions)
     if guards:
         rendered = _effects_guards.factor(rendered, lines, decisions)
     view = "\n".join(lines) + FRAME + (rendered + "\n" if rendered else "")
+
     def check(text: str) -> None:
         restored = reparse(decode(text))[2]
         require([(w.kind, w.text) for w in restored] == [(w.kind, w.text) for w in words],
