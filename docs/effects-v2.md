@@ -46,3 +46,25 @@ ports plats peut devenir une boucle generate. Toutes les positions, les
 pas et les tailles doivent correspondre sur au moins trois répétitions.
 Le contrôle conserve les sites originaux et l’audit marque cette substitution.
 Une rupture de pas laisse les affectations séparées.
+
+## État suivant
+
+`state_updates` sépare les processus, leurs événements et les écritures
+dans l’ordre source. Les mises à jour différées lisent les valeurs disponibles
+à l’exécution de l’instruction. Chaque bras de if garde son identité, y compris
+le bras sinon en présence de X. Une instruction opaque, une boucle ou un appel
+reste dans le contrôle. Cet inventaire ne conclut jamais au maintien sur un
+chemin incomplet. `state=False` désactive la présentation de l’état compact.
+
+Pour une chaîne de décalage d’un seul processus, la vue peut indiquer le
+premier front où l’entrée peut atteindre une autre équation par le bit 0.
+Il faut rester dans le même bras, avec des entrées stables et la logique
+combinatoire établie avant chaque front. Une garde supplémentaire, une
+réécriture, un deuxième processus ou une écriture bloquante empêche ce calcul.
+Le fil de calcul reste physiquement présent au décodage.
+
+Les variables privées peuvent recevoir un nom court lorsque déclaration et
+références sont locales. Le rapport donne la correspondance `private_names`.
+Les ports conservent leurs noms. Les sondes externes hors compilation et
+l’accès aux variables internes par VPI sont hors périmètre. Désactiver les
+alias pour conserver les noms locaux.

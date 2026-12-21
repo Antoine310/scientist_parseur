@@ -14,7 +14,7 @@ from typing import Any
 import pyslang
 from pyslang import ast, syntax as syn
 
-from . import _effects_fold
+from . import _effects_fold, _effects_state
 from ._effects_sv import (
     FRAME, IDENT, MAX_BYTES, VERSION, abbreviate, decode, facts, join, layout,
     packed_field, process_tree, reparse, require, specialize, tokens, value_string,
@@ -64,7 +64,7 @@ def port_shape(t, *, nested: bool = False) -> str:
     return ":" + str(t)
 
 
-def interface(inst, words, fields, children, *, shapes=True):
+def interface(inst, words, fields, children, *, shapes=True, state=False):
     lines = [VERSION + " " + inst.hierarchicalPath + " (" + inst.definition.name + ")"]
     by_direction = defaultdict(list)
     ports, values, unresolved = [], {}, []
@@ -114,8 +114,12 @@ def interface(inst, words, fields, children, *, shapes=True):
     for name, candidates in sorted(fields.items()):
         if name in paths and len(candidates) == 1 and None not in candidates:
             values[name] = next(iter(candidates))
-    if values:
-        lines.append("CFG " + " ".join(k + "=" + v for k, v in values.items()))
+    # Fully materialized port parameters have no remaining dependency in the body.
+    active = {k: v for k, v in values.items() if not state or k in visible or "." in k
+              or any(p.name == k and p.isBodyParam for p in inst.body.parameters
+                     if isinstance(p, ast.ParameterSymbol))}
+    if active:
+        lines.append("CFG " + " ".join(k + "=" + v for k, v in active.items()))
     if shapes and any(isinstance(p, ast.ParameterSymbol) and p.isBodyParam and p.isOverridden
                       for p in inst.body.parameters):
         local = [f"{p.name}={value_string(p.value)}" for p in inst.body.parameters
@@ -142,7 +146,7 @@ class Projection:
         return self.prefix + b"\n" + body.encode() + self.suffix
 
 
-def project(c, inst, *, specialize_if=True, aliases=True, shapes=True, propagate=True) -> Projection:
+def project(c, inst, *, specialize_if=True, aliases=True, shapes=True, propagate=True, state=True) -> Projection:
     manager = c.sourceManager
     n = inst.definition.syntax
     require(isinstance(n, syn.ModuleDeclarationSyntax) and inst.isModule, "not a module")
@@ -158,6 +162,7 @@ def project(c, inst, *, specialize_if=True, aliases=True, shapes=True, propagate
                           source[lo:hi]), "directive inside module body changes compilation context")
     branches, generates, fields, processes, children = facts(inst, manager, buf)
     cut, decisions = specialize(n, raw, branches, generates, manager) if specialize_if else (raw, [])
+    selected = cut
     cut, typed = _effects_fold.apply(inst, buf, cut, manager, decisions, propagate)
     tree, node, words = reparse(join(cut))
     require([w.text for w in words] == [w.text for w in cut], "whitespace changed token stream")
@@ -166,14 +171,24 @@ def project(c, inst, *, specialize_if=True, aliases=True, shapes=True, propagate
     if lanes:
         decisions.append(dict(reason="affine copies", source=[w.pos for w in cut if w.text == "assign"]))
         tree, node, words = reparse(lanes[0])
-    lines, ports, values, unresolved = interface(inst, words, fields, children, shapes=shapes)
+    lines, ports, values, unresolved = interface(inst, words, fields, children, shapes=shapes, state=state)
     if lanes and lanes[1]:
         lines.append(lanes[1])
+    updates = _effects_state.equations(structure)
+    mapping = {}
+    if state:
+        mapping = _effects_state.locals_map(c, inst, buf, selected, words) if aliases else {}
+        words = _effects_state.rename(words, mapping)
+        lines[0] = VERSION + " " + inst.definition.name
+        lines.extend(_effects_state.delay_paths(structure, updates, ports, mapping))
     reserved = {p["name"] for p in ports} | {p.name for p in inst.body.parameters}
     names, short = abbreviate(words, reserved, 64 if aliases else 0)
     if names:
         lines.append("LET " + " ".join(k + "=" + v for k, v in names.items()))
-    lines.append("SV order per process. <= scheduled. Indent=block/case. [width] defaults to 1.")
+    if state:
+        lines.append("SV indent, [bits], <= scheduled" if updates else "SV indent, [bits]")
+    else:
+        lines.append("SV order per process. <= scheduled. Indent=block/case. [width] defaults to 1.")
     rendered = layout(node, short)
     view = "\n".join(lines) + FRAME + (rendered + "\n" if rendered else "")
     body = decode(view)
@@ -188,6 +203,7 @@ def project(c, inst, *, specialize_if=True, aliases=True, shapes=True, propagate
         "decisions": decisions, "aliases": names, "ports": ports, "parameters": values,
         "external_parameters": unresolved, "children": children, "processes_before_folding": processes,
         "equivalence": "not established", "control": structure, "writes": typed,
+        "state_updates": updates, "private_names": mapping,
     }
     return Projection(view, report, source[:lo], source[hi:])
 

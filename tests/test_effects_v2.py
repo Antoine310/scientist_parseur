@@ -114,3 +114,40 @@ def test_affine_copies_require_every_lane(tmp_path):
     p = render(tmp_path, src)
     assert "3*i+:2" in effects.decode(p.view)
     assert "genvar" not in render(tmp_path, src.replace("7:6];", "8:7];")).view
+
+
+def test_ordered_partial_and_concurrent_writes(tmp_path):
+    p = render(tmp_path, """module top(input c,d,e,output reg [1:0] a,output reg b);
+    always @(posedge c) begin a<=0; if(e) a[0]<=d; end
+    always @(negedge c) begin b=d; if(e) b=0; end
+    endmodule""")
+    x, y = p.report["state_updates"]
+    assert x["event"] != y["event"]
+    assert [(w["order"], w["lhs"], w["scheduled"]) for w in x["updates"]] == [
+        (0, "a", True), (1, "a[0]", True)]
+    assert [w["scheduled"] for w in y["updates"]] == [False, False]
+    assert x["updates"][1]["guards"] == [{"arm": "yes", "test": "e"}]
+    assert "at earliest" not in p.view
+
+
+def test_delay_requires_an_uninterrupted_nba_chain(tmp_path):
+    src = """module top(input wire c,clear,d,inhibit,output logic y);
+    logic [2:0] pipeline;
+    always @(posedge c) begin
+      if(clear) begin pipeline<=0; y<=0; end
+      else begin pipeline<={d,pipeline[2:1]}; y<=pipeline[0]&~inhibit; end
+    end endmodule"""
+    p = render(tmp_path, src)
+    assert "d@n" in p.view and "y@n+3" in p.view
+    assert "at earliest" not in render(tmp_path, src.replace("pipeline<=", "pipeline=")).view
+    assert "at earliest" not in render(tmp_path, src.replace("y<=pipeline", "if(d) y<=pipeline")).view
+
+
+def test_hierarchical_external_read_prevents_renaming(tmp_path):
+    p = render(tmp_path, """module leaf(input a);
+      logic internal_value; assign internal_value=a;
+    endmodule
+    module top(input x,output y);
+      leaf dut(x); assign y=dut.internal_value;
+    endmodule""", "top.dut")
+    assert "internal_value" in effects.decode(p.view)
