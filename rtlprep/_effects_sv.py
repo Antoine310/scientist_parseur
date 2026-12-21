@@ -426,12 +426,13 @@ def decode(view: str) -> str:
     pretty = header.startswith("SV2 ")
     require(sep and (pretty or header.startswith(VERSION + " ")), "missing effects header")
     if pretty:
-        from ._effects_format import expand_interfaces, restore_initial_state, restore_zeros
+        from ._effects_format import expand_interfaces, restore_columns, restore_initial_state, restore_zeros
         from ._effects_rules import expand as expand_rules
         from ._effects_moves import restore
         header = expand_interfaces(header)
         if '"' not in body:
-            body = restore(restore_initial_state(restore_zeros(expand_rules(body))))
+            body = restore_columns(expand_rules(body))
+            body = restore(restore_initial_state(restore_zeros(body)))
     aliases = {}
     for line in header.splitlines():
         if pretty:
@@ -444,7 +445,10 @@ def decode(view: str) -> str:
                 aliases[key] = value
 
     result, stack = [], []
-    for line in (unsqueeze(ungroup(body)) if pretty else body.splitlines()):
+    if pretty:
+        from ._effects_format import output_aliases
+        body = output_aliases(ungroup(body), aliases)
+    for line in (unsqueeze(body) if pretty else body.splitlines()):
         row = line.lstrip(" ")
         width = len(line) - len(row)
         require(row and width % 2 == 0 and width <= 2 * len(stack), "bad indentation")

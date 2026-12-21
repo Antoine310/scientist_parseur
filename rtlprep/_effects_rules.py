@@ -176,7 +176,9 @@ def shared_inputs(parent: dict, child: dict, text: str) -> str:
         if line.startswith("IN "):
             if len(expand_interfaces(line).split()) != len(inputs)+1:
                 return text
-            return text.replace("\n"+line+"\n", "\nIN from parent pins\n", 1)
+            inherited = "".join(" " + token for token in expand_interfaces(line).split()[1:]
+                                if "=" in token)
+            return text.replace("\n"+line+"\n", "\nIN from parent pins"+inherited+"\n", 1)
     return text
 
 

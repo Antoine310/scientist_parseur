@@ -153,6 +153,10 @@ def delay_paths(control, processes, ports, mapping):
         guards = shift["guards"]
         if len(guards) > 1 or any(g.get("arm") != "no" for g in guards):
             continue
+        edges = re.findall(r"negedge (\w+)", event)
+        if edges and (len(edges) != 1 or len(guards) != 1 or
+                      guards[0].get("test") not in ("!" + edges[0], "~" + edges[0])):
+            continue
         normal = [w for w in writes if w["guards"] == guards]
         if len({w["lhs"] for w in normal}) != len(normal):
             continue
@@ -163,10 +167,7 @@ def delay_paths(control, processes, ports, mapping):
             rhs = drivers.get(w["rhs"], w["rhs"])
             if w is not shift and re.search(r"(?<![\w$])" + re.escape(chain) + r"\[0\]", rhs):
                 target = mapping.get(w["lhs"], w["lhs"])
-                via = mapping.get(chain, chain)
                 if not re.fullmatch(r"[a-zA-Z0-9_&|!~^ ()\[\]]+", rhs):
                     continue
-                expression = re.sub(r"[a-zA-Z_]\w*", lambda m: mapping.get(m[0], m[0]), rhs)
-                result.append(f"Same arm, {match[1]}@n via {via}[0] -> {target}@n+{widths[chain]}"
-                              f" at earliest. {target}′={expression}")
+                result.append(f"Earliest {match[1]}@n→{target}@n+{widths[chain]} (same arm)")
     return result

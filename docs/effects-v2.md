@@ -167,3 +167,23 @@ lecteur peut disparaître. Le rapport en garde la trace. La mention
 noms, types et alias identiques, pour une feuille directement sous la cible.
 Le rapport distingue alors l’empreinte de la vue autonome de l’enfant
 et celle de la section incluse.
+
+## Sensibilité et échantillonnage
+
+Dans les processus à sensibilité implicite, une écriture privée sans
+lecteur est conservée si elle lit un identifiant. Sa suppression pourrait
+changer le déclenchement du processus. Cette précaution vise la passe
+de suppression de stockage. Elle ne constitue pas une preuve sur les
+delta-cycles, les courses ou les changements de sensibilité induits par
+la spécialisation des branches. La borne temporelle d’une chaîne avec
+reset asynchrone demande un unique front descendant qui corresponde
+au test de reset actif bas.
+
+Une concaténation constante non signée à deux états peut se lire comme
+un littéral décimal de même largeur. Les valeurs inconnues restent en SV.
+Dans une famille, une sortie reliée directement peut porter son alias,
+comme `out ready(r)=V;`. Deux listes de même taille, comme `A,B<=C,D;`,
+expriment la copie positionnelle par concaténation. La notation du
+port s’applique aussi aux groupes préfixés. `sampling=False` permet
+de mesurer ces présentations. Les alias des entrées héritées sont
+répétés dans la section de l’enfant pour en permettre le décodage isolé.

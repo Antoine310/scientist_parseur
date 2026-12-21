@@ -371,3 +371,50 @@ def test_child_only_inherits_identical_input_layout(tmp_path):
     assert "IN from parent pins" in p.view
     different = source.replace("unit u(a,b,d,y);", "unit u(b,a,d,y);")
     assert "IN from parent pins" not in render(tmp_path, different).view
+
+
+@pytest.mark.parametrize("event", ["always @*", "always @(*)", "always_comb"])
+def test_dead_write_cannot_remove_implicit_sensitivity(tmp_path, event):
+    p = render(tmp_path, f"""module top(input a,output reg y);
+      reg trigger_only;
+      {event} begin trigger_only=a; y=1; end
+    endmodule""")
+    assert "=a;" in effects.decode(p.view)
+    assert not any(d["reason"] == "private cell without reads" for d in p.report["decisions"])
+
+
+def test_literal_concatenation_keeps_unknown_bits(tmp_path):
+    p = render(tmp_path, """module top(input a,output [7:0] y);
+      assign y=a ? {4'b0010,4'b0001} : {4'b000x,4'b0001};
+    endmodule""")
+    sv = effects.decode(p.view)
+    assert "8'd33" in sv and "{4'b000x,4'b0001}" in sv
+
+
+def test_output_alias_and_corresponding_columns(tmp_path):
+    src = """module top(input clk, input d, input g, output bus_port_ready,output q);
+      reg stage_left,stage_right;
+      assign bus_port_ready=stage_left;
+      always @(posedge clk) begin
+        stage_left<=d; stage_right<=g;
+      end
+      assign q=bus_port_ready|stage_right;
+    endmodule"""
+    p = render(tmp_path, src)
+    assert "out bus_port_ready(" in p.view
+    assert "<=d,g;" in p.view
+    assert "assign bus_port_ready=" in effects.decode(p.view)
+    assert effects.decode(p.view) == effects.decode(render(tmp_path, src, sampling=False).view)
+
+
+def test_reuse_parent_input_with_alias_is_independently_decodable(tmp_path):
+    p = render(tmp_path, """module unit(input x,y, input data_bus_value,output q);
+      assign q=x ? (data_bus_value & y) : data_bus_value;
+    endmodule
+    module top(input x,y, input data_bus_value,output q,output extra);
+      unit u(x,y,data_bus_value,q);
+      assign extra=data_bus_value;
+    endmodule""")
+    child = p.view.split("\nDEPENDENCY ")[1].split("\n", 1)[1]
+    assert "IN from parent pins" in child
+    assert effects.decode(child).count("data_bus_value") == 2

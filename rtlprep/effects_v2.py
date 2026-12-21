@@ -153,10 +153,10 @@ class Projection:
 
 
 def project(c, inst, *, specialize_if=True, aliases=True, shapes=True, propagate=True,
-            state=True, transfers=True, guards=True, dependencies=True, transitions=True, rules=True) -> Projection:
+            state=True, transfers=True, guards=True, dependencies=True, transitions=True, rules=True, sampling=True) -> Projection:
     """Each call owns its traversal budget. The decoder receives only the resulting string."""
     options = dict(specialize_if=specialize_if, aliases=aliases, shapes=shapes, propagate=propagate,
-                   state=state, transfers=transfers, guards=guards, transitions=transitions, rules=rules)
+                   state=state, transfers=transfers, guards=guards, transitions=transitions, rules=rules, sampling=sampling)
     remaining = 128
 
     def descend(symbol, depth):
@@ -184,6 +184,8 @@ def project(c, inst, *, specialize_if=True, aliases=True, shapes=True, propagate
             section = sub.view
             if matched and rules and shapes and not depth and result.view.startswith("SV2 "):
                 section = _effects_rules.shared_inputs(result.report, sub.report, section)
+                if section != sub.view and decode(section) != decode(sub.view):
+                    section = sub.view
                 if section != sub.view:
                     evidence[path]["inherited_inputs"] = True
                     evidence[path]["section_sha256"] = sha256(section.encode()).hexdigest()
@@ -197,7 +199,7 @@ def project(c, inst, *, specialize_if=True, aliases=True, shapes=True, propagate
     return descend(inst, 0)
 
 
-def _local(c, inst, *, specialize_if, aliases, shapes, propagate, state, transfers, guards, transitions, rules) -> Projection:
+def _local(c, inst, *, specialize_if, aliases, shapes, propagate, state, transfers, guards, transitions, rules, sampling) -> Projection:
     manager = c.sourceManager
     n = inst.definition.syntax
     require(isinstance(n, syn.ModuleDeclarationSyntax) and inst.isModule, "not a module")
@@ -251,7 +253,7 @@ def _local(c, inst, *, specialize_if, aliases, shapes, propagate, state, transfe
     display = words
     plain = lines.copy()
     if pretty and aliases:
-        keys, display = _effects_format.port_keys(lines, words, ports)
+        keys, display = _effects_format.port_keys(lines, words, ports, groups=sampling)
         if lanes and lanes[1] and rules:
             inverse = {v:k for k,v in keys.items()}
             for i, line in enumerate(lines):
@@ -272,7 +274,7 @@ def _local(c, inst, *, specialize_if, aliases, shapes, propagate, state, transfe
     rendered = layout(node, short)
     if pretty:
         rendered = _effects_format.compact(rendered)
-        rendered = _effects_format.outputs(lines, rendered, ports, keys)
+        rendered = _effects_format.outputs(lines, rendered, ports, keys, inline=sampling)
         if rules and lanes:
             rendered = _effects_rules.driven_lanes(lines, rendered, ports)
         rendered = _effects_format.inline_inputs(lines, rendered, ports, display)
@@ -292,6 +294,8 @@ def _local(c, inst, *, specialize_if, aliases, shapes, propagate, state, transfe
         if "→" in rendered:
             lines[0] = lines[0].replace(" →assign", "")
             rendered = re.sub(r"(^ *|: )→", r"\1assign ", rendered, flags=re.M)
+    if pretty and sampling and '"' not in rendered:
+        rendered = _effects_format.column_copies(rendered)
     if pretty and rules:
         rendered = _effects_rules.compact(rendered, decisions)
     if guards:

@@ -22,6 +22,19 @@ def rewrite(words, replacements):
     return reparse(join(result))
 
 
+def implicit_event(statement):
+    """Removing the last read in an implicit process may remove a trigger."""
+    p = statement.parent
+    while p is not None:
+        if (isinstance(p, syn.TimingControlStatementSyntax)
+                and p.timingControl.kind.name == "ImplicitEventControl"):
+            return True
+        if isinstance(p, syn.ProceduralBlockSyntax):
+            return p.kind.name in ("AlwaysCombBlock", "AlwaysLatchBlock")
+        p = p.parent
+    return True
+
+
 def closed_values(root, words, private, log):
     """Prune entire private cells with only pure, unread, whole-cell writes."""
     sites = Counter(w.text for w in words if w.kind == "Identifier")
@@ -54,6 +67,8 @@ def closed_values(root, words, private, log):
                and w.text not in ("[", "]", ":", "?", "(", ")", ">>", "'0", "'1") for w in rhs):
             return
         if any(a.kind == "Identifier" and b.text == "(" for a, b in zip(rhs, rhs[1:])):
+            return
+        if any(w.kind == "Identifier" for w in rhs) and implicit_event(n):
             return
         writes[lhs].append(n)
         reads[lhs].extend(w.text for w in rhs if w.kind == "Identifier")

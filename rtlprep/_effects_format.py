@@ -8,15 +8,21 @@ from ._effects_sv import Word, require
 from ._effects_state import labels
 
 
-def port_keys(lines, words, ports):
+def port_keys(lines, words, ports, groups=False):
     """Define abbreviations once alongside port directions and shapes."""
     taken = {w.text for w in words} | {p["name"] for p in ports} | {"IN", "OUT", "LET", "CFG"}
     counts = Counter(w.text for w in words)
     # Aliases are decoded as identifiers, never as SystemVerilog keywords.
     taken.update(("if", "do", "or", "in"))
-    selected = [p["name"] for p in ports if p["direction"] in ("In", "Out")
-                and counts[p["name"]] >= 2 and len(p["name"]) >= 5
-                and counts[p["name"]] * p["name"].count("_") >= 3]
+    families = Counter(p["name"].rpartition("_")[0] for p in ports
+                       if p["direction"] == "In" and counts[p["name"]] and p["name"].count("_") >= 2)
+    selected = []
+    for p in ports:
+        name = p["name"]
+        family = groups and p["direction"] == "In" and families[name.rpartition("_")[0]] >= 5
+        if p["direction"] in ("In", "Out") and counts[name] and (
+                family or (len(name) >= 5 and counts[name] >= 2 and counts[name]*name.count("_") >= 3)):
+            selected.append(name)
     by_name = labels(selected, taken, lower=True)
     for i, line in enumerate(lines):
         if line.startswith(("IN ", "OUT ")):
@@ -99,18 +105,23 @@ def expand(row: str) -> str:
     return re.sub(r"^(ff)?@([+-]\w+(?:,[+-]\w+)*)", event, row)
 
 
-def outputs(lines, rendered, ports, keys):
+def outputs(lines, rendered, ports, keys, inline=False):
     """Show direct whole-port drivers once, at their source position."""
     single = {p["name"]: p["shape"] for p in ports if p["direction"] == "Out"
               and re.fullmatch(r"(?:\[\d+\])?", p["shape"]) and p["name"] not in keys.values()}
+    if inline:
+        for key, name in keys.items():
+            p = next(p for p in ports if p["name"] == name)
+            if p["direction"] == "Out" and re.fullmatch(r"(?:\[\d+\])?", p["shape"]):
+                single[key] = p["shape"] + "(" + key + ")"
     names = re.findall(r"^ *→([a-zA-Z_]\w*)=", rendered, re.M)
     direct = {n for n, count in Counter(names).items() if n in single and count == 1}
     for i, line in enumerate(lines):
         if line.startswith("OUT "):
-            lines[i] = re.sub(r" ([a-zA-Z_]\w*)(?:\[\d+\])?(?= |$)", lambda m:
+            lines[i] = re.sub(r" ([a-zA-Z_]\w*)(?:=\w+)?(?:\[\d+\])?(?= |$)", lambda m:
                               "" if m[1] in direct else m[0], line)
     return re.sub(r"^( *)→([a-zA-Z_]\w*)=", lambda m:
-                  f"{m[1]}out {m[2]}{single[m[2]]}=" if m[2] in direct else m[0], rendered, flags=re.M)
+                  f"{m[1]}out {keys.get(m[2], m[2])}{single[m[2]]}=" if m[2] in direct else m[0], rendered, flags=re.M)
 
 
 def squeeze(text):
@@ -218,8 +229,10 @@ def output_groups(text):
         if len(current) >= 3 and len(prefix) >= 2 and all(len(m[2]) > len(prefix) for m in current):
             fields = [m[2][len(prefix):] + m[3] for m in current]
             head = current[0][1] + "out " + prefix + "{"
-            if (sum(map(len, fields)) <= 100 and
-                    all(f.count(";") == 1 and '"' not in f for f in fields)):
+            simple = all(re.fullmatch(r"\w+(?:\[\d+\])?(?:\(\w+\))?=(?:[\w']+|\{\d+\{\w+\}\});", f)
+                         for f in fields)
+            if ((simple or sum(map(len, fields)) <= 100) and sum(map(len, fields)) + len(head) <= 144
+                    and all(f.count(";") == 1 and '"' not in f for f in fields)):
                 result.append(head + "".join(fields) + "}")
             else:
                 result.append(head)
@@ -342,3 +355,26 @@ def restore_initial_state(text: str) -> str:
             fields.append(first + "=0" + comma + rest.replace("=X", ""))
         return m[1] + "reg " + " ".join(fields)
     return re.sub(r"^( *)reg\(0\) (.+)$", restore, text, flags=re.M)
+
+def output_aliases(text, aliases):
+    """The port and its shorthand are visible at the site of the driver."""
+    def declare(m):
+        require(m[3] not in aliases, "port driver alias conflict")
+        aliases[m[3]] = m[2]
+        return m[1] + "out " + m[3] + "="
+    return re.sub(r"^( *)out (\w+)(?:\[\d+\])?\(([a-zA-Z]\w*)\)=", declare, text, flags=re.M)
+
+
+def column_copies(text: str) -> str:
+    """Expose equal-arity whole-word transfers as corresponding column lists."""
+    def group(m):
+        if m[1].count(",") != m[2].count(","):
+            return m[0]
+        return m[1] + "<=" + m[2] + ";"
+    fields = r"([a-zA-Z_]\w*(?:,[a-zA-Z_]\w*)+)"
+    return re.sub(r"(?<![^\s;])\{" + fields + r"\}<=\{" + fields + r"\};", group, text)
+
+
+def restore_columns(text: str) -> str:
+    fields = r"([a-zA-Z_]\w*(?:,[a-zA-Z_]\w*)+)"
+    return re.sub(r"(?<![^\s;])" + fields + "<=" + fields + ";", r"{\1}<={\2};", text)

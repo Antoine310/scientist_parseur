@@ -142,6 +142,19 @@ def collect(inst, buf):
                 isinstance(n, (ast.GenerateBlockSymbol, ast.GenerateBlockArraySymbol))
                 and n.isUninstantiated):
             return ast.VisitAction.Skip
+        if (isinstance(n, ast.ConcatenationExpression) and n.syntax is not None
+                and n.syntax.sourceRange.start.buffer == buf and n.syntax.kind.name == "ConcatenationExpression"
+                and isinstance(n.syntax.parent, (syn.BinaryExpressionSyntax, syn.ConditionalExpressionSyntax))
+                and not (isinstance(n.syntax.parent, syn.BinaryExpressionSyntax)
+                         and bounds(n.syntax.parent.left) == bounds(n.syntax))):
+            constant = integer(n)
+            value = None
+            if (flat(n.type) and not n.type.isFourState and 1 <= n.type.bitWidth <= 64
+                    and constant is not None and 0 <= constant < (1 << n.type.bitWidth)):
+                literal = f"{n.type.bitWidth}'d{constant}"
+                if len(literal) < len(join(tokens(n.syntax))):
+                    value = literal, "sized constant concatenation"
+            indices.append((bounds(n.syntax), value))
         if isinstance(n, (ast.RangeSelectExpression, ast.ReplicationExpression)):
             operands = [n.count] if isinstance(n, ast.ReplicationExpression) else [n.left, n.right]
             for e in operands:
