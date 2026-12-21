@@ -14,6 +14,7 @@ from typing import Any
 import pyslang
 from pyslang import ast, syntax as syn
 
+from . import _effects_fold
 from ._effects_sv import (
     FRAME, IDENT, MAX_BYTES, VERSION, abbreviate, decode, facts, join, layout,
     packed_field, process_tree, reparse, require, specialize, tokens, value_string,
@@ -141,7 +142,7 @@ class Projection:
         return self.prefix + b"\n" + body.encode() + self.suffix
 
 
-def project(c, inst, *, specialize_if=True, aliases=True, shapes=True) -> Projection:
+def project(c, inst, *, specialize_if=True, aliases=True, shapes=True, propagate=True) -> Projection:
     manager = c.sourceManager
     n = inst.definition.syntax
     require(isinstance(n, syn.ModuleDeclarationSyntax) and inst.isModule, "not a module")
@@ -157,9 +158,17 @@ def project(c, inst, *, specialize_if=True, aliases=True, shapes=True) -> Projec
                           source[lo:hi]), "directive inside module body changes compilation context")
     branches, generates, fields, processes, children = facts(inst, manager, buf)
     cut, decisions = specialize(n, raw, branches, generates, manager) if specialize_if else (raw, [])
+    cut, typed = _effects_fold.apply(inst, buf, cut, manager, decisions, propagate)
     tree, node, words = reparse(join(cut))
     require([w.text for w in words] == [w.text for w in cut], "whitespace changed token stream")
+    structure = process_tree(node, words, cut, manager, buf)
+    lanes = _effects_fold.lanes(words, inst) if propagate else None
+    if lanes:
+        decisions.append(dict(reason="affine copies", source=[w.pos for w in cut if w.text == "assign"]))
+        tree, node, words = reparse(lanes[0])
     lines, ports, values, unresolved = interface(inst, words, fields, children, shapes=shapes)
+    if lanes and lanes[1]:
+        lines.append(lanes[1])
     reserved = {p["name"] for p in ports} | {p.name for p in inst.body.parameters}
     names, short = abbreviate(words, reserved, 64 if aliases else 0)
     if names:
@@ -170,7 +179,6 @@ def project(c, inst, *, specialize_if=True, aliases=True, shapes=True) -> Projec
     body = decode(view)
     require([(w.kind, w.text) for w in reparse(body)[2]] == [(w.kind, w.text) for w in words],
             "reconstruction changed tokens")
-    structure = process_tree(node, words, cut, manager, buf)
     report = {
         "schema": VERSION, "frontend": pyslang.__version__, "instance": inst.hierarchicalPath,
         "module": inst.definition.name, "scope": "local instance body, active preprocessing",
@@ -179,7 +187,7 @@ def project(c, inst, *, specialize_if=True, aliases=True, shapes=True) -> Projec
         "view_sha256": sha256(view.encode()).hexdigest(), "reconstruction": "tokens matched",
         "decisions": decisions, "aliases": names, "ports": ports, "parameters": values,
         "external_parameters": unresolved, "children": children, "processes_before_folding": processes,
-        "equivalence": "not established", "control": structure,
+        "equivalence": "not established", "control": structure, "writes": typed,
     }
     return Projection(view, report, source[:lo], source[hi:])
 

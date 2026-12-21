@@ -29,3 +29,20 @@ Un corps enfant externe ou une configuration partiellement résolue demande
 encore son contexte. L’égalité des tokens après décodage vérifie le codec
 sur le corps spécialisé. Elle ne démontre ni l’équivalence de la spécialisation,
 ni le comportement temporel. Les simulations binaires ont une couverture finie.
+
+## Propagation typée
+
+`propagate=False` conserve les expressions. Chaque écriture de l’AST retenue
+dans `writes` décrit la cible, les conversions, les largeurs et le signe.
+Un décalage logique constant suivi d’une troncature devient une sélection
+si tous les bits proviennent du vecteur non signé. Un décalage qui ferait
+entrer des zéros, un cast explicite, un appel ou un décalage arithmétique
+conserve sa syntaxe. Un multiplexeur à deux bras non signés de même
+largeur peut être tronqué sur chaque bras, y compris pour un sélecteur X.
+Les constantes uniformes sont écrites dans le contexte de la destination.
+
+Un corps entièrement constitué de copies parallèles de tranches entre
+ports plats peut devenir une boucle generate. Toutes les positions, les
+pas et les tailles doivent correspondre sur au moins trois répétitions.
+Le contrôle conserve les sites originaux et l’audit marque cette substitution.
+Une rupture de pas laisse les affectations séparées.

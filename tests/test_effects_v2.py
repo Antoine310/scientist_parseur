@@ -76,3 +76,41 @@ def test_generate_has_multiple_values_at_one_site(tmp_path):
       always_comb if(j==0) y[j]=a; else y[j]=!a;
     end endmodule""")
     assert "if(j==0)" in p.view
+
+
+@pytest.mark.parametrize(("bounds", "offset", "width", "want"), [
+    ("11:0", 2, 8, "payload[9:2]"), ("0:11", 1, 4, "payload[7:10]"),
+    ("18:3", 5, 1, "payload[8]"), ("11:0", 7, 8, "payload>>7"),
+])
+def test_shift_into_smaller_port(tmp_path, bounds, offset, width, want):
+    src = f"""module top(input [{bounds}] payload,output [{width-1}:0] result);
+    assign result=payload>>{offset}; endmodule"""
+    p = render(tmp_path, src)
+    assert want in effects.decode(p.view)
+    assert ">>" in render(tmp_path, src, propagate=False).view
+    assert p.report["writes"][0]["bits"] == width
+
+
+def test_signed_explicit_cast_call_and_register_boundaries(tmp_path):
+    p = render(tmp_path, """module top(input c,input signed [11:0] a,input [11:0] b,
+    output logic [3:0] y,z,t,u);
+    function automatic logic [11:0] adder(input [11:0] v); return v+1; endfunction
+    logic [5:0] q;
+    always_ff @(posedge c) q<=b;
+    assign y=a>>>2;
+    assign z=adder(b)>>2;
+    assign t=5'(b)>>1;
+    assign u=q>>2;
+    endmodule""")
+    sv = effects.decode(p.view)
+    for fragment in ("a>>>2", "adder(b)>>2", "5'(b)>>1", "u=q[5:2]", "q<=b[5:0]"):
+        assert fragment in sv
+
+
+def test_affine_copies_require_every_lane(tmp_path):
+    src = """module top(input [12:0] u, output [7:0] v);
+    assign v[1:0]=u[1:0]; assign v[3:2]=u[4:3];
+    assign v[5:4]=u[7:6]; assign v[7:6]=u[10:9]; endmodule"""
+    p = render(tmp_path, src)
+    assert "3*i+:2" in effects.decode(p.view)
+    assert "genvar" not in render(tmp_path, src.replace("7:6];", "8:7];")).view
