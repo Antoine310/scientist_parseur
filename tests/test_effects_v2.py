@@ -207,3 +207,48 @@ def test_grouped_output_names_and_nonansi_port_widths(tmp_path):
     always @(posedge c) y<=a;
     endmodule""")
     assert "output reg[4:0] y;" in effects.decode(q.view)
+
+
+def test_repeated_effects_keep_cumulative_order(tmp_path):
+    src = """module top(input a,b,c,d, output logic p,q,r,s,t);
+    always_comb begin
+    p=0; q=0; r=0; s=0; t=0;
+    if(a) begin p=1; q=1; r=1; s=1; t=1; end
+    if(b) begin p=1; q=1; r=1; s=1; t=1; end
+    if(c) begin p=1; q=1; r=1; s=1; t=1; end
+    if(d) begin p=0; q=1; r=1; s=1; t=1; end
+    end endmodule"""
+    p = render(tmp_path, src)
+    sv = effects.decode(p.view)
+    assert "§1" in p.view
+    assert sv.index("if(a)") < sv.index("if(d)") < sv.rindex("p=0;")
+    assert sv == effects.decode(render(tmp_path, src, guards=False).view)
+    swapped = src.replace("if(a)", "if(x)").replace("if(d)", "if(a)").replace("if(x)", "if(d)")
+    assert render(tmp_path, swapped).view != p.view
+
+
+def test_decisive_guard_only_in_boolean_context(tmp_path):
+    p = render(tmp_path, """module top #(parameter bit EN=1)(input a,output logic b,output z);
+      always_comb if(EN&&a) b=1; else b=0;
+      assign z=EN&&a;
+    endmodule""")
+    sv = effects.decode(p.view)
+    assert "if(a)" in sv and "z=EN&&a;" in sv
+
+
+def test_child_policy_and_separate_clocks(tmp_path):
+    src = """module leaf #(parameter bit BYPASS=1)(input d,ck,output logic q);
+      if(BYPASS) begin always_comb q=d; end
+      else begin always_ff @(posedge ck) q<=d; end
+    endmodule
+    module top(input x,c,output u,v);
+      leaf #(.BYPASS(0)) x0(x,c,u);
+      leaf #(.BYPASS(1)) x1(x,c,v);
+    endmodule"""
+    p = render(tmp_path, src)
+    local, a, b = p.view.split("\nDEPENDENCY ")
+    assert "d=x" in a and "ck=c" in a and "q=u" in a
+    assert "@+ck" in a and "@+ck" not in b
+    assert "q=d;" in b and "q<=d;" in a
+    assert effects.decode(local) == effects.decode(p.view)
+    assert len(p.report["dependencies"]) == 2

@@ -14,7 +14,7 @@ from typing import Any
 import pyslang
 from pyslang import ast, syntax as syn
 
-from . import _effects_fold, _effects_state, _effects_words, _effects_format
+from . import _effects_fold, _effects_state, _effects_words, _effects_format, _effects_guards
 from ._effects_sv import (
     FRAME, IDENT, MAX_BYTES, VERSION, abbreviate, decode, facts, join, layout,
     packed_field, process_tree, reparse, require, specialize, tokens, value_string,
@@ -152,7 +152,45 @@ class Projection:
         return self.prefix + b"\n" + body.encode() + self.suffix
 
 
-def project(c, inst, *, specialize_if=True, aliases=True, shapes=True, propagate=True, state=True, transfers=True) -> Projection:
+def project(c, inst, *, specialize_if=True, aliases=True, shapes=True, propagate=True,
+            state=True, transfers=True, guards=True, dependencies=True) -> Projection:
+    """Each call owns its traversal budget. The decoder receives only the resulting string."""
+    options = dict(specialize_if=specialize_if, aliases=aliases, shapes=shapes, propagate=propagate,
+                   state=state, transfers=transfers, guards=guards)
+    remaining = 128
+
+    def descend(symbol, depth):
+        nonlocal remaining
+        remaining -= 1
+        require(remaining >= 0 and depth <= 16, "dependency hierarchy too large")
+        result = _local(c, symbol, **options)
+        if not dependencies or not result.report["children"]:
+            return result
+        evidence = {}
+        result.view = re.sub(r"^CHILDREN external .*\n", "", result.view, flags=re.MULTILINE)
+        for child in _effects_guards.direct_children(symbol):
+            path = child.hierarchicalPath
+            bindings = _effects_guards.bindings(child)
+            matched = all(formal == actual for formal, actual in bindings)
+            wiring = "same port names" if matched else " ".join(
+                f"{key}={value or '?'}" for key, value in bindings)
+            try:
+                sub = descend(child, depth + 1)
+            except (ValueError, RuntimeError, OverflowError) as err:
+                evidence[path] = dict(status="partial", reason=str(err))
+                result.view += _effects_guards.CONTEXT + path + " external SV required\n"
+                continue
+            evidence[path] = dict(status="projected", bindings=bindings, report=sub.report)
+            result.view += _effects_guards.CONTEXT + path.removeprefix(symbol.hierarchicalPath + ".") + " " + wiring + "\n" + sub.view
+            require(len(result.view.encode()) <= MAX_BYTES, "dependency text too large")
+        result.report["dependencies"] = evidence
+        result.report["view_sha256"] = sha256(result.view.encode()).hexdigest()
+        return result
+
+    return descend(inst, 0)
+
+
+def _local(c, inst, *, specialize_if, aliases, shapes, propagate, state, transfers, guards) -> Projection:
     manager = c.sourceManager
     n = inst.definition.syntax
     require(isinstance(n, syn.ModuleDeclarationSyntax) and inst.isModule, "not a module")
@@ -168,6 +206,8 @@ def project(c, inst, *, specialize_if=True, aliases=True, shapes=True, propagate
                           source[lo:hi]), "directive inside module body changes compilation context")
     branches, generates, fields, processes, children = facts(inst, manager, buf)
     cut, decisions = specialize(n, raw, branches, generates, manager, transfers) if specialize_if else (raw, [])
+    if guards and specialize_if:
+        cut = _effects_guards.conditions(inst, buf, cut, decisions)
     selected = cut
     cut, typed = _effects_fold.apply(inst, buf, cut, manager, decisions, propagate)
     if transfers:
@@ -205,8 +245,9 @@ def project(c, inst, *, specialize_if=True, aliases=True, shapes=True, propagate
     if pretty and aliases:
         keys, display = _effects_format.port_keys(lines, words, ports)
     names, short = abbreviate(display, reserved | set(keys), 64 if aliases else 0)
-    if keys and any(re.search(r"\b" + key + r"\b", value) for key in keys for value in names.values()):
-        names, short = {}, display
+    if keys:
+        names = {name: re.sub(r"[a-zA-Z_][\w$]*", lambda m: keys.get(m[0], m[0]), path)
+                 for name, path in names.items()}
     if names:
         lines.append("LET " + " ".join(k + "=" + v for k, v in names.items()))
     if pretty:
@@ -225,6 +266,8 @@ def project(c, inst, *, specialize_if=True, aliases=True, shapes=True, propagate
         if "→" not in rendered:
             lines[0] = lines[0].removesuffix(" →assign")
         rendered = _effects_format.output_groups(_effects_format.squeeze(rendered))
+    if guards:
+        rendered = _effects_guards.factor(rendered, lines, decisions)
     view = "\n".join(lines) + FRAME + (rendered + "\n" if rendered else "")
     body = decode(view)
     require([(w.kind, w.text) for w in reparse(body)[2]] == [(w.kind, w.text) for w in words],

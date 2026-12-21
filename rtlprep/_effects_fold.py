@@ -75,6 +75,18 @@ def simplify(w: Write) -> tuple[str, str] | None:
         if cond.pattern is not None:
             return None
         choice = truth(cond.expr)
+        # 0 && x / 1 || x remain decisive even when x is X or Z.
+        if (choice is None and isinstance(cond.expr, ast.BinaryExpression)
+                and isinstance(cond.expr.left, ast.NamedValueExpression)):
+            absorbing = {"LogicalAnd": False, "LogicalOr": True}.get(cond.expr.op.name)
+            rhs = cond.expr.right
+            known = truth(rhs)
+            if (isinstance(rhs, ast.NamedValueExpression) and isinstance(rhs.symbol, ast.ParameterSymbol)
+                    and isinstance(rhs.symbol.value.value, pyslang.SVInt)
+                    and not rhs.symbol.value.value.hasUnknown):
+                known = bool(int(rhs.symbol.value.value))
+            if absorbing is not None and known is absorbing:
+                choice = absorbing
         if choice is not None:
             e = e.left if choice else e.right
             if isinstance(e, ast.ReplicationExpression) and flat(e.type) and e.type.bitWidth == width:

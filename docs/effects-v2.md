@@ -95,3 +95,24 @@ La sélection de generate exige une seule branche active pour tous les sites.
   `→` introduit une affectation continue. Le deux-points ouvre un bloc
   indenté ou le reste de la ligne. Les opérateurs = et <= gardent leur sens SV.
   L’expansion du texte doit redonner tous les tokens du corps transformé.
+
+## Gardes, priorités et dépendances
+
+Une définition visible telle que `§1=F=1;U=1;` est développée à chaque
+occurrence de `§1;` dans le même ordre. Le texte partage des séquences
+contiguës ou une condition identique sans en mutualiser l’exécution.
+La substitution est retenue si son économie estimée couvre la définition.
+Un opérande gauche neutre prouvé constant peut disparaître en contexte
+de test booléen. La transmission d’un signal de valeur Z à travers une
+expression logique reste distincte d’une simple copie. Désactiver cette
+passe avec `guards=False`.
+
+Chaque section DEPENDENCY montre une instance active, son raccordement
+et la projection de son corps avec ses propres alias et événements.
+Le budget inclut toutes les sections. Les déclarations des paramètres du
+corps restent visibles avec leurs défauts. La ligne CFG indique la valeur
+prioritaire à l’exécution. Le rejeu du corps parent utilise le module
+enfant externe fourni par le design. Il garde l’instanciation explicite.
+`dependencies=False` conserve uniquement la frontière externe. Les
+cas non projetables sont signalés, l’exploration est bornée à 128 instances
+et 16 niveaux sous la cible. Une connexion non résolue est marquée `?`.

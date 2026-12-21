@@ -419,7 +419,9 @@ def layout(node, words: list[Word]) -> str:
 
 def decode(view: str) -> str:
     """Regenerate the specialised SV body from visible text only."""
-    header, sep, body = view.partition(FRAME)
+    from ._effects_guards import CONTEXT, unfold
+    header, sep, body = view.partition(CONTEXT)[0].partition(FRAME)
+    body = unfold(header, body)
     from ._effects_format import read_keys, expand, unsqueeze, restore_ports, ungroup
     pretty = header.startswith("SV2 ")
     require(sep and (pretty or header.startswith(VERSION + " ")), "missing effects header")
