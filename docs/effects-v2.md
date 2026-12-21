@@ -187,3 +187,23 @@ expriment la copie positionnelle par concaténation. La notation du
 port s’applique aussi aux groupes préfixés. `sampling=False` permet
 de mesurer ces présentations. Les alias des entrées héritées sont
 répétés dans la section de l’enfant pour en permettre le décodage isolé.
+
+## Configuration structurée et reset asynchrone
+
+Une structure de configuration trop large pour être rendue comme entier
+peut être couverte par ses seuls champs utilisés. Chaque accès restant
+doit sélectionner directement un champ entier simple dont la valeur
+élaborée est commune à toutes les occurrences. Le paramètre reste marqué
+EXTERNAL dans les autres cas, notamment pour une lecture du mot entier,
+une sous-sélection ou un champ non résolu. CFG peut donner la valeur
+d’un alias défini dans LET. Les types et paquets du design restent requis
+pour élaborer le corps décodé.
+
+Dans `@+c,async(!r): Q<=0;` la branche de reset est évaluée sur les
+événements du processus, front montant de c ou descendant de r. Le bras
+`else` s’applique quand le test du reset échoue. La notation conserve
+l’ordre des événements et l’opérateur de test. Elle demande deux entrées
+scalaires, la même entrée pour le front descendant et le test actif bas,
+ainsi qu’une branche de remise à une valeur constante. Une flèche dans
+`logic T←a|b;` relie la déclaration à son affectation continue adjacente.
+Elle n’initialise pas T. `context=False` désactive ces présentations.

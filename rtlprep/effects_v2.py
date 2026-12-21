@@ -14,7 +14,7 @@ from typing import Any
 import pyslang
 from pyslang import ast, syntax as syn
 
-from . import _effects_rules, _effects_moves, _effects_fold, _effects_state, _effects_words, _effects_format, _effects_guards
+from . import _effects_context, _effects_rules, _effects_moves, _effects_fold, _effects_state, _effects_words, _effects_format, _effects_guards
 from ._effects_sv import (
     FRAME, IDENT, MAX_BYTES, VERSION, abbreviate, decode, facts, join, layout,
     packed_field, process_tree, reparse, require, specialize, tokens, value_string,
@@ -64,7 +64,7 @@ def port_shape(t, *, nested: bool = False) -> str:
     return ":" + str(t)
 
 
-def interface(inst, words, fields, children, *, shapes=True, state=False):
+def interface(inst, words, fields, children, *, shapes=True, state=False, context=True):
     lines = [VERSION + " " + inst.hierarchicalPath + " (" + inst.definition.name + ")"]
     by_direction = defaultdict(list)
     ports, values, unresolved = [], {}, []
@@ -120,6 +120,8 @@ def interface(inst, words, fields, children, *, shapes=True, state=False):
     for name, candidates in sorted(fields.items()):
         if name in paths and len(candidates) == 1 and None not in candidates:
             values[name] = next(iter(candidates))
+    if context and unresolved:
+        unresolved = _effects_context.external(inst, words, values, unresolved)
     # Fully materialized port parameters have no remaining dependency in the body.
     active = {k: v for k, v in values.items() if not state or k in visible or "." in k
               or any(p.name == k and p.isBodyParam for p in inst.body.parameters
@@ -153,10 +155,10 @@ class Projection:
 
 
 def project(c, inst, *, specialize_if=True, aliases=True, shapes=True, propagate=True,
-            state=True, transfers=True, guards=True, dependencies=True, transitions=True, rules=True, sampling=True) -> Projection:
+            state=True, transfers=True, guards=True, dependencies=True, transitions=True, rules=True, sampling=True, context=True) -> Projection:
     """Each call owns its traversal budget. The decoder receives only the resulting string."""
     options = dict(specialize_if=specialize_if, aliases=aliases, shapes=shapes, propagate=propagate,
-                   state=state, transfers=transfers, guards=guards, transitions=transitions, rules=rules, sampling=sampling)
+                   state=state, transfers=transfers, guards=guards, transitions=transitions, rules=rules, sampling=sampling, context=context)
     remaining = 128
 
     def descend(symbol, depth):
@@ -199,7 +201,7 @@ def project(c, inst, *, specialize_if=True, aliases=True, shapes=True, propagate
     return descend(inst, 0)
 
 
-def _local(c, inst, *, specialize_if, aliases, shapes, propagate, state, transfers, guards, transitions, rules, sampling) -> Projection:
+def _local(c, inst, *, specialize_if, aliases, shapes, propagate, state, transfers, guards, transitions, rules, sampling, context) -> Projection:
     manager = c.sourceManager
     n = inst.definition.syntax
     require(isinstance(n, syn.ModuleDeclarationSyntax) and inst.isModule, "not a module")
@@ -232,7 +234,7 @@ def _local(c, inst, *, specialize_if, aliases, shapes, propagate, state, transfe
     if lanes:
         decisions.append(dict(reason="affine copies", source=[w.pos for w in cut if w.text == "assign"]))
         tree, node, words = reparse(lanes[0])
-    lines, ports, values, unresolved = interface(inst, words, fields, children, shapes=shapes, state=state)
+    lines, ports, values, unresolved = interface(inst, words, fields, children, shapes=shapes, state=state, context=context)
     if lanes and lanes[1]:
         lines.append(lanes[1])
     updates = _effects_state.equations(structure)
@@ -259,10 +261,15 @@ def _local(c, inst, *, specialize_if, aliases, shapes, propagate, state, transfe
             for i, line in enumerate(lines):
                 if line.startswith("unused "):
                     lines[i] = re.sub(r"[a-zA-Z_][\w$]*(?=\[)", lambda m: inverse.get(m[0], m[0]), line)
-    names, short = abbreviate(display, reserved | set(keys), 64 if aliases else 0)
-    if keys:
-        names = {name: re.sub(r"[a-zA-Z_][\w$]*", lambda m: keys.get(m[0], m[0]), path)
+    constants = {}
+    if pretty and aliases and context:
+        constants, display = _effects_context.configuration(lines, display, values, reserved | set(keys))
+    names, short = abbreviate(display, reserved | set(keys) | set(constants), 64 if aliases else 0)
+    if keys or constants:
+        keys_for_paths = {**keys, **constants}
+        names = {name: re.sub(r"[a-zA-Z_][\w$]*", lambda m: keys_for_paths.get(m[0], m[0]), path)
                  for name, path in names.items()}
+    names.update(constants)
     if names:
         lines.append("LET " + " ".join(k + "=" + v for k, v in names.items()))
     if pretty:
@@ -298,6 +305,8 @@ def _local(c, inst, *, specialize_if, aliases, shapes, propagate, state, transfe
         rendered = _effects_format.column_copies(rendered)
     if pretty and rules:
         rendered = _effects_rules.compact(rendered, decisions)
+    if pretty and context:
+        rendered = _effects_context.compact(rendered, ports, keys, decisions)
     if guards:
         rendered = _effects_guards.factor(rendered, lines, decisions)
     view = "\n".join(lines) + FRAME + (rendered + "\n" if rendered else "")

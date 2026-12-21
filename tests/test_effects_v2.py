@@ -418,3 +418,48 @@ def test_reuse_parent_input_with_alias_is_independently_decodable(tmp_path):
     child = p.view.split("\nDEPENDENCY ")[1].split("\n", 1)[1]
     assert "IN from parent pins" in child
     assert effects.decode(child).count("data_bus_value") == 2
+
+
+def test_packed_configuration_requires_all_uses_to_be_resolved(tmp_path):
+    source = """typedef struct packed {
+      logic [159:0] reserved;
+      logic [7:0] limit;
+    } settings_t;
+    module top #(parameter settings_t CONFIGURATION={160'b0,8'd19})
+    (input [7:0] d, output q, output p);
+      assign q=(d<CONFIGURATION.limit);
+      assign p=(d==CONFIGURATION.limit);
+    endmodule"""
+    p = render(tmp_path, source)
+    assert p.report["parameters"]["CONFIGURATION.limit"] == "19"
+    assert not p.report["external_parameters"]
+    assert "=CONFIGURATION.limit" in p.view and "=19" in p.view
+    assert effects.decode(p.view) == effects.decode(render(tmp_path, source, context=False).view)
+    for expr in ("|CONFIGURATION", "|CONFIGURATION.reserved", "CONFIGURATION.limit[1]"):
+        other = render(tmp_path, source.replace("(d==CONFIGURATION.limit)", expr))
+        assert "EXTERNAL CONFIGURATION" in other.view
+
+
+@pytest.mark.parametrize("event", ["posedge c or negedge rst", "negedge rst or posedge c"])
+def test_async_rule_only_when_the_same_scalar_clears_the_state(tmp_path, event):
+    source = f"""module top(input c, rst, d, other, output logic y);
+    logic stage;
+    assign stage=other|d;
+    always_ff @({event}) begin
+        if(!rst) begin y<=0; end
+        else begin y<=stage; end
+    end endmodule"""
+    p = render(tmp_path, source)
+    assert "async(!rst)" in p.view and "stage←" in p.view
+    assert effects.decode(p.view) == effects.decode(render(tmp_path, source, context=False).view)
+    assert "async(" not in render(tmp_path, source.replace("if(!rst)", "if(other)")).view
+    assert "async(" not in render(tmp_path, source.replace("y<=0;", "y<=d;")).view
+
+
+def test_a_declaration_initializer_is_not_a_continuous_driver(tmp_path):
+    source = """module top(input x,output y);
+      logic i=x;
+      assign y=i;
+    endmodule"""
+    p = render(tmp_path, source)
+    assert "←" not in p.view and "logic i=x;" in effects.decode(p.view)
