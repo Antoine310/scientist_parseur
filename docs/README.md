@@ -114,3 +114,5 @@ Les extraits de ce cours décrivent la v0.1 existante ; si une future version ch
 Pour les travaux récents, voir les [reçus d'omissions #146](capture-omissions-pr146.md), les [faits locaux sur les mux enum #147](omitted-enum-mux-pr147.md) et le [point de reprise](rtlprep-transmission.md).
 
 Les [reçus de garde de DECODE](writer-guard-catalog-pr194.md) sont consultables par CLI et MCP dans l'édition v2 du catalogue des paires d'écritures.
+
+[Vue expérimentale des effets par instance](effects-v2.md) avec le frontal natif optionnel.

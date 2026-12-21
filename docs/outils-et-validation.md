@@ -278,3 +278,5 @@ Le LLM doit pouvoir demander un extrait de log **en tant que donnée**, puis dé
 ## Consultation des modèles de garde
 
 Le [catalogue v2 de DECODE](writer-guard-catalog-pr194.md) expose en lecture seule les témoins du modèle et les incompatibilités sous prémisses. Les campagnes Verilator et les preuves de fixture Yosys SAT restent dans les rapports scientifiques référencés.
+
+La [vue des effets](effects-v2.md) sépare le contrôle du décodage et la comparaison comportementale des simulations.

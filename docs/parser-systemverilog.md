@@ -339,3 +339,5 @@ Question du LLM
 ## Provenance des gardes d'écriture
 
 Les [reçus de garde de DECODE](writer-guard-catalog-pr194.md) relient la paire d'écritures à un modèle de contrôle, aux prémisses et aux artefacts élaborés. Le catalogue conserve le statut de la paire avant d'y associer ce résultat conditionnel.
+
+La [projection expérimentale des effets](effects-v2.md) utilise les types canoniques et les paramètres élaborés de chaque instance.

@@ -1,0 +1,31 @@
+# Projection expérimentale d’une instance
+
+Installer l’option `hierarchy` puis exécuter
+`python -m rtlprep.effects_v2 examples/counter/design.json --out reports/vue`
+dans un répertoire de sortie neuf. `--instance top.dut` sélectionne un chemin
+actif. Les options `--no-fold` et `--no-alias` désactivent la sélection
+des branches et les abréviations. L’index et le graphe existants restent indépendants.
+
+`project(compilation, instance)` lit l’AST élaboré par Slang. Le codec de tokens
+et l’arbre de contrôle viennent du prototype RTLPrep fourni avec l’expérience.
+`effects.txt` porte la vue et sa légende. Les ports scalaires ont un bit.
+Les bornes multiples suivent l’ordre déclaré. Dans une structure, les positions
+sont relatives au membre englobant, zéro désigne le poids faible. Une largeur
+entre crochets sur un port simple donne le nombre de bits. CFG donne les
+valeurs effectives, y compris les surcharges des paramètres du corps.
+`shapes=False` permet de mesurer le coût de ce contexte.
+
+`decode(texte)` rend uniquement le corps SV. La reconstruction complète
+(`replay.sv`) suppose la même enveloppe, les mêmes paramètres, paquets,
+types et dépendances. Les alias LET portent sur des tokens entiers.
+Le décodeur ne consulte ni l’AST d’origine ni `audit.json`. Ce dernier
+donne les empreintes, les sites source, les choix, les ports et les
+séquences d’écritures. Chaque processus garde son ordre SV local. Les
+gardes inconnues et les sites ayant plusieurs spécialisations restent explicites.
+
+Les ports d’interface, les macros développées dans la cible, les identifiants
+échappés et les directives qui changent le contexte peuvent provoquer un refus.
+Un corps enfant externe ou une configuration partiellement résolue demande
+encore son contexte. L’égalité des tokens après décodage vérifie le codec
+sur le corps spécialisé. Elle ne démontre ni l’équivalence de la spécialisation,
+ni le comportement temporel. Les simulations binaires ont une couverture finie.

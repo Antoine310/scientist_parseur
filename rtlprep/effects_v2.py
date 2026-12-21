@@ -1,0 +1,222 @@
+"""Experimental per-instance projection. Requires the optional hierarchy extra."""
+from __future__ import annotations
+
+import argparse
+from collections import defaultdict
+from dataclasses import dataclass
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import sys
+from typing import Any
+
+import pyslang
+from pyslang import ast, syntax as syn
+
+from ._effects_sv import (
+    FRAME, IDENT, MAX_BYTES, VERSION, abbreviate, decode, facts, join, layout,
+    packed_field, process_tree, reparse, require, specialize, tokens, value_string,
+)
+from .manifest import load_design
+from .native_census import active_instances
+from .native_hierarchy import elaborate
+
+
+def open_design(path: Path):
+    frontend, c, _ = elaborate(load_design(path))
+    instances, _ = active_instances(c.getRoot().topInstances[0])
+    return frontend, c, instances
+
+
+def port_shape(t, *, nested: bool = False) -> str:
+    """Packed fields count up from the LSB, dimensions follow declaration order."""
+    t = t.canonicalType
+    sign = " signed" if t.isSigned else ""
+    if isinstance(t, ast.PackedArrayType):
+        r = t.fixedRange
+        inner = t.elementType.canonicalType
+        if not nested and inner.isScalar and r.left == t.bitWidth - 1 and r.right == 0:
+            return (f"[{t.bitWidth}]" if t.bitWidth > 1 else "") + sign
+        element = port_shape(inner, nested=True) if not inner.isScalar else ""
+        return f"[{r.left}:{r.right}]" + element + sign
+    if isinstance(t, (ast.PackedStructType, ast.PackedUnionType)):
+        parts = []
+        for field in t:
+            if not isinstance(field, ast.FieldSymbol):
+                continue
+            lo = field.bitOffset
+            hi = lo + field.type.bitWidth - 1
+            span = f"{hi}:{lo}" if hi != lo else str(lo)
+            inner = field.type.canonicalType
+            shape = port_shape(inner, nested=True)
+            if isinstance(inner, ast.PackedArrayType) and inner.elementType.isScalar and (
+                    inner.fixedRange.left == inner.bitWidth - 1 and inner.fixedRange.right == 0):
+                shape = " signed" if inner.isSigned else ""
+            parts.append(f"{field.name}[{span}]" + shape)
+        return "{" + ",".join(parts) + "}" + sign
+    if isinstance(t, ast.FixedSizeUnpackedArrayType):
+        r = t.fixedRange
+        return f"unpacked[{r.left}:{r.right}]" + port_shape(t.elementType, nested=True)
+    if t.isIntegral:
+        return ("" if t.bitWidth == 1 or nested else f"[{t.bitWidth}]") + sign
+    return ":" + str(t)
+
+
+def interface(inst, words, fields, children, *, shapes=True):
+    lines = [VERSION + " " + inst.hierarchicalPath + " (" + inst.definition.name + ")"]
+    by_direction = defaultdict(list)
+    ports, values, unresolved = [], {}, []
+    for p in inst.body.portList:
+        require(isinstance(p, ast.PortSymbol) and p.name and IDENT.fullmatch(p.name)
+                and p.type.isFixedSize and p.type.bitstreamWidth, "unsupported port or interface")
+        width = p.type.bitstreamWidth
+        shape = port_shape(p.type) if shapes else (f"[{width}]" if width != 1 else "")
+        by_direction[p.direction.name.upper()].append(p.name + shape)
+        ports.append({"name": p.name, "direction": p.direction.name, "bits": width,
+                      "signed": p.type.isSigned, "type": str(p.type), "shape": shape,
+                      "four_state": p.type.isFourState})
+        t = p.type.canonicalType
+        if shapes and isinstance(t, ast.PackedArrayType) and t.elementType.bitWidth > 1:
+            r, step = t.fixedRange, t.elementType.bitWidth
+            if min(r.left, r.right) <= 0 <= max(r.left, r.right):
+                lo = abs(r.right) * step
+                by_direction[p.direction.name.upper()][-1] += f" (index 0=bits {lo+step-1}:{lo})"
+    for direction, labels in by_direction.items():
+        lines.append(direction + " " + " ".join(labels))
+
+    visible = {w.text for w in words}
+    for p in inst.body.parameters:
+        if not isinstance(p, ast.ParameterSymbol) or not (p.isPortParam or (shapes and p.isBodyParam and not p.isLocalParam)):
+            continue
+        v = value_string(p.value)
+        if (v is not None and not p.isOverridden and p.syntax is not None
+                and tokens(p.syntax) and tokens(p.syntax)[-1].kind == "StringLiteral"):
+            literal = tokens(p.syntax)[-1].text
+            if literal.isascii() and literal[1:-1].isalnum() and int.from_bytes(
+                    literal[1:-1].encode(), "big") == int(p.value.value):
+                v = literal
+        if v is not None:
+            values[p.name] = v
+        elif p.name in visible:
+            unresolved.append(p.name)
+    paths = {join(words[i:i+3]) for i in range(len(words)-2) if words[i+1].text == "."}
+    # Generate predicates and type dimensions may disappear from the semantic walk.
+    # Only use the declared packed layout of the parameter for such fields.
+    for p in inst.body.parameters:
+        if isinstance(p, ast.ParameterSymbol) and p.type.canonicalType.kind.name == "PackedStructType":
+            for member in p.type.canonicalType:
+                if isinstance(member, ast.FieldSymbol):
+                    name = p.name + "." + member.name
+                    if name in paths and name not in fields:
+                        fields[name].add(packed_field(p, member))
+    for name, candidates in sorted(fields.items()):
+        if name in paths and len(candidates) == 1 and None not in candidates:
+            values[name] = next(iter(candidates))
+    if values:
+        lines.append("CFG " + " ".join(k + "=" + v for k, v in values.items()))
+    if shapes and any(isinstance(p, ast.ParameterSymbol) and p.isBodyParam and p.isOverridden
+                      for p in inst.body.parameters):
+        local = [f"{p.name}={value_string(p.value)}" for p in inst.body.parameters
+                 if isinstance(p, ast.ParameterSymbol) and p.isLocalParam and value_string(p.value) is not None]
+        lines.append(("CFG overrides defaults. " + " ".join(local)).rstrip())
+    for imp in inst.definition.syntax.header.imports:
+        lines.append(join(tokens(imp)))
+    if unresolved:
+        lines.append("EXTERNAL " + " ".join(unresolved) + " (selected fields above)")
+    if children:
+        lines.append("CHILDREN external " + " ".join(children))
+    return lines, ports, values, unresolved
+
+
+@dataclass
+class Projection:
+    view: str
+    report: dict[str, Any]
+    prefix: bytes
+    suffix: bytes
+
+    def rebuild(self, text: str | None = None) -> bytes:
+        body = decode(self.view if text is None else text)
+        return self.prefix + b"\n" + body.encode() + self.suffix
+
+
+def project(c, inst, *, specialize_if=True, aliases=True, shapes=True) -> Projection:
+    manager = c.sourceManager
+    n = inst.definition.syntax
+    require(isinstance(n, syn.ModuleDeclarationSyntax) and inst.isModule, "not a module")
+    buf = n.header.sourceRange.start.buffer
+    source = manager.getSourceText(buf).removesuffix("\0").encode()
+    require(len(source) <= MAX_BYTES, "source too large")
+    lo, hi = n.header.sourceRange.end.offset, n.endmodule.location.offset
+    require(0 < lo <= hi < len(source) and source[hi:].startswith(b"endmodule"), "invalid byte offsets")
+    raw = [w for w in tokens(n, manager, buf) if lo <= w.pos < hi]
+    require(all(source[w.pos:w.pos+len(w.text.encode())] == w.text.encode() for w in raw),
+            "source token mismatch")
+    require(not re.search(rb"(?m)^\s*[\x60](default_nettype|timescale|resetall|celldefine|unconnected_drive|begin_keywords|include)\b",
+                          source[lo:hi]), "directive inside module body changes compilation context")
+    branches, generates, fields, processes, children = facts(inst, manager, buf)
+    cut, decisions = specialize(n, raw, branches, generates, manager) if specialize_if else (raw, [])
+    tree, node, words = reparse(join(cut))
+    require([w.text for w in words] == [w.text for w in cut], "whitespace changed token stream")
+    lines, ports, values, unresolved = interface(inst, words, fields, children, shapes=shapes)
+    reserved = {p["name"] for p in ports} | {p.name for p in inst.body.parameters}
+    names, short = abbreviate(words, reserved, 64 if aliases else 0)
+    if names:
+        lines.append("LET " + " ".join(k + "=" + v for k, v in names.items()))
+    lines.append("SV order per process. <= scheduled. Indent=block/case. [width] defaults to 1.")
+    rendered = layout(node, short)
+    view = "\n".join(lines) + FRAME + (rendered + "\n" if rendered else "")
+    body = decode(view)
+    require([(w.kind, w.text) for w in reparse(body)[2]] == [(w.kind, w.text) for w in words],
+            "reconstruction changed tokens")
+    structure = process_tree(node, words, cut, manager, buf)
+    report = {
+        "schema": VERSION, "frontend": pyslang.__version__, "instance": inst.hierarchicalPath,
+        "module": inst.definition.name, "scope": "local instance body, active preprocessing",
+        "source": Path(manager.getFullPath(buf)).name, "source_sha256": sha256(source).hexdigest(),
+        "body_byte_range": [lo, hi], "body_tokens_before": len(raw), "body_tokens_after": len(words),
+        "view_sha256": sha256(view.encode()).hexdigest(), "reconstruction": "tokens matched",
+        "decisions": decisions, "aliases": names, "ports": ports, "parameters": values,
+        "external_parameters": unresolved, "children": children, "processes_before_folding": processes,
+        "equivalence": "not established", "control": structure,
+    }
+    return Projection(view, report, source[:lo], source[hi:])
+
+
+def run(design: Path, instance: str | None = None, **kwargs) -> Projection:
+    frontend, c, instances = open_design(design)
+    key = instance or c.getRoot().topInstances[0].name
+    require(key in instances, "unknown active instance " + key)
+    return project(c, instances[key], **kwargs)
+
+
+def save(result: Projection, directory: Path) -> None:
+    directory.mkdir(exist_ok=False, parents=True)
+    (directory / "effects.txt").write_text(result.view, encoding="utf-8")
+    (directory / "audit.json").write_text(json.dumps(result.report, indent=2) + "\n", encoding="utf-8")
+    (directory / "replay.sv").write_bytes(result.rebuild())
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("design", type=Path)
+    p.add_argument("--instance")
+    p.add_argument("--out", type=Path, help="new directory for view, report and replay source")
+    p.add_argument("--no-fold", action="store_true", help="keep every procedural and generate arm")
+    p.add_argument("--no-alias", action="store_true", help="retain original identifiers")
+    args = p.parse_args(argv)
+    try:
+        options = dict(specialize_if=not args.no_fold, aliases=not args.no_alias)
+        result = run(args.design, args.instance, **options)
+        if args.out:
+            save(result, args.out)
+        else:
+            sys.stdout.write(result.view)
+    except (ValueError, KeyError, TypeError, OSError, RuntimeError, RecursionError, OverflowError) as err:
+        p.error(str(err))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

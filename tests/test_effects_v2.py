@@ -1,0 +1,78 @@
+"""Small independent elaborations. No benchmark inputs or generated files."""
+import json
+
+import pytest
+
+slang = pytest.importorskip("pyslang")
+if slang.__version__ != "12.1.0":
+    pytest.skip("requires hierarchy extra", allow_module_level=True)
+
+from rtlprep import effects_v2 as effects
+
+
+def render(tmp_path, source, instance="top", **kw):
+    (tmp_path / "input.sv").write_text(source, encoding="utf-8")
+    manifest = tmp_path / "design.json"
+    manifest.write_text(json.dumps({"top": "top", "sources": ["input.sv"]}))
+    return effects.run(manifest, instance, **kw)
+
+
+@pytest.mark.parametrize("names", [("lhs", "rhs"), ("rhs", "lhs")])
+def test_packed_field_order_and_nested_type(tmp_path, names):
+    p = render(tmp_path, f"""
+    typedef struct packed {{logic [1:0] {names[0]}, {names[1]};}} pair;
+    typedef struct packed {{pair sub; logic flag;}} record_t;
+    module top(input record_t data, output logic y);
+      assign y=data.sub.lhs[1];
+    endmodule""")
+    assert f"data{{sub[4:1]{{{names[0]}[3:2],{names[1]}[1:0]}},flag[0]}}" in p.view
+    assert p.report["ports"][0]["bits"] == 5
+    assert "data.sub.lhs[1]" in effects.decode(p.view)
+
+
+@pytest.mark.parametrize(("axis", "bits"), [("3:0", "2:0"), ("0:3", "11:9"), ("-1:2", "8:6")])
+def test_nonstandard_packed_dimension(tmp_path, axis, bits):
+    p = render(tmp_path, f"""
+    module top(input logic [{axis}][2:0] lane, output [2:0] y);
+      assign y=lane[0];
+    endmodule""")
+    assert f"lane[{axis}][2:0] (index 0=bits {bits})" in p.view
+
+
+def test_body_parameters_are_per_instance(tmp_path):
+    src = """module leaf(a,b);
+    parameter H=5;
+    localparam N=1<<H;
+    input a; output b; assign b=a;
+    endmodule
+    module top(input t,output u,v);
+    leaf #(.H(2)) m(t,u); leaf #(.H(4)) n(t,v);
+    endmodule"""
+    a, b = [render(tmp_path, src, "top." + key) for key in ("m", "n")]
+    assert "H=2" in a.view and "N=4" in a.view
+    assert "H=4" in b.view and "N=16" in b.view
+    assert render(tmp_path, src).report["children"] == ["top.m", "top.n"]
+
+
+def test_unknown_guard_and_priority_order(tmp_path):
+    p = render(tmp_path, """module top(input c, input [3:0] d, output logic [3:0] q);
+    always_ff @(posedge c) begin
+      q<=d;
+      if(1'bx) q[2:1]<=0;
+    end endmodule""")
+    block = p.report["control"]["members"][0]
+    assert block["event"] == "@(posedge c)"
+    a, b = block["body"]["sequence"]
+    assert a["scheduled"] and b["test"] == "1'bx" and b["yes"]["lhs"] == "q[2:1]"
+    assert a["byte"] < b["yes"]["byte"]
+    assert "1'bx" in effects.decode(p.view)
+    with pytest.raises(ValueError):
+        effects.decode("not an effects view")
+
+
+def test_generate_has_multiple_values_at_one_site(tmp_path):
+    p = render(tmp_path, """module top(input a,output logic [2:0] y);
+    for(genvar j=0;j<3;j++) begin
+      always_comb if(j==0) y[j]=a; else y[j]=!a;
+    end endmodule""")
+    assert "if(j==0)" in p.view
