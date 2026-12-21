@@ -175,7 +175,7 @@ def facts(inst, manager, buf):
     return branches, generates, fields, processes, sorted(set(children))
 
 
-def specialize(module, words, branches, generates, manager) -> tuple[list[Word], list[dict]]:
+def specialize(module, words, branches, generates, manager, active_only=False) -> tuple[list[Word], list[dict]]:
     """Apply nested edits to token spans, never to strings or comments."""
     from bisect import bisect_left
     starts = [w.pos for w in words]
@@ -186,7 +186,25 @@ def specialize(module, words, branches, generates, manager) -> tuple[list[Word],
         lo, hi = bounds(n)
         return bisect_left(starts, lo), bisect_left(starts, hi)
 
+    def select_arm(n):
+        children = []
+        while isinstance(n, syn.IfGenerateSyntax):
+            children.append(n.block)
+            n = n.elseClause.clause if n.elseClause else None
+        if n is not None:
+            children.append(n)
+        if any(not isinstance(arm, syn.GenerateBlockSyntax)
+               or len(generates.get(bounds(arm), ())) != 1 for arm in children):
+            return None
+        active = [arm for arm in children if generates[bounds(arm)] == {True}]
+        return active[0] if len(active) == 1 else None
+
     def plan(n):
+        if active_only and isinstance(n, syn.IfGenerateSyntax):
+            chosen = select_arm(n)
+            if chosen is not None:
+                lo, hi = index(n)
+                edits[lo] = (hi, index(chosen), "active generate", n, True)
         if isinstance(n, syn.GenerateBlockSyntax) and generates.get(bounds(n)) == {False}:
             lo, hi = index(n)
             edits[lo] = (hi, None, "inactive generate", n, True)
@@ -214,7 +232,11 @@ def specialize(module, words, branches, generates, manager) -> tuple[list[Word],
             require(lo < end <= hi, "overlapping source regions")
             log.append(dict(line=manager.getLineNumber(node.sourceRange.start), reason=reason,
                             start_byte=words[lo].pos, end_byte=node.sourceRange.end.offset))
-            if generate:
+            if generate and arm:
+                # A constant wrapper preserves the active scope and genblk numbering.
+                result.extend([Word("if"), Word("("), Word("1", "IntegerLiteral"), Word(")")])
+                result.extend(emit(*arm))
+            elif generate:
                 # The outer generate structure stays intact, including genblk numbering.
                 result.extend([Word("begin"), Word("end")])
             elif arm:
@@ -398,9 +420,13 @@ def layout(node, words: list[Word]) -> str:
 def decode(view: str) -> str:
     """Regenerate the specialised SV body from visible text only."""
     header, sep, body = view.partition(FRAME)
-    require(sep and header.startswith(VERSION + " "), "missing effects header")
+    from ._effects_format import read_keys, expand, unsqueeze, restore_ports, ungroup
+    pretty = header.startswith("SV2 ")
+    require(sep and (pretty or header.startswith(VERSION + " ")), "missing effects header")
     aliases = {}
     for line in header.splitlines():
+        if pretty:
+            read_keys(line, aliases)
         if line.startswith("LET "):
             for definition in line[4:].split():
                 key, value = definition.split("=", 1)
@@ -409,10 +435,14 @@ def decode(view: str) -> str:
                 aliases[key] = value
 
     result, stack = [], []
-    for line in body.splitlines():
+    for line in (unsqueeze(ungroup(body)) if pretty else body.splitlines()):
         row = line.lstrip(" ")
         width = len(line) - len(row)
         require(row and width % 2 == 0 and width <= 2 * len(stack), "bad indentation")
+        if pretty:
+            if '"' not in row:
+                row = re.sub(r"(?<![\w$])in(?:\[\d+\])?\.", "", row)
+            row = restore_ports(row, header) if row.startswith("ports ") else expand(row)
         while width < 2 * len(stack):
             result.append(stack.pop())
         if re.search(r"\bbegin:[a-zA-Z_][a-zA-Z0-9_$]*$", row):

@@ -151,3 +151,59 @@ def test_hierarchical_external_read_prevents_renaming(tmp_path):
       leaf dut(x); assign y=dut.internal_value;
     endmodule""", "top.dut")
     assert "internal_value" in effects.decode(p.view)
+
+
+def test_parameter_must_not_overwrite_selected_signal(tmp_path):
+    p = render(tmp_path, """module top #(parameter OPT=1)(input a,output b);
+      assign b=OPT?a:1'b0; endmodule""")
+    assert "assign b=a;" in effects.decode(p.view)
+
+
+def test_tuples_preserve_late_single_field_update(tmp_path):
+    src = """module top(input c,clear,go,input [3:0] a,input b,
+    output [3:0] x,output y);
+    reg [3:0] data_reg;
+    reg flag_reg;
+    always @(posedge c) begin
+      if(go) begin data_reg<=a; flag_reg<=b; end
+      if(clear) flag_reg<=0;
+    end
+    assign x=data_reg; assign y=flag_reg;
+    endmodule"""
+    p = render(tmp_path, src)
+    sv = effects.decode(p.view)
+    assert sv.index("<={a,b}") < sv.index("if(clear)")
+    assert any(d["reason"] == "parallel word" for d in p.report["decisions"])
+    for other in (src.replace("input b,", "input [1:0] b,"),
+                  src.replace("flag_reg<=b", "if(b) flag_reg<=b")):
+        assert "<={a,b}" not in effects.decode(render(tmp_path, other).view)
+
+
+def test_dead_storage_keeps_calls_and_port_drivers(tmp_path):
+    p = render(tmp_path, """module top(input clk, a, output wire y);
+    function automatic logic side(input logic b); return ~b; endfunction
+    reg dead_reg, separate;
+    reg call_reg;
+    reg not_used;
+    always @(posedge clk) begin
+      not_used<=a; call_reg<=side(a); separate<=a;
+    end
+    assign y=separate;
+    endmodule""")
+    sv = effects.decode(p.view)
+    assert "side(a)" in sv and "assign y=" in sv
+    assert any(d["reason"] == "private cell without reads" for d in p.report["decisions"])
+
+
+def test_grouped_output_names_and_nonansi_port_widths(tmp_path):
+    p = render(tmp_path, """module top(input a,output channel_d,channel_l,channel_v);
+      assign channel_d=a; assign channel_l=0; assign channel_v=a;
+    endmodule""")
+    assert "out channel_{" in p.view
+    assert "assign channel_d=a;" in effects.decode(p.view)
+    q = render(tmp_path, """module top(c,a,y);
+    parameter N=5;
+    input wire c; input wire [N-1:0] a; output reg [N-1:0] y;
+    always @(posedge c) y<=a;
+    endmodule""")
+    assert "output reg[4:0] y;" in effects.decode(q.view)

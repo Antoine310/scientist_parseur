@@ -68,3 +68,30 @@ références sont locales. Le rapport donne la correspondance `private_names`.
 Les ports conservent leurs noms. Les sondes externes hors compilation et
 l’accès aux variables internes par VPI sont hors périmètre. Désactiver les
 alias pour conserver les noms locaux.
+
+## Transferts et notation SV2
+
+`transfers=False` désactive le groupement et la présentation compacte.
+Des copies non bloquantes voisines, dans le même bloc séquentiel, deviennent
+un transfert par concaténation. Chaque champ a la même largeur des deux
+côtés et sa destination est distincte. Un reset tardif reste une écriture
+séparée. Les suppressions de stockage demandent une variable privée,
+une déclaration simple, des écritures pures de la variable entière et
+aucune lecture restante. Les décisions figurent dans l’audit. Les constantes
+de type entier signé de 32 bits peuvent devenir des littéraux de même type.
+La sélection de generate exige une seule branche active pour tous les sites.
+
+- Les listes IN et OUT incluent les correspondances `abréviation=port`.
+  Un port peut être décrit au premier emploi par `in[8].a` ou `out b[8]=a;`.
+  Le second cas est une liaison continue. `out bus_{…}` applique le préfixe
+  à chaque champ. `like` reprend la disposition d’un autre port.
+- `ports` restitue des déclarations non ANSI dans l’ordre indiqué.
+  Les entrées et sorties sont des fils sauf mention `reg`.
+- `reg [8]Q=0,N F` représente deux registres sur huit bits Q et N,
+  suivis d’un bit F. Seul Q est initialisé. Les espaces séparent les
+  déclarations. Les virgules conservent le type et la largeur du groupe.
+- `@+c,-r` déclenche le processus au front montant de c ou descendant de r.
+  Le préfixe ff conserve always_ff. `comb` conserve always_comb.
+  `→` introduit une affectation continue. Le deux-points ouvre un bloc
+  indenté ou le reste de la ligne. Les opérateurs = et <= gardent leur sens SV.
+  L’expansion du texte doit redonner tous les tokens du corps transformé.

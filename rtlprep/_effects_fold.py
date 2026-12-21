@@ -77,6 +77,9 @@ def simplify(w: Write) -> tuple[str, str] | None:
         choice = truth(cond.expr)
         if choice is not None:
             e = e.left if choice else e.right
+            if isinstance(e, ast.ReplicationExpression) and flat(e.type) and e.type.bitWidth == width:
+                if e.syntax and e.syntax.kind.name == "MultipleConcatenationExpression" and integer(e) is None:
+                    return join(tokens(e.syntax)), "constant mux replication"
             if unsigned_input(e) and e.type.bitWidth == width:
                 return join(tokens(e.syntax)), "constant mux"
         elif width < e.type.bitWidth and cond.expr.syntax is not None:
@@ -104,6 +107,8 @@ def simplify(w: Write) -> tuple[str, str] | None:
     if e.type.bitWidth == width and flat(e.type) and width <= 256:
         val = integer(e)
         if val == 0 or val == (1 << width) - 1:
+            if w.mode != "initializer" and (val == 0 or width == 1):
+                return str(val), "uniform constant"
             return ("'0" if val == 0 else "'1"), "uniform constant"
     return None
 
@@ -130,6 +135,14 @@ def collect(inst, buf):
                     "scheduled" if n.isNonBlocking else "immediate")
                 writes.append(Write(n.left.type, n.right, s.right, mode))
         if isinstance(n, (ast.VariableSymbol, ast.NetSymbol)) and isinstance(n.syntax, syn.DeclaratorSyntax):
+            if (n.syntax.sourceRange.start.buffer == buf and n.syntax.parent.kind.name == "PortDeclaration"
+                    and isinstance(n.type.canonicalType, ast.PackedArrayType)
+                    and n.type.canonicalType.elementType.isScalar):
+                ranges = []
+                n.syntax.parent.visit(lambda x: ranges.append(x) if isinstance(x, syn.VariableDimensionSyntax) else None)
+                if len(ranges) == 1:
+                    r = n.type.canonicalType.fixedRange
+                    dimensions.append((ranges[0], f"[{r.left}:{r.right}]"))
             s = n.syntax
             if s.sourceRange.start.buffer != buf or not isinstance(
                     s.parent, (syn.DataDeclarationSyntax, syn.NetDeclarationSyntax)):

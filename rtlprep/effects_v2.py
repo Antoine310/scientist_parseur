@@ -14,7 +14,7 @@ from typing import Any
 import pyslang
 from pyslang import ast, syntax as syn
 
-from . import _effects_fold, _effects_state
+from . import _effects_fold, _effects_state, _effects_words, _effects_format
 from ._effects_sv import (
     FRAME, IDENT, MAX_BYTES, VERSION, abbreviate, decode, facts, join, layout,
     packed_field, process_tree, reparse, require, specialize, tokens, value_string,
@@ -68,12 +68,18 @@ def interface(inst, words, fields, children, *, shapes=True, state=False):
     lines = [VERSION + " " + inst.hierarchicalPath + " (" + inst.definition.name + ")"]
     by_direction = defaultdict(list)
     ports, values, unresolved = [], {}, []
+    seen_shapes = {}
     for p in inst.body.portList:
         require(isinstance(p, ast.PortSymbol) and p.name and IDENT.fullmatch(p.name)
                 and p.type.isFixedSize and p.type.bitstreamWidth, "unsupported port or interface")
         width = p.type.bitstreamWidth
         shape = port_shape(p.type) if shapes else (f"[{width}]" if width != 1 else "")
-        by_direction[p.direction.name.upper()].append(p.name + shape)
+        exposed = shape
+        if state and len(shape) > 40 and shape in seen_shapes:
+            exposed = "(like:" + seen_shapes[shape] + ")"
+        else:
+            seen_shapes[shape] = p.name
+        by_direction[p.direction.name.upper()].append(p.name + exposed)
         ports.append({"name": p.name, "direction": p.direction.name, "bits": width,
                       "signed": p.type.isSigned, "type": str(p.type), "shape": shape,
                       "four_state": p.type.isFourState})
@@ -146,7 +152,7 @@ class Projection:
         return self.prefix + b"\n" + body.encode() + self.suffix
 
 
-def project(c, inst, *, specialize_if=True, aliases=True, shapes=True, propagate=True, state=True) -> Projection:
+def project(c, inst, *, specialize_if=True, aliases=True, shapes=True, propagate=True, state=True, transfers=True) -> Projection:
     manager = c.sourceManager
     n = inst.definition.syntax
     require(isinstance(n, syn.ModuleDeclarationSyntax) and inst.isModule, "not a module")
@@ -161,12 +167,18 @@ def project(c, inst, *, specialize_if=True, aliases=True, shapes=True, propagate
     require(not re.search(rb"(?m)^\s*[\x60](default_nettype|timescale|resetall|celldefine|unconnected_drive|begin_keywords|include)\b",
                           source[lo:hi]), "directive inside module body changes compilation context")
     branches, generates, fields, processes, children = facts(inst, manager, buf)
-    cut, decisions = specialize(n, raw, branches, generates, manager) if specialize_if else (raw, [])
+    cut, decisions = specialize(n, raw, branches, generates, manager, transfers) if specialize_if else (raw, [])
     selected = cut
     cut, typed = _effects_fold.apply(inst, buf, cut, manager, decisions, propagate)
+    if transfers:
+        cut, protected = _effects_words.local_constants(c, inst, buf, cut, decisions)
     tree, node, words = reparse(join(cut))
     require([w.text for w in words] == [w.text for w in cut], "whitespace changed token stream")
     structure = process_tree(node, words, cut, manager, buf)
+    if transfers:
+        edits = _effects_words.unused_constants(node, words, protected, decisions)
+        if edits:
+            tree, node, words = _effects_words.rewrite(words, edits)
     lanes = _effects_fold.lanes(words, inst) if propagate else None
     if lanes:
         decisions.append(dict(reason="affine copies", source=[w.pos for w in cut if w.text == "assign"]))
@@ -181,15 +193,38 @@ def project(c, inst, *, specialize_if=True, aliases=True, shapes=True, propagate
         words = _effects_state.rename(words, mapping)
         lines[0] = VERSION + " " + inst.definition.name
         lines.extend(_effects_state.delay_paths(structure, updates, ports, mapping))
+    if transfers and mapping:
+        tree, node, words = reparse(join(words))
+        changed, node, words = _effects_words.combine(node, words, set(mapping.values()), ports, decisions)
+        if changed is not None:
+            tree = changed
     reserved = {p["name"] for p in ports} | {p.name for p in inst.body.parameters}
-    names, short = abbreviate(words, reserved, 64 if aliases else 0)
+    pretty = transfers and not any(w.text in ("comb", "ff", "out", "in", "ports") for w in words)
+    keys = {}
+    display = words
+    if pretty and aliases:
+        keys, display = _effects_format.port_keys(lines, words, ports)
+    names, short = abbreviate(display, reserved | set(keys), 64 if aliases else 0)
+    if keys and any(re.search(r"\b" + key + r"\b", value) for key in keys for value in names.values()):
+        names, short = {}, display
     if names:
         lines.append("LET " + " ".join(k + "=" + v for k, v in names.items()))
-    if state:
+    if pretty:
+        lines[0] = "SV2 [bits] indent" + (" →assign" if any(w.text == "assign" for w in words) else "")
+    elif state:
         lines.append("SV indent, [bits], <= scheduled" if updates else "SV indent, [bits]")
     else:
         lines.append("SV order per process. <= scheduled. Indent=block/case. [width] defaults to 1.")
     rendered = layout(node, short)
+    if pretty:
+        rendered = _effects_format.compact(rendered)
+        rendered = _effects_format.outputs(lines, rendered, ports, keys)
+        rendered = _effects_format.inline_inputs(lines, rendered, ports, display)
+        rendered = _effects_format.port_declarations(lines, rendered, ports, keys)
+        lines = [line for line in lines if line not in ("IN", "OUT")]
+        if "→" not in rendered:
+            lines[0] = lines[0].removesuffix(" →assign")
+        rendered = _effects_format.output_groups(_effects_format.squeeze(rendered))
     view = "\n".join(lines) + FRAME + (rendered + "\n" if rendered else "")
     body = decode(view)
     require([(w.kind, w.text) for w in reparse(body)[2]] == [(w.kind, w.text) for w in words],
@@ -200,7 +235,7 @@ def project(c, inst, *, specialize_if=True, aliases=True, shapes=True, propagate
         "source": Path(manager.getFullPath(buf)).name, "source_sha256": sha256(source).hexdigest(),
         "body_byte_range": [lo, hi], "body_tokens_before": len(raw), "body_tokens_after": len(words),
         "view_sha256": sha256(view.encode()).hexdigest(), "reconstruction": "tokens matched",
-        "decisions": decisions, "aliases": names, "ports": ports, "parameters": values,
+        "decisions": decisions, "aliases": {**keys, **names}, "ports": ports, "parameters": values,
         "external_parameters": unresolved, "children": children, "processes_before_folding": processes,
         "equivalence": "not established", "control": structure, "writes": typed,
         "state_updates": updates, "private_names": mapping,
