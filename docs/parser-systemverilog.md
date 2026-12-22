@@ -383,3 +383,5 @@ La racine n'est pas instanciée dans un parent. La réponse conserve
 `no_syntax` et l'identité élaborée. Pour un élément de `outside`,
 préciser `outside=True` et l'ordinal dans cette liste. Le
 [rapport de couverture](h23-systemverilog.md) détaille les limites.
+
+La [projection expérimentale des effets](effects-v2.md) utilise les types canoniques et les paramètres élaborés de chaque instance.

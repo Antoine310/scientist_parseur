@@ -286,3 +286,5 @@ Le [protocole H22 et H23](h22-h23.md) utilise les entrées natives
 Les sorties de ces scripts sont séparées de la CLI historique.
 Leur succès établit les correspondances mesurées sur les configurations
 fixées. Aucune équivalence comportementale n'est déduite.
+
+La [vue des effets](effects-v2.md) sépare le contrôle du décodage et la comparaison comportementale des simulations.
