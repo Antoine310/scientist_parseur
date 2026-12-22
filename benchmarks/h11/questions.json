@@ -1,0 +1,14 @@
+[
+ ["flu_ready_ex_id","issue_stage_i","csr_ready=1, mult_ready=0."],
+ ["pc_commit","i_frontend","commit_instr_i[0].pc=256, commit_instr_i[1].pc=512."],
+ ["lsu_commit_trans_id","ex_stage_i","commit_instr_i[0].trans_id=3, commit_instr_i[1].trans_id=2."],
+ ["frm_csr_id_issue_ex","ex_stage_i","fcsr_q.frm=4, fcsr_q.fflags=1."],
+ ["mxr_csr_ex","ex_stage_i","mstatus_q.mxr=1, vsstatus_q.mxr=0."],
+ ["debug_mode","id_stage_i","DebugEn=1, debug_mode_q=1."],
+ ["halt_csr_ctrl","controller_i","wfi_q=0, wfi_d=1 avant front."],
+ ["halt_ctrl","commit_stage_i","halt_csr_i=halt_acc_i=0, fence_active_q=1, DcacheFlushOnFence=DcacheFlushOnFenceI=0."],
+ ["flush_tlb_ctrl_ex","ex_stage_i","RVS=1, RVH=0, sfence_vma_i=1, v_i=0. Autres demandes inactives."],
+ ["flush_ctrl_ex","ex_stage_i","Seul resolved_branch_i.is_mispredict=1. Toutes demandes de flush, exceptions, retours, debug et fences inactifs."],
+ ["set_pc_ctrl_pcgen","i_frontend","flush_csr_i=1 et eret_i=1 simultanés. Autres demandes inactives."],
+ ["dcache_flush_ctrl_cache","commit_stage_i","rst_ni=1. Injecter localement flush_dcache interne à 1 puis 0 juste avant deux fronts montants. Valeurs après chaque mise à jour non bloquante."]
+]

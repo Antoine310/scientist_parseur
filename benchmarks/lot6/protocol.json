@@ -1,0 +1,190 @@
+{
+  "schema": "rtlprep.lot6.v1",
+  "base": "ca87ba531d6d8dd0e574312e1ce7f113913dc1a3",
+  "mode": "offline_development",
+  "api_calls": 0,
+  "spend_nusd": 0,
+  "oracle_sha256": "251e6779bd89fce4aadf9ef1f1bbd51cab7f948716e0cc7be986cd87ac3c560c",
+  "profiles": {
+    "cva6-rv64": {
+      "reference_sha256": "0d05dbdeebacc86022faf1117ef4b6c48ccbc8bb898e1f5b67b0c48b73a2c145",
+      "configuration": "24fbbcee0d7cf4e1d7d60bf227fdbef5c2b79a54a914e5942cafdeced381420d",
+      "population": "a3b77f27479c013aa8eee833a4caa8ead68b82c476afbb7c53e3fd82a7aa3cf1",
+      "instances": [
+        "cva6.issue_stage_i.i_issue_read_operands.float_regfile_gen.gen_asic_fp_regfile.i_ariane_fp_regfile",
+        "cva6.issue_stage_i.i_issue_read_operands.gen_asic_regfile.i_ariane_regfile",
+        "cva6.issue_stage_i.i_issue_read_operands.gen_raw_checks[0].i_rs1_last_raw",
+        "cva6.issue_stage_i.i_issue_read_operands.gen_raw_checks[0].i_rs2_last_raw",
+        "cva6.issue_stage_i.i_issue_read_operands.gen_raw_checks[0].i_rs3_last_raw",
+        "cva6.issue_stage_i.i_issue_read_operands.i_cvxif_issue_register_commit_if_driver"
+      ],
+      "files": [
+        "core/ariane_regfile_ff.sv",
+        "core/cvxif_issue_register_commit_if_driver.sv",
+        "core/issue_read_operands.sv",
+        "core/raw_checker.sv"
+      ],
+      "ports": 64,
+      "assignments": 121,
+      "excluded": 22
+    },
+    "cv32e40p": {
+      "reference_sha256": "49faffed35440f35a072018e2b2992839debb7bb72bc11191f812ace455ddf03",
+      "configuration": "cc8d899b593e1c41e320816b026be0ca95edc746f56de9c9e54070b2bfa3cb60",
+      "population": "8271d8c6ddb8f75cf77210ecb26cdd34c2afab0d93fad19a2ba093d9b2c7bbaa",
+      "instances": [
+        "cv32e40p_core.if_stage_i.prefetch_buffer_i.instruction_obi_i",
+        "cv32e40p_core.load_store_unit_i.data_obi_i"
+      ],
+      "files": [
+        "rtl/cv32e40p_load_store_unit.sv",
+        "rtl/cv32e40p_obi_interface.sv",
+        "rtl/cv32e40p_prefetch_buffer.sv"
+      ],
+      "ports": 44,
+      "assignments": 43,
+      "excluded": 9
+    }
+  },
+  "prompt": "Dans le fichier enfant, cite les lignes de début des affectations actives qui lisent directement cette entrée à droite ou écrivent cette sortie à gauche, par champ ou indice compris. Exclure les gardes et événements. Une liste vide ne prouve aucune absence fonctionnelle.",
+  "tokenizer": "cl100k_base",
+  "static_inputs": [
+    8192,
+    32768,
+    65536
+  ],
+  "retrieval_inputs": [
+    512,
+    2048,
+    8192
+  ],
+  "static": [
+    "raw",
+    "index",
+    "links",
+    "columns",
+    "table",
+    "claim",
+    "proof"
+  ],
+  "search": [
+    "lexical",
+    "syntax",
+    "active_syntax",
+    "relations"
+  ],
+  "transports": [
+    "python",
+    "mcp_stdio"
+  ],
+  "contrasts": {
+    "symbols": [
+      "raw",
+      "index"
+    ],
+    "relations": [
+      "index",
+      "links"
+    ],
+    "columns": [
+      "links",
+      "columns"
+    ],
+    "table": [
+      "links",
+      "table"
+    ],
+    "claim": [
+      "links",
+      "claim"
+    ],
+    "evidence": [
+      "claim",
+      "proof"
+    ],
+    "roles": [
+      "lexical",
+      "syntax"
+    ],
+    "elaboration": [
+      "syntax",
+      "active_syntax"
+    ],
+    "identities": [
+      "active_syntax",
+      "relations"
+    ],
+    "interface": [
+      "python",
+      "mcp_stdio"
+    ]
+  },
+  "limits": {
+    "source_lines": 64,
+    "reply_bytes": 16384,
+    "visits": 10000,
+    "depth": 1,
+    "tool_calls": 2,
+    "tool_seconds": 10,
+    "output_tokens": 2048,
+    "attempts": 1,
+    "truncate": false
+  },
+  "claims": {
+    "cva6-rv64": {
+      "file": "core/cvxif_issue_register_commit_if_driver.sv",
+      "lines": [
+        43,
+        48,
+        61
+      ],
+      "domain": "Projection combinatoire binaire des trois validités.",
+      "property": "Pour (valid_i,flush_i,issue_ready_i) de 000 à 111, (issue_valid_o,register_valid_o,commit_valid_o) vaut 000 000 000 000 110 111 000 000."
+    },
+    "cv32e40p": {
+      "file": "rtl/cv32e40p_obi_interface.sv",
+      "lines": [
+        99,
+        100,
+        106
+      ],
+      "domain": "Module OBI isolé, TRANS_STABLE=1, entrées binaires sans contrainte de protocole.",
+      "property": "obi_req_o=trans_valid_i, obi_addr_o=trans_addr_i et trans_ready_o=obi_gnt_i."
+    }
+  },
+  "future": {
+    "status": "blocked",
+    "tasks": [
+      "documentation",
+      "diagnostic",
+      "modification"
+    ],
+    "strata": [
+      "csr",
+      "non_csr"
+    ],
+    "families_per_cell": 2,
+    "configurations_per_family": 2,
+    "prompts_per_configuration": 3,
+    "orders": [
+      "forward",
+      "reverse"
+    ],
+    "model_classes": [
+      "frontier",
+      "intermediate",
+      "compact"
+    ],
+    "unit": "family",
+    "quality_margin_pp": 0,
+    "minimum_saving_percent": 5,
+    "required_seals": [
+      "corpus",
+      "oracles",
+      "isolation",
+      "models",
+      "prices",
+      "authorization"
+    ]
+  }
+}

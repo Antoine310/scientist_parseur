@@ -1,5 +1,129 @@
 # RTLPrep — Registre vivant des limites, optimisations et validations
 
+## H29–H31 · Comparabilité
+
+- [x] [H29 · Préparation](h29-fichiers.md). 51 messages vérifiés, 68 positions A et I, témoin N hors grille, fidélité des octets et chemins contrôlés. Le coût augmente face aux textes sans numéros. Pas de résultat de modèle.
+- [ ] [H29 · Mesure](h29-fichiers.md). Sur budget distinct, mesurer valeurs, lignes, qualité des explications et coût complet. Étudier les réponses sur monitor et les chemins sans instance correspondante. Conserver l’effet plafond H28a.
+- [ ] H30 et H31. Qualifier la découverte et les consultations successives sans oracle de sélection. Conserver les dettes O8, O9, de la réserve et des axes A–K.
+
+## H21–H28 · Conservation
+
+- [x] H21. Rapprocher les deux inventaires natifs et les positions physiques puis contrôler la vue #401 et les 428 blocs combinatoires.
+- [x] [H21 · Retour aux contrôles](h21-conservation.md). Toutes les écritures vérifiées pour 66/66 et 303/362 blocs combinatoires avec le RTL disponible.
+- [x] [H22](h22-h23.md). Examiner les 59 blocs incomplets sur 27 origines, les 430 chemins partiels et 46 refus, les nœuds sans catégorie, les vues non consultées et les variantes hors configuration. Conserver les trois divergences de découpage.
+- [x] [H23a](h22-h23.md). Joindre les 476 écritures restantes à leurs contrôles, assertions et sorties de boucle dans une vue syntaxique dédiée.
+- [x] [H23b](h23-systemverilog.md). Mesurer les constructions SystemVerilog accessibles dans une vue plus générale et qualifier les limites par famille.
+- [x] [H23c](h22-h23.md). Localiser les 20 554 positions H22 sans appariement en séparant découpage, macros et prétraitement.
+- [ ] [Suites SystemVerilog](h23-systemverilog.md). 852 et 4 657 visites hors famille sans lien ni complément de nom. Préserver les 12 et 110 connexions non résolues, les 32 et 154 refus de conversion et les sélections refusées. Étendre les variantes et les formes de langage non testées.
+- [ ] Environnement. Vérifier la disponibilité de `--xml-only` en plus du seuil de version pour les contrôles XML. 5.040 fonctionne, le 5.055 du paquet épinglé a échoué.
+- [x] [H24a](h24-autonomie.md). Comparer les tokens, coordonnées et octets autonomes au retour explicite aux sources.
+- [x] [H24c](h24-autonomie.md). Tester séparément la longueur des lignes et la restitution des catégories par les formes lexicales. Aucune modification de H23 ou du bilan H24a.
+- [x] [Coordonnées autonomes](h24-autonomie.md). Évaluer une table de débuts de ligne et les exceptions de sorte. Préserver les 836 écarts de catégorie et 1 572 abstentions. Les 501 266 tokens sans ligne et colonne en A ont des coordonnées dans la variante C.
+- [ ] Tester sur une autre configuration les règles lexicales limitées de H24c. Maintenir les contre-exemples de frontières et le volume de stockage complet.
+- [x] [H24b](h24-autonomie.md). Contrôler les chemins, rattachements et refus avec un lecteur isolé.
+- [x] [H25a](h25-livraison.md). Vérifier la jonction aux reçus même pour les sites déjà liés au texte. En H24b, 41 614 statuts manquent aux seuls compléments #566, dont 435 résultats négatifs.
+- [x] [H25b](h25-livraison.md). Vérifier sur le client les 4 082 et 16 472 positions H22 et les 5 256 positions physiques désactivées au moins une fois dans ces configurations.
+- [x] [H25c](h25-livraison.md). Comparer les messages d’index, de contexte et les retours à la ligne des opérateurs. Préserver les 405 refus historiques de processus et les 1 152 consultations incomplètes au premier message.
+- [ ] Étendre l’audit aux vues non consultées, aux configurations alternatives et aux clients réels qui plafonnent le cumul des messages. Garder les 2 refus sans syntaxe du traceur, les 298 ascendances et les 3 divergences H21.
+- [ ] O9. Mesurer la sélection automatique du contexte selon la demande, le coût de découverte et les erreurs d’arrêt prématuré, face au RTL brut et ciblé. H25 ne valide que les sélections explicites du protocole.
+- [ ] H26–H28. Reprendre les limites H20, factoriser à fidélité constante et mesurer l'utilité. Conserver les réserves, les résultats négatifs et la décision O9 différée.
+
+## H20 · Périmètres fixes
+
+- [x] Transfert sur 401 autres instances CVA6. Trois projections locales contrôlées a posteriori et 345 refus conservés.
+- [x] [H26a](h26-regles.md). Distinguer les indices dans les 66 premiers refus H20 et les conditions dans les 71 autres. Les 137 clés sont conservées.
+- [x] [H26b](h26-regles.md). Qualifier les 71 choix sous hypothèses binaires locales. Garder les dix diagnostics EX et les branches inactives, sans extrapolation à la seconde voie.
+- [x] [H26c](h26-regles.md). Qualifier 36 lectures SRAM à une étape et retrouver les 30 obstacles masqués par le premier refus d’indice.
+- [ ] Après H26, conserver 298 refus sur 428 always_comb. Reprendre en priorité les 12 temporaires partiels, cinq motifs structurés et quatre sélections de plage. Les autres latences, le multiport, le reset formel, les X/Z et les deux règles historiques sans oracle restent ouverts.
+- [x] [H27a](h27-factorisation.md). Rejouer les deux panels H20. Surcoût devant B sur les huit petits circuits et sur FLU. Mesurer aussi la qualité des réponses avant toute décision.
+- [x] [H27b](h27-factorisation.md). Partage des gardes et citations sur les deux configurations.
+- [x] [H27c](h27-factorisation.md). Résoudre les 174 dépassements du CSR sans perdre de token lexical. Deux des quatorze gros blocs passent aussi sous 4 096 tokens.
+- [x] [H28 · Préparation publique](h28-preparation.md). Onze questions locales, six en chaîne et deux contrôles d’incertitude parmi ces six. Accord des huit observations sur les modules originaux. Les deux chaînes restent moins coûteuses en RTL ciblé qu’en Q.
+- [x] [H28a](h28a-terra.md). Fixer le modèle, le budget et le plafond individuel. Tester le collecteur avec les répétitions intentionnelles et la liaison requête–réponse avant toute génération.
+- [x] [H28a expérimental](h28a-terra.md). 136 appels Terra, 0,624015 USD. Les deux témoins atteignent 34/34 sur les valeurs et lignes. Mesures par passage, explications relues et reçus privés vérifiés. Coûts de localisation et de calcul local non intégrés au tarif API.
+- [ ] Qualifier la portée des extraits et la disponibilité des autres pilotes. Une sortie peut être pilotée dans un autre processus même si elle est sans effet sur la cible. Mesurer les omissions sans induire de conclusion d’absence.
+- [ ] Construire des cas intermodules plus discriminants, avec dimensions des stimuli explicites et coûts de localisation. Conserver les résultats négatifs H28a, maintenir la réserve du lot 7 séparée et différer O9. Aucune autre inférence autorisée.
+- [ ] Douze blocs exigent encore une fenêtre plus grande après réassemblage. Le coût des réponses, la découverte de la clé et la lecture effective des formats par les modèles restent à mesurer.
+- [x] Mesurer la factorisation des conditions et citations. Surcoût local de R contre B dans les deux panels H20. Aucun résultat de modèle.
+
+- [x] Quinze multiplexeurs CV32E40P, deux niveaux de boucle et temporaire un bit sur exemple isolé.
+- [ ] 60 refus de processus combinatoires subsistent. Conserver les cas non plats, temporaires partiels, conversions et index non bornés.
+- [x] [Inventaire de processus](h20-processus.md). 176 occurrences, 80 always_comb et 75 refus initiaux.
+- [ ] Qualifier séparément les deux règles H19 sans oracle de processus (ALU et IF) et les limites masquées par le premier refus.
+
+## H18 · Vérifier le contexte de contrôle
+
+- [x] [Pilote CVA6 à quatre vues](h18-cva6.md). Le témoin B résout
+  les quatre cas au coût API minimal observé. G ne résout aucun cas
+  entier et H conserve deux faits non résolus après flush.
+- [x] [H19 · chemins de contrôle](h19-controle.md). Ancêtres et
+  branches réconciliés sur 4 174 écritures physiques, 460 refus séparés.
+  L'ordre des ordinaux diffère parfois de l'ordre du texte.
+
+- [x] [H19 · restitution](h19-controle.md). En-têtes et étiquettes de
+  chaque écriture procédurale physique vérifiés. L'annexe exhaustive
+  augmente le coût, conserver l'accès par instance et ordinal.
+- [ ] Qualifier séparément les 29 processus CVA6 sans en-tête admis hors
+  des chemins physiques et les formes de boucle à domaine inconnu.
+
+- [x] [H19 · quatre priorités locales](h19-controle.md). Sens croissant
+  et décroissant, mutations, rejeu des contre-exemples, restitution de
+  toutes les alternatives. Les fiches séparées restent moins coûteuses
+  sur trois des quatre témoins. Aucun résultat d'inférence supplémentaire.
+- [ ] Distinguer présence, portée et priorité en comptant toutes les
+  familles de refus sur des processus indépendants, y compris les boucles
+  imbriquées, les accès partiels, les lectures après écriture et case.
+  Mesurer ensuite la recherche et la construction sans sélection par
+  corrigé. Comparer à B, conserver les résultats négatifs et la réserve.
+
+## Après H17 · Réutilisation des connaissances
+
+- [x] **Lot 1** · [Sources, interfaces et recoupements](lot1-acquis.md).
+  Le contrôle vise les champs communs des affectations des deux instantanés.
+- [x] **Lot 2** · [Premier écart de chaque site H16](lot2-trace-h16.md).
+  236 hors liaisons directes, 138 faits transmis, 86 adaptateurs et cinq
+  autres refus. Les gardes, la temporalité et les références externes restent partielles.
+- [x] **Lot 3** · [Complément G et transfert CV32E40P](lot3-hybride.md).
+  Surcoûts conservés. Les 39 faits externes restent sans définition locale.
+- [x] **Lot 4** · [H, gardes et temps local](lot4-temporalite.md).
+  Deux projections binaires. Garder ouverts X/Z, conflits entre processus,
+  faisabilité des collisions et généralisation des formes acceptées.
+- [x] **Lot 5** · [Recherche hiérarchique](lot5-recherche.md).
+  108 requêtes sur huit instances. La syntaxe active égale les relations.
+  Conserver 31 exclusions et le refus OBI ligne 201. Reste à qualifier
+  l'alias des champs, les gardes, les parcours au-delà d'un enfant et
+  la localisation interactive sans port de départ fourni.
+- [x] **Lot 6** · [Contrastes, plafonds et arrêt](lot6-protocole.md).
+  Sept contextes, quatre recherches, deux transports sur le développement.
+  Surcoûts globaux et égalité avec la syntaxe active conservés. Les coûts
+  initiaux des archives et les tours réels d'un agent restent inconnus.
+- [x] **Lot 7 · [Réserve privée et essai à blanc](lot7-reserve.md).**
+  Douze familles, 72 questions dont 24 ambiguës, 16 modifications de
+  référence. Les 188 repères sans arête coïncidente restent visibles en RTL.
+- [ ] **Lot 7 · Évaluation applicative.** Sécuriser la sauvegarde hors hôte.
+  Revue tierce des oracles, autonomie réelle des lignées, tâche longue,
+  intervention sur copie confinée, isolation du candidat, validation des
+  coûts et autorisation avant inférence. Mesurer le transfert hors CSR,
+  les régressions et les refus sans ajuster sur la réserve.
+- [x] **Lot 8 · [Marges rétrospectives et report](lot8-aiguillage.md).**
+  Conserver l'inversion liée à la numérotation et l'exemple de polarité
+  dont les arêtes seules ne restituent pas l'opérateur.
+- [ ] **O8-J puis O9-A.** Mesurer à qualité comparable les effets du
+  retour ponctuel aux sources ou aux expressions, coûts et appels compris.
+  Revoir la décision uniquement sur des résultats appariés par famille.
+  O9-B et C restent conditionnels.
+
+[Plan et intensités](roadmap-objectifs-8-9.md#huit-lots-après-h17) ·
+[Résultats exploratoires et limites](apres-h17-affectations.md)
+
+H17 · [H11 à fichiers identiques](h17-cva6.md). Fort effet CSR. Séparer coût du format, fidélité et utilité des liens. Témoin à RTL constant avec index global, puis tâches traversant le récepteur. O9 reste conditionnel.
+
+H16 · [Terra sur les tables](h16-cva6.md). 2/12 succès complets malgré 24,77 % de tokens économisés. Rapprocher les écritures manquantes du RTL avant toute conclusion sur le format.
+
+H15 · [Tables réversibles](h15-cva6.md). 26,29 % de tokens d’entrée en moins face à A sur les trois fichiers. Mesurer les erreurs de lecture des tables et le coût complet avant routage.
+
+H14 · [Contrôle sans filtre](h14-cva6.md). Surcoût JSON de 81,50 %. Isoler la sérialisation à faits constants avant toute décision de routage. Qualité LLM ouverte.
+
 **Version : 1.59 — 28 novembre 2026 (fusion #124, chantier #125)**  
 **Dépôt :** [Antoine310/scientist_parseur](https://github.com/Antoine310/scientist_parseur)  
 **Dernière PR fusionnée confirmée : #124** (91165d5e7f38148c0ddc2119435edcd94899a263). CI PR/main50/50 ; 2403 locaux SHA exact.
@@ -1344,3 +1468,144 @@ La [réconciliation #180](non-selection-catalog-pr176.md#actualisation-180) actu
 Dettes liées `PR35-CVA6-01`, `FUT-CVA6-01`, `PR27-IMPORT-01`,
 `PR123-PERF-OBS-01` et `PR145-PERF-OBS-01`.
 [Contrat, mesures et limites](cva6-core-native-elaboration.md).
+
+## Piste différée — Objectif 9 et RQ4
+
+[Évaluer la pertinence d'un aiguillage entre représentations](objectif-9-aiguillage.md)
+après les comparaisons de l'objectif 8. Aucun développement d'aiguillage
+engagé. Conserver les cas où le RTL brut l'emporte et les résultats nuls.
+
+## Suivi des objectifs 8 et 9 après #449
+
+Le [plan de reprise](roadmap-objectifs-8-9.md) fixe les critères de sortie.
+Les identifiants ci-dessous complètent les dettes historiques.
+
+- [ ] **O8-F** — Reproduction hors ligne après la [matrice O8-A](objectif-8-audit.md).
+  Les chiffres publiés des concurrents restent à reproduire.
+- [ ] **O8-B / O8-C / O8-D** — Accès, impact, résumés et navigation jusqu'aux
+  sources et preuves. Conserver les refus et reprendre la lecture terminale V6.
+- [ ] **O8-E** — Répétitions chemins/sorties, reconstruction et intelligibilité.
+- [ ] **O8-I** — Index, coûts d'actualisation et équivalence au recalcul.
+- [ ] **O8-G / O8-H / O8-J** — Transfert CPU, réserve, budget, comparaison
+  appariée et résultats négatifs. Autorisation distincte avant dépenses.
+- [ ] **O9-A / O9-B / O9-C** — Décision sur l'utilité de RQ4, puis seulement
+  si justifié, confrontation des politiques et validation indépendante.
+
+### Suites de la matrice O8-A
+
+- [x] **O8-A** — Matrice [des sept intentions](objectif-8-audit.md).
+  Comparatif local sur deux profils pour deux outils, HDLxGraph limité
+  à la lecture des sources et à une méthode isolée. O8-F garde le test complet.
+- [ ] **O8-B-CDC** — Séparer les instances, domaines candidats et diagnostics
+  dégradés. Vérifier les alias et remontées ambiguës ou non résolues.
+- [ ] **O8-C-INV** — Réconcilier la référence INV de l'expression et le
+  membre droit inconnu du chemin NBA sur les deux profils. Tester largeur,
+  signe, valeur par défaut et surcharge, conserver le témoin antérieur.
+- [ ] **O8-D-LIMIT** — Distinguer feuille, arrêt par plafond, cycle et
+  branche non livrée. Vérifier les continuations avec un oracle indépendant.
+
+- [x] **O8-B1** — [Recherche inverse](objectif-8-instances.md) par nom
+  sur index v1. Sites syntaxiques inactifs non recensés, variantes par
+  paramètres non distinguées par le nom seul. Restent ancêtres et interfaces.
+- [x] **O8-B2** — [Impact structurel potentiel](objectif-8-instances.md)
+  par contenance active. Les dépendances de packages, includes et paramètres
+  restent hors de ce calcul. Ne pas étendre le résultat à une influence.
+- [x] **O8-B3** — [Parité Python, CLI et MCP](objectif-8-instances.md) sur
+  deux profils. O8-B reste partiel pour la couverture des autres familles
+  et la généralisation CPU. Reprendre O8-C-INV avant les résumés.
+- [x] **O8-C1** — [Valeurs de paramètres directs](objectif-8-valeurs.md)
+  sur trois profils. O8-C-INV reste ouvert pour leur emploi dans les
+  écritures. Types complexes, états inconnus et réévaluation hors contrat.
+- [x] **O8-C2** — [Réconciliation O8-C-INV](objectif-8-valeurs.md)
+  pour les neuf couples cible et ligne étudiés dans la vue supplémentaire.
+  Le rapport v1 reste inchangé. Les extensions, troncatures, paramètres
+  composites, X/Z et écritures partielles restent hors contrat.
+- [x] **O8-C3** — [Résumé textuel par cible](objectif-8-valeurs.md).
+  Formes non couvertes, intégration MCP, coût de consultation et utilité
+  pour un modèle à évaluer séparément. Relecture indépendante en C4.
+- [x] **O8-C4** — [Panel public, audit et simulation](objectif-8-valeurs.md).
+  L'écart O8-C-INV est traité dans la vue supplémentaire pour ces profils.
+  Ne pas clôturer les refus historiques ou les autres familles par extension.
+- [ ] **O8-D-CONTEXTE** — Relier les résumés aux décisions et aux sources
+  sans confondre vue incomplète et absence. Mesurer les coûts cumulatifs
+  face au RTL ciblé et au fichier complet. Reprendre le résidu V6.
+- #459 [Liens de décision](objectif-8-progressif.md) — Vérifier les lignes RTL et les ancres refusées.
+- #460 [Retour au RTL](objectif-8-progressif.md) — Borner les réponses avec reprise exacte.
+- #461 [Reprise par curseur](objectif-8-progressif.md) — Mesurer le coût cumulé et le rappel intermodule.
+- #462 [Coût des compléments](objectif-8-progressif.md) — Vérifier la parité MCP et conserver les cas négatifs.
+- #463 [Consultation MCP progressive](objectif-8-progressif.md) — O8-E, mesurer et réduire la redondance sans perdre les alternatives.
+- #464 [Inventorier les faits répétés dans les réponses D4](objectif-8-mutualisation.md) — Mutualiser uniquement les sous-arbres identiques.
+- #465 [Mutualiser les sous-arbres JSON exacts des réponses](objectif-8-mutualisation.md) — Reconstruire indépendamment chaque réponse et tester les corruptions.
+- #466 [Reconstruire les réponses avec un lecteur indépendant](objectif-8-mutualisation.md) — Comparer les formats et leurs coûts complets.
+- #467 [Comparer quatre présentations réversibles hors ligne](objectif-8-mutualisation.md) — Ventiler les pertes, les gains et les refus par architecture.
+- #468 [Réconcilier coûts et fidélité sur les deux architectures](objectif-8-mutualisation.md) — O8-I et O8-F, coûts des index et préparation de la comparaison externe.
+- #469 [Mesurer la construction des index de consultation](objectif-8-index-comparaisons.md) — Mesurer la première consultation et le second passage à résultat constant.
+- #470 [Chronométrer les consultations Q6 à réponses constantes](objectif-8-index-comparaisons.md) — Estimer séparément le coût amorti sur les préfixes de questions.
+- #471 [Estimer le coût amorti sur les préfixes Q6](objectif-8-index-comparaisons.md) — Rejouer les témoins externes disponibles de hdl-kgraph hors ligne.
+- #472 [Rejouer les témoins hors ligne de hdl-kgraph](objectif-8-index-comparaisons.md) — Qualifier la disponibilité des entrées HDLxGraph avant toute comparaison.
+- #473 [Qualifier les entrées HDLSearch et les conditions de comparaison](objectif-8-index-comparaisons.md) — O8-F et G, préparer le corpus commun et son témoin lexical sans ajout de cibles.
+- #474 [Figer le corpus commun de recherche structurelle](objectif-8-parents.md) — Figer les deux oracles et vérifier les instances actives indépendamment.
+- #475 [Figer les parents syntaxiques et les hiérarchies actives](objectif-8-parents.md) — Construire les deux témoins textuels et compter les tokens.
+- #476 [Comparer la livraison du RTL complet et du contexte lexical](objectif-8-parents.md) — Exécuter les deux index sur les mêmes octets et conserver leurs réponses.
+- #477 [Interroger les deux moteurs sur les mêmes profils](objectif-8-parents.md) — Compter omissions, ajouts, coûts natifs et projections sur trois constructions.
+- #478 [Réconcilier la fidélité des parents et le coût de chaque livraison](objectif-8-parents.md) — Transférer le protocole aux deux processeurs et conserver la provenance dans une vue compacte.
+- #479 [Inventorier le schéma interne de hdl-kgraph](objectif-8-graphes.md) — Capturer les deux graphes natifs sans confondre schéma et observations.
+- #480 [Extraire les graphes natifs des deux profils](objectif-8-graphes.md) — Comparer les faits, les sites et les occurrences avec les deux oracles.
+- #481 [Comparer déclarations et sites aux deux oracles F4](objectif-8-graphes.md) — Qualifier les liaisons, sélections et paramètres avec des tests de mutation.
+- #482 [Localiser les écarts de précision des liaisons de ports](objectif-8-graphes.md) — Identifier les mécanismes distincts de HDLxGraph par inspection statique.
+- #483 [Distinguer recherche AST, flux amont et évaluation HDLxGraph](objectif-8-graphes.md) — Consolider la matrice des connaissances et prioriser les mécanismes transférables.
+- #484 [Consolider la matrice des connaissances et le plan de transfert](objectif-8-graphes.md) — Retour à la vue compacte avec provenance, lecteur indépendant puis transfert CV32E40P et CVA6.
+- #485 [Figer le protocole et la projection commune des ports](objectif-8-representations.md) — Rétablir les sélections et compacter à information constante.
+- #486 [Restituer les indices et factoriser les valeurs par colonne](objectif-8-representations.md) — Comparer table et texte structuré.
+- #487 [Isoler le coût des libellés en table et en texte structuré](objectif-8-representations.md) — Introduire relations et extraits mutualisés.
+- #488 [Comparer relations hiérarchiques et résumé avec extraits RTL](objectif-8-representations.md) — Vérifier la réversibilité et les oracles du banc.
+- #489 [Contre-lire les six vues et vérifier les connexions attendues](objectif-8-representations.md) — Mesurer séparément le coût et la livraison sous plafond.
+- #490 [Mesurer hors ligne les contextes par instance à budget égal](objectif-8-representations.md) — Transférer sur les 782 ports du CV32E40P.
+- #491 [Réconcilier les 782 ports et mesurer les vues du CV32E40P](objectif-8-representations.md) — Rejouer le même protocole sur CVA6 RV64.
+- #492 [Mesurer le transfert aux 403 instances de CVA6 RV64](objectif-8-representations.md) — Consolider les contrastes et les limites sans choisir de format par défaut.
+- #493 [Réconcilier coûts, refus et omissions des six vues](objectif-8-representations.md) — Isoler taille et répétition puis comparer les candidats utiles aux sources sur questions indépendantes. RQ4 différée.
+- #494 [Isoler taille et répétition des signaux à schéma constant](objectif-8-contrastes.md) — Préparer les questions appariées et les messages complets.
+- #495 [Apparier les cinq messages sur deux configurations du banc](objectif-8-contrastes.md) — Transférer sur CPU et tester le barème sans modèle.
+- #496 [Préparer les six consultations CPU et leur notation isolée](objectif-8-contrastes.md) — Conserver R1 et comparer séparément des extraits RTL par blocs avant tout essai à budget égal.
+- #497 [Sélectionner les instanciations par lexèmes sur le banc](objectif-8-blocs.md) — Transférer le témoin syntaxique aux deux CPU.
+- #498 [Transférer la sélection de blocs aux deux CPU épinglés](objectif-8-blocs.md) — Vérifier les citations et réconcilier les budgets appariés.
+- #499 [Contrôler les lignes et les budgets communs des six conditions](objectif-8-blocs.md) — Contrôler la granularité puis tester les traversées de plusieurs fichiers et les homonymes.
+- #500 [Restreindre les vues aux ports demandés sans perdre les refus](objectif-8-parcours.md) — Comparer au RTL filtré sur les mêmes noms.
+- #501 [Comparer les lignes RTL et les vues sur les seuls ports nommés](objectif-8-parcours.md) — Passer de la lecture directe à la remontée entre fichiers.
+- #502 [Remonter les ports entre fichiers par identité de symbole](objectif-8-parcours.md) — Éprouver les collisions et les ruptures de continuité.
+- #503 [Tester les renommages et les collisions de noms](objectif-8-parcours.md) — Comparer les coûts des parcours sans nom intermédiaire fourni.
+- #504 [Comparer dix conditions sur les parcours entre fichiers](objectif-8-parcours.md) — Préparer les appels isolés et le barème hors ligne.
+- #505 [Préparer les messages isolés et la notation des parcours](objectif-8-parcours.md) — Qualifier la résolution syntaxique des portées generate, préparer une réserve indépendante et comptabiliser la recherche.
+- #506 [Localiser les portées nommées sur le RTL physique](objectif-8-semantique.md) — Relier les paramètres effectifs aux chemins actifs.
+- #507 [Lier les valeurs effectives aux deux configurations F9](objectif-8-semantique.md) — Éprouver les tableaux générés et les noms répétés.
+- #508 [Qualifier les indices générés et les branches paramétrées](objectif-8-semantique.md) — Distinguer chemin, site physique partagé et configuration.
+- #509 [Refuser les identités ambiguës et les profils étrangers](objectif-8-semantique.md) — Rejouer les remontées par port avec prise en compte des blocs nommés.
+- #510 [Réévaluer le témoin syntaxique sur les six parcours CPU](objectif-8-semantique.md) — Extraire les décisions locales du banc relay.
+- #511 [Extraire les décisions de front et leur provenance Q7](objectif-8-semantique.md) — Vérifier la partition binaire et les priorités locales.
+- #512 [Vérifier la partition des gardes et les priorités locales](objectif-8-semantique.md) — Composer les deux registres sur un front et vérifier le domaine binaire.
+- #513 [Composer les lectures avant front et la stabilisation de relay](objectif-8-semantique.md) — Exécuter les mêmes transitions sur le RTL épinglé.
+- #514 [Confronter les 65 536 transitions au RTL simulé](objectif-8-semantique.md) — Comparer les interventions unitaires immédiates et différées.
+- #515 [Qualifier les effets immédiats et différés à état fixé](objectif-8-semantique.md) — Constituer la réserve indépendante et mesurer les coûts complets avant inférence.
+- #516 [Figer le plan des deux strates expérimentales](objectif-8-reserve.md) — Contrôler les paires et les contrastes indépendamment des moteurs.
+- #517 [Vérifier les paires et refuser les collisions entre strates](objectif-8-reserve.md) — Sceller les nouveaux cas et vérifier les tables sur deux simulateurs.
+- #518 [Sceller le complément hiérarchique après double simulation](objectif-8-reserve.md) — Tester la notation sur des témoins publics fictifs.
+- #519 [Noter les traces et les abstentions avec témoins alternatifs](objectif-8-reserve.md) — Auditer hors ligne la préparation de messages isolés.
+- #520 [Isoler les messages et rejouer le barème à blanc](objectif-8-reserve.md) — Geler les bras, les coûts, les modèles et les conditions d’isolation avant toute inférence.
+- #521 [Préparer sept conditions sur la réserve sans exposer les corrigés](objectif-8-reserve.md) — Mesurer construction, rendu et tokens. Chiffrer les scénarios sans appel.
+- #522 [Mesurer les coûts des conditions et isoler les doublons](objectif-8-reserve.md) — Répéter hors ligne les émissions, la notation et les refus de plafond.
+- #523 [Répéter le plan isolé et tester les refus budgétaires](objectif-8-reserve.md) — Vérifier disponibilité, tarifs, comptage fournisseur, registre de dépense et autorisation avant lancement.
+- #524 [Tester le registre et les plafonds avec un transport fictif](objectif-8-reserve.md) — Valider le comptage et les modèles depuis un environnement privé avant toute génération.
+
+- #525 H10. Deux réserves consommées. Conserver les 192 erreurs de format, distinguer témoins et citations, valider le ciblage multimodule sur de nouvelles familles. Voir [H10](objectif-8-reserve.md).
+
+- H11. Mesurer la sélection sans lignes connues sur CVA6. La découverte depuis une question libre, le coût de création des index et la généralisation restent ouverts.
+
+- #532. Conserver les cinq abstentions, la perte CSR en D et le 12/12 des fichiers complets. Futur contrôle sur cas distincts, recherche de gardes en B, coût de construction amorti, contre-audit indépendant.
+
+- H12. Frontières locales du frontend, causalité CPU globale et indépendance interarchitectures encore à établir.
+
+- #536. Garder les sept abstentions et les deux erreurs de C. Complément lexical du frontend, coût des rapports initiaux et atteignabilité des stimuli restent ouverts.
+
+- H13. Questions ouvertes Q1–Q9, périmètre fourni. Double notation externe, recherche libre et validation des modifications intégrées encore nécessaires.
+
+- #540. Conserver l’omission en D sur la concurrence des retours et les 21 omissions de C. Expliciter les hypothèses, séparer l’effet des commentaires et mesurer le coût initial.

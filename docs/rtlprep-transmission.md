@@ -1,5 +1,1708 @@
 # RTLPrep — Point de reprise
 
+## H29 · Validation locale
+
+[Comparaison à fichiers entiers](h29-fichiers.md). Branche rtlprep/h29-fichiers sur #582, contrat 83a6813, référence 71bfd22, messages 2327d40. Coût avec numéros de A −3,45 % en entrée, sans numéros +19,12 % selon la sonde hors grille. Simulations sur les textes restitués, 536 tests ciblés et 5 451 locaux réussis après correction du test monitor. [#583](https://github.com/Antoine310/scientist_parseur/pull/583) en attente du certificat opérationnel. Vérifier autorisation propre, tarif et provision avant tout appel. La grille de H28a est close.
+
+## H29 · Fichiers et devis
+
+[Comparaison à fichiers entiers](h29-fichiers.md). Référence 71bfd22. 16 fichiers restitués, 42 blocs et 179 écritures rapprochés. Deux divergences de découpage casez maintenues. 534 tests ciblés réussis. Plan d7a799fd pour 68 positions, 0,488648 USD en projection. Aucune inférence. Contrôler les simulations des textes restitués, les coûts et la CI.
+
+## H29 · Référence
+
+[Comparaison à fichiers entiers](h29-fichiers.md). Contrat 83a6813. 17 témoins A reproduits. La remontée inclut désormais les deux affectations composées détectées par H27. Référence physique de 42 blocs et 179 écritures, 9 tests locaux réussis. Construction des messages I puis vérification autonome à faire.
+
+## H29 · Contrat
+
+[Comparaison à fichiers entiers](h29-fichiers.md). Depuis #582 certifiée 211f071, CI 50616388567 à 50/50 et 38 archives contrôlées. Branche rtlprep/h29-fichiers. Reprendre les 17 questions publiques à fichiers entiers avec témoin de numérotation. Vérifications et devis à faire, aucun nouvel appel.
+
+## Reprise après H28a · 136 générations consommées
+
+[Protocole, réponses et résultats](h28a-terra.md). Ne jamais relancer la
+campagne ni utiliser son plafond restant. La réserve est fermée. Depuis
+#580 certifiée, [#581](https://github.com/Antoine310/scientist_parseur/pull/581#issuecomment-7885416896)
+9576ae9, CI 50614689763 à 50/50 et 38 archives contrôlées. Puis
+[#582](https://github.com/Antoine310/scientist_parseur/pull/582)
+sur `rtlprep/h28a-terra`, grille 9bc571d, relecture figée 01927fc.
+Le commentaire de certification de #582 donnera SHA final, arbre, CI et
+liens d’archives après validation. PR empilées sans fusion.
+
+Terra Medium. 387 460 entrées et 47 311 sorties. 0,624015 USD sur les
+reçus, aucune troncature ou relance. Valeurs et lignes conformes sur
+131/136, accord avec justification suffisante sur 118/136. Les deux
+témoins sont au plafond pour les champs attendus. Les explications ont
+été relues sans affichage des formats, par un seul opérateur. Les
+résultats sont exploratoires. 461 tests ciblés et 5 405 réussites locales.
+Recompter avec `python -m scripts.h28a_results`. Ne pas déduire une
+absence d’écriture d’un extrait sans pilote. Poursuivre la qualification
+des frontières de contexte, des écritures hors fragment et des coûts
+de localisation. Les 298 refus locaux H26, les douze blocs longs de H27,
+les axes A–K, les contrôles d’indépendance et le réexamen O9 restent ouverts.
+
+## H28a · Contrat antérieur aux générations
+
+[Protocole Terra](h28a-terra.md). Depuis #580 certifiée bdb2d47, autorisation limitée à la grille publique Terra Medium, 136 générations et 2 USD maximum. Réservation selon les comptes individuels du fournisseur. Collecteur à qualifier, aucune génération à ce stade.
+
+## H28a · Comptage et collecteur
+
+[Protocole Terra](h28a-terra.md). Protocole antérieur 29865c2. Réservation de 1,780100 USD pour 136 essais. 232 tests réussis, arrêt et reprise à 71 sur transport fictif. La campagne réelle aura son propre relevé. Aucun score de modèle à ce jalon.
+
+## H28a · Lancement et revue
+
+[Protocole Terra](h28a-terra.md). Depuis #581, premier essai réel réservé et vérifié puis reprise à la position suivante. Les 136 positions incluent cet essai. Rapprochement des reçus et lecture des explications en attente. Aucun lancement additionnel.
+
+## H28a · Point de sauvegarde 1
+
+[Protocole Terra](h28a-terra.md). 32 réponses relues sur 136. Registre privé conservé. Réponses et avis provisoires sauvegardés par empreinte, sans ordre des bras. Mesures par format et contrôle final en attente.
+
+## H28a · Premier passage
+
+[Protocole Terra](h28a-terra.md). 68 réponses et justifications sauvegardées par empreinte. Des interprétations concurrentes des quatre stimuli et des affirmations annexes sur monitor ont été relevées. Aucun changement de consigne. Reprise des mêmes questions en ordre de bras inversé. Aucune conclusion comparative avant les 136 avis.
+
+## H28a · Revue intermédiaire
+
+[Protocole Terra](h28a-terra.md). 108 avis sauvegardés par empreinte. Les répétitions non concordantes et les assertions sur des signaux hors sélection doivent rester visibles. Résultats appariés et attribution des coûts différés jusqu’au relevé intégral.
+
+## H28a · Relecture terminée
+
+[Protocole Terra](h28a-terra.md). 136 réponses reçues et relues, aucun essai restant. Avis enregistrés avant rapprochement des positions. Coût standard de 0,624015 USD d’après le registre, à réconcilier hors ligne. Aucune autre génération autorisée.
+
+## Reprise après préparation de H28
+
+[Protocole, mesures et reproduction](h28-preparation.md). Les brouillons
+restent empilés depuis #576. Certifications opérationnelles de
+[#577](https://github.com/Antoine310/scientist_parseur/pull/577#issuecomment-7878718898)
+491b7d1 et [#578](https://github.com/Antoine310/scientist_parseur/pull/578#issuecomment-7878735039)
+6f7d7e1, 50/50 chacune, archives vérifiées et reçus identiques au rejeu.
+Puis [#579](https://github.com/Antoine310/scientist_parseur/pull/579)
+9a66ba5 et [#580](https://github.com/Antoine310/scientist_parseur/pull/580)
+sur `rtlprep/h28-preparation`. Contrat 572b698, références 44b8262,
+modules simulés 45f29c6, grille 9e26f75. Les commentaires de certification
+donnent le SHA final, la fusion de test, la CI et les empreintes des
+archives une fois les contrôles terminés. Aucune fusion effective.
+
+Les deux chaînes publiques coûtent davantage en Q qu’en RTL ciblé.
+Les 298 refus locaux H26, les 12 blocs longs et les limites de fidélité
+restent ouverts. Les deux entrées inconnues exigent les deux complétions.
+Prochaine étape expérimentale conditionnelle, valider la collecte des
+répétitions, le modèle et les coûts avant toute inférence expressément
+autorisée. Les 72 questions de la réserve restent scellées. Maintenir
+O9 différé, le développement du moteur, O8-J et les axes A–K.
+
+## Reprise après H27
+
+[Contrat, mesures par périmètre et coûts négatifs](h27-factorisation.md).
+Depuis #576 certifiée e08eab4, brouillons [#577](https://github.com/Antoine310/scientist_parseur/pull/577)
+491b7d1, [#578](https://github.com/Antoine310/scientist_parseur/pull/578)
+6f7d7e1 et [#579](https://github.com/Antoine310/scientist_parseur/pull/579)
+après dc367f6. Consulter les certificats des heads avant reprise.
+Aucune fusion. Les paires F sont réversibles sur les onze messages H20.
+Le partage P et la notation Q préservent les 8 020 clés et les limites,
+dont 298 refus H26. Les 174 dépassements isolés de P disparaissent avec
+Q. Le RTL ciblé reste moins coûteux sur 416 blocs sur 428. H28 doit
+mesurer justesse, abstention et coût complet. La réserve reste scellée.
+
+## Reprise après H26
+
+[Contrat, rejeu, résultats et limites](h26-regles.md). Brouillons empilés
+sur #573, sans fusion. [#574](https://github.com/Antoine310/scientist_parseur/pull/574#issuecomment-7877867730)
+0e52733, [#575](https://github.com/Antoine310/scientist_parseur/pull/575)
+653a22e et [#576](https://github.com/Antoine310/scientist_parseur/pull/576)
+après 396df67. Vérifier les certificats de chaque head pour la CI et le
+rejeu des deux rapports depuis les archives. Aucun appel de modèle.
+
+H26 réconcilie 137 premiers refus du transfert, dont 107 compilations
+locales supplémentaires et 30 refus à l’obstacle suivant. Conserver
+les 298 refus du parcours optatif, les 861 processus hors compilateur,
+les témoins historiques et la distinction entre preuve binaire sur
+extraits, simulation du composant et validité CPU. H27 porte sur la
+factorisation réversible des conditions et citations à contenu constant.
+Inclure les refus, le coût de reconstruction et le concurrent RTL ciblé.
+H28 et O9 restent différés.
+
+## Reprise après H25
+
+[Protocole, mesures et limites de livraison](h25-livraison.md). Trois
+brouillons empilés depuis #570 certifiée. Vérifier les commentaires
+permanents de [#571](https://github.com/Antoine310/scientist_parseur/pull/571)
+5bbd34c, [#572](https://github.com/Antoine310/scientist_parseur/pull/572)
+b20ade4 et [#573](https://github.com/Antoine310/scientist_parseur/pull/573)
+après fcd160f pour la CI et les empreintes des archives. Aucune fusion.
+
+Le service optionnel livre un contexte choisi explicitement. Les 874
+résultats négatifs, les 20 554 positions particulières et le détail des
+8 020 écritures sont vérifiés dans leurs périmètres respectifs. Le
+client doit poursuivre les pages et connaître la clé. Aucun modèle n’a
+été évalué. Reprendre en H26 les 71 premiers refus de conditionnelle et
+les 66 de domaine d’indice H20 avec des témoins indépendants. Distinguer
+des 405 processus refusés par le compilateur historique H21.
+
+## Reprise après H24
+
+[Contrat, mesures et rejeu](h24-autonomie.md). PR empilées
+[#568](https://github.com/Antoine310/scientist_parseur/pull/568) 361bd8c,
+[#569](https://github.com/Antoine310/scientist_parseur/pull/569) 706d4c0
+et [#570](https://github.com/Antoine310/scientist_parseur/pull/570) après
+b42c12d. Consulter les certificats après CI avant de reprendre. Les trois
+PR restent sans fusion à la publication. Prochain périmètre H25, contenu
+réel des messages, sans campagne payante. Les fichiers sources restent
+nécessaires pour la reconstruction intégrale des octets dans ce protocole.
+
+## H27 · Contrat et références
+
+[Mesures et protocole](h27-factorisation.md). Départ #576 e08eab4 certifiée. Figer les deux panels H20, leurs replis et le contenu avant factorisation. Étendre ensuite la comparaison aux contrôles H25 sans effacer les refus H26.
+
+## H27 · Lecteur préalable
+
+[Mesures et protocole](h27-factorisation.md). Contrat f34ac88. Les deux reçus H20 sont reproduits. Lecteur séparé des paires et contrôle par empreinte avant écriture du producteur. Aucun score modèle.
+
+## H27 · Résultat des paires
+
+[Mesures et protocole](h27-factorisation.md). Lecteur 0fdf1c5. Onze restitutions exactes, deux replis. Sur CVA6, F consomme 469 tokens contre 499 pour B. Sur le pilote, 1 380 contre 1 271. 123 tests ciblés réussis. Suite sur les contextes groupés de H25.
+
+## H27 · Contrat de regroupement
+
+[Mesures et protocole](h27-factorisation.md). Base #577 491b7d1. Comparer 428 blocs et 8 020 sélections isolées, avec les limites H21 et H26, les deux témoins RTL, les actions de processus et les gardes.
+
+## H27 · Témoin des contextes
+
+[Mesures et protocole](h27-factorisation.md). Contrat 9ac0760. Le parcours ascendant et la vue H25 concordent sur 2 328 et 5 692 écritures. Témoin par bloc et lecteur autonome figés avant partage. Les trois divergences de découpage restent signalées.
+
+## H27 · Accès isolé et regroupé
+
+[Mesures et protocole](h27-factorisation.md). Lecteur e787881. 16 896 restitutions exactes. Le partage réduit le coût des blocs face à D mais reste plus cher que B dans 421 cas sur 428. Traiter les 174 dépassements isolés du CSR, sans cacher les autres alternatives.
+
+## H27 · Contrat de lecture des listes
+
+[Mesures et protocole](h27-factorisation.md). Base #578 6f7d7e1. Conserver les 90 et 77 alternatives des grandes listes CSR. Protocole Q à frontières réversibles et accès borné sans suppression.
+
+## H27 · Lecteur des listes et des fragments
+
+[Mesures et protocole](h27-factorisation.md). Contrat 7dd5e28. Contrôle indépendant des frontières entre tokens, des octets et de la fin de message. Le consommateur doit réassembler avant lecture.
+
+## H27 · Sélecteur et restitution
+
+[Mesures et protocole](h27-factorisation.md). Lecteur d2aaba8. Les deux exemples de sélection et les contrôles de corruption sont exécutés. 161 tests ciblés réussis. Une clé de processus erronée provoque un refus. Les coûts de transport sont séparés du contenu.
+
+## H27 · Bilan de la factorisation
+
+[Mesures et protocole](h27-factorisation.md). Code dc367f6. Les 8 020 clés isolées tiennent dans 4 096 tokens. Douze blocs entiers exigent encore une suite. Q coûte 40,65 % de plus que le RTL ciblé sur les blocs. 5 362 tests locaux réussis. H28 à préparer sans inférence.
+
+## H28 · Contrat de préparation
+
+[Mesures et protocole](h28-preparation.md). Base #579 9a66ba5. Distinguer onze diagnostics locaux, six requêtes intermodules sur deux cœurs et la réserve indépendante intacte. Aucune inférence autorisée par cette préparation.
+
+## H28 · Références antérieures aux bancs
+
+[Mesures et protocole](h28-preparation.md). Corrigés publics pour onze cas locaux et six cas intermodules, dont deux requièrent les deux complétions. Sept tests de barème réussis. Simulations intermodules et préparation des entrées en attente. Aucun appel.
+
+## H28 · Chaînes vérifiées sur les sources
+
+[Mesures et protocole](h28-preparation.md). Sept instances réélaborées, huit observations conformes à l’oracle 44b8262. Avertissement CASEINCOMPLETE du LSU qualifié et conservé avec les trois avertissements SRAM. Dix tests réussis. Comparaison des messages et CI encore à faire.
+
+## H28 · Messages et grille hors ligne
+
+[Mesures et protocole](h28-preparation.md). 17 questions, 68 cellules, 66 messages distincts. Deux constructions identiques. Q plus coûteux que le RTL ciblé sur les deux chaînes. 234 tests ciblés réussis. CI et certification à suivre. Réserve scellée, aucune inférence.
+
+## H28 · Préparation complète
+
+[Mesures et protocole](h28-preparation.md). Après 9e26f75, 234 tests ciblés et 5 379 sur la suite locale. Manifeste reproduit, barème et comptage hors ligne vérifiés. Les 136 emplacements par modèle restent théoriques. Conditions de collecte et de lancement en attente. Aucun gain d’utilité mesuré.
+
+## H26 · Contrat des règles locales
+
+[Mesures et protocole](h26-regles.md). Départ #573 certifiée 720f0fe. Reprendre les 137 premiers refus H20 en distinguant le site, le nouveau candidat, la qualification binaire et le lien au front. Conserver les références H20 et les 405 refus historiques H21.
+
+## H26 · Attentes des premiers obstacles
+
+[Mesures et protocole](h26-regles.md). Contrat cbde0e2. Témoin manuel H21 et sources par position sur 20 sites de processus. Attentes pour les 66 indices, 42 littéraux et 24 paramètres. Vérifier ensuite les événements du compilateur avant toute extension.
+
+## H26 · Résultat du diagnostic
+
+[Mesures et protocole](h26-regles.md). Témoin 5abbff1 vérifié aux 137 positions. Les 66 indices sont dans les bornes, 42 littéraux et 24 paramètres. Les 71 conditionnelles comprennent 63 gardes paramétriques et huit gardes sur données. 89 tests ciblés réussis. Consulter CI et certificat de #574.
+
+## H26 · Contrat des conditionnelles
+
+[Mesures et protocole](h26-regles.md). Base #574 0e52733. Sélection des 71 premiers refus de conditionnelle. Quatre familles de témoins prévues, incluant la priorité du PC et les états de classification contradictoires. Aucune admission anticipée.
+
+## H26 · Tables des choix et priorités
+
+[Mesures et protocole](h26-regles.md). Après c2c1550, 71 clés et 16 projections de source. Entrées binaires locales, lignes gagnantes et mutants figés. Les résultats du moteur et les preuves restent à établir.
+
+## H26 · Extension des gardes
+
+[Mesures et protocole](h26-regles.md). Témoin db3f2a7. Les 71 processus ont compilé lors de l’exploration. 107 tests ciblés réussis. Les essais du banc statique et les diagnostics d’indices de la voie inactive sont documentés. Vérification finale des preuves en cours.
+
+## H26 · Résultats des choix binaires
+
+[Mesures et protocole](h26-regles.md). Code 2ff8ffd. 71 clés sur 71 vérifiées, 16 projections SAT distinctes, 16 mutants réfutés et rejoués, 4 134 vecteurs supplémentaires. 74 compilations sur 348 dans le transfert. Les dix diagnostics de la voie inactive restent enregistrés. Voir la CI et le certificat de #575.
+
+## H26 · Contrat des lectures et des fronts
+
+[Mesures et protocole](h26-regles.md). Base #575 653a22e. Réconcilier les 66 premiers refus d’indice. Pour les 36 SRAM, distinguer ancien mot, masque, adresse retenue, donnée visible et reset. Conserver chaque site hors itération.
+
+## H26 · Oracle SRAM
+
+[Mesures et protocole](h26-regles.md). Après 6e647d3, 36 instances attendues, 1 031 cycles de simulation locale, six tests de l’oracle. Trois diagnostics strictement contrôlés. Extension du compilateur et vérifications formelles encore à faire.
+
+## H26 · Adresses et lien au front
+
+[Mesures et protocole](h26-regles.md). Témoin 9ddfdc9, 141 tests ciblés réussis. Les 36 paires de processus concordent avec leurs positions, symboles, types et chemins. La sélection des 66 clés conserve 30 refus. Rejeu consolidé et suite complète en cours.
+
+## H26 · Résultats et reprise
+
+[Mesures et protocole](h26-regles.md). Code 396df67. Après 107 nouvelles compilations sur neuf positions, 130 sur 428 compilés et 298 refus. Deux propriétés SMT locales, quatre mutants réfutés, 1 031 cycles simulés. 5 297 tests locaux réussis. Consulter les certificats des trois PR avant reprise.
+
+## H25 · Contrat de livraison MCP
+
+[Mesures et protocole](h25-livraison.md). Base #570 certifiée f45d28c. Comparer les messages après sélection explicite, à la première page et après pagination complète, aux témoins H21 et H24. O9 reste conditionnel.
+
+## H25 · Témoin des sites
+
+[Mesures et protocole](h25-livraison.md). Contrat 93966cf. Les positions couvrent aussi les deux types de sélection. Figer les 121 872 réponses, les 874 résultats négatifs et la différence de 435 avant livraison. Service encore à tester.
+
+## H25 · Sites reçus par MCP
+
+[Mesures et protocole](h25-livraison.md). Témoin 1ed9272. Après correction du calcul de taille, 121 872 sites vérifiés et 874 négatifs accessibles par clé, dont les 435 absents des compléments H23 seuls. 126 tests ciblés réussis. Consulter la CI et le certificat de #571. Suite sur les positions physiques.
+
+## H25 · Contrat de navigation physique
+
+[Mesures et protocole](h25-livraison.md). Après #571 5bbd34c, en attente de CI. Demander les fichiers et lignes des positions H22 de masque 00. Vérifier aussi les tokens écartés lors du prétraitement, sans déduire leur activité globale.
+
+## H25 · Témoin des variantes
+
+[Mesures et protocole](h25-livraison.md). Après 6d62236. Le frontal a désactivé 5 256 clés physiques distinctes au moins une fois. Toutes appartiennent aux 20 554 positions H22 visées. Les 3 033 lignes de retour sont fixées avant consultation MCP.
+
+## H25 · Navigation par fichier et ligne
+
+[Mesures et protocole](h25-livraison.md). Témoin 57474fc. Les 521 820 tokens et les 20 554 positions particulières sont retrouvés par le client. Parmi 3 033 lignes sélectionnées, 86 demandent une suite. 134 tests ciblés réussis. Suivre la CI et le certificat de #572. Contrôles et actions ensuite.
+
+## H25 · Contrat du contexte de contrôle
+
+[Mesures et protocole](h25-livraison.md). Après #572 b20ade4, sous réserve de CI. Tester la recherche par instance, la lecture complète par écriture et le retour aux lignes effectivement citées. Rendre les refus antérieurs indissociables de la consultation.
+
+## H25 · Témoin des écritures
+
+[Mesures et protocole](h25-livraison.md). Contrat ecf64bb. Les 8 020 écritures renvoient à 6 456 lignes distinctes. Conserver les premiers motifs de refus H21 de 405 processus. Le parcours du client reste à vérifier.
+
+## H25 · Lecteur progressif et préparation locale
+
+[Mesures et protocole](h25-livraison.md). Témoin ee9c961. 144 tests ciblés réussis. Le parcours des 2 328 écritures CV32E40P a retrouvé les opérateurs. Mesure CVA6, rejeux transversaux et suite complète en cours. Les chiffres définitifs et le certificat restent à vérifier.
+
+## H25 · Bilan de livraison
+
+[Mesures et protocole](h25-livraison.md). Code fcd160f. Les 8 020 écritures sont vérifiées après pagination et 1 152 exigent une suite. Les 405 refus de processus H21 restent visibles. Six préparations contrôlées et quatre rejeux A et B identiques. 144 tests ciblés et 5 232 tests complets réussis. CI et certifications sur les PR.
+
+## H24 · Contrat de lecture autonome
+
+[Mesures et protocole](h24-autonomie.md). Départ #567 a0ea87b certifiée. Séparer lecture sans RTL et relecture explicite. Figer les réponses par clé avant le lecteur. Aucun lancement LLM.
+
+## H24 · Références physiques
+
+[Mesures et protocole](h24-autonomie.md). Contrat 4db14fc. Les clés et champs des 521 820 tokens ont été vérifiés contre les empreintes des archives. Tester les deux modes autonomes avant de mesurer le recours au RTL.
+
+## H24 · Lecture lexicale isolée
+
+[Mesures et protocole](h24-autonomie.md). Témoin 39e493c. Les 521 820 textes sont exacts aux positions attendues. Garder les 836 écarts de sorte, les 1 572 abstentions et 501 266 coordonnées incomplètes. Le retour explicite aux sources récupère les champs et octets restants. 69 tests ciblés réussis. Certification sur #568 après CI. Suite, relations et contextes.
+
+## H24 · Contrat de lecture des relations
+
+[Mesures et protocole](h24-autonomie.md). Base #568 361bd8c. Vérifier les chemins et alternatives, les déclarations parentes et expansions, les refus et champs de conversion. Isoler la lecture de H23 des compléments historiques.
+
+## H24 · Références des relations
+
+[Mesures et protocole](h24-autonomie.md). Contrat 53f674c. Nouvelles élaborations, empreintes des chemins H23 inchangées, 4 512 déclarations englobantes distinctes et 15 290 expansions de tokens. Tester le lecteur séparé sur les deux configurations.
+
+## H24 · Résultats relationnels
+
+[Mesures et protocole](h24-autonomie.md). Référence fd6ae44. Les chemins des 8 020 écritures et les 4 512 déclarations englobantes concordent. Les seuls compléments H23 restituent explicitement 439 des 874 refus ou non-résolutions. Le registre H22 restitue les 874. Conserver cette différence pour H25. 91 tests ciblés réussis. CI et certification sur #569.
+
+## H24 · Contrat de la variante lexicale
+
+[Mesures et protocole](h24-autonomie.md). Après #569 706d4c0. Comparer à A une relecture des catégories par le texte, un index des longueurs de ligne puis les deux ensemble. Le témoin reste celui de 39e493c. Expérience supplémentaire sur les configurations de développement.
+
+## H24 · Premier essai de restitution des coordonnées
+
+[Mesures et protocole](h24-autonomie.md). Contrat eca1088. 112 tests ciblés réussis. L’essai combiné en mémoire retrouve les champs des deux cœurs. Une frontière déplacée à taille constante peut échapper aux contrôles internes. Geler les deux empreintes et rejouer sur des index persistés.
+
+## H24 · Résultats de la variante isolée
+
+[Mesures et protocole](h24-autonomie.md). Après b42c12d. Les 521 820 tokens ont les cinq champs vérifiés avec les longueurs de ligne et la règle lexicale. Index de 287 333 octets. Les trois JSON complets représentent 86 362 563 octets. Aucune extrapolation à la norme ou aux gains LLM. 113 tests ciblés et 5 201 tests complets réussis. Suite H25 après contrôle des certificats.
+
+## H22 · Contrat de localisation
+
+[Mesures et protocole](h22-h23.md). Départ #563 e55d5ba certifiée. Figer les trois sorties H21 par configuration et rapprocher les clés par champ. Examiner aussi les positions sans témoin et les sortes hors famille. Préparer les oracles H23 avant toute récupération.
+
+## H22 · Différence de référence
+
+[Mesures et protocole](h22-h23.md). Après 334c0be, contrôle sur les six sorties H21. Les 46 refus de #401 ont déjà une transcription exacte dans written. Vérifier la jonction, les autres familles et la présence réelle des champs.
+
+## H22 · Registre par occurrence
+
+[Mesures et protocole](h22-h23.md). Référence f33f673. Les 296 300 clés des deux configurations sont reliées à 19 vues, 257 517 autres visites restent hors taxonomie. 27 tests H21–H22 réussis. H23 doit restituer les opérandes, les contrôles et les sorties de boucle sans crédit d’exécution.
+
+## H23 · Contrat combinatoire
+
+[Mesures et protocole](h22-h23.md). Base #564 6b96059. Figer les chemins, opérateurs, assertions et sorties de boucle avant de produire un instantané consultable. Ne pas modifier le compilateur H20 ni les refus #401.
+
+## H23 · Témoin ascendant
+
+[Mesures et protocole](h22-h23.md). Contrat e61d047. 8 020 écritures combinatoires, 240 assertions immédiates et cinq break recensés avant descente. Les effectifs des actions et des chemins partiels sont distincts.
+
+## H23 · Écritures combinatoires
+
+[Mesures et protocole](h22-h23.md). Témoin 0b0ee24. Tous les chemins des 8 020 écritures concordent dans la nouvelle vue, dont les 476 clés H22. 97 tests ciblés réussis et 6 mutations rejetées. Les 3 écarts stricts et les refus historiques sont conservés. Étendre maintenant la cartographie du langage.
+
+## H23 · Contrat SystemVerilog
+
+[Mesures et protocole](h22-h23.md). Base #565 aa7054c. Conserver les arbres de syntaxe partagés et qualifier les liens par occurrence, y compris les sortes hors famille. Préserver les absences de lien, les expansions et les variantes hors configuration.
+
+## H23 · Témoin de syntaxe
+
+[Mesures et protocole](h22-h23.md). Contrat 4db594a. Visiteurs de référence figés sur les arbres des deux configurations avant indexation. Observer 113 et 200 sortes de syntaxe ne mesure pas la part du langage prise en charge.
+
+## H23 · Première projection syntaxique
+
+[Mesures et protocole](h22-h23.md). Témoin b7b868f. Deux observateurs facultatifs sans changement du recensement. Vérifier les bornes de chacun des 428 994 sous-arbres par une seconde mesure. Classer à part les noms générés et les éléments sans syntaxe.
+
+## H23 · Liens et témoins complémentaires
+
+[Mesures et protocole](h22-h23.md). Après 49c4552, 428 994 sous-arbres et les deux populations vérifiés. 103 tests ciblés et 5 126 tests complets réussis après distinction des processus et assertions. Examiner les 51 cas sans lien ni reçu et les références nommées.
+
+## H23 · Témoin des identités élaborées
+
+[Mesures et protocole](h22-h23.md). Sur 0c89e1f, visite indépendante depuis les tops. Deux instances racines, 25 opérations, 22 variables et deux appels sans lien direct. Garder séparées les 43 510 références NamedValue sans syntaxe propre.
+
+## H23 · Bilan de conservation SystemVerilog
+
+[Mesures et protocole](h22-h23.md). Témoin 3ee7720. [Rapport par famille](h23-systemverilog.md). 428 994 sous-arbres et 43 510 références supplémentaires contrôlés. Les 51 cas restants des familles ont une identité élaborée, refus préservés. 106 tests ciblés et 5 129 tests locaux complets réussis. H24 doit éprouver un lecteur indépendant sans le RTL. Certifications sur les PR #564 à #566 après CI. Aucune fusion.
+
+## H23 · Contrat sur les positions physiques
+
+[Mesures et protocole](h22-h23.md). Après #566 8f90eb8. Examiner les 20 554 positions de code 00 avec un témoin séparé des directives et des adresses physiques. Conserver les statuts H22 et les inconnues.
+
+## H23 · Témoin de prétraitement
+
+[Mesures et protocole](h22-h23.md). Contrat f768fa3. À partir du RTL et du masque H21, le témoin localise les 20 554 positions. Confronter les champs à H22, H23b et à un autre parcours du prétraitement. Aucun crédit de conservation autonome.
+
+## H23 · Directives dans les expansions
+
+[Mesures et protocole](h22-h23.md). Après 2a7e7f8, les témoins physiques concordent. Les 44 visites de directives sans plage physique directe sur CVA6 ont deux origines et 22 appels. Les identifier séparément sans créer de sites physiques.
+
+## H23 · Bilan des positions physiques
+
+[Mesures et protocole](h22-h23.md). Témoin 2a7e7f8 et complément 25fb683. Les 20 554 tokens sans correspondance H22 ont un texte brut et une plage englobante contrôlés. Les 44 visites indirectes sont séparées. 119 tests ciblés et 5 144 tests locaux complets réussis. Voir le [rapport par famille](h23-systemverilog.md). H24 doit éprouver la reconstruction sans sources. CI et certification sur #567, sans fusion.
+
+## H21 · Contrat et feuille de route
+
+[Audit de conservation et reprise](h21-conservation.md). Après #560 b6d081e. Priorité à la conservation sur les deux configurations avant tout nouvel enrichissement. O8-J et O9 différés. Prochain contrôle, populations physiques et élaborées indépendantes.
+
+## H21 · Références
+
+[Audit de conservation et reprise](h21-conservation.md). Contrat 8aae7db. Parcours des deux tops, 23 145 et 273 155 visites des familles retenues. Les multiplicités concordent. Vérifier les champs et la localisation au prochain jalon.
+
+## H21 · Inventaire et témoins physiques
+
+[Audit de conservation et reprise](h21-conservation.md). Référence 7c20c6d. Deux relectures physiques et élaborations locales. 27 et 29 familles réconciliées. Les 27 732 et 298 240 positions sans ces témoins ne sont pas des omissions prouvées. 24 tests ciblés réussis. Suite, vérifier le contenu #401 et les processus.
+
+## H21 · Contrat de livraison
+
+[Audit de conservation et reprise](h21-conservation.md). Après #561 6cfc94a. Comparer tous les champs visés de #401 aux deux élaborations. Distinguer les tokens du bloc de ceux présents dans les seules écritures. Séparer les trois divergences physiques et le décompte des règles.
+
+## H21 · Origine des trois écarts
+
+[Audit de conservation et reprise](h21-conservation.md). Contrat 2424ca7. Première inspection des fiches de #401 réussie. Écarts stricts localisés sur des littéraux. Vérifier séparément la conservation des octets couverts, sans reclasser les blocs.
+
+## H21 · Contenu et processus
+
+[Audit de conservation et reprise](h21-conservation.md). Sur #561 6cfc94a, contrôle des 36 246 fiches de #401 et des 1 289 processus, dont 428 combinatoires. Les trois divergences strictes se limitent au découpage des octets couverts. 52 tests ciblés réussis. Contrôler maintenant la récupération des gardes sur demande.
+
+## H21 · Référence des contrôles
+
+[Audit de conservation et reprise](h21-conservation.md). Sur #562 9cb2eef. Étendre le contre-parcours H19 aux 404 instances CVA6. Les 5 646 écritures physiques des always_comb sont retrouvées par ascendance. Vérifier la restitution des en-têtes et garder les 298 ascendances non résolues de la configuration entière.
+
+## H21 · Bilan de conservation
+
+[Audit de conservation et reprise](h21-conservation.md). Après #562 9cb2eef, référence 2d6790a. Contrôles sur demande vérifiés pour toutes les écritures de 66/66 et 303/362 blocs combinatoires. 59 occurrences RV64 à 27 origines restent incomplètes. Suite locale 5 101 réussis, aucun ignoré avec Verilator 5.040 après quatre échecs XML en 5.055. H22 doit localiser les lacunes par champ, sans note globale. Certificats sur les PR #561–563. Aucune fusion automatique.
+
+## H20 · Inventaire
+
+[Rapport et reprise](h20-processus.md). Départ #557, 19d93d9. Les 176 processus et 80 always_comb ont été figés avant mesure. Prochain contrôle, classer chaque tentative sans retirer les refus.
+
+## H20 · Mesure
+
+[Rapport et reprise](h20-processus.md). Oracle 62697da. H19 compile 5/80 processus combinatoires. 49 des 75 refus rencontrent d'abord un case. Deux audits natifs et 49 tests ciblés réussis. Priorité aux multiplexeurs à bras vérifiables.
+
+## H20 · Oracles de transfert
+
+[Rapport et reprise](h20-processus.md). À partir de d5a462c, quatorze tables manuelles et un circuit à boucles imbriquées figés avant compilation.
+
+## H20 · Extension
+
+[Rapport et reprise](h20-processus.md). Oracles 51df950. Compilation 20/80, 15 admissions CPU avec SAT locale dont une référence rétrospective. Transfert synthétique séparé. 62 tests ciblés, 16 contre-exemples rejoués. Suite, comparaison hors développement.
+
+## H20 · Contrat de transfert
+
+[Rapport et reprise](h20-processus.md). Gel de 401 autres instances CVA6, huit circuits publics appariés et oracle indépendant avant comparaison A/B/R. Réserve intacte.
+
+## H20 · Résultats intermédiaires
+
+[Rapport et reprise](h20-processus.md). Trois candidats sur 348 dans le transfert. Le pilote public donne huit refus initiaux puis six équations et deux replis avec FixedRead. R reste plus cher que B. Suite, diagnostic rétrospectif sur les trois candidats réels.
+
+## H20 · Comparaison A/B/R
+
+[Rapport et reprise](h20-processus.md). Gel 5687a2e, pilote f6376bd. 24 requêtes synthétiques et 9 sur CVA6, hors ligne. Trois confrontations SAT locales rétrospectives sur CVA6, trois mutants rejoués. R coûte 571 tokens contre 499 pour B. Suite locale 5 078 réussis, 10 ignorés. O8-H reste ouvert, O9 différé.
+
+## H19 · Oracle des chemins
+
+[H19](h19-controle.md). Base [#554 certifiée](https://github.com/Antoine310/scientist_parseur/pull/554#issuecomment-7867669747),
+6e60eb8. Remontée syntaxique et relevé manuel effectués. Prochain contrôle,
+comparer les 4 174 chemins physiques à une descente par appartenance dans
+l’arbre élaboré. Aucun appel de modèle.
+
+## H19 · Chemins réconciliés
+
+[H19](h19-controle.md). Oracle 3bd2200. Les deux parcours ont donné les mêmes chemins
+sur CVA6 et CV32E40P. Le cas du défaut intermédiaire a révélé une différence
+entre ordre du texte et du parcours. Test corrigé, 22 tests ciblés réussis.
+Suite, vérifier le texte des en-têtes et le coût de restitution. Voir le
+certificat de la PR pour la CI et les archives après validation.
+
+## H19 · Contrat de restitution
+
+[H19](h19-controle.md). Départ de #555, 334ce6f, validation distante en cours. Les
+13 bornes nominales et les témoins de contenu sont fixés avant le rendu.
+
+## H19 · Restitution à la demande
+
+[H19](h19-controle.md). Base #555, 334ce6f. Les 13 bornes concordent. Les trois case
+d'abord discontinus et le refus de += sont documentés. Les deux audits
+natifs et 62 tests ciblés réussissent. Suite, qualifier les priorités sous
+hypothèses locales. Certificat et CI sur la PR après contrôle.
+
+## H19 · Priorité locale, contrat
+
+[H19](h19-controle.md). Base #556, 3de0df0. Témoins, mutants attendus et domaines
+de validation fixés avant le compilateur. Les validations des parents
+sont suivies séparément.
+
+## H19 · Confrontation aux oracles
+
+[H19](h19-controle.md). Plan 3988627. 11 520 vecteurs positifs, quatre contre-exemples
+rejoués et 78 tests ciblés. Suite locale 5 035 réussites et 10 ignorés.
+Le contrôle des montages est local, sans conclusion globale ni essai LLM.
+
+## H19 · Règles à la demande
+
+[H19](h19-controle.md). Départ de #554, [#555 certifiée](https://github.com/Antoine310/scientist_parseur/pull/555#issuecomment-7868224693),
+#556 3de0df0 et compilation ddeb710. Les 4 montages concordent avec les
+oracles et les 4 mutants divergent aussi en simulation. Reçu, commandes
+et limites dans le rapport. 89 tests ciblés, suite locale 5 046 réussites,
+10 ignorés. Certificats et CI des branches sur leurs PR après validation.
+Prochain travail proposé, dénominateur indépendant des processus et
+refus, puis mesure de bout en bout sans toucher à la réserve ni relancer H18.
+
+## H18 · Les 16 appels sont terminés, aucune relance
+
+Parent [#553 certifiée](https://github.com/Antoine310/scientist_parseur/pull/553#issuecomment-7866000573).
+[Plan H18](h18-cva6.md) figé dans eddcedd avant envoi.
+[Réponses, citations et mesures](../benchmarks/h18/results.json).
+Terra 6.1 medium, 313 312 entrées, 5 507 sorties dont 3 758 de raisonnement.
+Coût au tarif standard de 0,340847 USD sur les 0,60 autorisés. Registres
+privés réconciliés. Le solde ne vaut pas autorisation de nouveaux appels.
+A et B 4/4, G 0/4, H 3/4. B le moins cher. Aucune conclusion générale,
+aucune extension à la réserve ni à O8-J. Recalcul public hors ligne
+avec `python -m scripts.h18_score`.
+
+Mesures 88753e2. Verrou des dépendances conforme, 121 tests ciblés,
+5 004 réussis et 10 ignorés sur la suite locale. Comparaison des
+registres et reconstruction des 16 messages effectuées hors ligne.
+Voir la PR H18 pour la CI et le certificat après vérification.
+Suite proposée dans le [backlog](rtlprep-backlog.md), vérifier les
+gardes et les boucles absentes avant de relancer une comparaison.
+
+## Après H17 · Lot 8, aiguillage reporté
+
+Parent [#552 certifiée](https://github.com/Antoine310/scientist_parseur/pull/552#issuecomment-7865449951),
+`b0876acdf95b1d7c563f31958fe9704e76e84f7b`.
+[Plan 1b8a2fe, calcul 93c9cfb et résultats](lot8-aiguillage.md).
+Le retour idéal à la meilleure vue par question n'économiserait aucune
+entrée sur le lot 7, 0,64 % sur H17 numéroté avec récepteur et aucun coût
+API additionnel sur les trois vues H12 à succès conjoint égal. Conserver
+la sensibilité aux numéros et les neuf échecs de C. Aucune inférence
+nouvelle, aucune dépense, aucune modification du moteur ou de la réserve.
+
+[Exemple public](representations-rtlprep.md). Icarus et Verilator
+concordent avec le modèle arithmétique. Deux variantes de même index
+et graphe projeté, 8 064 transitions distinctes sur 32 768. L'opérateur
+reste dans le RTL et le rapport d'expressions. Relecture de la sauvegarde
+et contre-calcul des volumes conformes. Verrou conforme, 87 tests ciblés
+réussis, suite 4 989 réussis et 10 ignorés. Consulter le certificat de
+la PR pour la CI publique et ses archives.
+
+**Reprise.** Revenir à O8-H et aux prérequis du lot 7. Sécuriser la copie
+privée hors de l'hôte, revue indépendante des oracles, tâche longue et
+confinement. Geler budgets, tarifs et modèles avant autorisation. O8-J
+reste à exécuter. Ne pas traiter les marges comme des scores de raisonnement.
+O9-A à reprendre sur résultats appariés avant tout choix adaptatif.
+
+## Historique après H17 · Lot 7, réserve scellée
+
+Parent [#551 certifiée](https://github.com/Antoine310/scientist_parseur/pull/551#issuecomment-7862901067),
+`36a719dccac5fe38a0e2230a82c270831d4f6dd5`.
+[Contrat, reçu et contrôles](lot7-reserve.md). Entrées engagées en
+b0496e9 avant simulation. Les 24 configurations et 72 questions sont
+scellées hors Git. 116 480 fronts par simulateur, 16 équivalences bornées,
+16 mutants réfutés. Reçu 55c96c9, livraison fc16133.
+Rejeu natif de la sauvegarde conforme. Les 216 messages donnent 54 162,
+138 666 et 223 230 tokens par bras sur un passage. Compteur initial
+corrigé et contre-calculé. Aucun appel de modèle, aucune dépense.
+Verrou conforme, tests lots 5–7 64 réussis, suite 4 966 réussis et 10
+ignorés. CI et audit public à consulter au certificat de la PR, distincts
+du contrôle privé. Aucun changement de main.
+
+Prochaine étape, sécuriser la copie privée hors de l'hôte Cloud,
+faire revoir les oracles et la portée des tâches, établir l'isolation
+effective puis geler modèles, limites, coûts et autorisation. Ne jamais
+déposer les sources réservées ou les corrigés sur GitHub. Campagne
+applicative bloquée. Lot 8 conditionné à O8-J.
+
+## Historique après H17 · Lot 6
+
+Parent [#550 certifiée avant fusion](https://github.com/Antoine310/scientist_parseur/pull/550#issuecomment-7859051265),
+`ca87ba531d6d8dd0e574312e1ce7f113913dc1a3`.
+[Plan af7551e avant mesure, rapport et rejeu](lot6-protocole.md).
+108 requêtes de développement. Les colonnes restent 106,23 % plus
+coûteuses que le RTL numéroté en cumul, malgré une baisse de 16,90 %
+face au JSON enrichi. Aucun gain de lignes face à la syntaxe active.
+784 appels par interface concordent. Deux preuves SAT binaires locales,
+deux mutants réfutés. Premier démarrage MCP sans pyslang corrigé par
+préparation syntaxique hors serveur. Deux rejeux identiques hors temps.
+87 tests ciblés réussis, suite locale 4 942 réussis et 10 ignorés.
+Aucun modèle ni dépense. Certification à vérifier sur la PR. Ne pas
+fusionner automatiquement. Au lot 7, préparer les 12 familles prévues
+et les oracles avant adaptation. Ni réserve nouvelle ni campagne autorisée.
+
+## Historique après H17 · Lot 5
+
+Parent [#549 certifiée avant fusion](https://github.com/Antoine310/scientist_parseur/pull/549#issuecomment-7858573978),
+`797a0f627254d5f545b50cbfc355cb5ad698d79b`.
+[Protocole, résultats, empreintes et rejeu](lot5-recherche.md).
+Sur 64 ports CVA6 et 44 CV32E40P, syntaxe active et relations à égalité.
+66 liens vers les 39 références H16. Préserver les 31 exclusions côté
+parent et le refus OBI ligne 201. Deux réélaborations, contre-calcul
+et simulations locales Icarus, dont huit combinaisons CVXIF et 96
+observations OBI. 76 tests ciblés réussis, suite locale 4 920 réussis
+et 10 ignorés. Ni inférence, ni fusion, ni modification du RTL ou de la CI.
+Certification à vérifier sur la PR. Prochain contrôle, isoler le coût et
+l'apport des étapes à témoins et budgets gelés avant toute expérience LLM.
+
+## Historique après H17 · Lot 4
+
+Parent [#548 certifiée avant fusion](https://github.com/Antoine310/scientist_parseur/pull/548#issuecomment-7858056206),
+`0c986e73ed172ff5dd2a4ec35e2cf78222e0fa9e`.
+[Contrats, corrections, coûts et rejeu](lot4-temporalite.md). H ajoute la
+priorité combinatoire O536–547 et les transitions de 13 cibles CV32E40P
+à G. Deux contrôles SAT locaux, deux mutants réfutés, 8 192 vecteurs et
+4 100 fronts simulés. H coûte +1,00 % sur les douze entrées CVA6 et
++0,39 % sur le corps CV32E40P face à G. 51 tests ciblés réussis, suite
+locale 4 902 réussis et 10 ignorés. Aucun appel de modèle, aucun changement
+de RTL, de CI ou d'oracle historique. Certification sur la PR. Reprendre
+par la recherche hiérarchique et ses témoins à périmètre commun.
+
+## Historique après H17 · Lot 3
+
+Parent [#547 certifiée avant fusion](https://github.com/Antoine310/scientist_parseur/pull/547#issuecomment-7857518662),
+`8869005817818043edc758fa85cff4a2ee65ecb3`.
+[Vue G, rejeu, empreintes et écarts corrigés](lot3-hybride.md). Les deux
+élaborations sont réconciliées. Les 465 et 4 169 nœuds ont chacun une
+catégorie. CVA6, 267 720 tokens d'entrée locaux sur douze messages, 36/36
+intersections de lignes. CV32E40P, surcoût de 17,56 % face au RTL numéroté.
+Aucune mesure de réponse G. 53 tests ciblés réussis. Suite locale 4 879
+réussis et 10 ignorés. Aucun changement de RTL, d'oracle ou de CI.
+Certification sur la PR. Suite, vérifier O543–544 et les 15 écritures de
+décision CV32E40P, sans assimiler présence de texte et sémantique qualifiée.
+
+## Historique après H17 · Lot 2
+
+Parent [#546 certifiée avant fusion](https://github.com/Antoine310/scientist_parseur/pull/546#issuecomment-7856765715),
+`981194c1a49c5853b955c5ca1f9a981b74df63c2`.
+[Trace, témoins et rejeu](lot2-trace-h16.md). Réélaboration CVA6 RV64
+et contrôle des huit archives, puis des douze messages publics et privés.
+Aucun écart. La jointure aux ports laisse de côté 236 des 374 sites physiques,
+dont O544. 86 adaptateurs et cinq refus du corps à conserver séparément.
+41 tests ciblés réussis. Suite locale 4 855 réussis, 10 ignorés.
+Aucune inférence ni modification du RTL ou des oracles. CI et certification
+sur la PR. Prochain contrôle, vue hybride à fichiers identiques avec
+préservation des statuts et coût comparé au RTL numéroté et sans numéros.
+
+## Historique après H17 · Lot 1
+
+Parent [#545 certifiée avant fusion](https://github.com/Antoine310/scientist_parseur/pull/545#issuecomment-7856218279),
+`358fe2ca17dfb4a38c245ca36291041ad81383d5`.
+[Inventaire et rejeu](lot1-acquis.md) sur quatre fichiers scellés.
+2 310 affectations partagées sur CV32E40P et 3 582 sur CVA6 RV64.
+Conserver séparément les références de ports. Aucun contrôle fonctionnel
+supplémentaire des gardes. Premier test de liens en échec sur une URL externe
+traitée comme fichier, corrigé. 12 tests ciblés réussis, suite locale
+4 844 réussis et 10 ignorés. Aucun rejeu EDA local ni appel de modèle.
+CI et certification à consulter sur la PR. Au lot 2, suivre les 374 sites
+physiques H16, isoler les 91 refus et vérifier notamment O544.
+
+## Historique après H17 · Préparation du lot 1
+
+Base [#544 certifiée avant fusion](https://github.com/Antoine310/scientist_parseur/pull/544#issuecomment-7855301572),
+`05a7ca0df96c203f2ac8cebb03f8dd2fb2a57b72`. Mise à jour documentaire.
+[Huit lots avec réglages Codex](roadmap-objectifs-8-9.md#huit-lots-après-h17)
+et [rejeu local du rapprochement #401–H16](apres-h17-affectations.md).
+Les 236 affectations supplémentaires donnent 215 lignes distinctes. En
+complétant F, on retrouve 36/36 repères pour 252 756 tokens d'entrée,
+sans mesure de qualité des réponses. 26 tests locaux H13 à H17 réussis.
+Aucun appel de modèle. RTL et oracles inchangés. CI et certification
+à suivre sur la PR.
+
+Commencer au niveau **Moyen** par l'inventaire des rapports et de leurs
+contrats. Consigner ce qui est extrait, accessible et effectivement livré.
+Les lots restent à exécuter. Ne pas prendre le calcul exploratoire pour
+une certification de fidélité ni pour une autorisation de dépense.
+
+## H17 — Réexaminer H11 à fichiers identiques sans filtrage des faits
+Parent #543, c6859ddac88fd041f0a6c3de33dfe4ed29495f6b. Analyse exploratoire.
+Sur les 12 entrées locales, réduction de 28,26 % sur les fichiers H11,
+23,66 % en ajoutant les récepteurs. Dans ce dernier périmètre, 96,60 %
+des économies viennent de quatre cas CSR. Les huit autres perdent face
+au RTL sans numérotation sur les corps seuls. Repères H11 retrouvés 36/36
+dans chaque périmètre, sans prédiction des valeurs ni score de modèle.
+24 tests ciblés, suite locale 4832 réussis et 10 ignorés, plan reproduit.
+Pas de nouvelle simulation EDA locale, d'inférence, de dépense API ni de fusion.
+[Rapport](h17-cva6.md)
+
+## H16 — Évaluer Terra sur les tables CVA6 réversibles de H15
+Parent #542, 381a60ad9790c7c0e15a9df49e4d138a3e8d3588.
+12 appels F terminés, 0,244318 USD estimés. A–D historiques inchangés.
+219 718 tokens contre 292 060 sur A. 19/36 faits, 2/12 réponses complètes
+et citées. 17 omissions dont 10 sans intersection directe. Aucune attribution
+causale à la compression. Reprendre les écritures absentes avant de généraliser.
+22 tests ciblés, suite locale 4828 réussis et 10 ignorés, reçus privés vérifiés.
+Pas de nouvelle simulation EDA locale ni fusion. Notation non indépendante.
+[Rapport](h16-cva6.md)
+
+## H15 — Compacter sans perte le rapport CVA6 des trois fichiers et comparer au RTL brut
+Parent #541, 005715034cf41d49a2102a7bd3ddd1a4b28e81ca.
+A 289 440, E 525 348, F 213 360 tokens sur 12 entrées cl100k_base.
+−26,29 % face au RTL numéroté. Rapport H14 reconstruit octet pour octet.
+Mêmes 26/36 intersections de citations. Aucune conclusion de qualité LLM.
+19 tests ciblés, suite locale 4825 réussis et 10 ignorés, manifeste reproduit.
+Ni EDA, ni appel payant, ni fusion. Comparaison des réponses à prévoir sous budget.
+[Rapport](h15-cva6.md)
+
+## H14 — Comparer le JSON natif sans filtre au RTL complet des trois fichiers CVA6
+[Contrôle hors ligne](h14-cva6.md) sur #540, parent 376cffe9ac49f12565d82a33490025695351c4f3.
+Entrées cl100k_base A 289 440, E 525 348 (+81,50 %). 26/36 intersections
+directes avec le barème. 8 tests ciblés réussis, deux manifestes reproduits.
+Pas d'exécution EDA, de génération, de dépense ni de fusion.
+Prochaine étape, mesurer la redondance à contenu constant.
+
+## #540 · H13 — Publier 48 explications et noter les 144 faits sur CVA6
+
+Parent d06f9e8768145a61e870ee4dfddb90be61b98758.
+Voir docs/h13-cva6.md et benchmarks/h13/results.json. Terra, 0,597043 USD
+estimés pilote compris. Sur 12 questions, A et B 12, C 1, D 11 réponses
+complètes et citées. Q4 et Q8 à 5/5 pour A, B et D. D réduit le coût API
+de 3,27 % face à B sur la série, avec une omission et un cas ambigu.
+Notation du contenu par un seul assistant, citations et coûts contre-vérifiés.
+4 tests ciblés, 4810 réussis et 10 ignorés localement. Registres privés h13.
+Aucun renvoi. Double notation et découverte du périmètre restent ouvertes.
+
+CI et audit à suivre dans le certificat GitHub. Sans fusion.
+
+## #539 · H13 — Contrôler les explications par simulation locale et table de vérité
+
+Parent 53916f722c0f3bf4348b239ac9b093aeb3a1b598.
+Trois tests réussis après correction du rejet XNOR. Verilator 5.040 conforme sur le banc et le mutant local. Collecte en cours, ne pas répéter le pilote.
+
+CI et audit à suivre dans le certificat GitHub. Sans fusion.
+
+## #538 · H13 — Figer quatre contextes et auditer les citations disponibles
+
+Parent a4f6b1d5720c43c796aad8cc97fdbac136e640b8.
+2 tests réussis, 48 messages distincts. A, B, D couvrent 36 critères sur 36, C 19 sur 36. Aucun score modèle à ce jalon.
+
+CI et audit à suivre dans le certificat GitHub. Sans fusion.
+
+## #537 · H13 — Préenregistrer les neuf familles et les explications du scoreboard
+
+Parent 50a11ac50627c165d49acf284d3d08f5d637461d.
+12 questions et 36 critères physiques lus sur le RTL officiel. Validation documentaire git diff --check. Aucun appel. Suite, mesurer chaque contexte.
+
+CI et audit à suivre dans le certificat GitHub. Sans fusion.
+
+## #536 · H12 — Comparer quatre vues sur les priorités multicycles de CVA6
+
+Parent 1d7bfecd0002af906adf65862993951583bc9fa3.
+Bilan docs/h12-cva6.md, 48 reçus uniques, 0,627946 USD pilote compris.
+Sur les douze cas publics, A, B et D 12/12, C 3/12. D face au ciblage par
+processus B économise 28,73 % des tokens et 24,55 % du coût d'inférence.
+Pas de gain de score face à A ou B. Pas de preuve de généralisation.
+5 tests ciblés, 4806 passés et 10 ignorés localement. Double calcul des
+scores et des usages. Registres privés h12, ne pas renvoyer les appels.
+Suite suggérée, sortir du chemin contrôleur–frontend et comptabiliser la
+préparation des rapports. Les réserves H10 et les cas H11–12 sont consommés.
+
+CI et audit à suivre dans le certificat GitHub. Sans fusion.
+
+## #535 · H12 — Vérifier les lignes livrées et rejouer le pilote Terra hors ligne
+
+Parent 8e87ddd85f64ee0e9baad585dff691ccfd4825d0.
+4 tests passés, contrôle de 48 empreintes. Pilote 4/4 pour 0,049986 USD, compris dans la campagne. Correction de la lecture locale sans nouvel appel. Suite, bilan.
+
+CI et audit à suivre dans le certificat GitHub. Sans fusion.
+
+## #534 · H12 — Renforcer le ciblage par processus et geler les quatre vues
+
+Parent 70d3eddfeeed8d929b2be730976825e43f03d413.
+3 tests réussis, 48 messages distincts et 192 références présentes. Complément frontend lexical commun. Suite, campagne Terra avec réservation par appel.
+
+CI et audit à suivre dans le certificat GitHub. Sans fusion.
+
+## #533 · H12 — Figer douze traces CVA6 et vérifier les oracles par simulation
+
+Parent a5093defd82d7762dcee1e488abe805c9ddd2a20.
+Voir docs/h12-cva6.md. 2 tests et 336 valeurs simulées conformes, contrôleur officiel et extraits frontend. Pas de preuve CPU. Suite, messages et comptage.
+
+CI et audit à suivre dans le certificat GitHub. Sans fusion.
+
+## #532 · H11 — Comparer les coûts et les scores sur CVA6 et simuler le contrôleur
+
+Parent 0dfa0af9911fb0e625056945c30a479f9fff3547.
+Bilan dans docs/h11-cva6.md. 48 reçus uniques, 0,600289 USD pilote compris.
+A fichiers 12/12, B ciblé 9/12, C compact 10/12, D enrichi 11/12.
+D face à B économise 36,28 % des tokens, gagne trois cas et perd le CSR.
+Cinq abstentions, aucune troncature. Pas de généralisation à une question
+libre ou un processeur entier. Registres privés h11 à conserver, aucun renvoi.
+Double calcul local, Verilator 5.040 sur le contrôleur (deux cas avec force,
+quatre avertissements documentés), 5 tests ciblés, 4801 réussis et 10 ignorés.
+Suite proposée, mesurer la recherche des gardes par le concurrent lexical
+sur de nouvelles familles. Ne pas réutiliser H11 comme réserve indépendante.
+
+CI et audit à suivre dans le certificat GitHub. Sans fusion.
+
+## #531 · H11 — Pilote réel Terra et validation des reçus hors ligne
+
+Parent 67e66b799fdfa711650bfca2eb2d984cc2569ff8.
+4/4 conjoints. 0,038835 USD. 15 tests locaux réussis. Suite, campagne inchangée, ne jamais répéter le pilote.
+
+CI et audit à suivre dans le certificat GitHub. Sans fusion.
+
+## #530 · H11 — Figer les 48 messages et mesurer la conservation des ancres
+
+Parent e5fb293eed73e22a5c55b1dd4c29e79b31fb7d8d.
+Quatre tests réussis, 144/144 présences, 48 empreintes. Conditions non nécessairement complètes. Aucun appel. Suite, pilote Terra.
+
+CI et audit à suivre dans le certificat GitHub. Sans fusion.
+
+## #529 · H11 — Relier les deux ports par symbole et livrer les gardes disponibles
+
+Parent b0cb73006a9c5ce3ac5ae75c8c43951460f99167.
+Trois tests réussis. 12 traversées résolues, 3 à 11 lignes en C et 3 à 20 en D. Aucun appel. Suite, contrôle des messages.
+
+CI et audit à suivre dans le certificat GitHub. Sans fusion.
+
+## #528 · H11 — Retrouver automatiquement fichiers et extraits lexicaux
+
+Parent c69f5d519876baaae3a087a96b12ca4d73e4aec1.
+Deux tests réussis, manifeste épinglé, deux ou trois fichiers découverts par cas. Aucun appel. Suite, moteur.
+
+CI et audit à suivre dans le certificat GitHub. Sans fusion.
+
+## #527 · H11 — Figer douze scénarios et les corrigés physiques CVA6
+
+Parent 564f439d8bf52596fc6971c0f384d55e281d9efc.
+36 positions vérifiées sur les sources, 1 test de notation réussi. Cas publics, hors atteignabilité. Suite, ciblage lexical.
+
+CI et audit à suivre dans le certificat GitHub. Sans fusion.
+
+## #526 · H11 — Figer le protocole CVA6 par signal
+
+Parent f781bebe13175c4e8780901845777c89b1d42353.
+Voir docs/h11-cva6.md. Douze cas, quatre vues. Contrôle documentaire git diff --check. Aucun appel. Suite, oracles.
+
+CI et audit à suivre dans le certificat GitHub. Sans fusion.
+
+## #525 · O8-H10 — Comparaison sur les réserves 7E et H
+
+Base #524 77cc9455313665c60ba4b6e3babe89519a43973e.
+[Résultats et protocole](./objectif-8-reserve.md#h10--mesure-appariée-du-18-décembre-2026).
+768 générations et deux sondes, 1,192207 USD estimés. Registres privés
+dans le dossier h10 du volume de travail, à conserver. Ne pas relancer.
+576 traces déterminées correctes, 192 erreurs de format conservées.
+
+Aucun gain de coût sur ces cas courts. Contrôle croisé local des usages
+et des scores. Validation locale, 78 tests ciblés puis 4 796 réussis et 10 ignorés. CI publique limitée aux tests hors ligne. Aucune fusion.
+
+Suite proposée — Préenregistrer un schéma sans ambiguïté et de nouveaux
+cas multimodules où le ciblage diffère réellement du RTL brut. Garder les
+deux réserves consommées hors des futures évaluations indépendantes.
+
+## #524 · O8-H9 — Tester le registre et les plafonds avec un transport fictif
+
+Base #523 783983dcff31e0dad3fd49dcad36b57f87566688. 768 requêtes simulées sur les deux réserves. Arrêt et reprise des registres, refus des entrées hors plafond et des réservations incertaines. Aucun appel de modèle. Contrôle public de présence de clé réussi sur GitHub, accès local indisponible.
+
+Validation locale, actionlint et pytest (4789 passed, 10 skipped in 22.84s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Valider le comptage et les modèles depuis un environnement privé avant toute génération.
+
+
+## #523 · O8-H8 — Répéter le plan isolé et tester les refus budgétaires
+
+Base #522 d65de9eb35bdff210f4c1af86bce1e56649803d2. 384 messages reçus par des processus locaux distincts. Maximum 1 241 tokens avec marge conventionnelle. Trois dépassements synthétiques refusés. Le plafond commun de 4 USD est fictif, sans autorisation ni garantie de prix. Aucun résultat de modèle.
+
+Validation locale, actionlint et pytest (4785 passed, 10 skipped in 22.94s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Vérifier disponibilité, tarifs, comptage fournisseur, registre de dépense et autorisation avant lancement.
+
+
+## #522 · O8-H7 — Mesurer les coûts des conditions et isoler les doublons
+
+Base #521 662613c6cd9f4d75a342a9eb3d16b10008d0c3e5. 64 égalités R1 et R0 à question identique. 384 contenus distincts, 298 512 tokens avant enveloppe. 3,918384 USD hypothétiques pour un passage Sol et Terra à 512 tokens de sortie, tarifs historiques sans taxes. Aucun devis fournisseur.
+
+Validation locale, actionlint et pytest (4784 passed, 10 skipped in 18.13s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Répéter hors ligne les émissions, la notation et les refus de plafond.
+
+
+## #521 · O8-H6 — Préparer sept conditions sur la réserve sans exposer les corrigés
+
+Base #520 2c4166ec02c957af9fd168ca71082b8dd6f8d2ed. 448 messages hors ligne sur 64 questions. Aucun refus de construction ni ligne de support manquante. Les quatre vues structurées conservent les lignes et les mêmes métadonnées. Présence des citations requises, sans validation de la réponse du modèle.
+
+Validation locale, actionlint et pytest (4782 passed, 10 skipped in 20.67s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Mesurer construction, rendu et tokens. Chiffrer les scénarios sans appel.
+
+
+## #520 · O8-H5 — Isoler les messages et rejouer le barème à blanc
+
+Base #519 19576dd91b1b196b01e478711520d57a7f87d8b3. 64 messages RTL brut distincts, 64 corrigés reconnus et 128 contrôles de réponses absentes ou invalides. Rejeu local après restauration de la sauvegarde privée H. Aucun score modèle. Aucun cas privé dans les archives Actions.
+
+Validation locale, actionlint et pytest (4779 passed, 10 skipped in 19.01s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Geler les bras, les coûts, les modèles et les conditions d’isolation avant toute inférence.
+
+
+## #519 · O8-H4 — Noter les traces et les abstentions avec témoins alternatifs
+
+Base #518 c81b768479dacad148e74abf17c41ecba90dfee1. Contrôles publics sur témoins distincts, citations, ordre des valeurs et erreurs de format. Les sorties absentes restent séparées des réponses invalides. Aucun score modèle.
+
+Validation locale, actionlint et pytest (4778 passed, 10 skipped in 20.64s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Auditer hors ligne la préparation de messages isolés.
+
+
+## #518 · O8-H3 — Sceller le complément hiérarchique après double simulation
+
+Base #517 bebba9ec6ac9d7a6ce02b960907061c63000a7cb. 8 192 transitions supplémentaires concordent avec les tables figées sous Icarus et Verilator 5.040. Vérification privée des deux paquets et des 16 tables distinctes. La CI publique contrôle le reçu, sans accès aux simulations privées. Même auteur pour le complément et ses oracles.
+
+Validation locale, actionlint et pytest (4776 passed, 10 skipped in 18.77s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Tester la notation sur des témoins publics fictifs.
+
+
+## #517 · O8-H2 — Vérifier les paires et refuser les collisions entre strates
+
+Base #516 4755872f1d7d5ed2d037b72e47a0db90c6c4b8ec. Six mutations synthétiques rejetées. Les huit tables historiques sont distinctes. Contrôle de la paire de paramètres, des stimuli et des populations sans accès CI aux questions privées.
+
+Validation locale, actionlint et pytest (4775 passed, 10 skipped in 18.88s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Sceller les nouveaux cas et vérifier les tables sur deux simulateurs.
+
+
+## #516 · O8-H1 — Figer le plan des deux strates expérimentales
+
+Base #515 7ebff32710c234023c9378ed1a28a1d74548ac3d. Réserve 7E vérifiée hors dépôt sur son reçu original. Plan prospectif de 12 familles, 16 configurations et 64 questions. Le complément reste à constituer. La CI ne reçoit que les dénominateurs publics.
+
+Validation locale, actionlint et pytest (4774 passed, 10 skipped in 17.72s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Contrôler les paires et les contrastes indépendamment des moteurs.
+
+
+## #515 · O8-G31 — Qualifier les effets immédiats et différés à état fixé
+
+Base #514 2734acc1e0ea1b702f2759480ec9b89ee7665257. 262 144 paires sur huit bits. Pour chaque bit de donnée le registre de sortie change sur zéro paire au front courant et 8 192 sur 32 768 au front de lecture composé. Domaine binaire du banc relay uniquement.
+
+Validation locale, actionlint et pytest (4773 passed, 10 skipped in 17.63s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Constituer la réserve indépendante et mesurer les coûts complets avant inférence.
+
+
+## #514 · O8-G30 — Confronter les 65 536 transitions au RTL simulé
+
+Base #513 6ee10552e261fe12a153b93703328938184662d0. Verilator 5.040, deux fronts de préparation contrôlés puis un front testé par cas. Les 196 608 valeurs observées concordent avec le modèle et la table. Banc binaire sans X/Z, aucune induction ni preuve CPU.
+
+Validation locale, actionlint et pytest (4772 passed, 10 skipped in 20.44s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Comparer les interventions unitaires immédiates et différées.
+
+
+## #513 · O8-G29 — Composer les lectures avant front et la stabilisation de relay
+
+Base #512 a0c63703e23207cbf1b62dab48f9f91e396d4327. 65 536 transitions binaires du modèle confrontées à une table indépendante. La publication lit la capture précédente. Transformateur combinatoire spécialisé au banc vérifié, aucune généralisation X/Z.
+
+Validation locale, actionlint et pytest (4771 passed, 10 skipped in 20.64s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Exécuter les mêmes transitions sur le RTL épinglé.
+
+
+## #512 · O8-G28 — Vérifier la partition des gardes et les priorités locales
+
+Base #511 3856273a14882c5050aa13b60bccddbc4d259b76. Quatre combinaisons de capture et deux de publication. Les deux écritures simultanément activées dans la capture sont ordonnées aux lignes 3 et 4. Le cas vide reste explicite.
+
+Validation locale, actionlint et pytest (4770 passed, 10 skipped in 20.06s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Composer les deux registres sur un front et vérifier le domaine binaire.
+
+
+## #511 · O8-G27 — Extraire les décisions de front et leur provenance Q7
+
+Base #510 cbb7674ca4a3fd117910c9f12d78997ce31832ba. Deux processus synchrones, trois écritures non bloquantes, douze liaisons et deux alternatives combinatoires sur relay. Aucun maintien déduit de ces seuls faits.
+
+Validation locale, actionlint et pytest (4767 passed, 10 skipped in 20.72s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Vérifier la partition binaire et les priorités locales.
+
+
+## #510 · O8-G26 — Réévaluer le témoin syntaxique sur les six parcours CPU
+
+Base #509 6e9d1c0f7db6894e2e5040a317c9a21819e15be4. R1d retrouve les 15 lignes. La FPU passe de 130 tokens incomplets à 215 avec les en-têtes des deux blocs nommés. Le chemin complet est fourni. Aucune activité déduite du nom, aucun avantage LLM établi.
+
+Validation locale, actionlint et pytest (4766 passed, 10 skipped in 19.34s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Extraire les décisions locales du banc relay.
+
+
+## #509 · O8-G25 — Refuser les identités ambiguës et les profils étrangers
+
+Base #508 1be10480c1e685e99f44bdc5fa69ac3f2f6cee36. 24 occurrences sur 50 ont un site partagé. Le chemin exact dans le profil vérifié distingue les 50 occurrences. Les colonnes manquantes ne sont pas inventées.
+
+Validation locale, actionlint et pytest (4765 passed, 10 skipped in 19.41s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Rejouer les remontées par port avec prise en compte des blocs nommés.
+
+
+## #508 · O8-G24 — Qualifier les indices générés et les branches paramétrées
+
+Base #507 4affc4bb1172df44104e8bf31f42a80bc043f5da. Deux configurations de deux banques à quatre indices. 16 feuilles actives pour deux sites physiques. Diagnostic SignCompare corrigé dans le banc synthétique avant validation par conversion explicite du bit de choix. Aucun RTL officiel modifié.
+
+Validation locale, actionlint et pytest (4764 passed, 10 skipped in 18.84s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Distinguer chemin, site physique partagé et configuration.
+
+
+## #507 · O8-G23 — Lier les valeurs effectives aux deux configurations F9
+
+Base #506 b4891b5ca0072e46a2aca284e76f317b1bfd0ade. 28 occurrences d’instances et 16 paramètres intégraux hors paramètres locaux. Valeurs, largeurs, signe et chemins comparés aux attentes. Colonne macro indisponible conservée nulle. Deux erreurs de développement liées aux accesseurs pyslang corrigées avant validation.
+
+Validation locale, actionlint et pytest (4763 passed, 10 skipped in 17.17s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Éprouver les tableaux générés et les noms répétés.
+
+
+## #506 · O8-G22 — Localiser les portées nommées sur le RTL physique
+
+Base #505 f765029633dbd25ec4046ff346b95e809c499141. Quatre ancres physiques vérifiées dont les deux branches de selector et les deux blocs FPU. Un en-tête lexical ne détermine pas une branche active.
+
+Validation locale, actionlint et pytest (4762 passed, 10 skipped in 17.64s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Relier les paramètres effectifs aux chemins actifs.
+
+
+## #505 · O8-G21 — Préparer les messages isolés et la notation des parcours
+
+Base #504 eb202b6128542d562dea668cc5be74660fed9517. 60 messages rejoués par empreinte. Les cinq parcours communs complets totalisent 898 tokens en R1c et 2 188 en R4p. Le sixième reste incomplet en R1c. Notation testée sur des réponses de contrôle uniquement.
+
+Validation locale, actionlint et pytest (4761 passed, 10 skipped in 22.98s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Qualifier la résolution syntaxique des portées generate, préparer une réserve indépendante et comptabiliser la recherche.
+
+
+## #504 · O8-G20 — Comparer dix conditions sur les parcours entre fichiers
+
+Base #503 9d22755a577d8f1080c363607536f117c83def45. 60 messages. R1b contient les 15 lignes attendues. R1c restitue les sites sur cinq parcours, puis bloque sur la portée generate de la FPU. Ses 130 tokens incomplets sont exclus des comparaisons à couverture constante. Les projections par port utilisent les symboles élaborés.
+
+Validation locale, actionlint et pytest (4760 passed, 10 skipped in 18.99s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Préparer les appels isolés et le barème hors ligne.
+
+
+## #503 · O8-G19 — Tester les renommages et les collisions de noms
+
+Base #502 c11ab8eb181aeeaf05348f8c0202a251e94a1529. 36 contrôles sur des copies de six parcours et six paires de blocs synthétiques homonymes. Renommages cohérents conservés, doublons et ruptures de symbole arrêtés. Ces contrôles ne sont pas de nouvelles observations CPU.
+
+Validation locale, actionlint et pytest (4759 passed, 10 skipped in 19.50s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Comparer les coûts des parcours sans nom intermédiaire fourni.
+
+
+## #502 · O8-G18 — Remonter les ports entre fichiers par identité de symbole
+
+Base #501 270b812875c3c209a783988936d9018537b5c644. Six parcours publics de deux ou trois niveaux, 15 raccordements avec répétitions. Chaque jonction vérifie le symbole élaboré ainsi que le nom. Oracles transcrits sur le RTL après exploration des reçus, sans indépendance de sélection. Aucune preuve fonctionnelle.
+
+Validation locale, actionlint et pytest (4758 passed, 10 skipped in 22.05s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Éprouver les collisions et les ruptures de continuité.
+
+
+## #501 · O8-G17 — Comparer les lignes RTL et les vues sur les seuls ports nommés
+
+Base #500 83e2eb9573af96e4b29eaf2cacefb61871f32494. Les 29 cibles ont une ligne dans la sélection R1c. Sur CPU les messages totalisent 919 tokens en R1c contre 2 337 en R4. Les lignes adjacentes et les attributs de type diffèrent. Aucune conclusion sur la qualité des réponses.
+
+Validation locale, actionlint et pytest (4757 passed, 10 skipped in 18.94s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Passer de la lecture directe à la remontée entre fichiers.
+
+
+## #500 · O8-G16 — Restreindre les vues aux ports demandés sans perdre les refus
+
+Base #499 9dda6f3cefb70cecb85bf9c01ab8d24f48987b8d. 42 messages sur 14 consultations. Les six entrées CPU totalisent 2 493 tokens en R2, 2 799 en R3 et 2 337 en R4. Les couples sont fournis, aucune recherche de chemin implicite.
+
+Premier envoi 99c5f14949aa30f709e52eb6a9671b9bcca79a6e incomplet (module non indexé, CI 50302465196 non retenue). Module testé ajouté au commit suivant sans changement de contenu.
+
+Validation locale, actionlint et pytest (4756 passed, 10 skipped in 21.30s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Comparer au RTL filtré sur les mêmes noms.
+
+
+## #499 · O8-G15 — Contrôler les lignes et les budgets communs des six conditions
+
+Base #498 8f8f62b88fb2b59e81b5003f8f5eb8dee689a6d1. Les 16 cibles du banc et 13 cibles CPU ont leur ligne dans un bloc du nom attendu. Total des entrées CPU R1b 13 757 tokens contre 50 172 en R3. Trois questions CPU communes à R1b et R2–R4 à 8 192 tokens. Aucun cas commun aux six bras sur CPU. Une seule source par question pour les connexions attendues.
+
+Validation locale, actionlint et pytest (4750 passed, 10 skipped in 17.88s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Contrôler la granularité puis tester les traversées de plusieurs fichiers et les homonymes.
+
+
+## #498 · O8-G14 — Transférer la sélection de blocs aux deux CPU épinglés
+
+Base #497 30599ee5fd708a8bab83d2b42d7d2e1439c26dfd. Six messages R1b de 645 à 4 945 tokens. Un bloc candidat pour chaque nom demandé et aucun diagnostic lexical sur les fichiers filtrés. La sélection ignore les chemins parents et ne démontre pas une dépendance fonctionnelle.
+
+Validation locale, actionlint et pytest (4748 passed, 10 skipped in 16.87s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Vérifier les citations et réconcilier les budgets appariés.
+
+
+## #497 · O8-G13 — Sélectionner les instanciations par lexèmes sur le banc
+
+Base #496 af1209c12d94cc98c262416c83382302eecd8d8b. Huit consultations de 95 à 152 tokens sur quatre questions répétées. R1b conserve les lignes physiques et les homonymes sans utiliser les ports ni résoudre les chemins. Première exécution locale bloquée par un PYTHONPATH incomplet puis réussie avec pyslang 12.1.0.
+
+Validation locale, actionlint et pytest (4747 passed, 10 skipped in 17.56s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Transférer le témoin syntaxique aux deux CPU.
+
+
+## #496 · O8-G12 — Préparer les six consultations CPU et leur notation isolée
+
+Base #495 6cda7b9bffea686072b3ee06d172ef9b0fd23b9e. 30 messages sur les deux CPU, 13 ancres manuelles, 18 restitutions des vues dérivées. Aucun message CPU admissible à 2 048 tokens. À 8 192, R2 en admet trois, R3 et R4 quatre chacun, R0 et R1 aucun. Notation testée sur réponses synthétiques uniquement.
+
+Validation locale, actionlint et pytest (4740 passed, 10 skipped in 17.41s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Conserver R1 et comparer séparément des extraits RTL par blocs avant tout essai à budget égal.
+
+
+## #495 · O8-G11 — Apparier les cinq messages sur deux configurations du banc
+
+Base #494 3960b8c8ecd0da3f49ba45d80d964ea7604ab6ad. Quatre questions déclinées sur deux profils, 40 messages complets sous 2 048 tokens. R1 est le plus court dans les huit cas. Les 24 décodages dérivés concordent avec les réponses manuelles. Les questions ne sont pas indépendantes entre profils.
+
+Validation locale, actionlint et pytest (4729 passed, 10 skipped in 17.87s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Transférer sur CPU et tester le barème sans modèle.
+
+
+## #494 · O8-G10 — Isoler taille et répétition des signaux à schéma constant
+
+Base #493 17c162b61be4b55258c55035600b8fad0938fee1. Huit cellules synthétiques et 24 décodages. À deux ports R4 coûte 85 tokens contre 118 à 121 pour R3. À huit ports R3 coûte 244 à 265 contre 277 pour R4. Aucun seuil universel déduit.
+
+Validation locale, actionlint et pytest (4727 passed, 10 skipped in 17.28s). CI et archives à vérifier sur le SHA publié. Voir le certificat GitHub pour les résultats définitifs. Sans inférence ni fusion.
+
+Suite prévue — Préparer les questions appariées et les messages complets.
+
+
+## #493 · O8-G9 — Réconcilier coûts, refus et omissions des six vues
+
+Base #492 537dcfd44416b8a819e29b44285956dd877dd8c9. R3 coûte davantage que R2 sur 22 des 26 consultations du banc, une sur 23 sur CV32E40P et cinq sur 403 sur CVA6. Les économies cumulées CPU de 27,0 % et 35,8 % concernent le contexte seul. Aucun gain de raisonnement établi.
+
+Validation locale, actionlint et pytest (4723 passed, 10 skipped in 17.10s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Isoler taille et répétition puis comparer les candidats utiles aux sources sur questions indépendantes. RQ4 différée.
+
+
+## #492 · O8-G8 — Mesurer le transfert aux 403 instances de CVA6 RV64
+
+Base #491 44fc48988f287ff1a0fb509ce4d5c2ce938e46bc. 4 108 ports, 3 165 liaisons et 943 refus dont 88 sans expression. Sous plafond R3 livre 2 416 liaisons et 911 refus contre 2 064 et 805 en R2. Coûts hors ligne uniquement, pas de qualification causale ni de mesure des sorties.
+
+Validation locale, actionlint et pytest (4722 passed, 10 skipped in 16.45s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Consolider les contrastes et les limites sans choisir de format par défaut.
+
+
+## #491 · O8-G7 — Réconcilier les 782 ports et mesurer les vues du CV32E40P
+
+Base #490 fd45cd80d38f5100f0874ae672117cfbe9310abc. 23 instances, 760 liaisons et 22 refus dont 5 sans expression. Sous plafond par instance R3 livre 380 lignes dont 20 refus contre 313 dont 16 en R2. Les deux reçus partagent une origine et la cible RTL utilise les localisations connues. Aucune promotion des expressions refusées.
+
+Validation locale, actionlint et pytest (4721 passed, 10 skipped in 17.49s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Rejouer le même protocole sur CVA6 RV64.
+
+
+## #490 · O8-G6 — Mesurer hors ligne les contextes par instance à budget égal
+
+Base #489 0c9535ad96ad8c747969f7ef198b9060206f6062. 26 consultations, toutes livrent les 52 ports sous 2 048 tokens par instance. R4 totalise 4 672 tokens contre 4 946 en R2 et 5 095 en R3. La compression par colonnes coûte donc davantage sur ce petit banc. R0 complet et R1 lexical par module sont des témoins distincts. Aucune mesure de réponse LLM.
+
+Validation locale, actionlint et pytest (4719 passed, 10 skipped in 15.70s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Transférer sur les 782 ports du CV32E40P.
+
+
+## #489 · O8-G5 — Contre-lire les six vues et vérifier les connexions attendues
+
+Base #488 65ba1f282b638c7afb4520cf4eed3c861f09e298. 52 occurrences restituées dans chacune des six vues, 22 faits distincts par profil après projection sur les sites source. Contrôle des expressions et chemins par oracles manuels, extraits vérifiés sur les fichiers épinglés. La réversibilité ne démontre aucune équivalence HDL globale.
+
+Validation locale, actionlint et pytest (4718 passed, 10 skipped in 17.59s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Mesurer séparément le coût et la livraison sous plafond.
+
+
+## #488 · O8-G4 — Comparer relations hiérarchiques et résumé avec extraits RTL
+
+Base #487 a9c019002ced36b2d171cf28c0d93613eb55f476. R6 conserve une relation par port, y compris les relations parallèles. Son orientation parent vers enfant ne qualifie aucun flux fonctionnel. R9 référence les lignes RTL et compte les refus.
+
+Validation locale, actionlint et pytest (4711 passed, 10 skipped in 17.23s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Vérifier la réversibilité et les oracles du banc.
+
+
+## #487 · O8-G3 — Isoler le coût des libellés en table et en texte structuré
+
+Base #486 f950ad98acddbef61aa1a6c0401cadb0f1ef5a90. R4 partage les noms de colonnes et R5 répète chaque champ. Valeurs JSON échappées, extraits et coordonnées conservés. Comparaison limitée à une projection de ports.
+
+Validation locale, actionlint et pytest (4710 passed, 10 skipped in 18.46s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Introduire relations et extraits mutualisés.
+
+
+## #486 · O8-G2 — Restituer les indices et factoriser les valeurs par colonne
+
+Base #485 610983cce8e1efbf899a42631342b41a785756c3. Les six sélections de bit par profil sont jointes sous les restrictions F11 du banc. R3 conserve les chemins répétés et mutualise les valeurs par colonne. Aucun transfert de la jointure par ligne aux processeurs.
+
+Validation locale, actionlint et pytest (4709 passed, 10 skipped in 18.62s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Comparer table et texte structuré.
+
+
+## #485 · O8-G1 — Figer le protocole et la projection commune des ports
+
+Base #484 15b2cb5954e5b9e40f21baaf6f59a1ed386d069b. Deux profils de 26 connexions au niveau du signal de base. R2 est une projection JSON explicite, sans qualification des sélections à cette étape. Les variantes servent à tester les différences avant sélection.
+
+Validation locale, actionlint et pytest (4708 passed, 10 skipped in 16.78s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Rétablir les sélections et compacter à information constante.
+
+
+## #484 · O8-F13 — Consolider la matrice des connaissances et le plan de transfert
+
+Base #483 d845bb9136ab07fcd1e00ea99ef6c191c150bdfe. Contrôle des 8 expressions actives et des 3 processus syntaxiques par profil. Les extrémités seules ne distinguent pas identité, inversion et XOR. Les domaines temporels, CDC et performances LLM restent hors mesure.
+
+Validation locale, actionlint et pytest (4703 passed, 10 skipped in 17.07s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Retour à la vue compacte avec provenance, lecteur indépendant puis transfert CV32E40P et CVA6.
+
+
+## #483 · O8-F12 — Distinguer recherche AST, flux amont et évaluation HDLxGraph
+
+Base #482 45c85057e0953e56c1b30ae483f70fe05d9e24c8. Inspection statique de neuf sources épinglées et du manifeste F2. Le classement AST combine module, bloc et signal. Le parcours DFG et le lecteur de benchmark suivent des chemins distincts. Aucune exécution HDLxGraph ni inférence de performance.
+
+Validation locale, actionlint et pytest (4702 passed, 10 skipped in 18.48s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Consolider la matrice des connaissances et prioriser les mécanismes transférables.
+
+
+## #482 · O8-F11 — Localiser les écarts de précision des liaisons de ports
+
+Base #481 33a453bc1be427935789ed91fbf4a2a1bb88e269. 16/22 liaisons actives exactes par profil avec les arcs seuls et 22/22 après jointure des sélections, 24/24 liaisons syntaxiques côté tiers. La jointure est limitée aux sites non ambigus du banc. Valeurs effectives à qualifier séparément.
+
+Validation locale, actionlint et pytest (4701 passed, 10 skipped in 16.78s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Identifier les mécanismes distincts de HDLxGraph par inspection statique.
+
+
+## #481 · O8-F10 — Comparer déclarations et sites aux deux oracles F4
+
+Base #480 322719d78d766546bbb1ee7d319ec12a0def3adc. Chaque profil partage 11 sites, avec 14 puis 16 ports orientés communs. Les deux sites de selector distinguent les périmètres. Les 14 chemins RTLPrep de chaque profil concordent avec la référence indépendante.
+
+Validation locale, actionlint et pytest (4698 passed, 10 skipped in 16.91s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Qualifier les liaisons, sélections et paramètres avec des tests de mutation.
+
+
+## #480 · O8-F9 — Extraire les graphes natifs des deux profils
+
+Base #479 bd750f12b7b39d1cd0a4f1306dc889a0f37a1142. Par profil, 53 nœuds et 114 arcs hdl-kgraph, 30 signaux et 34 arcs dans le graphe principal RTLPrep. Les clés des arcs parallèles, attributs, index et vues annexes sont préservés. Ces dénominateurs ne sont pas interchangeables.
+
+Validation locale, actionlint et pytest (4696 passed, 10 skipped in 15.17s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Comparer les faits, les sites et les occurrences avec les deux oracles.
+
+
+## #479 · O8-F8 — Inventorier le schéma interne de hdl-kgraph
+
+Base #478 1495dc0fa198f119a3af9350c485e11699ad7845. Inventaire statique épinglé de 43 types de nœuds, 24 types de relations, 17 méthodes publiques de GraphQuery. La présence dans le schéma ne démontre aucune extraction sur le banc.
+
+Validation locale, actionlint et pytest (4695 passed, 10 skipped in 18.34s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Capturer les deux graphes natifs sans confondre schéma et observations.
+
+
+## #478 · O8-F7 — Réconcilier la fidélité des parents et le coût de chaque livraison
+
+Base #477 789df7eeb39cacd65c871636d7d2b8ccc5ee141f. Sur 16 observations corrélées, RTLPrep atteint 16 réponses exactes pour la hiérarchie active et hdl-kgraph 16 pour la syntaxe. Les réponses natives RTLPrep sont plus coûteuses. Trois constructions par moteur et par profil, sans mesure du raisonnement LLM.
+
+Validation locale, actionlint et pytest (4693 passed, 10 skipped in 14.37s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Transférer le protocole aux deux processeurs et conserver la provenance dans une vue compacte.
+
+
+## #477 · O8-F6 — Interroger les deux moteurs sur les mêmes profils
+
+Base #476 1f96fcf013a98935206b639c4c608a89e5f29ef3. 16 requêtes par moteur. RTLPrep concorde avec les parents actifs, hdl-kgraph avec les parents syntaxiques sur les deux profils. La macro conserve une colonne inconnue chez RTLPrep. Les réponses natives et les identités locales restent archivées.
+
+Validation locale, actionlint et pytest (4692 passed, 10 skipped in 15.78s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Compter omissions, ajouts, coûts natifs et projections sur trois constructions.
+
+
+## #476 · O8-F5 — Comparer la livraison du RTL complet et du contexte lexical
+
+Base #475 e55d54fb71b8dd56e9cb2a1d0fa9f78d870ad067. Par profil, 93 tokens de requêtes communes, 3824 tokens de réponses brutes ou 1641 de fichiers filtrés. Les commentaires et les chaînes restent visibles, le RTL brut ne produit aucun verdict automatique.
+
+Validation locale, actionlint et pytest (4690 passed, 10 skipped in 15.25s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Exécuter les deux index sur les mêmes octets et conserver leurs réponses.
+
+
+## #475 · O8-F4 — Figer les parents syntaxiques et les hiérarchies actives
+
+Base #474 1aa03d129d5dae63ebbdb5e424cdd1381212e507. Contrôle local par Icarus des 14 chemins et 9 couples actifs par profil. Les 10 couples syntaxiques distincts incluent les deux branches. Une erreur de décompte initiale a été corrigée et documentée avant mesure des moteurs.
+
+Validation locale, actionlint et pytest (4688 passed, 10 skipped in 16.41s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Construire les deux témoins textuels et compter les tokens.
+
+
+## #474 · O8-F3 — Figer le corpus commun de recherche structurelle
+
+Base #473 23256ab55613a173433dc57ce6af7ebd510995f9. Huit fichiers, deux configurations. Seul le défaut TAG du sommet change. Premier lancement local sans le chemin Python épinglé écarté pour collecte réduite, puis réexécution complète. Ce banc original est public et distinct de la future réserve.
+
+Validation locale, actionlint et pytest (4686 passed, 10 skipped in 16.31s). CI et archives à contrôler sur le SHA publié. Voir le commentaire de certification pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Figer les deux oracles et vérifier les instances actives indépendamment.
+
+
+## #473 · O8-F2 — Qualifier les entrées HDLSearch et les conditions de comparaison
+
+Base #472 5d434d03d87e1ac56b2057d40035f55db96f0aa7. Audit statique épinglé, 200 lignes consolidées contre 350 requêtes annoncées dans le papier. Toutes les cibles textuelles sont retrouvées dans les fichiers par projet, dont 14 à occurrences multiples. 143 paires exactes avec description. Aucune exécution HDLxGraph ni inférence.
+
+Validation locale, actionlint et pytest (4682 passed, 10 skipped in 17.40s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — O8-F et G, préparer le corpus commun et son témoin lexical sans ajout de cibles.
+
+
+## #472 · O8-F1 — Rejouer les témoins hors ligne de hdl-kgraph
+
+Base #471 7020c7563fc5fb168b6f0acffb2c1dcf8d137fc7. Rejeu local épinglé, quatre parents corrects sur quatre contre un pour grep. Sur le corpus synthétique, 10/11 questions comptées, économie médiane de 58,16 % et surcoût agrégé de 34,85 % avec le tarif heuristique. La CI valide le lecteur. SoC original et agents non rejoués.
+
+Validation locale, actionlint et pytest (4680 passed, 10 skipped in 17.50s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Qualifier la disponibilité des entrées HDLxGraph avant toute comparaison.
+
+
+## #471 · O8-I3 — Estimer le coût amorti sur les préfixes Q6
+
+Base #470 401417b9e336a38db5b10bca89d353d567b67447. Pour six questions, médiane des économies appariées du modèle local de 512,09 ms sur CV32E40P et 915,16 ms sur CVA6. La reconstruction répétée est modélisée à partir des démarrages mesurés. Pas de généralisation aux éditions du RTL.
+
+Validation locale, actionlint et pytest (4678 passed, 10 skipped in 18.15s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Rejouer les témoins externes disponibles de hdl-kgraph hors ligne.
+
+
+## #470 · O8-I2 — Chronométrer les consultations Q6 à réponses constantes
+
+Base #469 5ec9ceb0cbe4d5cfa07462b4636f9262004f489b. 144 collectes et sérialisations conformes aux empreintes. Médianes locales des six paires premier et second passages, CV32E40P 1,716 et 1,755 ms, CVA6 3,468 et 3,301 ms. Le second passage peut coûter davantage. Pics RSS médians finaux de 46562 et 60076 Kio.
+
+Validation locale, actionlint et pytest (4677 passed, 10 skipped in 16.30s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Estimer séparément le coût amorti sur les préfixes de questions.
+
+
+## #469 · O8-I1 — Mesurer la construction des index de consultation
+
+Base #468 0a141ae5eb3023ee51d2ca9309d6b403472caae8. Six processus neufs par profil. Médianes locales CV32E40P et CVA6 de 86,46 et 158,98 ms, pics RSS médians de 38854 et 55316 Kio. Les graphes ont respectivement 782 et 4108 ports, 693 et 2191 arcs contrôlés dans les deux sens. Cache disque non maîtrisé, élaboration exclue.
+
+Validation locale, actionlint et pytest (4676 passed, 10 skipped in 17.60s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Mesurer la première consultation et le second passage à résultat constant.
+
+
+## #468 · O8-E5 — Réconcilier coûts et fidélité sur les deux architectures
+
+Base #467 e8ab8179c211693fa5a9a65da220441e716723de. La table atteint le coût minimum des quatre formats sur 36 contextes. 46/46 faits et 12/12 questions intégrales conservés. Après extension, dépassements dans 12/12 cas à 2048 et 4/12 à 8192. Les données portent sur le contexte assemblé, sans inférence.
+
+Validation locale, actionlint et pytest (4674 passed, 10 skipped in 16.00s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — O8-I et O8-F, coûts des index et préparation de la comparaison externe.
+
+
+## #467 · O8-E4 — Comparer quatre présentations réversibles hors ligne
+
+Base #466 96a31e9488686e690acff49019d52f6f6859836f. 144 reconstructions exactes. En intégral, la table totalise 143744 tokens contre 148725 en JSON mutualisé et 366200 en cumul D4, requêtes incluses. Le texte balisé coûte 158528 tokens. Le coût de résolution par un modèle reste inconnu.
+
+Validation locale, actionlint et pytest (4673 passed, 10 skipped in 16.13s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Ventiler les pertes, les gains et les refus par architecture.
+
+
+## #466 · O8-E3 — Reconstruire les réponses avec un lecteur indépendant
+
+Base #465 3175e3019ebd8b5e2fe9921c0999b78fdd2e4b23. 329 réponses dans 36 contextes identiques au JSON canonique D4. Les tests incluent un paquet écrit à la main, des références invalides et des changements de contenu et d’ordre. Entrées hors ligne de confiance, empreinte externe obligatoire.
+
+Validation locale, actionlint et pytest (4672 passed, 10 skipped in 14.98s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Comparer les formats et leurs coûts complets.
+
+
+## #465 · O8-E2 — Mutualiser les sous-arbres JSON exacts des réponses
+
+Base #464 bf0d948a652585a672f85b0759e216bf26e51cb3. Sur 36 contextes, 943 entrées locales et 914204 octets contre 1760002 pour les listes initiales. Le gain en octets reste à confronter aux tokens. Le format réserve la clé $ref et refuse les flottants.
+
+Validation locale, actionlint et pytest (4671 passed, 10 skipped in 14.80s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Reconstruire indépendamment chaque réponse et tester les corruptions.
+
+
+## #464 · O8-E1 — Inventorier les faits répétés dans les réponses D4
+
+Base #463 a192de4c345354423649663267fb58fddaa61754. Sur 12 questions intégrales, 568 répétitions sur 830 occurrences, 80 faits distincts communs aux deux vues par somme intra-question. À 2048 et 8192 avant compléments, 53/175 et 150/358 répétitions. Aucune variante observée par site sur ce panel.
+
+Validation locale, actionlint et pytest (4669 passed, 10 skipped in 15.33s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Mutualiser uniquement les sous-arbres identiques.
+
+
+## #463 · O8-D5 — Consultation MCP progressive
+
+Base #462 5e04e0920dc766805fa16352712f38f35ea4e091. Sur trois profils stdio, 38 réponses structurées identiques à Python et 18 refus attendus. La signature initiale non sérialisable a été corrigée et la raison du refus de référence vérifiée. Le serveur dédié lit un rapport C2 figé et une source autorisée. Ni preuve à la demande ni mesure du transport.
+
+Validation locale, actionlint et pytest (4668 passed, 10 skipped in 16.79s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — O8-E, mesurer et réduire la redondance sans perdre les alternatives.
+
+
+## #462 · O8-D4 — Coût des compléments
+
+Base #461 e6adfa275d49053e758f3759c8431d629f47c06c. Les 12 questions Q6 intégrales passent de 45 à 46 faits sur 46 et de 11 à 12 questions complètes au prix de 88 appels supplémentaires et de 129403 tokens en plus. Les 12 parcours initialement limités à 2048 dépassent ce plafond après complément. Aucun gain de raisonnement démontré.
+
+Validation locale, actionlint et pytest (4667 passed, 10 skipped in 16.67s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Vérifier la parité MCP et conserver les cas négatifs.
+
+
+## #461 · O8-D3 — Reprise par curseur
+
+Base #460 e0aadb0a3e29bfc1b375d6143a075bba7695a392. Sur sept cibles, 7 pages de résumé, 11 de détail et 14 de RTL restituent les données sans perte. Limites respectives de 4096, 4096 et 640 octets de JSON canonique par appel. Un chemin est indivisible. Le statut budget exige une limite supérieure, une enveloppe impossible est refusée. Le curseur détecte la dérive, il ne sert pas au contrôle des droits.
+
+Validation locale, actionlint et pytest (4666 passed, 10 skipped in 16.20s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Mesurer le coût cumulé et le rappel intermodule.
+
+
+## #460 · O8-D2 — Retour au RTL
+
+Base #459 7e2cf22207daac8f65723e4563cae2400e105082. Les 28 lignes attendues sur sept consultations concordent avec les octets épinglés, après retrait des fins de ligne. Les rôles partagés sont regroupés par coordonnée. Une ancre indisponible est signalée. Aucune lecture de chemin client, aucune garantie de contexte syntaxique complet.
+
+Validation locale, actionlint et pytest (4665 passed, 10 skipped in 15.59s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Borner les réponses avec reprise exacte.
+
+
+## #459 · O8-D1 — Liens de décision
+
+Base #458 ed2a9a6ed9a8aebca7b067a14fa91469fe3be3a6. Sur trois profils, sept résumés retrouvent les sept décisions C2 et leurs 18 chemins à l’identique. Trois absences locales sans référence. Le condensat lie cible, profil, manifeste et rapport. Il ne garantit ni autorisation ni exhaustivité du rapport.
+
+Validation locale, actionlint et pytest (4664 passed, 10 skipped in 17.40s). CI et archives à vérifier sur le SHA publié. Voir le commentaire de certification de cette PR pour le bilan définitif. Aucune inférence ni fusion.
+
+Suite prévue — Vérifier les lignes RTL et les ancres refusées.
+
+
+## O8-C4 — Audit et simulation du résumé
+
+Base [#457](https://github.com/Antoine310/scientist_parseur/pull/457)
+cf86ad905c167bdf6cd7c683f0fc45730608ae95. Branche rtlprep/o8-summary-audit.
+[Protocole 09254e7 et bilan](objectif-8-valeurs.md). Sept cibles, 18 chemins,
+148 observations Verilator concordantes dont 37 sans écriture locale.
+Entrées F/J/S de 1 827, 8 737 et 1 974 tokens. Garder le surcoût sur lanes.
+Deux audits identiques. Actionlint et 100 tests ciblés réussis. Suite
+locale 4 658 réussis et 10 ignorés. Certificats CI sur GitHub. Aucune
+inférence ni nouvelle preuve formelle. Suite O8-D, accès progressif et V6.
+
+
+## O8-C3 — Résumés par cible
+
+Base [#456](https://github.com/Antoine310/scientist_parseur/pull/456)
+2dfe3f719308f607d88c518585211c4760ec53c2. Branche rtlprep/o8-summary.
+[Usage et limites](objectif-8-valeurs.md). Sept résumés, trois recherches
+négatives. Deux exports identiques. Actionlint et 87 tests ciblés réussis,
+suite locale 4 645 réussis et 10 ignorés. Certificats CI sur GitHub.
+Suite C4, relire les résumés, simuler les cas binaires et mesurer les
+entrées. Aucune inférence ou déduction de maintien global.
+
+
+## O8-C2 — Décisions paramétrées
+
+Base [#455](https://github.com/Antoine310/scientist_parseur/pull/455)
+36a79cdfe52c85c8ca4c1e64c32a8c62c75fe1da, branche rtlprep/o8-decisions.
+[Contrat C2](objectif-8-valeurs.md). Neuf couples cible et ligne et
+18 chemins locaux vérifiés. Deux exports identiques. Premier test de
+mutation inter-instance en erreur car il visait une affectation de port.
+Sélection corrigée par symbole MASK étranger. Actionlint et 76 tests
+ciblés réussis, suite locale 4 634 réussis et 10 ignorés. CI et certificats
+sur GitHub. Suite C3, résumés locaux. Aucun calcul global de transition.
+
+
+## O8-C1 — Valeurs effectives
+
+Base [#454 certifiée](https://github.com/Antoine310/scientist_parseur/pull/454#issuecomment-7821845618)
+ba6671f15876fc9feafc941bc162ef1079be5418. Branche rtlprep/o8-parameters.
+[Oracles du lot](objectif-8-valeurs.md) en 1024fe3. Neuf observations
+de paramètres sur trois élaborations Slang. Deux exports identiques,
+actionlint et 76 tests ciblés réussis. Suite locale 4 621 réussis et
+10 ignorés. CI et certification sur la PR. Suite C2, réconciliation des
+décisions et des conversions. Aucun changement de register_flow v1.
+
+
+## O8-B3 — Parité Python, CLI et MCP
+
+Base [#453](https://github.com/Antoine310/scientist_parseur/pull/453)
+bbe6b672be7d55eb9ec905d4012f0f60e5e27435. Branche rtlprep/o8-interfaces.
+[Contrat, exemples et reprise](objectif-8-instances.md). 22 réponses
+équivalentes sur deux profils Slang. Deux passages identiques avec
+le SDK MCP 2.3.0 et le serveur stdio réel. Refus de pagination sur
+empreinte étrangère et de profondeur invalide vérifiés. Test historique
+stdio des 18 outils réussi. Actionlint et 81 tests ciblés réussis.
+Suite locale 4 609 réussis et 10 ignorés. Certificats CI sur les PR.
+Aucune exécution LLM, aucune fusion. Suite proposée O8-C-INV, valeur
+des paramètres dans les décisions séquentielles. O8-B reste partiel.
+
+
+## O8-B2 — Impact structurel potentiel
+
+Base [#452](https://github.com/Antoine310/scientist_parseur/pull/452)
+335e4de11777cccac520a8fbbf52dceedcc00f54. Branche rtlprep/o8-impact.
+[Oracle 4b0714e](objectif-8-instances.md). Slang retrouve 4 et 5 relations
+pour 3 ancêtres distincts à profondeur 2. Deux frontières par profil à
+profondeur 1. Rapport B1 inchangé. Deux exports B2 identiques. Actionlint
+et 35 tests ciblés réussis. Suite locale 4 608 réussis, 10 ignorés.
+CI et certifications des branches à vérifier sur GitHub. Suite B3,
+parité des interfaces. Aucune conclusion fonctionnelle.
+
+
+## O8-B1 — Occurrences actives
+
+Base [#451 certifiée](https://github.com/Antoine310/scientist_parseur/pull/451#issuecomment-7821168096)
+496fd67a8ce30d27fd25f98af370e152358897aa, branche rtlprep/o8-instances.
+[Contrat du lot](objectif-8-instances.md) figé en 4b0714e. Les deux
+élaborations Slang distinguent 2 puis 3 occurrences de store_bit pour
+1 puis 2 coordonnées. Les sites inactifs restent inconnus. Deux rapports
+portables identiques, actionlint réussi, 58 tests ciblés réussis et suite
+locale de 4 600 réussis, 10 ignorés. CI et certification à suivre sur
+la PR. Prochaine étape B2, ancêtres actifs et frontières de profondeur.
+
+
+## O8-A — Audit des fonctions de consultation
+
+Base [#450 certifiée](https://github.com/Antoine310/scientist_parseur/pull/450#issuecomment-7820596035)
+au SHA 02288ed6a4f44fad34b31dcfd48535c7e8025be8. Branche rtlprep/o8-audit.
+[Oracle 0a6921c, observations et reproduction](objectif-8-audit.md).
+Les deux profils de store_bit distinguent sites et instances. Deux passages
+locaux RTLPrep et hdl-kgraph identiques. HDLxGraph limité à une méthode
+isolée et à la lecture de sources, Neo4j et Mill absents. Actionlint et
+41 tests ciblés réussis. Suite locale 4 583 réussis, 10 ignorés.
+CI et archives à consulter sur la PR. Aucun appel de modèle, simulation
+dynamique, preuve ou fusion. Suite O8-B, consultation inverse avec
+provenance et impact potentiel. Voir les trois dettes du backlog.
+O8-F et O8-I restent ouverts, RQ4 différée.
+
+
+## Reprise après #449 — Objectifs 8 et 9
+
+Base [#449 certifiée avant fusion](https://github.com/Antoine310/scientist_parseur/pull/449#issuecomment-7819285493)
+au SHA eb34b4b097b3ddb88f031d7b183faba8eb7dfc59. Branche
+rtlprep/roadmap-objectifs-8-9, premier jalon c82ee47. [Plan et journal](roadmap-objectifs-8-9.md).
+Prochaine étape O8-A, matrice fonctionnelle vérifiable de RTLPrep,
+hdl-kgraph et HDLxGraph. La #418 reste distincte. L'indexation O8-I et
+la reproduction O8-F restent ouvertes. La compaction O8-E est à poursuivre.
+RQ4 attend les mesures appariées. Révision documentaire uniquement,
+sans changement moteur, reproduction concurrente, nouvelle inférence
+ni fusion. Voir la PR pour le statut des validations.
+
+
+## Q9 — Contexte partagé réversible
+
+Base [#448 certifiée](https://github.com/Antoine310/scientist_parseur/pull/448#issuecomment-7818614844).
+Branche rtlprep/q-shared-context. [Contrat et mesures](objectif-8-contexte-partage.md).
+Premiers tests et protocole en 54bcbe5. 52 tests ciblés réussis, suite
+locale 4 576 réussis et 10 ignorés, actionlint réussi. Deux exports
+identiques hors durées. Reconstruction exacte des 16 C et 16 R.
+D réduit de 25,8 % les entrées de C et reste plus volumineux que T.
+CI et certification à suivre sur la PR. Aucune inférence. Étudier
+ensuite la redondance des faits entre chemins et sorties sans perdre
+les identités locales, en préservant les témoins et la RQ4 différée.
+
+
+## Q8 — Projection du contrôle à front unique
+
+Base [#447 certifiée](https://github.com/Antoine310/scientist_parseur/pull/447#issuecomment-7817139996).
+Branche rtlprep/q-single-edge. [Contrat, résultats et reprise](objectif-8-front-unique.md).
+Avant correction, 8 échecs et 31 succès sur le premier essai des tests
+de processus. Après correction et ajout de contrôles, 155 tests ciblés
+réussis, 4 559 réussis et 10 ignorés en suite complète. Actionlint réussi.
+Deux exports Q8 identiques hors durées. Le témoin Q7 avec ses refus reste
+reproductible. Les trois NBA de relay et six chemins locaux sont vérifiés.
+Surcoût de 6 626 tokens d'entrée pour le bras compact de relay. Prochaine
+piste, réduire les duplications sans perte et garder l'accès au RTL.
+Aucune inférence. RQ4 différée. CI et certification sur la PR.
+
+
+## Q7 — Préparation hors ligne et question de sélection différée
+
+Sur [#446 certifiée](https://github.com/Antoine310/scientist_parseur/pull/446#issuecomment-7815772441),
+branche rtlprep/q-benchmark. Oracles et [RQ4](objectif-9-aiguillage.md)
+gelés en dfd0ea2, vérificateur e95184c. [Protocole et résultats](objectif-8-benchmark.md).
+Verilator 5.040 confirme les 16 cas sur 20 trajectoires. Deux constructions
+identiques hors durées. 347 tests ciblés réussis, suite locale 4 535 réussis
+et 10 ignorés. CI et certification à suivre sur la PR. Aucune inférence.
+Préserver ce témoin avec ses 52 messages uniques et ses refus. Prochaine
+priorité proposée, qualifier génériquement les contrôles à front unique
+avant une nouvelle livraison séquentielle. RQ4 reste ouverte en attendant
+les résultats comparatifs. Toutes les dettes antérieures restent ouvertes
+selon leurs statuts respectifs.
+
+## Q6 — Fidélité par question
+
+Base [#445 certifiée](https://github.com/Antoine310/scientist_parseur/pull/445#issuecomment-7814527250)
+718c14b28de84b0accc3a9a0f5e1947e26863277. [Contrat et résultats](objectif-8-fidelite.md)
+gel f294ae9 et extension exploratoire 370888b. Témoins complets pour
+11/12 questions en intégral, 7/12 à 2 048 et 11/12 à 8 192. La lecture
+terminale V6 manque même en intégral. Un appel direct la retrouve pour
+680 tokens de plus. Ne pas l'intégrer rétroactivement au score. Actionlint,
+338 tests ciblés réussis, suite locale complète à 4 526 réussis et 10 ignorés.
+Deux productions déterministes identiques, durées séparées. PYTHONPATH
+local rétabli pour le lexer épinglé après un échec d'import. CI et archives
+à consulter dans le certificat. Aucune nouvelle inférence, simulation ou
+preuve formelle. Suite, préparer un benchmark indépendant, distinguer
+lecture terminale, choix de l'outil, omission et raisonnement du modèle.
+## Q5 — Consultation progressive sous plafond
+
+Base [#444 certifiée](https://github.com/Antoine310/scientist_parseur/pull/444#issuecomment-7812646610)
+d2494b5aa068784b5069cbc174333f049af109cc. [Contrat et résultats](objectif-8-budget.md)
+gel initial 073732e. Deux plafonds tenus sur 4 890 départs chacun.
+À 2 048 puis 8 192 tokens, 4 606 et 4 848 parcours complets mais seulement
+4 689 et 6 229 chemins sur 7 119 récupérés. Conserver les 269 et 42
+refus terminaux et la sensibilité aux arguments par défaut. Aucun gain
+général démontré à contenu égal. Réutilisation du chargeur historique
+hors ligne, après correction d'un import Path manquant et transmission
+du PYTHONPATH au processus MCP de validation. Actionlint, 329 tests
+ciblés réussis, suite locale complète à 4 517 réussis et 10 ignorés.
+Aucune inférence, simulation ou preuve supplémentaire dédiée. Voir la PR
+pour CI et archives. Suite Q6, vérifier les faits nécessaires à chaque
+question et les omissions sous budget avant les expérimentations LLM.
+## Q4 — Pages de chemins réversibles
+
+Base [#443 certifiée](https://github.com/Antoine310/scientist_parseur/pull/443#issuecomment-7811243887)
+c572ad0f30cf7876648a5595810a34216515dc0f. [Protocole et résultats](objectif-8-compacite.md)
+gel initial 95e402d. 5 309 pages #443 restituées octet pour octet.
+6 909 713 tokens standard, 5 370 714 en compact forcé avec 1 491 surcoûts,
+5 350 995 en auto par octets, soit 22,56 % économisés sur le contenu
+structuré avec cl100k_base. Aucun gain LLM ou coût API mesuré.
+Actionlint et 326 tests ciblés réussis. Suite complète locale à 4 514
+réussis et 10 ignorés. Deux rapports reproductibles. CI et audit à
+consulter dans le certificat de la PR. Suite Q5, exploration progressive
+à budget fixé en incluant chaque appel, les refus et les pages intermédiaires.
+## Q3 — Conditions locales des chemins intermodules
+
+Base [#442 certifiée](https://github.com/Antoine310/scientist_parseur/pull/442#issuecomment-7810512605)
+911341212d01885000ae9bf8a1c4f4d9752050fb. [Contrat et reproduction](objectif-8-conditions.md)
+gel initial 2d13bb2. 7 119 chemins conservés, 1 765 avec garde if et
+539 avec NBA sur front, dont 14 avec plusieurs NBA. 65 paires alternatives
+avec bras opposés. Aucun conflit de ce type entre étapes observé, faisabilité
+indéterminée. Actionlint et 318 tests ciblés réussis. Suite locale complète
+à 4 506 réussis et 10 ignorés. Six observations locales Icarus sur modèle
+réduit. Rapports #442 reproduits sans changement et deux reconstructions
+identiques de la nouvelle archive. CI et audit à consulter dans le certificat
+de la PR. Aucune inférence ni preuve formelle supplémentaire. Suite Q4,
+mesurer la compacité à faits constants en conservant les refus et la provenance.
+## Q3 — Chemins intermodules orientés
+
+Base [#441 certifiée](https://github.com/Antoine310/scientist_parseur/pull/441#issuecomment-7809893922)
+2d2fe7a8827bc82323658d3e959cc0d80ed5c6cf. [Contrat et reproduction](objectif-8-chemins.md)
+gel initial e2cfe8f. Réconciliation dans les deux sens de 2 884 paires,
+2 232 chemins de trois ports et 2 003 de quatre ports, dont respectivement
+879, 1 153 et 1 451 avec affectation intermédiaire. Les 965 exclusions
+et les 148 refus de décisions par cible partielle restent conservés.
+Actionlint et 315 tests ciblés réussis. Suite locale complète à 4 503
+réussis et 10 ignorés. Deux rapports locaux identiques par configuration.
+CI et audit à consulter dans le certificat de la PR. Aucune nouvelle
+simulation dédiée, preuve ou inférence. Suite proposée, confronter les
+gardes des sites sur un même chemin sans supposer de cycle commun ni de
+causalité à partir de la seule structure.
+## Q3 — Chemins locaux et dernière écriture NBA
+
+Base [#440 certifiée](https://github.com/Antoine310/scientist_parseur/pull/440#issuecomment-7807997359)
+d61444b975974019b9e46d1767e1907796ae9da7. [Contrat et reproduction](objectif-8-decisions.md)
+gel initial 0599539. 428 sites sur 576 qualifiés, 148 refus partiels.
+26 sites complémentaires gardés séparément. 179 groupes dont 82 avec
+chemin sans écriture locale et un avec écritures successives possibles.
+2 494 combinaisons abstraites contrôlées. Actionlint, 308 tests ciblés,
+4 496 tests locaux réussis et 10 ignorés, six échantillons Icarus locaux
+sur microcircuit. Sorties v3 reproductibles et retour v2 exact.
+CI et audit à consulter dans le certificat de la PR. Aucune nouvelle
+inférence ni preuve formelle. Garder la dette par bit et les limites
+interprocessus lors du passage aux chemins intermodules transitifs.
+## Q3 — Contrôles sur front et écritures conditionnelles
+
+[Première CI](https://github.com/Antoine310/scientist_parseur/actions/runs/50063792481)
+sur b6e55bc en échec. Quatre nouveaux tests utilisaient pyslang dans le job
+sans EDA. Ajout d'un oracle lexical manuel et maintien du passage natif
+dans le job équipé. Après correction, 304 tests ciblés réussis et suite
+locale complète à 4 492 réussis, 10 ignorés. Relance CI sur le nouveau head.
+
+Base [#439 certifiée](https://github.com/Antoine310/scientist_parseur/pull/439#issuecomment-7807056661)
+7b8f4da9eb67af607017147218995d10b631effe. [Contrat](objectif-8-evenements.md)
+gelé en 595bc5b. 297 tests ciblés et actionlint réussis. Deux productions
+v2 identiques, conservation exacte des deux instantanés v1. 576 NBA
+conditionnelles dans 101 processus. Hypothèse initiale du contrôleur
+invalidée par un latch, cas conservé. Neuf observations Icarus locales
+sur un processus extrait du contrôleur CVA6. Pas de nouvelle preuve
+formelle ni de dépense API. Voir la PR pour la CI et les empreintes.
+Suite Q3, distinguer bras incompatibles, priorité et conservation de
+valeur. Ne pas déduire une priorité de deux coordonnées de source.
+## Objectif 8 — Première consultation intermodule par nom
+
+Base main 0b4ecc218c027f25f62e21e1697e2b7936d26374, [résultats 7T](https://github.com/Antoine310/scientist_parseur/pull/438#issuecomment-7805445353).
+[Contrat et limites](objectif-8-consultation.md) gelés en 7e6ecd6.
+285 tests ciblés et actionlint réussis. Deux reconstructions locales
+identiques à partir des rapports natifs archivés et des sources épinglées.
+4 890 ports réconciliés dont 965 exclus, 5 892 sites distincts dont
+2 365 avec garde if. Aucun nouvel appel de modèle, aucun gain présumé.
+CI et audit de l'archive à vérifier dans le certificat de la PR.
+Suite proposée Q3, qualifier les transitions entre sites sans déduire
+une priorité ou une latence de la seule connectivité. Conserver #418.
+
 ## Lot 7T — Exécution CVA6
 
 [Plan](rq3-halt-run.md) gelé en 0074e16 sur #437 certifiée

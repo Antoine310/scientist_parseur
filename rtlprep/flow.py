@@ -177,6 +177,11 @@ def build_register_flow(ast: dict[str, Any], *, expected_top: str,
     satisfiables. La dernière NBA sur un même chemin est notée sans
     déduire sa valeur finale ni sa portée inter-processus.
     """
+    return _build_register_flow(ast, expected_top, index)
+
+
+def _build_register_flow(ast, expected_top, index, qualify=None):
+    """Use one traversal for v1 and the opt-in parameter view, without site joins."""
     structural = index if index is not None else build_index(ast, expected_top=expected_top)
     if structural.get("schema_version") != 1 or structural.get("top") != expected_top:
         raise ValueError("Index RTL v1/top incohérent pour register_flow")
@@ -264,6 +269,9 @@ def build_register_flow(ast: dict[str, Any], *, expected_top: str,
                 for event in raw:
                     if not isinstance(event, dict) or event.get("kind") != "SignalEvent":
                         raise _Unknown("unsupported_event")
+                    if qualify is not None and any(k not in {"kind", "edge", "expr"}
+                                                   and not k.startswith("source_") for k in event):
+                        raise _Unknown("qualified_event_modifier")
                     edge, signal = event.get("edge"), resolve(path, event.get("expr"))
                     if edge not in ("PosEdge", "NegEdge") or signal is None:
                         raise _Unknown("unsupported_event_expression")
@@ -313,6 +321,8 @@ def build_register_flow(ast: dict[str, Any], *, expected_top: str,
                     # The flow may remain syntactically understood, but its
                     # next-state RHS must never be reported as a known value.
                     rhs = {"kind": "unknown", "reason": str(exc)}
+                if qualify is not None and not legacy:
+                    rhs = qualify(path, assignment, resolve, rhs)
                 write = {
                     "order": order_by_ast_id[marker],
                     "source": _source(assignment) or _source(node),

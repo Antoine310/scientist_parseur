@@ -1229,6 +1229,33 @@ jobs:
           name: rtlprep-rq-native-packets
           if-no-files-found: error
           path: reports/rq-native-packets/
+      - name: Check named signal context
+        run: |
+          timeout 45 python -m pytest -q tests/test_signal_context.py
+          timeout 150 python -m scripts.check_signal_context upstream_cv32e40p_hierarchy upstream_cva6_core reports reports/rq-signal-context
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-signal-context
+          if-no-files-found: error
+          path: reports/rq-signal-context/
+      - name: Check conditional event context
+        run: |
+          timeout 45 python -m pytest -q tests/test_process_events.py
+          timeout 150 python -m scripts.check_process_events upstream_cv32e40p_hierarchy upstream_cva6_core reports/rq-signal-context reports/rq-native-processes reports/rq-process-events
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-process-events
+          if-no-files-found: error
+          path: reports/rq-process-events/
+      - name: Check local NBA decisions
+        run: |
+          timeout 45 python -m pytest -q tests/test_nba_decisions.py
+          timeout 150 python -m scripts.check_nba_decisions upstream_cv32e40p_hierarchy upstream_cva6_core reports/rq-process-events reports/rq-native-processes reports reports/rq-nba-decisions
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-nba-decisions
+          if-no-files-found: error
+          path: reports/rq-nba-decisions/
       - name: Check rq-native-written
         run: |
           timeout 45 python -m pytest -q tests/test_native_written.py
@@ -1247,6 +1274,284 @@ jobs:
           name: rtlprep-rq-native-twoports
           if-no-files-found: error
           path: reports/rq-native-twoports/
+      - name: Check directed port paths
+        run: |
+          timeout 45 python -m pytest -q tests/test_port_paths.py
+          timeout 150 python -m scripts.check_port_paths reports/rq-nba-decisions reports reports/rq-port-paths
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-port-paths
+          if-no-files-found: error
+          path: reports/rq-port-paths/
+      - name: Check path conditions
+        run: |
+          timeout 45 python -m pytest -q tests/test_path_conditions.py
+          timeout 150 python -m scripts.check_path_conditions reports/rq-nba-decisions reports/rq-native-branches reports/rq-native-processes reports/rq-path-conditions
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-path-conditions
+          if-no-files-found: error
+          path: reports/rq-path-conditions/
+      - name: Check reversible path tables
+        run: |
+          timeout 45 python -m pytest -q tests/test_compact_paths.py
+          PYTHONPATH="$RUNNER_TEMP/cost-python:${PYTHONPATH:-}" timeout 240 python -m scripts.check_compact_paths reports/rq-nba-decisions "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" reports/rq-compact-paths
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-compact-paths
+          if-no-files-found: error
+          path: reports/rq-compact-paths/
+      - name: Check cumulative path budgets
+        run: |
+          timeout 45 python -m pytest -q tests/test_path_budget.py
+          PYTHONPATH="$RUNNER_TEMP/cost-python:${PYTHONPATH:-}" timeout 360 python -m scripts.check_path_budget reports/rq-nba-decisions "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" reports/rq-path-budget
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-path-budget
+          if-no-files-found: error
+          path: reports/rq-path-budget/
+      - name: Check question evidence under budget
+        run: |
+          timeout 45 python -m pytest -q tests/test_path_evidence.py
+          PYTHONPATH="$RUNNER_TEMP/cost-python:${PYTHONPATH:-}" timeout 120 python -m scripts.check_path_evidence upstream_cv32e40p_hierarchy upstream_cva6_core reports/rq-nba-decisions reports/rq-path-budget "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" reports/rq-path-evidence
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-path-evidence
+          if-no-files-found: error
+          path: reports/rq-path-evidence/
+      - name: Prepare and audit Q7 transfer pilot offline
+        env:
+          OBJCACHE: ''
+          MAKEFLAGS: 'CFG_LDFLAGS_VERILATED='
+        run: |
+          timeout 45 python -m pytest -q tests/test_q7_transfer.py
+          export PYTHONPATH="$RUNNER_TEMP/cost-python:${PYTHONPATH:-}"
+          timeout 150 python -m scripts.q7_transfer "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" reports/rq-q7-transfer
+          timeout 45 python -m scripts.audit_q7_transfer reports/rq-q7-transfer "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-q7-transfer
+          if-no-files-found: error
+          path: reports/rq-q7-transfer/
+      - name: Replay and audit Q8 single-edge controls
+        env:
+          OBJCACHE: ''
+          MAKEFLAGS: 'CFG_LDFLAGS_VERILATED='
+        run: |
+          export PYTHONPATH="$RUNNER_TEMP/cost-python:${PYTHONPATH:-}"
+          timeout 150 python -m scripts.q8_single_edge "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" reports/rq-q8-single-edge
+          timeout 45 python -m scripts.audit_q8_single_edge reports/rq-q7-transfer reports/rq-q8-single-edge "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-q8-single-edge
+          if-no-files-found: error
+          path: reports/rq-q8-single-edge/
+      - name: Reconstruct Q8 messages from Q9 shared context
+        run: |
+          timeout 45 python -m pytest -q tests/test_shared_context.py
+          export PYTHONPATH="$RUNNER_TEMP/cost-python:${PYTHONPATH:-}"
+          timeout 45 python -m scripts.q9_shared_context reports/rq-q8-single-edge reports/rq-q9-shared "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz"
+          timeout 45 python -m scripts.audit_q9_shared_context reports/rq-q8-single-edge reports/rq-q9-shared "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-q9-shared
+          if-no-files-found: error
+          path: reports/rq-q9-shared/
+      - name: Reconcile O8-A instance identities and clock bindings with pinned slang
+        run: |
+          timeout 60 python -m pytest -q tests/test_o8_access.py
+          mkdir -p reports/rq-o8-access
+          timeout 60 python -m scripts.audit_o8_access >reports/rq-o8-access/rtlprep.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-o8-access
+          if-no-files-found: error
+          path: reports/rq-o8-access/
+      - name: Check inverse instance queries on two elaborated configurations
+        run: |
+          timeout 60 python -m pytest -q tests/test_inverse_hierarchy.py
+          mkdir -p reports/rq-o8-inverse
+          timeout 60 python -m scripts.check_inverse_hierarchy >reports/rq-o8-inverse/instances.json
+          timeout 60 python -m scripts.check_structural_impact >reports/rq-o8-inverse/impact.json
+          timeout 90 python -m scripts.check_inverse_interfaces >reports/rq-o8-inverse/interfaces.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-o8-inverse
+          if-no-files-found: error
+          path: reports/rq-o8-inverse/
+      - name: Qualify instance parameters on three O8-C profiles
+        run: |
+          mkdir -p reports/rq-o8-values
+          timeout 60 python -m pytest -q tests/test_instance_parameters.py
+          timeout 60 python -m scripts.check_o8_parameters >reports/rq-o8-values/parameters.json
+          timeout 60 python -m pytest -q tests/test_parameter_flow.py
+          timeout 60 python -m scripts.check_o8_decisions >reports/rq-o8-values/decisions.json
+          timeout 60 python -m pytest -q tests/test_behavior_summary.py
+          timeout 60 python -m scripts.check_o8_summaries >reports/rq-o8-values/summaries.json
+      - name: Audit O8-C local summaries against binary simulation and count inputs
+        env:
+          OBJCACHE: ''
+          MAKEFLAGS: 'CFG_LDFLAGS_VERILATED='
+        run: |
+          timeout 45 python -m pytest -q tests/test_o8_summary_audit.py
+          export PYTHONPATH="$RUNNER_TEMP/cost-python:${PYTHONPATH:-}"
+          timeout 240 python -m scripts.audit_o8_summaries reports/rq-o8-values "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" >reports/rq-o8-values/audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-o8-values
+          if-no-files-found: error
+          path: reports/rq-o8-values/
+      - name: Check progressive links
+        run: |
+          timeout 60 python -m pytest -q tests/test_decision_view.py
+          mkdir -p reports/rq-o8-progressive
+          timeout 60 python -m scripts.check_decision_links reports/rq-o8-values >reports/rq-o8-progressive/links.json
+      - name: Check progressive sources
+        run: |
+          timeout 60 python -m pytest -q tests/test_decision_view.py
+          mkdir -p reports/rq-o8-progressive
+          timeout 60 python -m scripts.check_decision_sources reports/rq-o8-values >reports/rq-o8-progressive/sources.json
+      - name: Check progressive pages
+        run: |
+          timeout 60 python -m pytest -q tests/test_decision_view.py
+          mkdir -p reports/rq-o8-progressive
+          timeout 60 python -m scripts.check_decision_pages reports/rq-o8-values >reports/rq-o8-progressive/pages.json
+      - name: Check progressive costs
+        run: |
+          timeout 60 python -m pytest -q tests/test_decision_view.py
+          mkdir -p reports/rq-o8-progressive
+          PYTHONPATH=$RUNNER_TEMP/cost-python:${PYTHONPATH:-} timeout 120 python -m scripts.check_decision_costs reports/rq-o8-values upstream_cv32e40p_hierarchy upstream_cva6_core reports/rq-nba-decisions reports/rq-path-evidence $RUNNER_TEMP/js-tiktoken-1.0.21.tgz >reports/rq-o8-progressive/costs.json
+      - name: Check progressive interfaces
+        run: |
+          timeout 60 python -m pytest -q tests/test_decision_view.py
+          mkdir -p reports/rq-o8-progressive
+          timeout 60 python -m scripts.check_decision_mcp reports/rq-o8-values >reports/rq-o8-progressive/interfaces.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-o8-progressive
+          if-no-files-found: error
+          path: reports/rq-o8-progressive/
+      - name: Audit O8 shared context offline
+        run: |
+          timeout 60 python -m pytest -q tests/test_response_pool.py
+          PYTHONPATH="$RUNNER_TEMP/cost-python:${PYTHONPATH:-}" timeout 120 python -m scripts.check_shared_context reports/rq-nba-decisions reports/rq-path-evidence reports/rq-o8-progressive/costs.json "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" reports/rq-o8-shared upstream_cv32e40p_hierarchy upstream_cva6_core
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-o8-shared
+          if-no-files-found: error
+          path: reports/rq-o8-shared/
+      - name: Measure Q6 index costs offline
+        run: |
+          timeout 60 python -m pytest -q tests/test_consultation_cost.py
+          mkdir -p reports/rq-o8-index
+          timeout 120 python -m scripts.measure_consultation reports/rq-nba-decisions reports/rq-path-evidence >reports/rq-o8-index/samples.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-o8-index
+          if-no-files-found: error
+          path: reports/rq-o8-index/
+      - uses: actions/checkout@v4
+        with:
+          repository: hdl-tools/hdl-kgraph
+          ref: 7b77bab5b546a0a4bd430bbaa17679401a3f4da6
+          path: upstream_kgraph
+          persist-credentials: false
+      - name: Prepare isolated pinned kgraph dependencies
+        run: |
+          test "$(git -C upstream_kgraph rev-parse HEAD)" = 7b77bab5b546a0a4bd430bbaa17679401a3f4da6
+          python scripts/parent_kgraph.py requirements upstream_kgraph/uv.lock >"$RUNNER_TEMP/parent-wheels.txt"
+          python -m pip install --no-deps --only-binary=:all: --require-hashes -r "$RUNNER_TEMP/parent-wheels.txt" -t "$RUNNER_TEMP/parent-lib"
+      - name: Check common parent retrieval offline
+        run: |
+          timeout 60 python -m pytest -q tests/test_parent_panel.py
+          mkdir -p reports/rq-o8-parents
+          export PYTHONPATH="$RUNNER_TEMP/cost-python:${PYTHONPATH:-}"
+          timeout 90 python -m scripts.check_parent_panel "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" upstream_kgraph "$RUNNER_TEMP/parent-lib" >reports/rq-o8-parents/panel.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-o8-parents
+          if-no-files-found: error
+          path: reports/rq-o8-parents/
+      - uses: actions/checkout@v4
+        with:
+          repository: UMN-ZhaoLab/HDLxGraph
+          ref: f32c6ae1ec3edddb539caa16cd48e4bd085f4d69
+          path: upstream_hdlx
+          persist-credentials: false
+      - name: Audit internal graph representations
+        run: |
+          timeout 60 python -m pytest -q tests/test_graph_inventory.py
+          mkdir -p reports/rq-o8-graphs
+          test "$(git -C upstream_hdlx rev-parse HEAD)" = f32c6ae1ec3edddb539caa16cd48e4bd085f4d69
+          timeout 30 python -m scripts.map_hdlx_graph upstream_hdlx >reports/rq-o8-graphs/hdlx.json
+          python -m scripts.graph_inventory upstream_kgraph >reports/rq-o8-graphs/schema.json
+          timeout 90 python -m scripts.export_graph_panel upstream_kgraph "$RUNNER_TEMP/parent-lib" >reports/rq-o8-graphs/graphs.json
+          python -m scripts.compare_graph_facts reports/rq-o8-graphs/graphs.json >reports/rq-o8-graphs/facts.json
+          python -m scripts.graph_bindings reports/rq-o8-graphs/graphs.json >reports/rq-o8-graphs/bindings.json
+          python -m scripts.graph_matrix reports/rq-o8-graphs/graphs.json >reports/rq-o8-graphs/matrix.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-o8-graphs
+          if-no-files-found: error
+          path: reports/rq-o8-graphs/
+      - name: Compare experimental port representations offline
+        run: |
+          timeout 60 python -m pytest -q tests/test_representation.py
+          mkdir -p reports/rq-o8-views
+          export PYTHONPATH="$RUNNER_TEMP/cost-python:${PYTHONPATH:-}"
+          timeout 180 python -m scripts.port_views reports/rq-o8-graphs/graphs.json R2 > reports/rq-o8-views/base.json
+          timeout 180 python -m scripts.port_views reports/rq-o8-graphs/graphs.json R2 R3 > reports/rq-o8-views/compact.json
+          timeout 180 python -m scripts.port_views reports/rq-o8-graphs/graphs.json R4 R5 > reports/rq-o8-views/table.json
+          timeout 180 python -m scripts.port_views reports/rq-o8-graphs/graphs.json R6 R9 > reports/rq-o8-views/relations.json
+          timeout 180 python -m scripts.check_port_views reports/rq-o8-views > reports/rq-o8-views/reader.json
+          timeout 180 python -m scripts.price_port_views reports/rq-o8-graphs/graphs.json "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/prices.json
+          timeout 180 python -m scripts.price_cpu_ports cv32e40p reports/rq-nba-decisions/cv32e40p.json reports/rq-native-ports/cv32e40p.json upstream_cv32e40p_hierarchy "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/cv32e40p.json
+          timeout 180 python -m scripts.price_cpu_ports cva6-rv64 reports/rq-nba-decisions/cva6-rv64.json reports/rq-native-ports/cva6-rv64.json upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/cva6-rv64.json
+          timeout 180 python -m scripts.port_balance reports/rq-o8-views > reports/rq-o8-views/balance.json
+          timeout 60 python -m pytest -q tests/test_port_contrasts.py
+          timeout 60 python -m scripts.port_factor "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/factor.json
+          timeout 90 python -m scripts.paired_ports reports/rq-o8-graphs/graphs.json "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/paired.json
+          timeout 180 python -m scripts.paired_cpu reports upstream_cv32e40p_hierarchy upstream_cva6_core --audit "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/cpu.json
+          timeout 60 python -m pytest -q tests/test_rtl_blocks.py
+          timeout 60 python -m scripts.rtl_blocks "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/blocks.json
+          timeout 90 python -m scripts.cpu_blocks reports upstream_cv32e40p_hierarchy upstream_cva6_core --audit "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/cpu-blocks.json
+          timeout 90 python -m scripts.check_blocks reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/block-check.json
+          timeout 60 python -m pytest -q tests/test_routes.py
+          timeout 120 python -m scripts.port_only reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/requested.json
+          timeout 120 python -m scripts.named_rtl reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/named.json
+          timeout 120 python -m scripts.check_routes reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/routes.json
+          timeout 120 python -m scripts.route_controls reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/controls.json
+          timeout 120 python -m scripts.route_cost reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/route-cost.json
+          timeout 120 python -m scripts.route_pilot reports upstream_cv32e40p_hierarchy upstream_cva6_core --plan > reports/rq-o8-views/pilot-plan.json
+          timeout 60 python -m pytest -q tests/test_semantic_pilot.py
+          timeout 120 python -m scripts.check_scope_sites reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/scope-sites.json
+          timeout 120 python -m scripts.check_scope_values reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/scope-values.json
+          timeout 120 python -m scripts.check_scope_array reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/scope-array.json
+          timeout 120 python -m scripts.check_scope_match reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/scope-match.json
+          timeout 120 python -m scripts.scope_route reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/scope-route.json
+          timeout 120 python -m scripts.relay_map reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/relay-map.json
+          timeout 120 python -m scripts.relay_order reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/relay-order.json
+          timeout 120 python -m scripts.relay_step reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/relay-step.json
+          env OBJCACHE="" MAKEFLAGS="CFG_LDFLAGS_VERILATED=" timeout 120 python -m scripts.relay_sim reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/relay-sim.json
+          timeout 120 python -m scripts.relay_effect reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/relay-effect.json
+          timeout 60 python -m pytest -q tests/test_h_reserve.py
+          timeout 120 python -m scripts.h_plan reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/h-plan.json
+          timeout 120 python -m scripts.h_controls reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/h-controls.json
+          timeout 120 python -m scripts.h_receipt reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/h-receipt.json
+          timeout 120 python -m scripts.h_score reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/h-score.json
+          timeout 120 python -m scripts.h_public reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/h-public.json
+          timeout 60 python -m pytest -q tests/test_h_campaign.py
+          timeout 120 python -m scripts.h_views reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/h-views.json
+          timeout 120 python -m scripts.h_cost reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/h-cost.json
+          timeout 120 python -m scripts.h_rehearsal reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/h-rehearsal.json
+          timeout 60 python -m pytest -q tests/test_h_preflight.py
+          timeout 120 python -m scripts.h_preflight reports upstream_cv32e40p_hierarchy upstream_cva6_core "$RUNNER_TEMP/js-tiktoken-1.0.21.tgz" > reports/rq-o8-views/h-preflight.json
+      - name: Archive representation checks
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtlprep-rq-o8-views
+          path: reports/rq-o8-views/
+          if-no-files-found: error
       - name: Compare CVA6 sibling port context offline
         env:
           PYTHONHASHSEED: "0"

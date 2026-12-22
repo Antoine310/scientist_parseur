@@ -1,0 +1,715 @@
+{
+  "encoder": "cl100k_base",
+  "rows": [
+    {
+      "i": 0,
+      "net": "flu_ready_ex_id",
+      "scope": "original",
+      "files": [
+        "core/cva6.sv",
+        "core/ex_stage.sv"
+      ],
+      "raw_sha": "7e7163a8d64d8c5e742f3110f3f2e746ef025ea7685432409f1bb6e00caaeb2b",
+      "table_sha": "9401057d757737f9290d268a00ce7c0474a185c937b8f87a33ee6c94b5adf113",
+      "raw": 35583,
+      "table": 35849,
+      "raw_body": 35349,
+      "plain_body": 31449,
+      "table_body": 35615,
+      "context_sha": "bc7621f38c6e665e8c8235f3b562005d07cd495b40268151b5cdc4423c9ca349"
+    },
+    {
+      "i": 0,
+      "net": "flu_ready_ex_id",
+      "scope": "receiver",
+      "files": [
+        "core/cva6.sv",
+        "core/ex_stage.sv",
+        "core/issue_stage.sv"
+      ],
+      "raw_sha": "3593331116885ac6ec9b7b07ef4b7fb8acff4c35cb2eaa7bfa081769aeda0461",
+      "table_sha": "7449438b0c8d54982ddf3110dea8c272b51d3f0040de13c70acb2e30fe8466da",
+      "raw": 39712,
+      "table": 39880,
+      "raw_body": 39478,
+      "plain_body": 35252,
+      "table_body": 39646,
+      "context_sha": "84098516b905b3ebcaac416b72c0fb7832acfbfdf80aecdcd145eec83488f107"
+    },
+    {
+      "i": 0,
+      "net": "flu_ready_ex_id",
+      "scope": "union",
+      "files": [
+        "core/commit_stage.sv",
+        "core/controller.sv",
+        "core/csr_regfile.sv",
+        "core/cva6.sv",
+        "core/ex_stage.sv",
+        "core/frontend/frontend.sv",
+        "core/id_stage.sv",
+        "core/issue_read_operands.sv",
+        "core/issue_stage.sv"
+      ],
+      "raw_sha": "9bd65ad895ee87425160383b3c2da4491ae43c2e2a9465e30b5a96aee1e7c7bb",
+      "table_sha": "8972033c181580f1f51fd5875e664d44001845f5c626593267f625a1f9552c7c",
+      "raw": 124329,
+      "table": 83348,
+      "raw_body": 124095,
+      "plain_body": 111094,
+      "table_body": 83114,
+      "context_sha": "fcc8a9bed1f1727b921e25665466920b4f6f7419fa5595d9f4ef34f2e2dae1fe"
+    },
+    {
+      "i": 1,
+      "net": "pc_commit",
+      "scope": "original",
+      "files": [
+        "core/commit_stage.sv",
+        "core/cva6.sv",
+        "core/issue_read_operands.sv"
+      ],
+      "raw_sha": "00df1681edcde0c58d24db5a66f9df42dd6b7f94534d24dc5e5d05b51c649e58",
+      "table_sha": "0a13b19c3c63f843d420c4025c24c2ad9f2fefd821f2ac0f8dbe8747eed25735",
+      "raw": 47344,
+      "table": 41218,
+      "raw_body": 47103,
+      "plain_body": 42211,
+      "table_body": 40977,
+      "context_sha": "3bf2120a609bea11ab2fc20c58616d264183ff1d049250a501766c7af302080b"
+    },
+    {
+      "i": 1,
+      "net": "pc_commit",
+      "scope": "receiver",
+      "files": [
+        "core/commit_stage.sv",
+        "core/cva6.sv",
+        "core/frontend/frontend.sv",
+        "core/issue_read_operands.sv"
+      ],
+      "raw_sha": "4716e2ca22d4a968a34790f3b42067fddde877d0146491924d4a30c96fb85ba3",
+      "table_sha": "3109459af5d7c8b8e81724de472e58c2f6fd6aed7d79bba2553c261981ce909e",
+      "raw": 54790,
+      "table": 51306,
+      "raw_body": 54549,
+      "plain_body": 49030,
+      "table_body": 51065,
+      "context_sha": "bf0d822f49580dde508c3795c5df00568e470ef80696ddac2ca9406564f7fcb6"
+    },
+    {
+      "i": 1,
+      "net": "pc_commit",
+      "scope": "union",
+      "files": [
+        "core/commit_stage.sv",
+        "core/controller.sv",
+        "core/csr_regfile.sv",
+        "core/cva6.sv",
+        "core/ex_stage.sv",
+        "core/frontend/frontend.sv",
+        "core/id_stage.sv",
+        "core/issue_read_operands.sv",
+        "core/issue_stage.sv"
+      ],
+      "raw_sha": "94e121575ac7f379e09f8ba91aed1b598748350728f6a1298ce6a00394760fd3",
+      "table_sha": "3effe96d051dc038b7884d4fa12dd867c1510ae559420700cb24339d98cd5277",
+      "raw": 124336,
+      "table": 83355,
+      "raw_body": 124095,
+      "plain_body": 111094,
+      "table_body": 83114,
+      "context_sha": "fcc8a9bed1f1727b921e25665466920b4f6f7419fa5595d9f4ef34f2e2dae1fe"
+    },
+    {
+      "i": 2,
+      "net": "lsu_commit_trans_id",
+      "scope": "original",
+      "files": [
+        "core/commit_stage.sv",
+        "core/cva6.sv"
+      ],
+      "raw_sha": "490e8c1a4f27d35cd55e5801c55fe170a5be31027a83d6a294b2616478018f8d",
+      "table_sha": "9c9c08f46d6fb059d68c6066b4710a0b62262aed1e24cb6001cfc571afa177d2",
+      "raw": 32464,
+      "table": 30377,
+      "raw_body": 32217,
+      "plain_body": 28647,
+      "table_body": 30130,
+      "context_sha": "1fe2f12593277cd889d0b27ba858fa93d35d6a43fad5de1b45d603f17321d8c6"
+    },
+    {
+      "i": 2,
+      "net": "lsu_commit_trans_id",
+      "scope": "receiver",
+      "files": [
+        "core/commit_stage.sv",
+        "core/cva6.sv",
+        "core/ex_stage.sv"
+      ],
+      "raw_sha": "5b62a81ffb63a945ff74a8120f1d7fb892b34eb8071b23c1891fc4a912210545",
+      "table_sha": "1ef4cf9564359caea4be8ce811f028a697ab339f993b91b02ab03effee6a65ea",
+      "raw": 41717,
+      "table": 40684,
+      "raw_body": 41470,
+      "plain_body": 37074,
+      "table_body": 40437,
+      "context_sha": "6fbefbe5a99dcb1fe1917879a7d0023ba91cfb56785659d66f8374b4ea813749"
+    },
+    {
+      "i": 2,
+      "net": "lsu_commit_trans_id",
+      "scope": "union",
+      "files": [
+        "core/commit_stage.sv",
+        "core/controller.sv",
+        "core/csr_regfile.sv",
+        "core/cva6.sv",
+        "core/ex_stage.sv",
+        "core/frontend/frontend.sv",
+        "core/id_stage.sv",
+        "core/issue_read_operands.sv",
+        "core/issue_stage.sv"
+      ],
+      "raw_sha": "dd649a17f58092d736a12116f25f3ce7fa459afe328f38021f07bd3bd588ff5a",
+      "table_sha": "5b33d1af5ce08904d273399897176f1dfa5c74fc4adfcb0eda492288dc283f75",
+      "raw": 124342,
+      "table": 83361,
+      "raw_body": 124095,
+      "plain_body": 111094,
+      "table_body": 83114,
+      "context_sha": "fcc8a9bed1f1727b921e25665466920b4f6f7419fa5595d9f4ef34f2e2dae1fe"
+    },
+    {
+      "i": 3,
+      "net": "frm_csr_id_issue_ex",
+      "scope": "original",
+      "files": [
+        "core/csr_regfile.sv",
+        "core/cva6.sv"
+      ],
+      "raw_sha": "16bb17512c9d2843cd6b5155d11561cf1399ba04ca94a0653038e7bd6960099e",
+      "table_sha": "763615ac4f28409fb08070e60e1bcdfc1c1a05d6bf888afa2b1ff826db75cd11",
+      "raw": 73739,
+      "table": 37125,
+      "raw_body": 73497,
+      "plain_body": 64894,
+      "table_body": 36883,
+      "context_sha": "33f4d92821902e2cd2405d5614d4b601c819f6dc67935a0244694abaae00e02c"
+    },
+    {
+      "i": 3,
+      "net": "frm_csr_id_issue_ex",
+      "scope": "receiver",
+      "files": [
+        "core/csr_regfile.sv",
+        "core/cva6.sv",
+        "core/ex_stage.sv"
+      ],
+      "raw_sha": "d42bb34ae6cc58aa2a37dae8f883ea92f17f9cd67d0c035b03cd983bfcfc067c",
+      "table_sha": "3b43f6f622757f2c5399a4b29bd5fa9d7ceaafd0ac819fe3020ad2a74b922268",
+      "raw": 82992,
+      "table": 47432,
+      "raw_body": 82750,
+      "plain_body": 73321,
+      "table_body": 47190,
+      "context_sha": "3d477a0bf856c25422636abd4bbcb06f1ebdbc63a5a6aee593ce68f43babf4bf"
+    },
+    {
+      "i": 3,
+      "net": "frm_csr_id_issue_ex",
+      "scope": "union",
+      "files": [
+        "core/commit_stage.sv",
+        "core/controller.sv",
+        "core/csr_regfile.sv",
+        "core/cva6.sv",
+        "core/ex_stage.sv",
+        "core/frontend/frontend.sv",
+        "core/id_stage.sv",
+        "core/issue_read_operands.sv",
+        "core/issue_stage.sv"
+      ],
+      "raw_sha": "9fd17a71f33c0bddadef9d655d0ca51e1770212148e2973d59d09444c0bdb4ed",
+      "table_sha": "53be8b0f155ffe186d9bef2528ddd5dd95e96f1b115908aac1def0275238577b",
+      "raw": 124337,
+      "table": 83356,
+      "raw_body": 124095,
+      "plain_body": 111094,
+      "table_body": 83114,
+      "context_sha": "fcc8a9bed1f1727b921e25665466920b4f6f7419fa5595d9f4ef34f2e2dae1fe"
+    },
+    {
+      "i": 4,
+      "net": "mxr_csr_ex",
+      "scope": "original",
+      "files": [
+        "core/csr_regfile.sv",
+        "core/cva6.sv"
+      ],
+      "raw_sha": "d564b747763e486ebd1a81f167f323f0e8941abda944a665e084f01dbfbc1412",
+      "table_sha": "de3d6578d990a2fa8c040a6880818fe191df9260eb103403b5ab162f53048733",
+      "raw": 73738,
+      "table": 37124,
+      "raw_body": 73497,
+      "plain_body": 64894,
+      "table_body": 36883,
+      "context_sha": "33f4d92821902e2cd2405d5614d4b601c819f6dc67935a0244694abaae00e02c"
+    },
+    {
+      "i": 4,
+      "net": "mxr_csr_ex",
+      "scope": "receiver",
+      "files": [
+        "core/csr_regfile.sv",
+        "core/cva6.sv",
+        "core/ex_stage.sv"
+      ],
+      "raw_sha": "4f30c2b89fce2613d3054da5d0529e7acc7d6fae043e44b4220311ed0f02f08d",
+      "table_sha": "0b03d0c1e7a3cde543d3069e3012f2fb8d96a090c999b64960120cc37c03d0b6",
+      "raw": 82991,
+      "table": 47431,
+      "raw_body": 82750,
+      "plain_body": 73321,
+      "table_body": 47190,
+      "context_sha": "3d477a0bf856c25422636abd4bbcb06f1ebdbc63a5a6aee593ce68f43babf4bf"
+    },
+    {
+      "i": 4,
+      "net": "mxr_csr_ex",
+      "scope": "union",
+      "files": [
+        "core/commit_stage.sv",
+        "core/controller.sv",
+        "core/csr_regfile.sv",
+        "core/cva6.sv",
+        "core/ex_stage.sv",
+        "core/frontend/frontend.sv",
+        "core/id_stage.sv",
+        "core/issue_read_operands.sv",
+        "core/issue_stage.sv"
+      ],
+      "raw_sha": "76ace0e7b65314d291387f8259524fb841e156cda28eedeb7650eaba2aa5d59a",
+      "table_sha": "6180129b1118ec52daffde8967afef6eacb3d72aa675cf09c620bada68935909",
+      "raw": 124336,
+      "table": 83355,
+      "raw_body": 124095,
+      "plain_body": 111094,
+      "table_body": 83114,
+      "context_sha": "fcc8a9bed1f1727b921e25665466920b4f6f7419fa5595d9f4ef34f2e2dae1fe"
+    },
+    {
+      "i": 5,
+      "net": "debug_mode",
+      "scope": "original",
+      "files": [
+        "core/csr_regfile.sv",
+        "core/cva6.sv"
+      ],
+      "raw_sha": "e7e3e456e2b91b353d90165695cb9df1405410ed31636e5f4c55c8325cfdd58c",
+      "table_sha": "63ab18b65c581c3d225317262677d80f10be550538f5d334129e4e75365f2637",
+      "raw": 73730,
+      "table": 37116,
+      "raw_body": 73497,
+      "plain_body": 64894,
+      "table_body": 36883,
+      "context_sha": "33f4d92821902e2cd2405d5614d4b601c819f6dc67935a0244694abaae00e02c"
+    },
+    {
+      "i": 5,
+      "net": "debug_mode",
+      "scope": "receiver",
+      "files": [
+        "core/csr_regfile.sv",
+        "core/cva6.sv",
+        "core/id_stage.sv"
+      ],
+      "raw_sha": "bf4ef530cf5ce4d11b75f403e89f621a6bdc80084aa9cef3c534b28e5c6eb5c0",
+      "table_sha": "5cef63aca84d6f115e266895a5867b84e55e3ed5909e0dbccc92d0cfe3832bcd",
+      "raw": 79546,
+      "table": 40113,
+      "raw_body": 79313,
+      "plain_body": 70202,
+      "table_body": 39880,
+      "context_sha": "8a0c2cbe581a41ad2a8e2e5b5330e1980af323427cdd38ea4b9f8d1ed06e857b"
+    },
+    {
+      "i": 5,
+      "net": "debug_mode",
+      "scope": "union",
+      "files": [
+        "core/commit_stage.sv",
+        "core/controller.sv",
+        "core/csr_regfile.sv",
+        "core/cva6.sv",
+        "core/ex_stage.sv",
+        "core/frontend/frontend.sv",
+        "core/id_stage.sv",
+        "core/issue_read_operands.sv",
+        "core/issue_stage.sv"
+      ],
+      "raw_sha": "b0f6e21a71e3acbbe54328afc73efb90018ac27f64f6d8ef431fdc650d2e408b",
+      "table_sha": "a9a88d689dd389a7c56e72513d5163c335dd0a4612f11ff9ad75590b2ceba748",
+      "raw": 124328,
+      "table": 83347,
+      "raw_body": 124095,
+      "plain_body": 111094,
+      "table_body": 83114,
+      "context_sha": "fcc8a9bed1f1727b921e25665466920b4f6f7419fa5595d9f4ef34f2e2dae1fe"
+    },
+    {
+      "i": 6,
+      "net": "halt_csr_ctrl",
+      "scope": "original",
+      "files": [
+        "core/csr_regfile.sv",
+        "core/cva6.sv"
+      ],
+      "raw_sha": "3f5e9599fcde44c3459e4f0ba99593aca886cc9cd7ccbdb53509bfb3be55f777",
+      "table_sha": "477470f6a2218c1fb864f873bfb1a4301064d6a36065fef7d040a22a7be1d018",
+      "raw": 73734,
+      "table": 37120,
+      "raw_body": 73497,
+      "plain_body": 64894,
+      "table_body": 36883,
+      "context_sha": "33f4d92821902e2cd2405d5614d4b601c819f6dc67935a0244694abaae00e02c"
+    },
+    {
+      "i": 6,
+      "net": "halt_csr_ctrl",
+      "scope": "receiver",
+      "files": [
+        "core/controller.sv",
+        "core/csr_regfile.sv",
+        "core/cva6.sv"
+      ],
+      "raw_sha": "3a5d55db12a2d5633e5ff2ff2dcc51b76a0943fb85482226f2a8c52213420925",
+      "table_sha": "e6770afbaa8a84feff85eb1da7395c395f09a44918e939bd1bbd0fc6fe4c103e",
+      "raw": 76681,
+      "table": 40259,
+      "raw_body": 76444,
+      "plain_body": 67548,
+      "table_body": 40022,
+      "context_sha": "c39a7e15b45cf9af78a9ce0e64cd8a3f5a6b9c347ce5ab8e35094f16c781867d"
+    },
+    {
+      "i": 6,
+      "net": "halt_csr_ctrl",
+      "scope": "union",
+      "files": [
+        "core/commit_stage.sv",
+        "core/controller.sv",
+        "core/csr_regfile.sv",
+        "core/cva6.sv",
+        "core/ex_stage.sv",
+        "core/frontend/frontend.sv",
+        "core/id_stage.sv",
+        "core/issue_read_operands.sv",
+        "core/issue_stage.sv"
+      ],
+      "raw_sha": "6fcc3693a06a6e6d1ef959c018f4382c0d8dc0d7c15fac8d692f787d480a25a0",
+      "table_sha": "99422c8aa5a8dd46076df9b02e303c15e9a6725ddf13b8db240724a4e18035b8",
+      "raw": 124332,
+      "table": 83351,
+      "raw_body": 124095,
+      "plain_body": 111094,
+      "table_body": 83114,
+      "context_sha": "fcc8a9bed1f1727b921e25665466920b4f6f7419fa5595d9f4ef34f2e2dae1fe"
+    },
+    {
+      "i": 7,
+      "net": "halt_ctrl",
+      "scope": "original",
+      "files": [
+        "core/controller.sv",
+        "core/cva6.sv"
+      ],
+      "raw_sha": "23121d317640b442fc5358ff53b20bb9615b89bd9bd2baa04f4bf7776f85a7d1",
+      "table_sha": "c14ff7c50b2090178990fc29580b779c9a1e51fe5b3e0c9473b92d4f15dae6d6",
+      "raw": 29298,
+      "table": 28702,
+      "raw_body": 29043,
+      "plain_body": 25676,
+      "table_body": 28447,
+      "context_sha": "3dfa968059761b7e9c1d4beac4f6ecc79042d5533b77c59a1a1471d755d0e435"
+    },
+    {
+      "i": 7,
+      "net": "halt_ctrl",
+      "scope": "receiver",
+      "files": [
+        "core/commit_stage.sv",
+        "core/controller.sv",
+        "core/cva6.sv"
+      ],
+      "raw_sha": "45bf9f61b380ad00af3e7b87d31a624af3058960dee73a080a038f3a25d1d02e",
+      "table_sha": "07ff62ab1744248fd34e7abafe6616f1e540dea9f598e6de7f143f2d248fb935",
+      "raw": 35419,
+      "table": 33524,
+      "raw_body": 35164,
+      "plain_body": 31301,
+      "table_body": 33269,
+      "context_sha": "44e4fc0900f932205e95b5a23218c324f5a857def2d83923febef1804cee8ed8"
+    },
+    {
+      "i": 7,
+      "net": "halt_ctrl",
+      "scope": "union",
+      "files": [
+        "core/commit_stage.sv",
+        "core/controller.sv",
+        "core/csr_regfile.sv",
+        "core/cva6.sv",
+        "core/ex_stage.sv",
+        "core/frontend/frontend.sv",
+        "core/id_stage.sv",
+        "core/issue_read_operands.sv",
+        "core/issue_stage.sv"
+      ],
+      "raw_sha": "2ab89114229328ac914e09220b62e4c8f02b8fb20cb24ff8ecdf8a953b2190c8",
+      "table_sha": "cc6a6866d01717b7866a3626d4b3cdb6240f6cb28b81a74885898ab41c726ed2",
+      "raw": 124350,
+      "table": 83369,
+      "raw_body": 124095,
+      "plain_body": 111094,
+      "table_body": 83114,
+      "context_sha": "fcc8a9bed1f1727b921e25665466920b4f6f7419fa5595d9f4ef34f2e2dae1fe"
+    },
+    {
+      "i": 8,
+      "net": "flush_tlb_ctrl_ex",
+      "scope": "original",
+      "files": [
+        "core/controller.sv",
+        "core/cva6.sv"
+      ],
+      "raw_sha": "f516c17e95fee254bf7abb14c94e7de8617d16c51f632189cb01196833f46ca5",
+      "table_sha": "d80151fe8b668dd0c411c8b2bc6ded52ab5a96d4f106bfc8fa1c9a5303657c00",
+      "raw": 29299,
+      "table": 28703,
+      "raw_body": 29043,
+      "plain_body": 25676,
+      "table_body": 28447,
+      "context_sha": "3dfa968059761b7e9c1d4beac4f6ecc79042d5533b77c59a1a1471d755d0e435"
+    },
+    {
+      "i": 8,
+      "net": "flush_tlb_ctrl_ex",
+      "scope": "receiver",
+      "files": [
+        "core/controller.sv",
+        "core/cva6.sv",
+        "core/ex_stage.sv"
+      ],
+      "raw_sha": "11dc3609731e7baa3738732ffd13ec6edd154ec018c0c81473e72136287fd591",
+      "table_sha": "f0545efa16518df451cc7c852668b383debf6bd2e5374c1c5be74b2fb0096a5f",
+      "raw": 38552,
+      "table": 39010,
+      "raw_body": 38296,
+      "plain_body": 34103,
+      "table_body": 38754,
+      "context_sha": "a497056014c7fc8c8a77d6b631f3bdf9799a52ec911d41a1fc64ce4ff7117dd8"
+    },
+    {
+      "i": 8,
+      "net": "flush_tlb_ctrl_ex",
+      "scope": "union",
+      "files": [
+        "core/commit_stage.sv",
+        "core/controller.sv",
+        "core/csr_regfile.sv",
+        "core/cva6.sv",
+        "core/ex_stage.sv",
+        "core/frontend/frontend.sv",
+        "core/id_stage.sv",
+        "core/issue_read_operands.sv",
+        "core/issue_stage.sv"
+      ],
+      "raw_sha": "9e20b369177ad8bf037e6865f440f906a4289c748dc24c4c72c71624a8e12f52",
+      "table_sha": "42e3d8f90cb2d17b488ff85e045c723855e10604715b2f0a71a555c274874eb9",
+      "raw": 124351,
+      "table": 83370,
+      "raw_body": 124095,
+      "plain_body": 111094,
+      "table_body": 83114,
+      "context_sha": "fcc8a9bed1f1727b921e25665466920b4f6f7419fa5595d9f4ef34f2e2dae1fe"
+    },
+    {
+      "i": 9,
+      "net": "flush_ctrl_ex",
+      "scope": "original",
+      "files": [
+        "core/controller.sv",
+        "core/cva6.sv"
+      ],
+      "raw_sha": "3a3398318f77ce6ff690b9506df2484966726931b81e5068bf5a01f688397ab9",
+      "table_sha": "25e850acf63edc1ac90dc39bf663ee52fa07ea1280201dc0551e19ef7247dd47",
+      "raw": 29297,
+      "table": 28701,
+      "raw_body": 29043,
+      "plain_body": 25676,
+      "table_body": 28447,
+      "context_sha": "3dfa968059761b7e9c1d4beac4f6ecc79042d5533b77c59a1a1471d755d0e435"
+    },
+    {
+      "i": 9,
+      "net": "flush_ctrl_ex",
+      "scope": "receiver",
+      "files": [
+        "core/controller.sv",
+        "core/cva6.sv",
+        "core/ex_stage.sv"
+      ],
+      "raw_sha": "3c284ee80e45c05d277f263176172a19dd512812e6a72d9196b83fd406a1bfab",
+      "table_sha": "ca64fff783c20134c332b1cc0b91d27cf32f73c53dc910bd04e8dee7c39989fe",
+      "raw": 38550,
+      "table": 39008,
+      "raw_body": 38296,
+      "plain_body": 34103,
+      "table_body": 38754,
+      "context_sha": "a497056014c7fc8c8a77d6b631f3bdf9799a52ec911d41a1fc64ce4ff7117dd8"
+    },
+    {
+      "i": 9,
+      "net": "flush_ctrl_ex",
+      "scope": "union",
+      "files": [
+        "core/commit_stage.sv",
+        "core/controller.sv",
+        "core/csr_regfile.sv",
+        "core/cva6.sv",
+        "core/ex_stage.sv",
+        "core/frontend/frontend.sv",
+        "core/id_stage.sv",
+        "core/issue_read_operands.sv",
+        "core/issue_stage.sv"
+      ],
+      "raw_sha": "208412d0dc18875c2124911745b9891ce7631d56fbece7604a7264c0181d12d1",
+      "table_sha": "a0244bb51d06dd17cde31c413b3cd02c07c7d9a3723caa5484b777c7bfdf9942",
+      "raw": 124349,
+      "table": 83368,
+      "raw_body": 124095,
+      "plain_body": 111094,
+      "table_body": 83114,
+      "context_sha": "fcc8a9bed1f1727b921e25665466920b4f6f7419fa5595d9f4ef34f2e2dae1fe"
+    },
+    {
+      "i": 10,
+      "net": "set_pc_ctrl_pcgen",
+      "scope": "original",
+      "files": [
+        "core/controller.sv",
+        "core/cva6.sv"
+      ],
+      "raw_sha": "2a3ddf79d53a55f55c8a9aef01ecc20619a731e7add9ab465716fdb8d6b97c75",
+      "table_sha": "9002f901942c29f7729409476431f4859c51f56d8df300bc3bbda70a476ac1c7",
+      "raw": 29291,
+      "table": 28695,
+      "raw_body": 29043,
+      "plain_body": 25676,
+      "table_body": 28447,
+      "context_sha": "3dfa968059761b7e9c1d4beac4f6ecc79042d5533b77c59a1a1471d755d0e435"
+    },
+    {
+      "i": 10,
+      "net": "set_pc_ctrl_pcgen",
+      "scope": "receiver",
+      "files": [
+        "core/controller.sv",
+        "core/cva6.sv",
+        "core/frontend/frontend.sv"
+      ],
+      "raw_sha": "7f662a79b1e7e628169c4f508b3ae86ef437dd1aeaf938e698b9ea40c7e95ad0",
+      "table_sha": "eea5c205468429725f791b81631a076f25f5770db586102170758fb017942a66",
+      "raw": 36737,
+      "table": 38783,
+      "raw_body": 36489,
+      "plain_body": 32495,
+      "table_body": 38535,
+      "context_sha": "4e0a9f6ff49498787562d753939dc387d39fb6130e06b86575b385a68aeecaac"
+    },
+    {
+      "i": 10,
+      "net": "set_pc_ctrl_pcgen",
+      "scope": "union",
+      "files": [
+        "core/commit_stage.sv",
+        "core/controller.sv",
+        "core/csr_regfile.sv",
+        "core/cva6.sv",
+        "core/ex_stage.sv",
+        "core/frontend/frontend.sv",
+        "core/id_stage.sv",
+        "core/issue_read_operands.sv",
+        "core/issue_stage.sv"
+      ],
+      "raw_sha": "b322e7bbadc4185b87776a5b60aac68667c3b69c12b934151afa1e443236d7c7",
+      "table_sha": "b9a3690e9857dff83df805b311c0a3d54edb2be1b3ce1f907cca70899c9a4ffe",
+      "raw": 124343,
+      "table": 83362,
+      "raw_body": 124095,
+      "plain_body": 111094,
+      "table_body": 83114,
+      "context_sha": "fcc8a9bed1f1727b921e25665466920b4f6f7419fa5595d9f4ef34f2e2dae1fe"
+    },
+    {
+      "i": 11,
+      "net": "dcache_flush_ctrl_cache",
+      "scope": "original",
+      "files": [
+        "core/controller.sv",
+        "core/cva6.sv"
+      ],
+      "raw_sha": "3c229fd99212da81aecc2334f708ce79e564a20ea156c8421a4935e5d9a4c490",
+      "table_sha": "0654306289ab726dd1bf24284899440d51aa562e939ecb3dbef670969d8ff60b",
+      "raw": 29308,
+      "table": 28712,
+      "raw_body": 29043,
+      "plain_body": 25676,
+      "table_body": 28447,
+      "context_sha": "3dfa968059761b7e9c1d4beac4f6ecc79042d5533b77c59a1a1471d755d0e435"
+    },
+    {
+      "i": 11,
+      "net": "dcache_flush_ctrl_cache",
+      "scope": "receiver",
+      "files": [
+        "core/commit_stage.sv",
+        "core/controller.sv",
+        "core/cva6.sv"
+      ],
+      "raw_sha": "1fc99bf876c8890e2388d03d60e5d661fb3cfcefc470c1d32276f62c41aeafd5",
+      "table_sha": "8588c8137081aef8eae95b63c49bf83a3cd1c7f7a4af18ca71076ef45f4ca233",
+      "raw": 35429,
+      "table": 33534,
+      "raw_body": 35164,
+      "plain_body": 31301,
+      "table_body": 33269,
+      "context_sha": "44e4fc0900f932205e95b5a23218c324f5a857def2d83923febef1804cee8ed8"
+    },
+    {
+      "i": 11,
+      "net": "dcache_flush_ctrl_cache",
+      "scope": "union",
+      "files": [
+        "core/commit_stage.sv",
+        "core/controller.sv",
+        "core/csr_regfile.sv",
+        "core/cva6.sv",
+        "core/ex_stage.sv",
+        "core/frontend/frontend.sv",
+        "core/id_stage.sv",
+        "core/issue_read_operands.sv",
+        "core/issue_stage.sv"
+      ],
+      "raw_sha": "103278b063cd025863ffb9c4865a9e99e7b9481bb76496182fcca62d07e3244c",
+      "table_sha": "28cbebf60a4f2bd12b00e206d1e8e669d7302f2e4fa5a8168a9110f7954201ec",
+      "raw": 124360,
+      "table": 83379,
+      "raw_body": 124095,
+      "plain_body": 111094,
+      "table_body": 83114,
+      "context_sha": "fcc8a9bed1f1727b921e25665466920b4f6f7419fa5595d9f4ef34f2e2dae1fe"
+    }
+  ]
+}

@@ -4,11 +4,29 @@ Version 1.1 — 9 décembre 2026. Clarification de la finalité ; bilan et jalon
 
 ## 0. Objet et règles de lecture
 
+**Complément après #449.** Consulter le [plan des objectifs 8 et 9](roadmap-objectifs-8-9.md)
+pour les travaux en cours et les décisions. Le bilan après #244 et les
+priorités historiques ci-dessous gardent leur périmètre d'origine.
+
+
 Ce document complète, sans remplacer, la [roadmap historique](roadmap.md), la [roadmap après PR95](roadmap-after-pr95.md), la [roadmap A–K après PR125](roadmap-after-pr125.md), le [backlog](rtlprep-backlog.md), la [transmission](rtlprep-transmission.md) et l'[historique CI](ci-history.md). Les identifiants de dette, contrats, limites et priorités historiques restent valides. Une priorité nouvelle ne déclassera pas silencieusement une dette P0/P1/P2/P3. Toute évolution de périmètre doit être motivée et approuvée. Le backlog reste le registre exhaustif : les exemples de dettes ci-dessous ne sont pas une liste fermée.
 
 Objectif doctoral : construire un moteur déterministe, générique et reproductible de compréhension du RTL, produisant des connaissances vérifiables pour les agents IA, notamment en cybersécurité matérielle. L'IA consomme les résultats ; elle ne remplace ni l'analyseur, ni l'oracle, ni les preuves. Le graphe est une vue de la connaissance, pas nécessairement son unique représentation. Pas d'IR ou de refonte sans bénéfice mesuré.
 
 ### 0.1. Finalité scientifique — clarification du 9 décembre 2026
+
+**Priorité après H20.** [H21 à H28](roadmap-objectifs-8-9.md) remettent la conservation vérifiable au premier plan. La compilation de règles reste un enrichissement distinct.
+
+[H22 et H23](h23-systemverilog.md) distinguent liens au texte, compléments élaborés et contrôles syntaxiques. Le passage à H24 exige un lecteur indépendant sans RTL, avant la mesure de la livraison H25.
+
+**Reprise après H17** · [Huit lots et intensité de réflexion Codex](roadmap-objectifs-8-9.md#huit-lots-après-h17).
+Priorité à la réutilisation des connaissances extraites et à la fidélité de
+leur livraison. Voir le [rapprochement de la #401 et de H16](apres-h17-affectations.md).
+
+[Objectif 8 — accès, intelligibilité et efficacité de la consultation](objectif-8-consultation.md) prolonge les axes A–K et le protocole RQ1–RQ3.
+
+[Objectif 9 et RQ4 — sélection adaptative des représentations](objectif-9-aiguillage.md). Piste à réexaminer après les résultats de l’objectif 8.
+
 
 **Précision du 12 décembre 2026** ([directive du 11 révisée](https://github.com/Antoine310/scientist_parseur/pull/304#issuecomment-7625632274)).
 Le RTL original reste la référence. L'hypothèse à tester est qu'une représentation déterministe, fidèle et vérifiable facilite le raisonnement sur du matériel inconnu, avec des effets potentiellement différents selon la capacité initiale, la tâche et les ressources. Aucun fournisseur ni niveau de capacité ne reçoit de priorité scientifique. La complétude du moteur sur le périmètre élaboré reste prioritaire.

@@ -171,6 +171,14 @@ def main() -> int:
     qsub.add_parser("tree")
     qm = qsub.add_parser("module")
     qm.add_argument("name")
+    for view in ("instances-of", "impact"):
+        inverse = qsub.add_parser(view, help="hiérarchie active par nom de module")
+        inverse.add_argument("name")
+        inverse.add_argument("--limit", type=int, default=50)
+        inverse.add_argument("--offset", type=int, default=0)
+        inverse.add_argument("--snapshot", help="SHA-256 de la première page, requis pour continuer")
+        if view == "impact":
+            inverse.add_argument("--depth", type=int, default=8)
     qi = qsub.add_parser("instance")
     qi.add_argument("path")
     qs = qsub.add_parser("signal")
@@ -320,7 +328,16 @@ def main() -> int:
             data = json.loads(Path(args.index_file).read_text(encoding="utf-8"))
             if not isinstance(data, dict) or data.get("schema_version") != 1:
                 raise ValueError("Version d'index non prise en charge (attendue : 1)")
+            from .inverse_hierarchy import inverse_query
+
+            def inverse():
+                view = "instances" if args.query_type == "instances-of" else "impact"
+                return inverse_query(data, args.name, view, depth=getattr(args, "depth", None),
+                                     limit=args.limit, offset=args.offset, snapshot=args.snapshot)
+
             operations = {
+                "instances-of": inverse,
+                "impact": inverse,
                 "modules": lambda: list_modules(data),
                 "tree": lambda: get_instance_tree(data),
                 "module": lambda: get_module_summary(data, args.name),

@@ -320,7 +320,14 @@ class ReadOnlyRtl:
     def instances(self, limit: int = 50, offset: int = 0) -> dict[str, Any]:
         return _page(get_instance_tree(self._index()), limit, offset)
 
-    def module(self, name: str, limit: int = 50, offset: int = 0) -> dict[str, Any]:
+    def module(self, name: str, limit: int = 50, offset: int = 0, *, view: str = "summary",
+               depth: int | None = None, snapshot_sha256: str | None = None) -> dict[str, Any]:
+        if view != "summary":
+            from .inverse_hierarchy import inverse_query
+            return inverse_query(self._index(), name, view, depth=depth, limit=limit,
+                                 offset=offset, snapshot=snapshot_sha256)
+        if depth is not None or snapshot_sha256 is not None:
+            raise ValueError("depth and snapshot_sha256 require an inverse view")
         value = get_module_summary(self._index(), name)
         page = _page(value["instances"], limit, offset)
         return {"name": value["name"], "instance_paths": _page(
