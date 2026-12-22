@@ -1,5 +1,7 @@
 # 2 — Comprendre le parseur SystemVerilog, l'AST et `summarize_ast`
 
+
+Le [registre H22](h22-h23.md) distingue le texte lu, les occurrences élaborées et les champs stockés pour une configuration précise.
 Ce chapitre est le plus important si tu souhaites développer le futur analyseur pour un CPU RISC-V.
 
 ## 2.1 Pourquoi ne pas parser le RTL avec des expressions régulières ?
@@ -339,3 +341,47 @@ Question du LLM
 ## Provenance des gardes d'écriture
 
 Les [reçus de garde de DECODE](writer-guard-catalog-pr194.md) relient la paire d'écritures à un modèle de contrôle, aux prémisses et aux artefacts élaborés. Le catalogue conserve le statut de la paire avant d'y associer ce résultat conditionnel.
+
+## Lire les contrôles d'une écriture combinatoire
+
+Après le [rejeu H23a](h22-h23.md), voici une consultation locale du premier
+bloc indexé. `path` donne ses en-têtes englobants, `actions` les assertions et
+sorties du bloc. Les tokens fournis correspondent à la syntaxe d'origine.
+L'exemple suppose un fichier local contrôlé et vérifié par empreinte.
+
+```python
+import json
+from pathlib import Path
+from rtlprep.comb_snapshot import lookup
+
+data = json.loads(Path("comb.json").read_bytes())
+block = next(b for b in data["blocks"] if b["status"] == "indexed" and b["slots"])
+answer = lookup(block, block["slots"][0])
+print(answer["lhs"], answer["operator"], answer["rhs"], answer["path"], answer["actions"])
+```
+
+Une boucle peut sortir avant une écriture. Une condition syntaxique
+ne démontre donc pas l'exécution. La présence d'un ensemble d'affectations
+ne prouve pas davantage sa priorité fonctionnelle.
+
+## Consulter la syntaxe après prétraitement
+
+Après le [rejeu H23b](h22-h23.md), une consultation d'un résultat local
+dont l'empreinte a été vérifiée identifie la syntaxe d'une occurrence.
+
+```python
+import json
+from pathlib import Path
+from rtlprep.syntax_map import lookup
+
+data = json.loads(Path("syntax.json").read_bytes())
+top = data["census"]["configuration"]["top"]
+print(lookup(data, top, 0))
+```
+
+La racine n'est pas instanciée dans un parent. La réponse conserve
+`no_syntax` et l'identité élaborée. Pour un élément de `outside`,
+préciser `outside=True` et l'ordinal dans cette liste. Le
+[rapport de couverture](h23-systemverilog.md) détaille les limites.
+
+La [projection expérimentale des effets](effects-v2.md) utilise les types canoniques et les paramètres élaborés de chaque instance.

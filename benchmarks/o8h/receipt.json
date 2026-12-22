@@ -1,0 +1,9 @@
+{
+  "abstentions": 8,
+  "configurations": 8,
+  "families": 4,
+  "questions": 32,
+  "schema": "o8h_v1",
+  "sha256": "2771a2d4be088e75cefc51e139b082044c474a8c5ea8cafd4baa91c1d7c743a9",
+  "transitions_per_simulator": 8192
+}

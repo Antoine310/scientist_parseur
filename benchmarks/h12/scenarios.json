@@ -1,0 +1,14 @@
+[
+  ["predict", ["PB", "N", "T"]],
+  ["predict-ready", ["PNB", "N", "T"]],
+  ["replay", ["B", "PR", "NB"]],
+  ["replay-miss", ["B", "PRM", "NB"]],
+  ["commit", ["PN", "CRM", "-", "F"]],
+  ["commit-halt", ["PN", "CRMH", "-", "FH"]],
+  ["return", ["B", "SC", "CE", "PN"]],
+  ["trap", ["B", "SC", "CEX", "PN"]],
+  ["invalid", ["B", "UR", "B", "TP", "N"]],
+  ["valid", ["B", "MR", "B", "TP", "N"]],
+  ["priority", ["NPB", "PHR", "CFM", "BXE", "SCHE"]],
+  ["debug", ["NPB", "PHR", "CFM", "BXE", "SCHED"]]
+]

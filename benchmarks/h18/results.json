@@ -1,0 +1,482 @@
+[
+  {
+    "i": 0,
+    "arm": "A",
+    "answer": {
+      "facts": [
+        "Après le premier front : 7. Un acquittement donne num_commit=1, ajouté au pointeur initial 6.",
+        "Après le deuxième front : 1. Les deux acquittements donnent num_commit=2 ; 7+2 revient à 1 sur trois bits.",
+        "Après le troisième front : 0. flush_i force le pointeur principal à zéro, indépendamment du nombre d’acquittements."
+      ],
+      "refs": [
+        "S:275",
+        "S:275",
+        "S:275"
+      ]
+    },
+    "raw_sha256": "3991cfc018ef06e397036dc35e10ffd474b13f84cdfbfb1f02b622feaa44e42e",
+    "input_tokens": 24108,
+    "output_tokens": 191,
+    "cached_tokens": 0,
+    "reasoning_tokens": 81,
+    "cost_nusd": 25063000,
+    "generation_ns": 3295991247,
+    "status": "response",
+    "evidence": [
+      true,
+      true,
+      true
+    ],
+    "grade": "CCC"
+  },
+  {
+    "i": 0,
+    "arm": "B",
+    "answer": {
+      "facts": [
+        "Premier front : le pointeur passe de 6 à 7, en ajoutant l’unique acquittement de commit.",
+        "Deuxième front : il passe de 7 à 1 ; les deux acquittements ajoutent 2, avec retour modulo 8.",
+        "Troisième front : il passe de 1 à 0 ; flush_i impose zéro, indépendamment des acquittements."
+      ],
+      "refs": [
+        "S:275",
+        "S:275",
+        "S:275"
+      ]
+    },
+    "raw_sha256": "0aed220f4afbdc6d636f8aebd24d5bbdadde18ad1a1bc6ba62d5a970bd0d89a0",
+    "input_tokens": 9162,
+    "output_tokens": 162,
+    "cached_tokens": 0,
+    "reasoning_tokens": 57,
+    "cost_nusd": 9972000,
+    "generation_ns": 2841726440,
+    "status": "response",
+    "evidence": [
+      true,
+      true,
+      true
+    ],
+    "grade": "CCC"
+  },
+  {
+    "i": 0,
+    "arm": "G",
+    "answer": {
+      "facts": [
+        "Après le premier front, le pointeur vaut 7 : un acquittement est ajouté à la valeur initiale 6, sans flush.",
+        null,
+        "Après le troisième front, le pointeur vaut 0 : flush_i force sa prochaine valeur à zéro, indépendamment des acquittements."
+      ],
+      "refs": [
+        "S:275",
+        null,
+        "S:275"
+      ]
+    },
+    "raw_sha256": "e209f7c97a4868218da3ab040a3fe3cb104e7bfeb180296585559ca86d4970a3",
+    "input_tokens": 22316,
+    "output_tokens": 780,
+    "cached_tokens": 0,
+    "reasoning_tokens": 698,
+    "cost_nusd": 26216000,
+    "generation_ns": 10025862762,
+    "status": "response",
+    "evidence": [
+      true,
+      false,
+      true
+    ],
+    "grade": "CUC"
+  },
+  {
+    "i": 0,
+    "arm": "H",
+    "answer": {
+      "facts": [
+        "Premier front : le pointeur passe de 6 à 7. Sans flush, il avance du nombre d’acquittements, ici un seul.",
+        "Deuxième front : le pointeur passe de 7 à 1. Les deux acquittements l’avancent de deux, avec retour modulo huit.",
+        "Troisième front : le pointeur passe de 1 à 0. Le flush force zéro, même si aucun port n’acquitte."
+      ],
+      "refs": [
+        "S:275",
+        "S:275",
+        "S:275"
+      ]
+    },
+    "raw_sha256": "49eec901376fe45df7b9ffec13a3ef800e2686bc462c56c2b2910a6e09b388b4",
+    "input_tokens": 22538,
+    "output_tokens": 175,
+    "cached_tokens": 0,
+    "reasoning_tokens": 58,
+    "cost_nusd": 23413000,
+    "generation_ns": 2732244705,
+    "status": "response",
+    "evidence": [
+      true,
+      true,
+      true
+    ],
+    "grade": "CCC"
+  },
+  {
+    "i": 1,
+    "arm": "B",
+    "answer": {
+      "facts": [
+        "Après le front d’horloge appliquant le flush global, le bit issued de la case 2 vaut 0 ; le flush le remet à zéro pour toutes les entrées.",
+        "Non. Au cycle suivant, sans réallocation, mem_q[2].issued vaut 0 : le test de writeback échoue et ce retour ne met pas à jour la mémoire du scoreboard.",
+        "Non. Une fois la case 2 réallouée et son bit issued enregistré à 1, ce seul test ne distingue pas l’ancien retour de celui de la nouvelle transaction. D’autres protections éventuelles ne sont pas établies ici."
+      ],
+      "refs": [
+        "S:257",
+        "S:198",
+        "S:198"
+      ]
+    },
+    "raw_sha256": "fbd2a96ff6532cfd7d3949f1ffe68f0539359b3f3b7b5dc499ca20b0a29ebf78",
+    "input_tokens": 9172,
+    "output_tokens": 221,
+    "cached_tokens": 0,
+    "reasoning_tokens": 55,
+    "cost_nusd": 10277000,
+    "generation_ns": 3585177934,
+    "status": "response",
+    "evidence": [
+      true,
+      true,
+      true
+    ],
+    "grade": "CCC"
+  },
+  {
+    "i": 1,
+    "arm": "G",
+    "answer": {
+      "facts": [
+        null,
+        null,
+        "Non. Après réallocation, issued vaut 1 ; un retour périmé valide portant le même identifiant satisfait donc le test d’occupation, qui ne distingue pas les générations."
+      ],
+      "refs": [
+        null,
+        null,
+        "S:198"
+      ]
+    },
+    "raw_sha256": "b8caa108b94149f5c4ea5e232cf96663c941f41bdecbac06926f7dbb730c58dd",
+    "input_tokens": 22326,
+    "output_tokens": 307,
+    "cached_tokens": 0,
+    "reasoning_tokens": 247,
+    "cost_nusd": 23861000,
+    "generation_ns": 4200961696,
+    "status": "response",
+    "evidence": [
+      false,
+      false,
+      true
+    ],
+    "grade": "UUC"
+  },
+  {
+    "i": 1,
+    "arm": "H",
+    "answer": {
+      "facts": [
+        null,
+        null,
+        "Non. Après réallocation, le bit issued est à 1 : le test d’occupation seul ne distingue pas un ancien retour d’un retour de la nouvelle transaction."
+      ],
+      "refs": [
+        null,
+        null,
+        "S:198"
+      ]
+    },
+    "raw_sha256": "d41b510e0775c43090b5725006096f1fa79afd4c6b22ea099c7128d9f68ce306",
+    "input_tokens": 22548,
+    "output_tokens": 407,
+    "cached_tokens": 0,
+    "reasoning_tokens": 350,
+    "cost_nusd": 24583000,
+    "generation_ns": 6907455160,
+    "status": "response",
+    "evidence": [
+      false,
+      false,
+      true
+    ],
+    "grade": "UUC"
+  },
+  {
+    "i": 1,
+    "arm": "A",
+    "answer": {
+      "facts": [
+        "Après le front d’horloge du flush global, issued vaut 0 pour la case 2, comme pour toutes les cases ; les indicateurs de validité sont également effacés.",
+        "Non. Sans réallocation, mem_q[2].issued reste à 0 : le test du writeback échoue, même si wt_valid est à 1. Le résultat n’est pas écrit dans la mémoire du scoreboard.",
+        "Non. Après réallocation et enregistrement de issued à 1, le test ne distingue pas l’ancien retour du nouveau : un writeback périmé valide peut modifier la nouvelle entrée."
+      ],
+      "refs": [
+        "S:257",
+        "S:198",
+        "S:198"
+      ]
+    },
+    "raw_sha256": "9fbec399f5e202044b4c573a90c82a11b3a9f158fcde96584ac197aca87f97e4",
+    "input_tokens": 24118,
+    "output_tokens": 146,
+    "cached_tokens": 0,
+    "reasoning_tokens": 0,
+    "cost_nusd": 24848000,
+    "generation_ns": 3151293915,
+    "status": "response",
+    "evidence": [
+      true,
+      true,
+      true
+    ],
+    "grade": "CCC"
+  },
+  {
+    "i": 2,
+    "arm": "G",
+    "answer": {
+      "facts": [
+        "Les ports 0 et 2 sont admissibles si parcourus : ils sont valides, sans exception et ciblent 3. Le port 1 cible 1 ; les ports 3 et 4 portent une exception.",
+        null,
+        null
+      ],
+      "refs": [
+        "O:542",
+        null,
+        null
+      ]
+    },
+    "raw_sha256": "cdbdec24c394989d6e37210e7c2c03bfe2b9f96b225327e9d8f5283ceb5121d5",
+    "input_tokens": 22413,
+    "output_tokens": 1256,
+    "cached_tokens": 0,
+    "reasoning_tokens": 1189,
+    "cost_nusd": 28693000,
+    "generation_ns": 15523722289,
+    "status": "response",
+    "evidence": [
+      true,
+      false,
+      false
+    ],
+    "grade": "UUU"
+  },
+  {
+    "i": 2,
+    "arm": "H",
+    "answer": {
+      "facts": [
+        "Les ports 0 puis 2 peuvent remplacer la case 3. Le port 1 cible la case 1 ; les ports 3 et 4 sont exclus car ex_valid=1.",
+        "Le port 2 l’emporte avec la donnée 19 : les ports sont parcourus par indice croissant et la dernière écriture admissible prévaut.",
+        "La validité finale est 1, imposée par le retour retenu. Le calcul est combinatoire : aucun front d’horloge n’est nécessaire."
+      ],
+      "refs": [
+        "O:542",
+        "O:543",
+        "O:544"
+      ]
+    },
+    "raw_sha256": "419d2c8301d3b6561d82fb6133c626377c32da81640bfdf24003272f4787c7b4",
+    "input_tokens": 22635,
+    "output_tokens": 126,
+    "cached_tokens": 0,
+    "reasoning_tokens": 0,
+    "cost_nusd": 23265000,
+    "generation_ns": 4101534606,
+    "status": "response",
+    "evidence": [
+      true,
+      true,
+      true
+    ],
+    "grade": "CCC"
+  },
+  {
+    "i": 2,
+    "arm": "A",
+    "answer": {
+      "facts": [
+        "Les ports 0 puis 2 remplacent la case 3. Le port 1 cible la case 1 ; les ports 3 et 4 sont exclus car ex_valid=1.",
+        "Le port 2 est retenu avec la donnée 19 : la boucle parcourt les ports par indice croissant et la dernière affectation admissible à la même case l’emporte.",
+        "La validité finale de forwarding vaut 1, malgré la validité initiale nulle de la case. Ce calcul est combinatoire et ne nécessite aucun front d’horloge."
+      ],
+      "refs": [
+        "O:542",
+        "O:543",
+        "O:544"
+      ]
+    },
+    "raw_sha256": "3ab4c25bece55d1214e139085f522ea54328155e11828fef17b514b8ed8e4228",
+    "input_tokens": 24205,
+    "output_tokens": 137,
+    "cached_tokens": 0,
+    "reasoning_tokens": 0,
+    "cost_nusd": 24890000,
+    "generation_ns": 4925329625,
+    "status": "response",
+    "evidence": [
+      true,
+      true,
+      true
+    ],
+    "grade": "CCC"
+  },
+  {
+    "i": 2,
+    "arm": "B",
+    "answer": {
+      "facts": [
+        "Les ports 0 puis 2 remplacent la case 3. Le port 1 cible la case 1 ; les ports 3 et 4 sont exclus par ex_valid=1.",
+        "Le port 2 impose finalement la donnée 19 : la boucle parcourt les ports en ordre croissant et la dernière affectation admissible à la même case prévaut.",
+        "La validité finale de forwarding est 1. Ce calcul est combinatoire : aucun front d’horloge n’est nécessaire, indépendamment d’une éventuelle mise à jour enregistrée du scoreboard."
+      ],
+      "refs": [
+        "O:542",
+        "O:543",
+        "O:544"
+      ]
+    },
+    "raw_sha256": "49ca19a24e2961ffa886e8b9e8f57b364ecf3c6fbc267ac36117feb13125afba",
+    "input_tokens": 9259,
+    "output_tokens": 137,
+    "cached_tokens": 0,
+    "reasoning_tokens": 0,
+    "cost_nusd": 9944000,
+    "generation_ns": 2542120258,
+    "status": "response",
+    "evidence": [
+      true,
+      true,
+      true
+    ],
+    "grade": "CCC"
+  },
+  {
+    "i": 3,
+    "arm": "H",
+    "answer": {
+      "facts": [
+        "Les ports 0, 2 et 3 remplacent la case, dans cet ordre. Le port 1 vise la case 1 ; le port 4 est exclu par son exception.",
+        "Le port 3 impose la donnée 25 : parmi les ports admissibles, le dernier parcouru, donc celui de plus grand indice, l’emporte.",
+        "La validité finale vaut 1. Le calcul est combinatoire, avec affectations bloquantes ; aucun front d’horloge n’est nécessaire."
+      ],
+      "refs": [
+        "O:542",
+        "O:543",
+        "O:544"
+      ]
+    },
+    "raw_sha256": "d2f3cb55f9b478ce15b182e6e78b2b36715d3e75e3cb359baf6fc52c8fb7765a",
+    "input_tokens": 22635,
+    "output_tokens": 126,
+    "cached_tokens": 0,
+    "reasoning_tokens": 0,
+    "cost_nusd": 23265000,
+    "generation_ns": 2649164720,
+    "status": "response",
+    "evidence": [
+      true,
+      true,
+      true
+    ],
+    "grade": "CCC"
+  },
+  {
+    "i": 3,
+    "arm": "A",
+    "answer": {
+      "facts": [
+        "Les ports 0, 2 puis 3 remplacent la case 3. Le port 1 cible la case 1 ; le port 4 est exclu car ex_valid=1.",
+        "Le port 3 fournit finalement 25 : les affectations successives donnent priorité au dernier port admissible, donc au plus grand indice correspondant.",
+        "La validité finale de forwarding vaut 1. Ce calcul est combinatoire et ne nécessite aucun front d’horloge."
+      ],
+      "refs": [
+        "O:542",
+        "O:543",
+        "O:544"
+      ]
+    },
+    "raw_sha256": "c627044d6fbde3250f2d063cdd5ad6c1978d7cf5f209f952faedc8266b048267",
+    "input_tokens": 24205,
+    "output_tokens": 117,
+    "cached_tokens": 0,
+    "reasoning_tokens": 0,
+    "cost_nusd": 24790000,
+    "generation_ns": 2819909264,
+    "status": "response",
+    "evidence": [
+      true,
+      true,
+      true
+    ],
+    "grade": "CCC"
+  },
+  {
+    "i": 3,
+    "arm": "B",
+    "answer": {
+      "facts": [
+        "Les ports 0, 2 et 3 remplacent successivement la case 3. Le port 1 cible la case 1 ; le port 4 est exclu car ex_valid=1.",
+        "Le port 3 fournit finalement la donnée 25 : la boucle parcourt les ports en ordre croissant et la dernière affectation admissible à la même case l’emporte.",
+        "La validité finale de fwd_res_valid[3] vaut 1. Le calcul est combinatoire : aucun front d’horloge n’est nécessaire."
+      ],
+      "refs": [
+        "O:542",
+        "O:543",
+        "O:544"
+      ]
+    },
+    "raw_sha256": "c9b7a3b159d0eaf52bf6016ddd3febc8247d819ee62cab3a678ec46f7a067cf2",
+    "input_tokens": 9259,
+    "output_tokens": 133,
+    "cached_tokens": 0,
+    "reasoning_tokens": 0,
+    "cost_nusd": 9924000,
+    "generation_ns": 3848877237,
+    "status": "response",
+    "evidence": [
+      true,
+      true,
+      true
+    ],
+    "grade": "CCC"
+  },
+  {
+    "i": 3,
+    "arm": "G",
+    "answer": {
+      "facts": [
+        "Candidats par indice : 0, 2 et 3. Le port 1 cible la case 1 ; le port 4 porte une exception. L’ordre de parcours n’est pas fourni.",
+        null,
+        null
+      ],
+      "refs": [
+        "O:542",
+        null,
+        null
+      ]
+    },
+    "raw_sha256": "45d3c90f9c9872307edca6ad3271c611975ada1fdbc3273c547dc59aaac5a9ef",
+    "input_tokens": 22413,
+    "output_tokens": 1086,
+    "cached_tokens": 0,
+    "reasoning_tokens": 1023,
+    "cost_nusd": 27843000,
+    "generation_ns": 12775059948,
+    "status": "response",
+    "evidence": [
+      true,
+      false,
+      false
+    ],
+    "grade": "UUU"
+  }
+]

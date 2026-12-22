@@ -1,0 +1,20 @@
+{
+  "schema": "rtlprep.lot8.volume.v1",
+  "base": "b0876acdf95b1d7c563f31958fe9704e76e84f7b",
+  "pins": {
+    "lot6/protocol.json": "74b852b68ad076a062b67774a23ccc13616e146ba964c1afff8030351fb96daf",
+    "lot7/receipt.json": "59d6befa7ac85079c3cbc9333208248a964e98619383a064b59560305dbbbb81",
+    "h12/results.json": "b199c30de9d7403ccc15591a976ec2cd751a099ac6a37c5a949f007b0b165b23",
+    "h17/plan.json": "4c3e76f2851fecff62a1764b47830d7bbe4be835e39e3742ef3c0053bb1dd8b4"
+  },
+  "dry_no_timing_sha256": "b0bb29fe72cd9b270919e4441096888e29a40b4b9d3f21ef5b493bec16c8ddb0",
+  "panels": {
+    "lot7": {"arms": ["raw", "index", "edges"], "questions": 72, "families": 12, "output_price_ratios": [1, 4]},
+    "h17": {"arms": ["raw", "table"], "questions": 12, "scopes": ["original", "receiver", "union"], "historical_cap": 110000},
+    "h12": {"arms": ["A", "B", "D"], "questions": 12, "excluded_from_equal_score": ["C"], "input_nusd": 1000, "output_nusd": 5000}
+  },
+  "o8j": "missing",
+  "selector": "deferred",
+  "api_calls": 0,
+  "spend_nusd": 0
+}
